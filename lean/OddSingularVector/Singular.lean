@@ -27,12 +27,6 @@ variable {K : Type u} [Field K] {m n : ℕ}
 
 /-! ### Signs -/
 
-theorem ite_pos' {α : Sort*} {c : Prop} [Decidable c] (h : c) (a b : α) :
-    (if c then a else b) = a := by simp [h]
-
-theorem ite_neg' {α : Sort*} {c : Prop} [Decidable c] (h : ¬c) (a b : α) :
-    (if c then a else b) = b := by simp [h]
-
 theorem sgn_diag_left (i a b : Idx m n) : sgn K i i a b = 1 := by
   unfold sgn
   simp

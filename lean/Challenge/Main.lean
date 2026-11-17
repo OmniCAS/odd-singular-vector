@@ -1,7 +1,7 @@
 /-
 Challenge file for `comparator` (https://github.com/leanprover/comparator).
 
-It states Theorem 1 of
+It states the uniqueness half of Theorem 1 of
 
   Jie Liu, Li Luo, Weiqiang Wang,
   *Odd singular vector formula for general linear Lie superalgebras*, arXiv:1903.04683,
@@ -13,24 +13,13 @@ Theorem 1 of the paper: let `β = δ_s - ε_t` and let `λ` be a `β`-atypical w
 `S_{-β} v_λ⁺` is the unique (up to a non-zero scalar multiple) singular vector in `M(λ)` of weight
 `λ - β`; in particular `Hom_g(M(λ - β), M(λ)) = ℂ`.
 
-STATUS: stated, not proved. No `Solution/Main.lean` exists yet.
+That `S_{-β} v_λ⁺` is a singular vector of weight `λ - β` is stated in `Challenge/Existence.lean`
+(and proved). The two statements below are not proved yet: there is no `Solution/Main.lean`.
 -/
 import OddSingularVector.Defs.GL
 import Mathlib.Basic.Complex.Basic
 
 namespace OddSingularVector
-
-/-- The Verma module is not zero: its highest weight vector is not zero. (Without this the other
-statements could hold for trivial reasons.) -/
-theorem hwv_ne_zero {m n : ℕ} (lam : Idx m n → ℂ) : hwv lam ≠ 0 := by
-  sorry
-
-/-- **Theorem 1, existence.** For a `β`-atypical weight `λ`, the vector `S_{-β} v_λ⁺` is a singular
-vector of `M(λ)` (non-zero and annihilated by `n⁺`) of weight `λ - β`. -/
-theorem theorem_1_singular {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))
-    (lam : Idx m n → ℂ) (hlam : Atypical lam p q) :
-    IsSingular ℂ m n (S lam p q • hwv lam) ∧ HasWeight ℂ (shift lam p q) (S lam p q • hwv lam) := by
-  sorry
 
 /-- **Theorem 1, uniqueness.** For a `β`-atypical weight `λ`, every vector of `M(λ)` of weight
 `λ - β` that is annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺`. -/

@@ -9,9 +9,10 @@ It formalizes
 
 Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 
-**Status.** The first half of Theorem 1 (the vector given by the formula is annihilated by `n⁺` and
-has weight `λ - β`) is proved and checked by comparator. The second half (the vector is not zero, it
-is unique up to a scalar, `Hom = ℂ`) is stated and not proved. See `STATUS.md`.
+**Status.** The existence half of Theorem 1 is proved and checked by comparator: the Verma module is
+not zero, and for a `β`-atypical weight the vector given by the formula is a singular vector (not
+zero, annihilated by `n⁺`) of weight `λ - β`. The uniqueness half (`theorem_1_unique`,
+`theorem_1_hom`) is stated and not proved. See `STATUS.md`.
 
 ## Main statement
 
@@ -31,9 +32,17 @@ theorem OddSingularVector.hasWeight_S_smul_hwv {m n : ℕ} (p q : Idx m n) (hp :
     HasWeight ℂ (shift lam p q) (S lam p q • hwv lam)
 ```
 
-`Challenge/Main.lean` states the rest of Theorem 1: `hwv_ne_zero` (the Verma module is not zero),
-`theorem_1_singular` (the vector is not zero), `theorem_1_unique` (every vector of weight `λ - β`
-annihilated by `n⁺` is a multiple of it) and `theorem_1_hom`
+`Challenge/Existence.lean` states that the vector is a singular vector: `hwv_ne_zero` (the Verma
+module is not zero) and
+
+```lean
+theorem OddSingularVector.theorem_1_singular {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m)
+    (hq : m ≤ (q : ℕ)) (lam : Idx m n → ℂ) (hlam : Atypical lam p q) :
+    IsSingular ℂ m n (S lam p q • hwv lam) ∧ HasWeight ℂ (shift lam p q) (S lam p q • hwv lam)
+```
+
+`Challenge/Main.lean` states the uniqueness half, not proved yet: `theorem_1_unique` (every vector of
+weight `λ - β` annihilated by `n⁺` is a multiple of `S_{-β} v_λ⁺`) and `theorem_1_hom`
 (`Hom_g(M(λ - β), M(λ)) = ℂ`).
 
 ## What the definitions say
@@ -59,10 +68,11 @@ Everything the statements depend on is in `OddSingularVector/Defs/GL.lean` (abou
 | Path | Content |
 | --- | --- |
 | `Challenge/` | the statements, with `sorry` (trusted) |
-| `Solution/` | the same statements, proved (`Singular.lean`; there is no `Solution/Main.lean` yet) |
+| `Solution/` | the same statements, proved (`Singular.lean`, `Existence.lean`; there is no `Solution/Main.lean` yet) |
 | `comparator/` | one comparator configuration for each pair `Challenge/X.lean`, `Solution/X.lean` |
 | `OddSingularVector/Defs/` | the trusted definitions |
-| `OddSingularVector/` | the development: `Basic.lean` (the relations, weights), `Recursion.lean` (formula (7) as a recursion), `Singular.lean` (the first half of Theorem 1) |
+| `OddSingularVector/` | the development: `Basic.lean` (the relations, weights), `Recursion.lean` (formula (7) as a recursion), `Singular.lean` (the vector is annihilated by `n⁺`) |
+| `OddSingularVector/Model/` | a model of the Verma module: `Fock.lean` (the super Fock space), `Super.lean` (formal super brackets), `Step.lean`, `Closure.lean`, `Induct.lean` (one row of the construction and the proof of the relations), `Rep.lean` (the module, the map from `M(λ)`, non-vanishing) |
 | `scripts/check_statements.py`, `scripts/superpbw.py` | a numerical test of the statements on small `gl(m|n)` (not a proof) |
 | `scripts/comparator/` | acceptance check with `comparator` |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the items |

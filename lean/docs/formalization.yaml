@@ -29,9 +29,12 @@ groups:
 - id: singular
   title: Theorem 1 前半：公式给出的向量被 \(\mathfrak n^+\) 零化
   summary: 泛包络代数里的恒等式，不需要 PBW 定理。已证并通过 comparator。
+- id: model
+  title: Verma 模的模型
+  summary: 在超 Fock 空间上逐行构造 \(\mathfrak{gl}(m|n)\) 的表示，真空是权 \(\lambda\) 的最高权向量。由它得到 \(M(\lambda)\ne0\) 与 \(S_{-\beta}v_\lambda^+\ne0\)。已证并通过 comparator。
 - id: main
-  title: Theorem 1 后半：非零、唯一、Hom
-  summary: 需要 Verma 模的一个具体模型（超 PBW 定理的一种形式）。目前只有陈述。
+  title: Theorem 1：唯一性与 Hom
+  summary: 还需要 \(M(\lambda)\) 被有序单项式张成（PBW 的另一半）。目前只有陈述。
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、§2.4 的 \(\mathfrak{osp}\) 与 Conjecture 8。尚未写成 Lean。
@@ -172,19 +175,95 @@ items:
 - id: thm-1-singular
   title: Theorem 1：\(S_{-\beta}v_\lambda^+\) 是奇异向量（非零）
   paper: Theorem 1
-  group: main
+  group: model
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - OddSingularVector.theorem_1_singular
+  - OddSingularVector.hwv_ne_zero
   lean:
   - name: OddSingularVector.theorem_1_singular
-    file: Challenge/Main.lean
+    file: Challenge/Existence.lean
   - name: OddSingularVector.hwv_ne_zero
-    file: Challenge/Main.lean
+    file: Challenge/Existence.lean
+  - name: OddSingularVector.S_smul_hwv_ne_zero'
+    file: OddSingularVector/Model/Rep.lean
+  - name: OddSingularVector.hwv_ne_zero'
+    file: OddSingularVector/Model/Rep.lean
+  - name: OddSingularVector.extr_fvec
+    file: OddSingularVector/Model/Rep.lean
+  - name: OddSingularVector.hvec_eq_fvec
+    file: OddSingularVector/Model/Rep.lean
   uses:
   - thm-1-primitive
+  - model
   summary: \(v_\lambda^+\ne0\)；\(\lambda\) 是 \(\beta\)-atypical 时 \(S_{-\beta}v_\lambda^+\ne0\)，被 \(\mathfrak n^+\) 零化，权为 \(\lambda-\beta\)。
   notes: |
-    只有陈述。非零性需要 Verma 模的一个具体模型（超 PBW 定理的一种形式），见 [计划](#/item/plan-model)。
+    已证并通过 comparator（`comparator/existence.json`）。非零性对任意域、任意权成立（`S_smul_hwv_ne_zero'`，不需要 atypical）。
+
+    证明：把 \(M(\lambda)\) 映到[模型](#/item/model)（商的泛性质），在模型里算。[前半](#/item/thm-1-primitive)的递推在模型里变成
+    \[f_0^x=y_{x,p}\,\mathrm{vac},\qquad f_{k+1}^x=c\,f_k^x+y_{x,r}\,f_k^{r}\quad(r=p+k+1),\]
+    因为降算子 \(E_{x,r}\) 作用在不含更高行变量的向量上就是乘以 \(y_{x,r}\)（`hvec_eq_fvec`）。把湮灭算子 \(d_{x,r}\,d_{r,r-1}\cdots d_{p+1,p}\) 依次作用上去，只有最长的链留下来，结果是真空（`extr_fvec`）；真空非零，所以 \(S_{-\beta}v\ne0\)。
+- id: model
+  title: Verma 模的模型：超 Fock 空间上的逐行构造
+  paper: 论文默认使用（超 PBW 定理）
+  group: model
+  kind: construction
+  status: proved
+  lean:
+  - name: OddSingularVector.Model
+    file: OddSingularVector/Model/Rep.lean
+  - name: OddSingularVector.rho_rel
+    file: OddSingularVector/Model/Rep.lean
+  - name: OddSingularVector.vermaToModel
+    file: OddSingularVector/Model/Rep.lean
+  - name: OddSingularVector.Rst
+    file: OddSingularVector/Model/Rep.lean
+  - name: OddSingularVector.step
+    file: OddSingularVector/Model/Step.lean
+  - name: OddSingularVector.step_bracket_row
+    file: OddSingularVector/Model/Step.lean
+  - name: OddSingularVector.StageHyp
+    file: OddSingularVector/Model/Induct.lean
+  - name: OddSingularVector.stageHyp_step
+    file: OddSingularVector/Model/Induct.lean
+  - name: OddSingularVector.stage_rel
+    file: OddSingularVector/Model/Induct.lean
+  - name: OddSingularVector.row_span
+    file: OddSingularVector/Model/Induct.lean
+  - name: OddSingularVector.Df_closure
+    file: OddSingularVector/Model/Closure.lean
+  - name: OddSingularVector.sbr_jacobi
+    file: OddSingularVector/Model/Super.lean
+  - name: OddSingularVector.Fock
+    file: OddSingularVector/Model/Fock.lean
+  - name: OddSingularVector.d_mul_y
+    file: OddSingularVector/Model/Fock.lean
+  - name: OddSingularVector.fock_span
+    file: OddSingularVector/Model/Fock.lean
+  uses:
+  - def-uea
+  - def-verma
+  summary: 在 \(K[\text{偶变量}]\otimes\Lambda(\text{奇变量})\) 上给出算子 \(\rho(E_{i,j})\)，满足 \(U(\mathfrak{gl}(m|n))\) 的定义关系；真空被 \(\mathfrak n^+\) 零化、权为 \(\lambda\)。于是有 \(U\)-模同态 \(M(\lambda)\to\) 模型，\(v_\lambda^+\mapsto\) 真空。
+  notes: |
+    这是超 PBW 定理里“线性无关”那一半所需要的东西，论文是直接引用的。对任意域成立。
+
+    **空间。** 变量 \(y_{r,c}\)（\(r>c\) 时才用到），\(r,c\) 恰有一个小于 \(m\) 时为奇。Fock 空间是偶变量的多项式环张量奇变量的外代数；每个变量有产生算子 \(y_v\) 与湮灭算子 \(d_v\)（左导数），满足典范（反）交换关系 `d_mul_y`、`y_mul_y`、`d_mul_d`；真空被所有 \(d_v\) 零化，并且在产生算子下生成整个空间（`fock_span`）。
+
+    **逐行构造**（`step`）。设 \(r_{a,b}\) 已经表示位置 \(<\kappa\) 的 \(\mathfrak{gl}\)。记 \(y_c=y_{\kappa,c}\)、\(d_c=d_{\kappa,c}\)：
+    \[\rho_{a,b}=r_{a,b}\mp y_bd_a,\quad \rho_{\kappa,b}=y_b,\quad \rho_{\kappa,\kappa}=\lambda_\kappa+\sum_cy_cd_c,\quad \rho_{a,\kappa}=\sum_c\rho_{a,c}\,d_c\mp\lambda_\kappa d_a .\]
+    这是从 Levi 因子为 \(\mathfrak{gl}(\kappa)\oplus\mathfrak{gl}(1)\) 的抛物子代数诱导（幂零根基交换），写成坐标。符号见 `step` 的定义；公式先用程序在 \(\mathfrak{gl}(1|1)\) 到 \(\mathfrak{gl}(3|2)\)、\(\mathfrak{gl}(2|3)\) 上核对过。
+
+    **关系的证明**不逐对硬算：
+
+    1. `step_bracket_row`：每个 \(\rho_{i,j}\) 与新一行的产生算子 \(y_c=\rho_{\kappa,c}\) 的超括号正好是 \(\mathfrak{gl}\) 的关系要求的。只有 \(\rho_{a,\kappa}\) 那一条需要算。
+    2. `Df_closure`：“缺陷” \(\mathrm{Df}(X,Y)=[\![\rho X,\rho Y]\!]-\rho[\![X,Y]\!]\) 与 \(y_c\) 的括号是缺陷的线性组合。这是形式的 Jacobi 恒等式（`sbr_jacobi`），在算子代数里用一次、在矩阵代数里再用一次，不出现任何 Kronecker δ 的计算。
+    3. `Df_ground`：缺陷在“第 \(\kappa\) 行的基态”（被所有 \(d_c\) 零化的向量）上为零，用归纳假设和几条平凡的取值。
+    4. `row_span`：Fock 空间由基态经 \(y_c\) 生成。所以缺陷处处为零（`stage_rel`）。
+
+    超符号不用分次结构处理：`sbr ε x y = x*y − ε•(y*x)` 的符号由使用者声明，Leibniz 与 Jacobi 对任意声明的符号形式地成立。
+
+    还没有的：\(M(\lambda)\) 被有序单项式张成（PBW 的“张成”那一半）。有了它，这个模型就同构于 \(M(\lambda)\)，唯一性才能做。
 - id: thm-1-unique
   title: Theorem 1：唯一性
   paper: Theorem 1
@@ -198,7 +277,7 @@ items:
   - thm-1-singular
   summary: \(\lambda\) 是 \(\beta\)-atypical 时，\(M(\lambda)\) 里权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量都是 \(S_{-\beta}v_\lambda^+\) 的倍数。
   notes: |
-    只有陈述。论文的证明是对 \(|J|\) 从大到小归纳；要从向量等式读出系数，需要相邻权空间里的 PBW 基。
+    只有陈述。论文的证明是对 \(|J|\) 从大到小归纳；要从向量等式读出系数，需要相邻权空间里的 PBW 基：线性无关由[模型](#/item/model)给出，还缺“\(M(\lambda)\) 被有序单项式张成”。
 - id: thm-1-hom
   title: (1)：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)
   paper: Theorem 1，(1)
@@ -214,15 +293,6 @@ items:
   summary: 存在非零的 \(U\)-模同态 \(M(\lambda-\beta)\to M(\lambda)\)，并且任何同态都是它的标量倍。
   notes: |
     只有陈述。由商的泛性质，同态与“权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量”一一对应。
-- id: plan-model
-  title: Verma 模的模型（超 PBW）
-  paper: 论文默认使用
-  group: main
-  kind: construction
-  status: planned
-  summary: 造一个以 PBW 单项式为基的 \(U\)-模，带权 \(\lambda\) 的最高权向量；由此得到 \(M(\lambda)\) 的基。
-  notes: |
-    两条路线：一般的超 PBW（把 Tau Ceti 的 `PBW/PolynomialRep.lean` 改成带符号的版本），或利用 \(\mathfrak{gl}(m|n)\) 的 \(\mathbb Z\)-分次化到偶部的 PBW。先做小情形的试验再定。
 - id: plan-later
   title: Corollary 3、Theorem 5、§2.4
   paper: Corollary 3，Lemma 4，Theorem 5，Conjecture 8，Proposition 9，Example 10

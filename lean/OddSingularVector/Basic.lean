@@ -3,6 +3,7 @@ Basic facts about `U(gl(m|n))` and its modules: the commutation relations in the
 proofs, the highest weight vector of a Verma module, weights of `E_{a,b} w`.
 -/
 import OddSingularVector.Defs.GL
+import OddSingularVector.Util
 import Mathlib.Tactic
 
 namespace OddSingularVector

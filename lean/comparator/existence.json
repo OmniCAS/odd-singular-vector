@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge.Existence",
+    "solution_module": "Solution.Existence",
+    "theorem_names": [
+        "OddSingularVector.hwv_ne_zero",
+        "OddSingularVector.theorem_1_singular"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}
