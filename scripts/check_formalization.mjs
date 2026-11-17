@@ -280,9 +280,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   ];
   for (const error of errors) console.error(`error: ${error}`);
   try {
-    const changed = execFileSync("git", ["status", "--porcelain", "--", "."], { cwd: leanCheckout, encoding: "utf8" }).trim();
-    const head = execFileSync("git", ["log", "-1", "--format=%H", "--", "."], { cwd: leanCheckout, encoding: "utf8" }).trim();
-    if (changed || (head && head !== data.source.commit))
+    // Differences between the export commit and the working tree, outside the exported registry.
+    const changed = execFileSync("git", ["diff", "--name-only", data.source.commit, "--", ".", ":(exclude)docs/formalization.json"], { cwd: leanCheckout, encoding: "utf8" }).trim();
+    const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard", "--", "."], { cwd: leanCheckout, encoding: "utf8" }).trim();
+    if (changed || untracked)
       console.log(`note: lean/ has changed since the registry was exported (commit ${data.source.commit.slice(0, 7)}); line numbers were checked at that commit. Re-export the registry (lean/scripts/export_formalization.py) once the Lean changes are committed.`);
   } catch {}
   const proved = data.items.filter(item => item.status === "proved").length;

@@ -66,7 +66,7 @@ So `S lam 0 2` \(=E_{1\bar1}E_{\bar1\bar2}+(a_2-a_1)E_{1\bar2}\), exactly the fi
 - `theorem_1_unique` {{lean:theorem_1_unique}}: if `w : Verma lam` is annihilated by \(\mathfrak n^+\) and has weight \(\lambda-\beta\), then there is \(c\in\mathbb C\) with \(w=c\cdot S_{-\beta}v_\lambda^+\). The expression `algebraMap ℂ (U ℂ m n) c • x` is \(c\,x\).
 - `theorem_1_hom` {{lean:theorem_1_hom}}: there is a nonzero \(U\)-module homomorphism `f : Verma (shift lam p q) →ₗ[U ℂ m n] Verma lam`, and every such homomorphism `g` is a scalar multiple of `f`; this is Eq. (1).
 
-The mark beside each is its current state, taken from the formalization registry. "Nonzero" needs a concrete model of the Verma module (the "linearly independent" half of the [[super-pbw|super PBW theorem]]). "Unique" and Hom also need to know that \(M(\lambda)\) is spanned by the ordered monomials (the "spanning" half).
+The mark beside each is its current state, taken from the formalization registry. "Nonzero" needs a concrete model of the Verma module (the "linearly independent" half of the [[super-pbw|super PBW theorem]]). "Unique" and Hom also need to know that \(M(\lambda)\) is spanned by the ordered monomials (the "spanning" half). In the formalization the two halves are the items [model](#/lean/item/model) and [spanning and weights](#/lean/item/span).
 
 ## How to read any statement
 

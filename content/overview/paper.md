@@ -44,7 +44,7 @@ Liu–Luo–Wang 的这篇九页的论文（arXiv:1903.04683，Bull. Inst. Math.
 
 | 结果 | 用在哪里 | 形式化时怎么处理 |
 | --- | --- | --- |
-| [[super-pbw|超 PBW 定理]] | \(\{E_J\}\) 是基；唯一性证明里读系数；Lemma 4(2)；\(K(\lambda)\cong\Lambda(\mathfrak g_{-1})\otimes L^0(\lambda)\) | Lean 里要自己做：“线性无关”一半靠一个具体的模，“张成”一半另证（[[super-pbw]]） |
+| [[super-pbw|超 PBW 定理]] | \(\{E_J\}\) 是基；唯一性证明里读系数；Lemma 4(2)；\(K(\lambda)\cong\Lambda(\mathfrak g_{-1})\otimes L^0(\lambda)\) | Lean 里自己证了需要的部分：“线性无关”一半靠一个具体的模，“张成”一半按行归纳（[[super-pbw]]） |
 | Verma 模的泛性质 | 奇异向量与同态一一对应 | 用商的定义，几行就有 |
 | (10)：\(K(\lambda)=M(\lambda)/I_\lambda\) | Theorem 5 | 依赖有限维 \(\mathfrak{gl}\)-模的经典理论；计划先把 (10) 当定义 |
 | (11) 的向量是奇异向量 | \(I_\lambda\) 是 \(\mathfrak n^-\)-子模 | \(\mathfrak{sl}_2\) 的计算；已算出来核对 |

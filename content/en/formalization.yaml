@@ -12,7 +12,7 @@ groups:
     summary: 'Builds a representation of \(\mathfrak{gl}(m|n)\) row by row on a super Fock space, with the vacuum a highest weight vector of weight \(\lambda\). It gives \(M(\lambda)\ne0\) and \(S_{-\beta}v_\lambda^+\ne0\). Proved and certified by comparator.'
   main:
     title: 'Theorem 1: uniqueness and Hom'
-    summary: 'Needs also that \(M(\lambda)\) is spanned by the ordered monomials (the other half of PBW). Only the statements exist for now.'
+    summary: '\(M(\lambda)\) is spanned by the ordered monomials (the other half of PBW), and a vector of weight \(\lambda-\beta\) is a combination of “chains”; taking coefficients row by row in the model, such a vector is determined by the coefficient of the longest chain. Proved and certified by comparator.'
   later:
     title: 'What comes later'
     summary: 'Corollary 3, Kac modules (Theorem 5), \(\mathfrak{osp}\) and Conjecture 8 of §2.4. Not yet written in Lean.'
@@ -94,17 +94,51 @@ items:
 
       The super signs are not handled through a grading structure: the sign in `sbr ε x y = x*y − ε•(y*x)` is declared by the user, and the Leibniz and Jacobi identities hold formally for any declared sign.
 
-      What is missing: that \(M(\lambda)\) is spanned by the ordered monomials (the "spanning" half of PBW). With it, this model would be isomorphic to \(M(\lambda)\), and uniqueness could be done.
+      For the "spanning" half of PBW see [ordered monomials span](#/item/span).
+  span:
+    title: 'Ordered monomials span \(M(\lambda)\); a vector of weight \(\lambda-\beta\) is a combination of chains'
+    paper: 'used tacitly by the paper (super PBW theorem)'
+    summary: 'Let \(w\) be annihilated by \(\mathfrak n^+\) and of weight \(\lambda\). Then \(Uw\) is spanned by the \(E_{a_1,b_1}\cdots E_{a_k,b_k}w\) (\(a_i>b_i\), \(a_1\ge\cdots\ge a_k\)); among them, a vector of weight \(\lambda+\epsilon_x-\epsilon_p\) is a combination of chains \(E_{x,r_1}E_{r_1,r_2}\cdots E_{r_k,p}w\) (\(x>r_1>\cdots>r_k>p\)).'
+    notes: |-
+      This is the "spanning" half of the super PBW theorem, which the paper quotes. Spanning holds over any field; separating weights uses characteristic zero.
+
+      **Spanning** (`Span.lean`). Induction on rows. Let \(L_\kappa\) be the span of the ordered monomials with row indices \(<\kappa\) applied to \(w\). Three facts are proved together:
+
+      1. \(E_{i,j}\) (\(i<\kappa\le j\)) annihilates \(L_\kappa\) (`Lsp_raise`);
+      2. \(E_{j,j}\) (\(j\ge\kappa\)) is the scalar \(\lambda_j\) on \(L_\kappa\) (`Lsp_diag`);
+      3. \(L_\kappa\) is stable under \(E_{i,j}\) (\(i,j<\kappa\)) (`Lsp_stab`).
+
+      For fact 3, from \(\kappa\) to \(\kappa+1\): commute \(E_{i,j}\) with the leftmost \(E_{\kappa,b}\),
+      \[E_{i,j}E_{\kappa,b}=\pm E_{\kappa,b}E_{i,j}+\delta_{j,\kappa}E_{i,b}\mp\delta_{b,i}E_{\kappa,j},\]
+      and all three terms fall under the induction hypothesis (induction on the length of the monomial). The factors within one row are not sorted; this is not needed later.
+
+      **Weights** (`Weight.lean`). An ordered monomial applied to \(w\) is a weight vector (`hasWeight_mon`). The common eigenspaces of the commuting operators \(E_{i,i}\) are independent (Mathlib's `independent_iInf_maxGenEigenspace_of_forall_mapsTo`), so a vector of weight \(\mu\) only uses the monomials of weight \(\mu\) (`mem_span_of_weight`).
+
+      **Chains** (`chnV_of_wtZ`). When an ordered monomial has weight \(\epsilon_x-\epsilon_p\): the row index \(a\) of the leftmost factor is the largest row index, and no factor has \(a\) as its column, so the weight has component at least 1 at \(a\); hence \(a=x\), and this row has a single factor \(E_{x,b}\); the remaining monomial has weight \(\epsilon_b-\epsilon_p\), and induction applies.
+
+      Not done: that the model is isomorphic to \(M(\lambda)\) (the full PBW theorem) is not written as a theorem of its own. Uniqueness only needs the linear independence of the chains (`ChnV.eq_zero`, see [uniqueness](#/item/thm-1-unique)).
   thm-1-unique:
     title: 'Theorem 1: uniqueness'
     summary: 'When \(\lambda\) is \(\beta\)-atypical, every vector of \(M(\lambda)\) of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\) is a multiple of \(S_{-\beta}v_\lambda^+\).'
     notes: |-
-      Stated only. The paper's proof is an induction on \(|J|\) downwards; reading off coefficients from an equality of vectors needs the PBW basis on adjacent weight spaces. Linear independence is given by the [model](#/item/model); what is missing is "\(M(\lambda)\) is spanned by the ordered monomials".
+      Proved and certified by comparator (`comparator/main.json`). The internal theorem `unique_of_primitive` holds over any field of characteristic zero.
+
+      Let \(u\) have weight \(\lambda-\beta\). By [spanning and weights](#/item/span), \(u\) is a combination of chains from \(q\) to \(p\). Send it to the [model](#/item/model): the image of a chain \(E_{x,r_1}\cdots E_{r_k,p}v_\lambda^+\) is the monomial \(y_{x,r_1}\cdots y_{r_k,p}\,\mathrm{vac}\) (`ChnV.image`), and the annihilation operators can extract coefficients, so the chains are linearly independent in \(M(\lambda)\) (`ChnV.eq_zero`); it suffices to argue in the model.
+
+      Let \(f\) be a combination of chain monomials starting at \(x\), written \(f=\sum_{p\le r<x}y_{x,r}f_r\) with \(f_r=d_{x,r}f\). On vectors without variables of higher rows, \(E_{a,b}\) (\(a,b<x\)) is the operator of the previous stage minus \(\pm y_{x,b}d_{x,a}\), so (`d_rho`)
+      \[d_{x,r}\bigl(E_{a,b}f\bigr)=\pm E_{a,b}f_r\mp\delta_{r,b}\,f_a .\]
+      If \(E_{a,a+1}f=0\) (\(p\le a\), \(a+1<x\)), this gives \(E_{a,a+1}f_r=0\) (\(r\ne a+1\)) and \(f_a=\pm E_{a,a+1}f_{a+1}\). So \(f\) is determined by \(f_{x-1}\), which is a vector of the same kind one row lower. By induction, such an \(f\) is determined by the coefficient of the longest chain \(y_{x,x-1}\cdots y_{p+1,p}\) (`Chn.eq_zero_of_extr`).
+
+      The longest chain of \(S_{-\beta}v_\lambda^+\) has coefficient 1 (`extr_fvec` in [non-vanishing](#/item/thm-1-singular)), so after subtracting a suitable multiple of it, the image of \(u\) is zero, hence \(u\) is zero.
+
+      Note that only the \(E_{a,a+1}\) with \(a\le q-2\) are used: the vectors of weight \(\lambda-\beta\) annihilated by them already form a space of dimension at most one, and whether the last \(E_{q-1,q}\) also annihilates it is exactly the atypicality condition. This is the same triangular structure as the paper's proof (induction on \(|J|\) downwards, comparing coefficients), organised by rows, without the sum over subsets \(J\).
   thm-1-hom:
     title: '(1): \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)'
     summary: 'There is a nonzero \(U\)-module homomorphism \(M(\lambda-\beta)\to M(\lambda)\), and every homomorphism is a scalar multiple of it.'
     notes: |-
-      Stated only. By the universal property of the quotient, homomorphisms correspond one to one to vectors of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\).
+      Proved and certified by comparator (`comparator/main.json`).
+
+      By the universal property of the quotient (`vermaLift`), a vector \(v\) of weight \(\mu\) annihilated by \(\mathfrak n^+\) gives a homomorphism \(M(\mu)\to N\), \(v_\mu^+\mapsto v\). Taking \(v=S_{-\beta}v_\lambda^+\) gives a nonzero homomorphism; any homomorphism \(g\) sends \(v_{\lambda-\beta}^+\) to a vector of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\), which by [uniqueness](#/item/thm-1-unique) is a multiple of \(S_{-\beta}v_\lambda^+\), and \(v_{\lambda-\beta}^+\) generates \(M(\lambda-\beta)\).
   plan-later:
     title: 'Corollary 3, Theorem 5, §2.4'
     summary: 'Not yet written in Lean.'
@@ -126,6 +160,7 @@ paperItems:
     title: '\(S_{-\beta}v_\lambda^+\) is a singular vector of weight \(\lambda-\beta\), unique up to a scalar'
   "(8)":
     title: 'Normalization in the uniqueness proof'
+    note: 'In the formalization it corresponds to “the coefficient of the longest chain” (`extr`).'
   "Example 2":
     title: '\(\beta=\delta_2-\epsilon_1,\ \delta_3-\epsilon_1,\ \delta_2-\epsilon_2\)'
   "Corollary 3":

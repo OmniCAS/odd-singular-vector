@@ -48,8 +48,7 @@ test("the checks report a dependency cycle", () => {
 
 test("a certified target must belong to a proved item and sit in a Challenge file", () => {
   const broken = structuredClone(data);
-  const stated = broken.items.find(item => item.status === "stated");
-  stated.certified = [stated.lean[0].name];
+  broken.items.find(item => certifiedTargets(item).length).status = "stated";
   assert.match(checkFormalization(broken, conceptIds).join("\n"), /certified but its status is stated/);
   const moved = structuredClone(data);
   const proved = moved.items.find(item => certifiedTargets(item).length);
@@ -80,7 +79,9 @@ test("the three states: certified, stated only, and the rest", () => {
   for (const { item } of statements.stated) assert.deepEqual(certifiedTargets(item), []);
   assert.equal(statements.certified.length, data.source.certifiedTargets);
   // The labels keep them apart.
-  const proved = byId.get("thm-1-primitive"), open = data.items.find(item => item.status === "stated"), definition = byId.get("def-uea"), planned = byId.get("plan-later");
+  // A stated item for the labels (the registry may have none left).
+  const proved = byId.get("thm-1-primitive"), definition = byId.get("def-uea"), planned = byId.get("plan-later");
+  const open = { ...byId.get("thm-1-unique"), status: "stated", certified: undefined };
   assert.equal(new Set([proved, open, definition, planned].map(statusLabel)).size, 4);
   assert.match(statusLabel(proved), /comparator/);
   assert.match(statusLabel(open), /只有陈述/);
@@ -134,9 +135,13 @@ test("the main page gets the concept index, the paper inventory with pages and t
   assert.equal(index.source.statedStatements, challengeStatements(data).stated.length);
   const theorem = index.paper.items.find(entry => entry.label === "Theorem 1");
   assert.equal(theorem.page, 4);
-  const states = Object.fromEntries(theorem.items.map(item => [item.id, item.certified ? "certified" : item.status]));
-  assert.equal(states["thm-1-primitive"], "certified");
-  assert.equal(states["thm-1-unique"], "stated");
+  // Each item of Theorem 1 carries its state from the registry.
+  for (const item of theorem.items) {
+    const source = byId.get(item.id);
+    assert.equal(item.certified, certifiedTargets(source).length > 0, item.id);
+    assert.equal(item.status, source.status, item.id);
+  }
+  assert.ok(theorem.items.find(item => item.id === "thm-1-primitive").certified);
 });
 
 test("the dependency closure of Theorem 1 contains both halves", () => {
@@ -158,7 +163,10 @@ test("coverage counts the paper inventory", () => {
 test("the concept index lists the items linked to a concept, with their state", () => {
   const index = conceptIndex(data, {}, leanConcepts.concepts);
   assert.ok(index["theorem-1"].some(entry => entry.id === "thm-1-primitive" && entry.certified));
-  assert.ok(index["theorem-1"].some(entry => entry.id === "thm-1-unique" && !entry.certified && entry.status === "stated"));
+  for (const entry of index["theorem-1"]) {
+    assert.equal(entry.certified, certifiedTargets(byId.get(entry.id)).length > 0, entry.id);
+    assert.equal(entry.status, byId.get(entry.id).status, entry.id);
+  }
   for (const [concept, entries] of Object.entries(index)) {
     assert.ok(conceptIds.has(concept), concept);
     for (const entry of entries) assert.ok(byId.has(entry.id));
@@ -191,4 +199,16 @@ test("the computations refer to existing concepts, items and paper items", () =>
   assert.match(errors, /unknown concept no-such-concept/);
   assert.match(errors, /unknown paper item Theorem 99/);
   assert.match(errors, /location must be repo or research/);
+});
+
+test("a result of the paper whose linked theorems are all certified has the status lean-certified", () => {
+  // Only the paper's own results (status paper or lean-certified); a classical theorem such as PBW
+  // is linked to items that use it, which does not make it certified.
+  for (const concept of registry.concepts) {
+    const linked = (leanConcepts.concepts[concept.id]?.items ?? []).map(id => byId.get(id)).filter(item => item?.kind === "theorem");
+    if (concept.kind !== "theorem" || !["paper", "lean-certified"].includes(concept.status) || !linked.length) continue;
+    const allCertified = linked.every(item => certifiedTargets(item).length);
+    if (allCertified) assert.equal(concept.status, "lean-certified", concept.id);
+    if (concept.status === "lean-certified") assert.ok(allCertified, concept.id);
+  }
 });

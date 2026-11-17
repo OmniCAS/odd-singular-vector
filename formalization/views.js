@@ -178,7 +178,9 @@ const ROUTE = () => [
       { id: "model", text: tr("Verma 模的模型：一个具体的 \\(U\\)-模，其中最高权向量与 \\(S_{-\\beta}\\) 作用后的向量都能算出来，且不为零。", "A model of the Verma module: a concrete \\(U\\)-module in which the highest weight vector and its image under \\(S_{-\\beta}\\) can be computed, and are not zero.") },
       { id: "plan-model", text: tr("Verma 模的模型（超 PBW）：以 PBW 单项式为基的 \\(U\\)-模。", "A model of the Verma module (super PBW): a \\(U\\)-module with a basis of PBW monomials.") },
     ] },
-    { id: "thm-1-unique", text: tr("唯一：从 \\(E_{k,k+1}w=0\\) 读出系数方程，需要知道 \\(M(\\lambda)\\) 的相邻权空间由有序单项式张成。", "Uniqueness: reading equations for the coefficients off \\(E_{k,k+1}w=0\\) needs that the neighbouring weight spaces of \\(M(\\lambda)\\) are spanned by ordered monomials.") },
+    { id: "thm-1-unique", text: tr("唯一：从 \\(E_{k,k+1}w=0\\) 读出系数方程，需要知道 \\(M(\\lambda)\\) 的权空间由有序单项式张成，并且其中的“链”线性无关。", "Uniqueness: reading equations for the coefficients off \\(E_{k,k+1}w=0\\) needs that the weight spaces of \\(M(\\lambda)\\) are spanned by ordered monomials, and that the “chains” among them are linearly independent."), children: [
+      { id: "span", text: tr("PBW 的“张成”一半：有序单项式张成 \\(M(\\lambda)\\)，权 \\(\\lambda-\\beta\\) 的向量是链的组合。链的线性无关在模型里取系数得到。", "The “spanning” half of PBW: ordered monomials span \\(M(\\lambda)\\), and a vector of weight \\(\\lambda-\\beta\\) is a combination of chains. The chains are linearly independent: take coefficients in the model.") },
+    ] },
   ] },
   { id: "plan-later", text: tr("Corollary 3、Kac 模（Theorem 5）、\\(\\mathfrak{osp}\\) 与 Conjecture 8：尚未写成 Lean，现有的只是计算核对。", "Corollary 3, Kac modules (Theorem 5), \\(\\mathfrak{osp}\\) and Conjecture 8: not yet written in Lean; what exists is computation only.") },
 ];
@@ -223,12 +225,12 @@ function threeStates() {
     <section class="f-state certified">
       <h3><strong>${statements.certified.length}</strong>${tr("已证并经 comparator 认证", "Proved, certified by comparator")}</h3>
       <p>${tr(`Lean 证明，由 comparator 检查（<code>${escapeHTML(joinList(configs))}</code>）：陈述与 Challenge 文件里的相同，只用三条标准公理，证明在 Lean 内核里重放通过。`, `Proved in Lean and checked by comparator (<code>${escapeHTML(joinList(configs))}</code>): the statement is the one in the Challenge file, only the three standard axioms are used, and the proof replays in the Lean kernel.`)}</p>
-      <ul>${statements.certified.map(statementRow).join("")}</ul>
+      ${statements.certified.length ? `<ul>${statements.certified.map(statementRow).join("")}</ul>` : `<p class="f-empty">${tr("目前没有。", "None at present.")}</p>`}
     </section>
     <section class="f-state stated">
       <h3><strong>${statements.stated.length}</strong>${tr("只有陈述", "Stated only")}</h3>
       <p>${tr("写成了 Lean 命题（Challenge 文件，证明处是 <code>sorry</code>），还没有证明。", "Written as Lean propositions (in a Challenge file, with <code>sorry</code> as proof); not proved yet.")}</p>
-      <ul>${statements.stated.map(statementRow).join("")}</ul>
+      ${statements.stated.length ? `<ul>${statements.stated.map(statementRow).join("")}</ul>` : `<p class="f-empty">${tr("目前没有：Challenge 文件里的陈述都已证明。", "None at present: every statement of the Challenge files is proved.")}</p>`}
     </section>
     <section class="f-state computed">
       <h3><strong>${computations.length}</strong>${tr("只是算出来的", "Computed only")}</h3>

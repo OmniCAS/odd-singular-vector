@@ -44,7 +44,7 @@ The simplest example (the first one in Example 2): \(\mathfrak{gl}(2|1)\), \(\be
 
 | Result | Where it is used | How it is handled in the formalization |
 | --- | --- | --- |
-| [[super-pbw|Super PBW theorem]] | \(\{E_J\}\) is a basis; reading off coefficients in the uniqueness proof; Lemma 4(2); \(K(\lambda)\cong\Lambda(\mathfrak g_{-1})\otimes L^0(\lambda)\) | To be done in Lean: the "linearly independent" half uses a concrete module, the "spanning" half is proved separately ([[super-pbw]]) |
+| [[super-pbw|Super PBW theorem]] | \(\{E_J\}\) is a basis; reading off coefficients in the uniqueness proof; Lemma 4(2); \(K(\lambda)\cong\Lambda(\mathfrak g_{-1})\otimes L^0(\lambda)\) | Lean proves the parts it needs: the "linearly independent" half through a concrete module, the "spanning" half by induction on rows ([[super-pbw]]) |
 | Universal property of Verma modules | Singular vectors correspond one to one to homomorphisms | With the quotient definition it takes a few lines |
 | (10): \(K(\lambda)=M(\lambda)/I_\lambda\) | Theorem 5 | Depends on the classical theory of finite-dimensional \(\mathfrak{gl}\)-modules; the plan is to take (10) as the definition first |
 | The vectors in (11) are singular | \(I_\lambda\) is an \(\mathfrak n^-\)-submodule | An \(\mathfrak{sl}_2\) computation; checked by computation |

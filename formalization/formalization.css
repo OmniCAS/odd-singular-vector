@@ -448,3 +448,10 @@ pre.lean .tok-key {
     color: #c084fc;
   }
 }
+
+.f-state .f-empty {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-style: italic;
+}

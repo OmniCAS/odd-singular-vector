@@ -28,7 +28,7 @@ Mathlib has only the definition and universal property of the universal envelopi
 - **Linear independence**: the ordered monomials acting on \(v_\lambda^+\) are linearly independent. This gives non-vanishing: one only has to build a concrete \(U\)-module, map \(M(\lambda)\) into it, and compute there. The corresponding statements are `hwv_ne_zero` {{lean:hwv_ne_zero}} and `theorem_1_singular` {{lean:theorem_1_singular}}.
 - **Spanning**: \(M(\lambda)\) is spanned by the ordered monomials acting on \(v_\lambda^+\). It is needed to read off coefficients from a vector identity. The corresponding statements are `theorem_1_unique` {{lean:theorem_1_unique}} and `theorem_1_hom` {{lean:theorem_1_hom}}.
 
-The model used in the formalization is described in [the formalization column](#/lean). To build the model one can rewrite Tau Ceti's `PBW/PolynomialRep.lean` into a version with signs, or use the \(\mathbb Z\)-grading of \(\mathfrak{gl}(m|n)\), \(M(\lambda)\cong\Lambda(\mathfrak g_{-1})\otimes M_0(\lambda)\), to reduce the problem to the even part.
+In the formalization, the "linearly independent" half comes from the [model of the Verma module](#/lean/item/model): a representation built row by row on a super Fock space, into which \(M(\lambda)\) maps and where coefficients can be extracted. The "spanning" half is [spanning and weights](#/lean/item/span): an induction on rows shows that ordered monomials span, and the independence of weight spaces shows that a vector of weight \(\lambda-\beta\) is a combination of chains. The full PBW theorem (the model is isomorphic to \(M(\lambda)\)) is not written as a theorem of its own; uniqueness only uses the linear independence of the chains.
 
 ## Sources
 

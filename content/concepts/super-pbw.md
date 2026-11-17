@@ -28,7 +28,7 @@ Mathlib 只有李代数泛包络代数的定义与泛性质，没有 PBW；Tau C
 - **线性无关**：有序单项式作用在 \(v_\lambda^+\) 上线性无关。由它得到非零：只要造一个具体的 \(U\)-模，把 \(M(\lambda)\) 映过去，在那里计算。对应的陈述是 `hwv_ne_zero` {{lean:hwv_ne_zero}} 与 `theorem_1_singular` {{lean:theorem_1_singular}}。
 - **张成**：\(M(\lambda)\) 由有序单项式作用在 \(v_\lambda^+\) 上张成。从向量等式读出系数要用它，对应的陈述是 `theorem_1_unique` {{lean:theorem_1_unique}} 与 `theorem_1_hom` {{lean:theorem_1_hom}}。
 
-形式化里的模型见[形式化一栏](#/lean)。造模型可以把 Tau Ceti 的 `PBW/PolynomialRep.lean` 改写成带符号的版本，也可以利用 \(\mathfrak{gl}(m|n)\) 的 \(\mathbb Z\)-分次，\(M(\lambda)\cong\Lambda(\mathfrak g_{-1})\otimes M_0(\lambda)\)，把问题化到偶部。
+形式化里，“线性无关”一半来自[Verma 模的模型](#/lean/item/model)：在超 Fock 空间上逐行构造的表示，\(M(\lambda)\) 映过去以后可以取系数；“张成”一半是[张成与权](#/lean/item/span)：按行归纳证明有序单项式张成，再用权空间的独立性得到权 \(\lambda-\beta\) 的向量是链的组合。完整的 PBW 定理（模型与 \(M(\lambda)\) 同构）没有单独写成定理，唯一性只用到链的线性无关。
 
 ## 出处
 

@@ -31,7 +31,7 @@
 - `theorem_1_unique` {{lean:theorem_1_unique}}：唯一。
 - `theorem_1_hom` {{lean:theorem_1_hom}}：式 (1)。
 
-前两个是 \(U(\mathfrak{gl}(m|n))\) 里的恒等式，不需要 PBW，证明走另一条路（[[lean-recursion]]）；单凭它们不能排除 \(S_{-\beta}v_\lambda^+=0\)（在零模里它们平凡地成立）。“非零”要一个能把向量分辨出来的模，即 Verma 模的一个具体模型；“唯一”与 Hom 还要知道 \(M(\lambda)\) 的相邻权空间由有序单项式张成（[[super-pbw]]）。另外，公式与唯一性在 \(m+n\le7\) 的全部 126 种情形、以及 \(m+n\le5\) 的整权盒子里的全部 atypical 权上核对过（[[formula-checks]]，算出来的）。
+前两个是 \(U(\mathfrak{gl}(m|n))\) 里的恒等式，不需要 PBW，证明走另一条路（[[lean-recursion]]）；单凭它们不能排除 \(S_{-\beta}v_\lambda^+=0\)（在零模里它们平凡地成立）。“非零”要一个能把向量分辨出来的模，即 Verma 模的一个具体模型；“唯一”与 Hom 还要用到 [[super-pbw|PBW]] 的“张成”一半：\(M(\lambda)\) 的权空间由有序单项式张成，权 \(\lambda-\beta\) 的向量是“链”的组合。形式化里这两样分别是[模型](#/lean/item/model)与[张成与权](#/lean/item/span)两个条目；唯一性在模型里按行取系数，与论文对 \(|J|\) 的归纳是同一个三角结构。另外，公式与唯一性在 \(m+n\le7\) 的全部 126 种情形、以及 \(m+n\le5\) 的整权盒子里的全部 atypical 权上核对过（[[formula-checks]]，算出来的）。
 
 ## 出处
 

@@ -405,7 +405,7 @@ function setActiveTab(name) {
  * "stated": stated only), joined for a sentence; "—" when there are none. */
 function stateTitles(state) {
   const list = formalizationItems.filter(item => state === "certified" ? (item.certified ?? []).length : item.status === state);
-  return list.length ? list.map(item => item.title).join(tr("；", "; ")) : "—";
+  return list.length ? list.map(item => item.title).join(tr("；", "; ")) : tr("目前没有", "none at present");
 }
 
 function viewHome() {

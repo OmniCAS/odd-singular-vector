@@ -66,7 +66,7 @@ Lean 用位置 \(0,1,\dots,m+n-1\) 代替论文的指标集 \(I=\{\bar m<\dots<\
 - `theorem_1_unique` {{lean:theorem_1_unique}}：若 `w : Verma lam` 被 \(\mathfrak n^+\) 零化且权为 \(\lambda-\beta\)，则存在 \(c\in\mathbb C\) 使 \(w=c\cdot S_{-\beta}v_\lambda^+\)。`algebraMap ℂ (U ℂ m n) c • x` 就是 \(c\,x\)。
 - `theorem_1_hom` {{lean:theorem_1_hom}}：存在非零的 \(U\)-模同态 `f : Verma (shift lam p q) →ₗ[U ℂ m n] Verma lam`，并且任何这样的同态 `g` 都是 `f` 的标量倍，即式 (1)。
 
-每条旁边的标记是它现在的状态，取自形式化清单。“非零”要 Verma 模的一个具体模型（[[super-pbw|超 PBW 定理]]的“线性无关”一半）；“唯一”与 Hom 还要知道 \(M(\lambda)\) 由有序单项式张成（“张成”一半）。
+每条旁边的标记是它现在的状态，取自形式化清单。“非零”要 Verma 模的一个具体模型（[[super-pbw|超 PBW 定理]]的“线性无关”一半）；“唯一”与 Hom 还要知道 \(M(\lambda)\) 由有序单项式张成（“张成”一半）。形式化里这两半分别是[模型](#/lean/item/model)与[张成与权](#/lean/item/span)两个条目。
 
 ## 通用的读法
 

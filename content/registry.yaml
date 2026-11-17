@@ -173,7 +173,7 @@ concepts:
     en: "Theorem 1: the odd singular vector and its uniqueness"
     layer: L3
     kind: theorem
-    status: paper
+    status: lean-certified
     summary: "λ 是 β-atypical 时，S₋β v_λ⁺ 是 M(λ) 里权为 λ−β 的奇异向量，相差标量唯一；所以 Hom(M(λ−β), M(λ)) = ℂ。Lean 里拆成六条命题，各自的状态见概念页与形式化一栏。"
     deps: [formula-s, singular-vector, verma-module, super-pbw]
     sources: ["LLW 2019 Theorem 1", "LLW 2019 式 (1)", "LLW 2019 式 (8)", "Serganova 1996"]

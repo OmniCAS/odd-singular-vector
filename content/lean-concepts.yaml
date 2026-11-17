@@ -83,9 +83,9 @@ concepts:
       `HH c p L x` 是递推：`HH c p [] x` 是 \(E_{x,p}\)，`HH c p (r :: L) x` 是 \(c_r\,\mathrm{HH}(L,x)+E_{x,r}\,\mathrm{HH}(L,r)\)（表里最近的位置在前）。`S_eq_HH` 说 \(S_{-\beta}\) 就是沿降序表 \(q-1,\dots,p+1\) 的 `HH`，靠的是对任何有限集都成立的 `sum_powerset_chainProd`。`Stage` 是归纳的三条不变量，`kappa_step` 与 `kappa_last` 是标量进入的两处。`isPrimitive_S_smul` 对任意模里权为 \(\lambda\)、被 \(\mathfrak n^+\) 零化的向量成立；认证的 `primitive_S_smul_hwv` 是它在 \(v=v_\lambda^+\) 时的特例。
 
   super-pbw:
-    items: [model, thm-1-unique]
+    items: [model, span, thm-1-unique]
     note: |-
-      Lean 里没有完整的超 PBW 定理：Mathlib（v4.35.0）只有李代数泛包络代数的定义与泛性质；社区的 Tau Ceti 库（标签 v4.35.0）有非超的 PBW（`Module.Basis.pbwBasis`）、三角分解与 Verma 模，没有李超代数。形式化分开处理 PBW 的两半：“线性无关”一半由一个具体的模给出，即[Verma 模的模型](#/item/model)，它推出 \(v_\lambda^+\ne0\) 与 \(S_{-\beta}v_\lambda^+\ne0\)；“张成”一半（\(M(\lambda)\) 由有序单项式作用在 \(v_\lambda^+\) 上张成）是唯一性与 Hom 所需要的，见[唯一性的条目](#/item/thm-1-unique)。
+      Lean 里没有完整的超 PBW 定理：Mathlib（v4.35.0）只有李代数泛包络代数的定义与泛性质；社区的 Tau Ceti 库（标签 v4.35.0）有非超的 PBW（`Module.Basis.pbwBasis`）、三角分解与 Verma 模，没有李超代数。形式化分开处理 PBW 的两半：“线性无关”一半由一个具体的模给出，即[Verma 模的模型](#/item/model)，它推出 \(v_\lambda^+\ne0\) 与 \(S_{-\beta}v_\lambda^+\ne0\)；“张成”一半（\(M(\lambda)\) 由有序单项式作用在 \(v_\lambda^+\) 上张成；权 \(\lambda-\beta\) 的向量是链的组合）是唯一性与 Hom 所需要的，见[张成与权](#/item/span)与[唯一性](#/item/thm-1-unique)。完整的 PBW 定理（模型与 \(M(\lambda)\) 同构）没有单独写成定理。
 
   # Concepts linked to items only (no section "Lean 里怎么表达").
   shapovalov-element:
