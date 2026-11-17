@@ -10,8 +10,8 @@ with `sorry` as proof: for a `β`-atypical weight `λ`, `β = δ_s - ε_t`, the 
 the Verma module `M(λ)` is annihilated by `n⁺` and has weight `λ - β`.
 
 `Solution/Singular.lean` must prove the very same statement. Everything it depends on is in
-`OddSingularVector/Defs/GL.lean` and Mathlib. That the vector is not zero and that it is unique
-up to a scalar is the content of `Challenge/Main.lean`.
+`OddSingularVector/Defs/GL.lean` and Mathlib. That the vector is not zero is stated in
+`Challenge/Existence.lean`, and that it is unique up to a scalar in `Challenge/Main.lean`.
 -/
 import OddSingularVector.Defs.GL
 import Mathlib.Basic.Complex.Basic

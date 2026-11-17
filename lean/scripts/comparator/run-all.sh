@@ -3,9 +3,10 @@
 #   comparator/singular.json   Theorem 1: S v is annihilated by n^+ and has weight lam - beta
 #   comparator/existence.json  Theorem 1: the Verma module is not zero; S v is a singular vector (not zero)
 #   comparator/main.json       Theorem 1: uniqueness of the singular vector; Hom(M(lam - beta), M(lam)) = C
+#   comparator/examples.json   Example 2: the three explicit formulas for S
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator/singular.json comparator/existence.json comparator/main.json; do
+for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done

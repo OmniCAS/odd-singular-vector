@@ -124,6 +124,43 @@ items:
     - `EJ`：沿降序表 \(q,j_p,\dots,j_1,p\) 的相邻两项相乘。
 
     位置记号与论文记号之间的换算由 `scripts/check_statements.py` 核对：脚本里用论文的记号另写了一遍 (3)(4)(6)，与照搬 Lean 定义得到的系数逐个相等。
+- id: ex-2
+  title: Example 2：三个显式公式
+  paper: Example 2
+  group: statement
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.example_2_1
+  - OddSingularVector.example_2_2
+  - OddSingularVector.example_2_3
+  lean:
+  - name: OddSingularVector.example_2_1
+    file: Challenge/Examples.lean
+  - name: OddSingularVector.example_2_2
+    file: Challenge/Examples.lean
+  - name: OddSingularVector.example_2_3
+    file: Challenge/Examples.lean
+  - name: OddSingularVector.S_two
+    file: OddSingularVector/Examples.lean
+  - name: OddSingularVector.S_three
+    file: OddSingularVector/Examples.lean
+  - name: OddSingularVector.cCoeff_even_one
+    file: OddSingularVector/Examples.lean
+  - name: OddSingularVector.cCoeff_even_two
+    file: OddSingularVector/Examples.lean
+  - name: OddSingularVector.cCoeff_odd_last
+    file: OddSingularVector/Examples.lean
+  uses:
+  - def-formula
+  summary: 对 \(\beta=\delta_2-\epsilon_1,\ \delta_3-\epsilon_1,\ \delta_2-\epsilon_2\)，定义 `S` 展开后就是论文印出的三个式子。
+  notes: |
+    已证并通过 comparator（`comparator/examples.json`）。这三条是 \(U(\mathfrak{gl}(m|n))\) 里的恒等式，对任意权 \(\lambda\)、任意含有这个根的 \(\mathfrak{gl}(m|n)\) 成立（论文在 atypical 的 \(\lambda\) 下写出它们；等式本身不需要这个条件）。
+
+    用处是检验可信定义：`S` 是用 `Finset.sort`、对子集求和写的，这里把它在短区间上完全展开，与论文的式子逐项对上。例如 \(\beta=\delta_2-\epsilon_2\)：
+    \[S_{-\beta}=E_{2,1}E_{1,\bar1}E_{\bar1,\bar2}+(a_2-a_1)E_{2,1}E_{1,\bar2}+(b_2-b_1-1)E_{2,\bar1}E_{\bar1,\bar2}+(a_2-a_1)(b_2-b_1-1)E_{2,\bar2}.\]
+
+    证明：[递推](#/item/thm-1-primitive)里的 `S_eq_HH` 把 `S` 写成沿区间的递推，区间里有一个或两个位置时直接展开（`S_two`、`S_three`），再代入 (3)(4) 的标量。
 - id: thm-1-primitive
   title: Theorem 1 前半：\(S_{-\beta}v_\lambda^+\) 被 \(\mathfrak n^+\) 零化，权为 \(\lambda-\beta\)
   paper: Theorem 1
@@ -449,9 +486,9 @@ paperItems:
 - label: Example 2
   section: s22
   title: \(\beta=\delta_2-\epsilon_1,\ \delta_3-\epsilon_1,\ \delta_2-\epsilon_2\)
-  status: not-formalized
+  status: certified
   items:
-  - plan-later
+  - ex-2
 - label: Corollary 3
   section: s22
   title: 奇 Šapovalov 元 \(\theta_\beta\)

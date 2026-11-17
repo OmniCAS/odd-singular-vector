@@ -1,0 +1,15 @@
+{
+    "challenge_module": "Challenge.Examples",
+    "solution_module": "Solution.Examples",
+    "theorem_names": [
+        "OddSingularVector.example_2_1",
+        "OddSingularVector.example_2_2",
+        "OddSingularVector.example_2_3"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

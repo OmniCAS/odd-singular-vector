@@ -2,6 +2,7 @@ import OddSingularVector.Defs.GL
 import OddSingularVector.Util
 import OddSingularVector.Basic
 import OddSingularVector.Recursion
+import OddSingularVector.Examples
 import OddSingularVector.Singular
 import OddSingularVector.Span
 import OddSingularVector.Weight

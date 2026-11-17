@@ -9,11 +9,13 @@ It formalizes
 
 Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 
-**Status.** Theorem 1 of the paper is proved and checked by comparator (6 statements, over `ℂ`):
+**Status.** Theorem 1 and Example 2 of the paper are proved and checked by comparator (9 statements,
+over `ℂ`). Theorem 1:
 the Verma module is not zero; for a `β`-atypical weight the vector given by the formula is a singular
 vector (not zero, annihilated by `n⁺`) of weight `λ - β`; every vector of that weight annihilated by
-`n⁺` is a scalar multiple of it; `Hom_g(M(λ - β), M(λ))` is one-dimensional. The rest of the paper
-(Example 2, Corollary 3, Kac modules, `osp`) is not written in Lean. See `STATUS.md`.
+`n⁺` is a scalar multiple of it; `Hom_g(M(λ - β), M(λ))` is one-dimensional. Example 2: the
+definition of `S_{-β}` gives the three formulas printed in the paper. The rest of the paper
+(Corollary 3, Kac modules, `osp`) is not written in Lean. See `STATUS.md`.
 
 ## Main statement
 
@@ -57,6 +59,9 @@ theorem OddSingularVector.theorem_1_hom {m n : ℕ} (p q : Idx m n) (hp : (p : �
         ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (U ℂ m n) c • f x
 ```
 
+`Challenge/Examples.lean` states Example 2 (`example_2_1`, `example_2_2`, `example_2_3`): for
+`β = δ_2 - ε_1`, `δ_3 - ε_1`, `δ_2 - ε_2` the definition `S` is the expression printed in the paper.
+
 ## What the definitions say
 
 Everything the statements depend on is in `OddSingularVector/Defs/GL.lean` (about 170 lines).
@@ -80,10 +85,10 @@ Everything the statements depend on is in `OddSingularVector/Defs/GL.lean` (abou
 | Path | Content |
 | --- | --- |
 | `Challenge/` | the statements, with `sorry` (trusted) |
-| `Solution/` | the same statements, proved (`Singular.lean`, `Existence.lean`, `Main.lean`) |
+| `Solution/` | the same statements, proved (`Singular.lean`, `Existence.lean`, `Main.lean`, `Examples.lean`) |
 | `comparator/` | one comparator configuration for each pair `Challenge/X.lean`, `Solution/X.lean` |
 | `OddSingularVector/Defs/` | the trusted definitions |
-| `OddSingularVector/` | the development: `Basic.lean` (the relations, weights), `Recursion.lean` (formula (7) as a recursion), `Singular.lean` (the vector is annihilated by `n⁺`), `Span.lean` (the ordered monomials span), `Weight.lean` (weights of the monomials; the vectors of weight `λ - β` are combinations of chains) |
+| `OddSingularVector/` | the development: `Basic.lean` (the relations, weights), `Recursion.lean` (formula (7) as a recursion), `Singular.lean` (the vector is annihilated by `n⁺`), `Examples.lean` (formula (7) for short intervals), `Span.lean` (the ordered monomials span), `Weight.lean` (weights of the monomials; the vectors of weight `λ - β` are combinations of chains) |
 | `OddSingularVector/Model/` | a model of the Verma module: `Fock.lean` (the super Fock space), `Super.lean` (formal super brackets), `Step.lean`, `Closure.lean`, `Induct.lean` (one row of the construction and the proof of the relations), `Rep.lean` (the module, the map from `M(λ)`, non-vanishing), `Unique.lean` (uniqueness, homomorphisms) |
 | `scripts/check_statements.py`, `scripts/superpbw.py` | a numerical test of the statements on small `gl(m|n)` (not a proof) |
 | `scripts/comparator/` | acceptance check with `comparator` |

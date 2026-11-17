@@ -229,8 +229,94 @@
       "summary": "\\(S_{-\\beta}=\\sum_{J}d_JE_J\\)，\\(J\\) 取遍 \\(\\bar s\\) 与 \\(t\\) 之间的指标的子集，\\(E_J=E_{t,j_p}E_{j_p,j_{p-1}}\\cdots E_{j_1,\\bar s}\\)，\\(d_J=\\prod_{k\\notin J}c_k\\)。",
       "notes": "\\(\\beta=\\delta_s-\\epsilon_t\\) 用一对位置 \\((p,q)\\) 给出，\\(p=m-s<m\\le q=m+t-1\\)。\n\n- (2) `Atypical`：\\(\\lambda_p+\\lambda_q+s-t=0\\)，即 \\(a_s+b_t+s-t=0\\)。\n- `shift`：\\(\\lambda-\\beta\\)，在 \\(p\\) 处减 1、在 \\(q\\) 处加 1。\n- (3)(4) `cCoeff`：位置 \\(r<m\\) 时 \\(\\lambda_p-\\lambda_r+(r-p-1)\\)；\\(r\\ge m\\) 时 \\(\\lambda_q-\\lambda_r-(q-r)\\)。\n- `EJ`：沿降序表 \\(q,j_p,\\dots,j_1,p\\) 的相邻两项相乘。\n\n位置记号与论文记号之间的换算由 `scripts/check_statements.py` 核对：脚本里用论文的记号另写了一遍 (3)(4)(6)，与照搬 Lean 定义得到的系数逐个相等。\n",
       "usedBy": [
+        "ex-2",
         "thm-1-primitive"
       ]
+    },
+    {
+      "id": "ex-2",
+      "title": "Example 2：三个显式公式",
+      "paper": "Example 2",
+      "group": "statement",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.example_2_1",
+        "OddSingularVector.example_2_2",
+        "OddSingularVector.example_2_3"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.example_2_1",
+          "file": "Challenge/Examples.lean",
+          "line": 26,
+          "keyword": "theorem",
+          "doc": "**Example 2 (1).** `β = δ_2 - ε_1`:\n`S_{-β} = E_{1,1̄} E_{1̄,2̄} + (a_2 - a_1) E_{1,2̄}`.\nIn positions: `p = m - 2` is `2̄`, `r = m - 1` is `1̄`, `q = m` is `1`.",
+          "code": "theorem example_2_1 {m n : ℕ} (p r q : Idx m n) (hr : (r : ℕ) = p + 1) (hq : (q : ℕ) = p + 2)\n    (hm : (q : ℕ) = m) (lam : Idx m n → ℂ) :\n    S lam p q = E ℂ q r * E ℂ r p + (lam p - lam r) • E ℂ q p"
+        },
+        {
+          "name": "OddSingularVector.example_2_2",
+          "file": "Challenge/Examples.lean",
+          "line": 35,
+          "keyword": "theorem",
+          "doc": "**Example 2 (2).** `β = δ_3 - ε_1`:\n`S_{-β} = E_{1,1̄} E_{1̄,2̄} E_{2̄,3̄} + (a_3 - a_2) E_{1,1̄} E_{1̄,3̄}\n  + (a_3 - a_1 + 1) E_{1,2̄} E_{2̄,3̄} + (a_3 - a_1 + 1)(a_3 - a_2) E_{1,3̄}`.\nIn positions: `p = m - 3` is `3̄`, `r₁ = m - 2` is `2̄`, `r₂ = m - 1` is `1̄`, `q = m` is `1`.",
+          "code": "theorem example_2_2 {m n : ℕ} (p r₁ r₂ q : Idx m n) (h1 : (r₁ : ℕ) = p + 1)\n    (h2 : (r₂ : ℕ) = p + 2) (hq : (q : ℕ) = p + 3) (hm : (q : ℕ) = m) (lam : Idx m n → ℂ) :\n    S lam p q = E ℂ q r₂ * E ℂ r₂ r₁ * E ℂ r₁ p + (lam p - lam r₁) • (E ℂ q r₂ * E ℂ r₂ p)\n      + (lam p - lam r₂ + 1) • (E ℂ q r₁ * E ℂ r₁ p)\n      + ((lam p - lam r₂ + 1) * (lam p - lam r₁)) • E ℂ q p"
+        },
+        {
+          "name": "OddSingularVector.example_2_3",
+          "file": "Challenge/Examples.lean",
+          "line": 46,
+          "keyword": "theorem",
+          "doc": "**Example 2 (3).** `β = δ_2 - ε_2`:\n`S_{-β} = E_{2,1} E_{1,1̄} E_{1̄,2̄} + (a_2 - a_1) E_{2,1} E_{1,2̄}\n  + (b_2 - b_1 - 1) E_{2,1̄} E_{1̄,2̄} + (a_2 - a_1)(b_2 - b_1 - 1) E_{2,2̄}`.\nIn positions: `p = m - 2` is `2̄`, `r₁ = m - 1` is `1̄`, `r₂ = m` is `1`, `q = m + 1` is `2`.",
+          "code": "theorem example_2_3 {m n : ℕ} (p r₁ r₂ q : Idx m n) (h1 : (r₁ : ℕ) = p + 1)\n    (h2 : (r₂ : ℕ) = p + 2) (hq : (q : ℕ) = p + 3) (hm : (r₂ : ℕ) = m) (lam : Idx m n → ℂ) :\n    S lam p q = E ℂ q r₂ * E ℂ r₂ r₁ * E ℂ r₁ p + (lam p - lam r₁) • (E ℂ q r₂ * E ℂ r₂ p)\n      + (lam q - lam r₂ - 1) • (E ℂ q r₁ * E ℂ r₁ p)\n      + ((lam p - lam r₁) * (lam q - lam r₂ - 1)) • E ℂ q p"
+        },
+        {
+          "name": "OddSingularVector.S_two",
+          "file": "OddSingularVector/Examples.lean",
+          "line": 18,
+          "keyword": "theorem",
+          "doc": "One position between `p` and `q`.",
+          "code": "theorem S_two (lam : Idx m n → K) {p r q : Idx m n} (hr : (r : ℕ) = p + 1)\n    (hq : (q : ℕ) = p + 2) :\n    S lam p q = E K q r * E K r p + cCoeff lam p q r • E K q p"
+        },
+        {
+          "name": "OddSingularVector.S_three",
+          "file": "OddSingularVector/Examples.lean",
+          "line": 27,
+          "keyword": "theorem",
+          "doc": "Two positions between `p` and `q`.",
+          "code": "theorem S_three (lam : Idx m n → K) {p r₁ r₂ q : Idx m n} (h1 : (r₁ : ℕ) = p + 1)\n    (h2 : (r₂ : ℕ) = p + 2) (hq : (q : ℕ) = p + 3) :\n    S lam p q = E K q r₂ * E K r₂ r₁ * E K r₁ p + cCoeff lam p q r₁ • (E K q r₂ * E K r₂ p)\n      + cCoeff lam p q r₂ • (E K q r₁ * E K r₁ p)\n      + (cCoeff lam p q r₂ * cCoeff lam p q r₁) • E K q p"
+        },
+        {
+          "name": "OddSingularVector.cCoeff_even_one",
+          "file": "OddSingularVector/Examples.lean",
+          "line": 40,
+          "keyword": "theorem",
+          "doc": "The scalar (3) at the position next to `p`.",
+          "code": "theorem cCoeff_even_one (lam : Idx m n → K) {p q r : Idx m n} (hr : (r : ℕ) = p + 1)\n    (hm : (r : ℕ) < m) : cCoeff lam p q r = lam p - lam r"
+        },
+        {
+          "name": "OddSingularVector.cCoeff_even_two",
+          "file": "OddSingularVector/Examples.lean",
+          "line": 48,
+          "keyword": "theorem",
+          "doc": "The scalar (3) at the second position after `p`.",
+          "code": "theorem cCoeff_even_two (lam : Idx m n → K) {p q r : Idx m n} (hr : (r : ℕ) = p + 2)\n    (hm : (r : ℕ) < m) : cCoeff lam p q r = lam p - lam r + 1"
+        },
+        {
+          "name": "OddSingularVector.cCoeff_odd_last",
+          "file": "OddSingularVector/Examples.lean",
+          "line": 56,
+          "keyword": "theorem",
+          "doc": "The scalar (4) at the position next to `q`.",
+          "code": "theorem cCoeff_odd_last (lam : Idx m n → K) {p q r : Idx m n} (hr : (q : ℕ) = r + 1)\n    (hm : m ≤ (r : ℕ)) : cCoeff lam p q r = lam q - lam r - 1"
+        }
+      ],
+      "uses": [
+        "def-formula"
+      ],
+      "summary": "对 \\(\\beta=\\delta_2-\\epsilon_1,\\ \\delta_3-\\epsilon_1,\\ \\delta_2-\\epsilon_2\\)，定义 `S` 展开后就是论文印出的三个式子。",
+      "notes": "已证并通过 comparator（`comparator/examples.json`）。这三条是 \\(U(\\mathfrak{gl}(m|n))\\) 里的恒等式，对任意权 \\(\\lambda\\)、任意含有这个根的 \\(\\mathfrak{gl}(m|n)\\) 成立（论文在 atypical 的 \\(\\lambda\\) 下写出它们；等式本身不需要这个条件）。\n\n用处是检验可信定义：`S` 是用 `Finset.sort`、对子集求和写的，这里把它在短区间上完全展开，与论文的式子逐项对上。例如 \\(\\beta=\\delta_2-\\epsilon_2\\)：\n\\[S_{-\\beta}=E_{2,1}E_{1,\\bar1}E_{\\bar1,\\bar2}+(a_2-a_1)E_{2,1}E_{1,\\bar2}+(b_2-b_1-1)E_{2,\\bar1}E_{\\bar1,\\bar2}+(a_2-a_1)(b_2-b_1-1)E_{2,\\bar2}.\\]\n\n证明：[递推](#/item/thm-1-primitive)里的 `S_eq_HH` 把 `S` 写成沿区间的递推，区间里有一个或两个位置时直接展开（`S_two`、`S_three`），再代入 (3)(4) 的标量。\n",
+      "usedBy": []
     },
     {
       "id": "thm-1-primitive",
@@ -912,9 +998,9 @@
       "label": "Example 2",
       "section": "s22",
       "title": "\\(\\beta=\\delta_2-\\epsilon_1,\\ \\delta_3-\\epsilon_1,\\ \\delta_2-\\epsilon_2\\)",
-      "status": "not-formalized",
+      "status": "certified",
       "items": [
-        "plan-later"
+        "ex-2"
       ]
     },
     {
@@ -1007,9 +1093,9 @@
     }
   ],
   "source": {
-    "commit": "23e774b8fecea2966af577fdb0c4523a02f836b1",
+    "commit": "53b1899623d6531f397ce719088bd47a8dc85076",
     "date": "2026-11-17",
-    "certifiedTargets": 6,
-    "leanLines": 3521
+    "certifiedTargets": 9,
+    "leanLines": 3585
   }
 }

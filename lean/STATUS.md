@@ -4,8 +4,8 @@ Updated 2026-11-17.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the three configurations
-(6 targets). Together they are Theorem 1 of the paper.
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the four configurations
+(9 targets): Theorem 1 of the paper (6 statements) and Example 2 (3 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -15,9 +15,10 @@ Updated 2026-11-17.
 | `theorem_1_singular` | `Challenge/Existence.lean` | Theorem 1: for a `β`-atypical `λ`, `S_{-β} v_λ⁺` is a singular vector (not zero, annihilated by `n⁺`) of weight `λ - β` |
 | `theorem_1_unique` | `Challenge/Main.lean` | Theorem 1: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺` |
 | `theorem_1_hom` | `Challenge/Main.lean` | (1): `Hom_g(M(λ - β), M(λ)) = ℂ` |
+| `example_2_1`, `example_2_2`, `example_2_3` | `Challenge/Examples.lean` | Example 2: the explicit formulas for `S_{-β}`, `β = δ_2 - ε_1`, `δ_3 - ε_1`, `δ_2 - ε_2` (identities in `U(gl(m|n))`, for every `λ`) |
 
-The challenge statements are over `ℂ`. The proofs of the first four work over any field, those of
-the last two over any field of characteristic zero.
+The challenge statements are over `ℂ`. The proofs work over any field, except those of
+`theorem_1_unique` and `theorem_1_hom`, which need characteristic zero.
 
 * `OddSingularVector/Singular.lean`: the vector is annihilated by `n⁺`, for any vector of weight
   `λ` annihilated by `n⁺` in any `U(gl(m|n))`-module. The sum over subsets is replaced by the
@@ -48,7 +49,7 @@ definitions make the statements fail. This is a test of the statements, not a pr
 
 ## Not written in Lean
 
-Example 2, Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), §2.4 (`osp`: Conjecture 8,
+Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), §2.4 (`osp`: Conjecture 8,
 Proposition 9, Example 10).
 
 ## Differences from the paper

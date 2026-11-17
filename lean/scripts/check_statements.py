@@ -123,6 +123,43 @@ def position(m, idx):
     return m - i if kind == "bar" else m + i - 1
 
 
+def example_2_vector(V, m, s, t, wrong=False):
+    """Example 2 of the paper, in the paper's notation, applied to the highest weight vector:
+    the explicit formula for `S_{-beta}`, `beta = delta_s - epsilon_t`, for (s, t) = (2, 1), (3, 1),
+    (2, 2); `None` for the other roots.  (`wrong=True` is a control: one coefficient is changed.)"""
+    lam = V.lam
+    a = lambda i: lam[m - i]
+    b = lambda j: lam[m + j - 1]
+    bar = lambda i: ("bar", i)
+    plain = lambda j: ("plain", j)
+    off = 1 if wrong else 0
+
+    def term(coefficient, *indices):
+        pos = [position(m, idx) for idx in indices]
+        factors = [V.g.E(pos[k], pos[k + 1]) for k in range(len(pos) - 1)]
+        return V.scale(V.apply_product(factors), F(coefficient))
+
+    if (s, t) == (2, 1):
+        terms = [term(1, plain(1), bar(1), bar(2)),
+                 term(a(2) - a(1) + off, plain(1), bar(2))]
+    elif (s, t) == (3, 1):
+        terms = [term(1, plain(1), bar(1), bar(2), bar(3)),
+                 term(a(3) - a(2), plain(1), bar(1), bar(3)),
+                 term(a(3) - a(1) + 1 + off, plain(1), bar(2), bar(3)),
+                 term((a(3) - a(1) + 1) * (a(3) - a(2)), plain(1), bar(3))]
+    elif (s, t) == (2, 2):
+        terms = [term(1, plain(2), plain(1), bar(1), bar(2)),
+                 term(a(2) - a(1), plain(2), plain(1), bar(2)),
+                 term(b(2) - b(1) - 1 + off, plain(2), bar(1), bar(2)),
+                 term((a(2) - a(1)) * (b(2) - b(1) - 1), plain(2), bar(2))]
+    else:
+        return None
+    out = {}
+    for x in terms:
+        out = V.add(out, x)
+    return out
+
+
 # ---- checks -----------------------------------------------------------------------------------
 def rnd():
     return F(RNG.randint(-9, 9), RNG.randint(1, 4))
@@ -136,7 +173,7 @@ def atypical_weight(m, n, p, q):
 
 
 def main(maxsize):
-    stats = {"relations": 0, "cases": 0, "controls": 0}
+    stats = {"relations": 0, "cases": 0, "controls": 0, "examples": 0}
     for m in range(1, maxsize):
         for n in range(1, maxsize - m + 1):
             g = gl(m, n)
@@ -170,9 +207,10 @@ def main(maxsize):
                         assert IsPrimitive(V, Sv)                                # primitive_S_smul_hwv
                         mu = shift(lam, p, q)
                         assert HasWeight(V, mu, Sv)                              # hasWeight_S_smul_hwv
-                        # Challenge/Main.lean
+                        # Challenge/Existence.lean
                         assert V.hwv()                                           # hwv_ne_zero
                         assert Sv                                                # theorem_1_singular
+                        # Challenge/Main.lean
                         beta = tuple((1 if i == p else 0) - (1 if i == q else 0) for i in range(N))
                         words, rows = V.singular_system(beta)
                         rk, ker = rank_and_kernel(rows, len(words))
@@ -186,6 +224,14 @@ def main(maxsize):
                         Sv2 = S_vector(V2, m, p, q)
                         assert HasWeight(V2, shift(lam2, p, q), Sv2)
                         stats["cases"] += 1
+                        # Challenge/Examples.lean: example_2_1, example_2_2, example_2_3
+                        for W, SW in ((V, Sv), (V2, Sv2)):
+                            ex = example_2_vector(W, m, s, t)
+                            if ex is not None:
+                                assert ex == SW, (m, n, s, t)
+                                stats["examples"] += 1
+                                assert example_2_vector(W, m, s, t, wrong=True) != SW
+                                stats["controls"] += 1
                         # ---- controls: wrong variants must fail (when the interval is long enough) ----
                         if q - p >= 2:
                             def c_off(lam_, m_, p_, q_, r_):
@@ -207,8 +253,9 @@ def main(maxsize):
                             assert not HasWeight(V, bad, Sv)
                             stats["controls"] += 1
     print("relations of U(gl(m|n)) checked against matrices: %d" % stats["relations"])
-    print("statements of Challenge/Singular.lean and Challenge/Main.lean hold in %d cases (m + n <= %d)"
+    print("statements of Challenge/Singular.lean, Existence.lean and Main.lean hold in %d cases (m + n <= %d)"
           % (stats["cases"], maxsize))
+    print("formulas of Example 2 (Challenge/Examples.lean) agree with S in %d cases" % stats["examples"])
     print("controls (wrong variants) rejected: %d" % stats["controls"])
     print("OK")
 
