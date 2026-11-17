@@ -1,0 +1,322 @@
+# 形式化条目清单：论文条目 ↔ Lean 声明 ↔ 状态 ↔ 证明要点。
+#
+# `scripts/export_formalization.py` 读取本文件，从 Lean 源码里取出每个声明的陈述和行号，
+# 写成 `docs/formalization.json`，网站（本仓库的根目录，尚未建立）直接读取它。
+#
+# 约定：
+# - `items`：形式化的单元。
+#   - `paper`：论文（arXiv:1903.04683）里的编号。
+#   - `status`：proved（已证，无 sorry）/ stated（陈述已写成 Lean，没有证明；不能带 `certified`）/
+#     planned（打算做）/ not-planned。
+#   - `kind`：theorem / lemma / definition / construction / conjecture（猜想：只能是 stated）。
+#   - `certified`：comparator 检查的目标名列表（进了 Challenge 文件、并且已有 Solution 的命题）。
+#   - `lean`：声明全名与所在文件；第一个是主声明。
+#   - `uses`：本清单里它直接依赖的条目 id。
+#   - `summary`、`notes`：公式用 \( \) 与 \[ \]；`[文字](#/item/<id>)` 链接到本清单的条目。
+# - `paperItems`：论文的全部编号条目，按出现顺序；`status` 是
+#   certified（comparator 认证）/ proved（已证，未单独认证）/ stated（只有陈述）/ definition（定义已有）/
+#   not-formalized（未形式化）/ informal（说明性文字）；`items` 指向覆盖它的条目。
+
+schemaVersion: 2
+paper: Jie Liu, Li Luo, Weiqiang Wang, Odd singular vector formula for general linear Lie superalgebras, arXiv:1903.04683
+repository: OmniCAS/odd-singular-vector
+path: lean
+toolchain: Lean v4.35.0, Mathlib v4.35.0
+groups:
+- id: statement
+  title: 可信定义
+  summary: 陈述里用到的全部定义：\(U(\mathfrak{gl}(m|n))\)、Verma 模、奇异向量、公式 (7)。读这一组和 Challenge 文件就知道证的是什么。
+- id: singular
+  title: Theorem 1 前半：公式给出的向量被 \(\mathfrak n^+\) 零化
+  summary: 泛包络代数里的恒等式，不需要 PBW 定理。
+- id: main
+  title: Theorem 1 后半：非零、唯一、Hom
+  summary: 需要 Verma 模的一个具体模型（超 PBW 定理的一种形式）。目前只有陈述。
+- id: later
+  title: 之后的内容
+  summary: Corollary 3、Kac 模（Theorem 5）、§2.4 的 \(\mathfrak{osp}\) 与 Conjecture 8。尚未写成 Lean。
+items:
+- id: def-uea
+  title: \(U(\mathfrak{gl}(m|n))\)：生成元与关系
+  paper: §2.1
+  group: statement
+  kind: definition
+  status: proved
+  lean:
+  - name: OddSingularVector.U
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.Rel
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.sgn
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.E
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.Idx
+    file: OddSingularVector/Defs/GL.lean
+  summary: 生成元 \(E_{i,j}\) 的自由结合代数，模去关系 \(E_{ij}E_{kl}-(-1)^{|E_{ij}||E_{kl}|}E_{kl}E_{ij}=\delta_{jk}E_{il}-(-1)^{|E_{ij}||E_{kl}|}\delta_{li}E_{kj}\)。
+  notes: |
+    这是超泛包络代数按基写出来的定义：张量代数模去 \(x\otimes y-(-1)^{|x||y|}y\otimes x-[x,y]\)；关系对 \(x,y\) 双线性，所以只对基元素写。
+
+    指标集 \(I=\{\bar m<\dots<\bar1<1<\dots<n\}\) 用位置 \(0,\dots,m+n-1\) 表示：位置 \(p<m\) 是 \(\overline{m-p}\)，位置 \(m+j-1\) 是 \(j\)。前 \(m\) 个位置为偶。\(E_{i,j}\) 为奇当且仅当 \(i,j\) 恰有一个小于 \(m\)。
+
+    `scripts/check_statements.py` 把关系的右端与矩阵单位的超交换子逐个对照（\(m+n\le 6\)，共 9926 个）。
+- id: def-verma
+  title: Verma 模、奇异向量、权
+  paper: §2.2
+  group: statement
+  kind: definition
+  status: proved
+  lean:
+  - name: OddSingularVector.Verma
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.vermaIdeal
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.hwv
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.IsPrimitive
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.IsSingular
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.HasWeight
+    file: OddSingularVector/Defs/GL.lean
+  uses:
+  - def-uea
+  summary: \(M(\lambda)=U/I_\lambda\)，\(I_\lambda\) 是由 \(E_{i,j}\ (i<j)\) 与 \(E_{i,i}-\lambda(E_{i,i})\) 生成的左理想；最高权向量是 \(1\) 的类。
+  notes: |
+    论文的定义是诱导模 \(\mathrm{Ind}_{\mathfrak h\oplus\mathfrak n^+}^{\mathfrak g}\mathbb C_\lambda=U(\mathfrak g)\otimes_{U(\mathfrak b)}\mathbb C_\lambda\)；它就是这个商（张量积的右正合性）。这样写不需要非交换环上的张量积，也不需要先有 PBW。
+
+    代价是：从定义看不出商非零。所以“\(v_\lambda^+\ne0\)”和“\(S v_\lambda^+\ne0\)”都作为陈述的一部分（见 [Theorem 1 后半](#/item/thm-1-singular)）。
+
+    `IsPrimitive`：被所有 \(E_{i,j}\ (i<j)\) 零化。`IsSingular`：非零且 `IsPrimitive`。`HasWeight μ`：\(E_{i,i}v=\mu_i v\)。
+- id: def-formula
+  title: 公式 (2)–(7)：\(c_k\)、\(E_J\)、\(d_J\)、\(S_{-\beta}\)
+  paper: (2)–(7)
+  group: statement
+  kind: definition
+  status: proved
+  lean:
+  - name: OddSingularVector.S
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.cCoeff
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.dJ
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.EJ
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.chainProd
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.Atypical
+    file: OddSingularVector/Defs/GL.lean
+  - name: OddSingularVector.shift
+    file: OddSingularVector/Defs/GL.lean
+  uses:
+  - def-uea
+  summary: \(S_{-\beta}=\sum_{J}d_JE_J\)，\(J\) 取遍 \(\bar s\) 与 \(t\) 之间的指标的子集，\(E_J=E_{t,j_p}E_{j_p,j_{p-1}}\cdots E_{j_1,\bar s}\)，\(d_J=\prod_{k\notin J}c_k\)。
+  notes: |
+    \(\beta=\delta_s-\epsilon_t\) 用一对位置 \((p,q)\) 给出，\(p=m-s<m\le q=m+t-1\)。
+
+    - (2) `Atypical`：\(\lambda_p+\lambda_q+s-t=0\)，即 \(a_s+b_t+s-t=0\)。
+    - `shift`：\(\lambda-\beta\)，在 \(p\) 处减 1、在 \(q\) 处加 1。
+    - (3)(4) `cCoeff`：位置 \(r<m\) 时 \(\lambda_p-\lambda_r+(r-p-1)\)；\(r\ge m\) 时 \(\lambda_q-\lambda_r-(q-r)\)。
+    - `EJ`：沿降序表 \(q,j_p,\dots,j_1,p\) 的相邻两项相乘。
+
+    位置记号与论文记号之间的换算由 `scripts/check_statements.py` 核对：脚本里用论文的记号另写了一遍 (3)(4)(6)，与照搬 Lean 定义得到的系数逐个相等。
+- id: thm-1-primitive
+  title: Theorem 1 前半：\(S_{-\beta}v_\lambda^+\) 被 \(\mathfrak n^+\) 零化，权为 \(\lambda-\beta\)
+  paper: Theorem 1
+  group: singular
+  kind: theorem
+  status: stated
+  lean:
+  - name: OddSingularVector.primitive_S_smul_hwv
+    file: Challenge/Singular.lean
+  - name: OddSingularVector.hasWeight_S_smul_hwv
+    file: Challenge/Singular.lean
+  uses:
+  - def-verma
+  - def-formula
+  summary: \(\lambda\) 是 \(\beta\)-atypical 时，\(E_{i,j}\,S_{-\beta}v_\lambda^+=0\)（\(i<j\)）；对任意 \(\lambda\)，\(S_{-\beta}v_\lambda^+\) 的权是 \(\lambda-\beta\)。
+  notes: |
+    只有陈述，证明在写。
+
+    计划的证明不照论文“四项一组”地重排对子集的求和，而用一个递推族：\(h_p^x=E_{x,p}v\)，\(h_{r+1}^x=c_{r+1}h_r^x+E_{x,r+1}h_r^{r+1}\)，于是 \(Sv=h_{q-1}^q\)，再对 \(r\) 归纳三条不变量。这条路线已数值核对。
+
+    数值检验：`scripts/check_statements.py`，\(m+n\le6\) 的全部 \((m,n,p,q)\)，随机有理权。
+- id: thm-1-singular
+  title: Theorem 1：\(S_{-\beta}v_\lambda^+\) 是奇异向量（非零）
+  paper: Theorem 1
+  group: main
+  kind: theorem
+  status: stated
+  lean:
+  - name: OddSingularVector.theorem_1_singular
+    file: Challenge/Main.lean
+  - name: OddSingularVector.hwv_ne_zero
+    file: Challenge/Main.lean
+  uses:
+  - thm-1-primitive
+  summary: \(v_\lambda^+\ne0\)；\(\lambda\) 是 \(\beta\)-atypical 时 \(S_{-\beta}v_\lambda^+\ne0\)，被 \(\mathfrak n^+\) 零化，权为 \(\lambda-\beta\)。
+  notes: |
+    只有陈述。非零性需要 Verma 模的一个具体模型（超 PBW 定理的一种形式），见 [计划](#/item/plan-model)。
+- id: thm-1-unique
+  title: Theorem 1：唯一性
+  paper: Theorem 1
+  group: main
+  kind: theorem
+  status: stated
+  lean:
+  - name: OddSingularVector.theorem_1_unique
+    file: Challenge/Main.lean
+  uses:
+  - thm-1-singular
+  summary: \(\lambda\) 是 \(\beta\)-atypical 时，\(M(\lambda)\) 里权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量都是 \(S_{-\beta}v_\lambda^+\) 的倍数。
+  notes: |
+    只有陈述。论文的证明是对 \(|J|\) 从大到小归纳；要从向量等式读出系数，需要相邻权空间里的 PBW 基。
+- id: thm-1-hom
+  title: (1)：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)
+  paper: Theorem 1，(1)
+  group: main
+  kind: theorem
+  status: stated
+  lean:
+  - name: OddSingularVector.theorem_1_hom
+    file: Challenge/Main.lean
+  uses:
+  - thm-1-singular
+  - thm-1-unique
+  summary: 存在非零的 \(U\)-模同态 \(M(\lambda-\beta)\to M(\lambda)\)，并且任何同态都是它的标量倍。
+  notes: |
+    只有陈述。由商的泛性质，同态与“权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量”一一对应。
+- id: plan-model
+  title: Verma 模的模型（超 PBW）
+  paper: 论文默认使用
+  group: main
+  kind: construction
+  status: planned
+  summary: 造一个以 PBW 单项式为基的 \(U\)-模，带权 \(\lambda\) 的最高权向量；由此得到 \(M(\lambda)\) 的基。
+  notes: |
+    两条路线：一般的超 PBW（把 Tau Ceti 的 `PBW/PolynomialRep.lean` 改成带符号的版本），或利用 \(\mathfrak{gl}(m|n)\) 的 \(\mathbb Z\)-分次化到偶部的 PBW。先做小情形的试验再定。
+- id: plan-later
+  title: Corollary 3、Theorem 5、§2.4
+  paper: Corollary 3，Lemma 4，Theorem 5，Conjecture 8，Proposition 9，Example 10
+  group: later
+  kind: theorem
+  status: planned
+  summary: 尚未写成 Lean。
+  notes: |
+    已经做了的是计算核对（不是证明）：Corollary 3 的“唯一”按字面不成立，应是模去左理想 \(U(\mathfrak b^-)(E_{\bar s,\bar s}+E_{t,t}+s-t)\) 唯一；§2.4 的 \(e_{\delta_i-\delta_j}\) 符号印错；Example 10 的两个单项式印错，改正后 15 个系数全对；Conjecture 8 对 \(\mathfrak{osp}(M|2n)\)（\(M|2n\) 从 \(2|2\) 到 \(8|2\)、\(6|4\)、\(4|6\)）的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元）。
+paperSections:
+- id: s1
+  title: §1 Introduction
+- id: s21
+  title: §2.1 The preliminaries
+- id: s22
+  title: §2.2 Singular vectors in Verma modules
+- id: s23
+  title: §2.3 Singular vectors in Kac modules
+- id: s24
+  title: §2.4 Other basic types
+paperItems:
+- label: (1)
+  section: s1
+  title: \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)
+  status: stated
+  items:
+  - thm-1-hom
+- label: §2.1 记号
+  section: s21
+  title: \(\mathfrak{gl}(m|n)\)、根系、\(\rho\)、支配整权
+  status: definition
+  items:
+  - def-uea
+  note: 根系与 \(\rho\) 没有单独形式化；陈述里只用到 (2) 的坐标形式。“支配”的定义原文应改用余根（见勘误）。
+- label: (2)
+  section: s21
+  title: atypical 的坐标判据 \(a_s+b_t+s-t=0\)
+  status: definition
+  items:
+  - def-formula
+- label: (3)–(7)
+  section: s22
+  title: \(c_k\)、\(\mathcal A\)、\(d_J\)、\(S_{-\beta}\)
+  status: definition
+  items:
+  - def-formula
+- label: Theorem 1
+  section: s22
+  title: \(S_{-\beta}v_\lambda^+\) 是权 \(\lambda-\beta\) 的奇异向量，相差标量唯一
+  status: stated
+  items:
+  - thm-1-primitive
+  - thm-1-singular
+  - thm-1-unique
+  - thm-1-hom
+- label: (8)
+  section: s22
+  title: 唯一性证明里的归一化
+  status: informal
+- label: Example 2
+  section: s22
+  title: \(\beta=\delta_2-\epsilon_1,\ \delta_3-\epsilon_1,\ \delta_2-\epsilon_2\)
+  status: not-formalized
+  items:
+  - plan-later
+- label: Corollary 3
+  section: s22
+  title: 奇 Šapovalov 元 \(\theta_\beta\)
+  status: not-formalized
+  items:
+  - plan-later
+  note: “唯一”应是模去一个左理想唯一。
+- label: (9)–(12)
+  section: s23
+  title: Kac 模、\(I_\lambda\)、\(J_\lambda\)
+  status: not-formalized
+  items:
+  - plan-later
+- label: Lemma 4
+  section: s23
+  title: \(E_{i,j}v\in J_\lambda\)（偶的负根向量）；\(E_{t,\bar s}v\notin J_\lambda\)
+  status: not-formalized
+  items:
+  - plan-later
+- label: Theorem 5
+  section: s23
+  title: Kac 模里的奇异向量；(13) \(\mathrm{Hom}_{\mathfrak g}(K(\lambda-\beta),K(\lambda))=\mathbb C\)
+  status: not-formalized
+  items:
+  - plan-later
+- label: (14), (15)
+  section: s23
+  title: Theorem 5 证明里的两个式子
+  status: not-formalized
+  items:
+  - plan-later
+- label: Remark 6
+  section: s23
+  title: 与 Serganova 的结果的关系
+  status: informal
+- label: Remark 7
+  section: s23
+  title: \(\lambda-\beta\in P^+\) 不能去掉
+  status: not-formalized
+  items:
+  - plan-later
+- label: Conjecture 8
+  section: s24
+  title: basic 李超代数与 isotropic 奇正根：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)
+  status: not-formalized
+  items:
+  - plan-later
+- label: Proposition 9
+  section: s24
+  title: \(\mathfrak{osp}\) 的 \(\beta=\delta_s-\epsilon_t\)：同一个公式
+  status: not-formalized
+  items:
+  - plan-later
+- label: Example 10
+  section: s24
+  title: \(\mathfrak{osp}(6|2)\)，\(\beta=\delta_1+\epsilon_1\)
+  status: not-formalized
+  items:
+  - plan-later

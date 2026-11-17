@@ -1,0 +1,5 @@
+/.lake/
+/.tools/
+/.tools
+.DS_Store
+__pycache__/
