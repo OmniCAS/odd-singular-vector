@@ -1,0 +1,87 @@
+# References. `cite` are the prefixes used in the `sources` of content/registry.yaml (longest
+# match first); `file` is the local PDF in public/papers/ (not kept in Git: `npm run papers -- <dir>`
+# copies it in and checks it against `sha256`, see README); null means bibliographic data only.
+# English publication notes are in content/en/papers.yaml.
+papers:
+  - id: llw-2019
+    cite: ["LLW 2019", "Liu–Luo–Wang 2019", "LLW"]
+    role: main
+    authors: "Jie Liu, Li Luo, Weiqiang Wang"
+    title: "Odd singular vector formula for general linear Lie superalgebras"
+    venue: "Bull. Inst. Math. Acad. Sinica (N.S.) 14 (2019), 389–402；本站的原文是 arXiv:1903.04683v1（期刊版没有拿到，勘误按 arXiv 版）"
+    year: 2019
+    url: "https://arxiv.org/abs/1903.04683"
+    file: arxiv-1903.04683.pdf
+    sha256: 7067250a5d5c1ff97bc26fdd358a6fd5657cdbef3d85e6f67e902669082078d8
+
+  - id: cheng-wang-2012
+    cite: ["Cheng–Wang 2012"]
+    authors: "Shun-Jen Cheng, Weiqiang Wang"
+    title: "Dualities and Representations of Lie Superalgebras"
+    venue: "Graduate Studies in Mathematics 144, AMS, 2012"
+    year: 2012
+    url: null
+    file: null
+
+  - id: musson-2017
+    cite: ["Musson 2017"]
+    authors: "Ian M. Musson"
+    title: "Šapovalov elements and the Jantzen sum formula for contragredient Lie superalgebras"
+    venue: "arXiv:1710.10528（论文引用的 [Mu17]）"
+    year: 2017
+    url: "https://arxiv.org/abs/1710.10528"
+    file: null
+
+  - id: musson-2013
+    cite: ["Musson 2013"]
+    authors: "Ian M. Musson"
+    title: "Coefficients of Šapovalov elements for simple Lie algebras and contragredient Lie superalgebras"
+    venue: "arXiv:1311.0570"
+    year: 2013
+    url: "https://arxiv.org/abs/1311.0570"
+    file: null
+
+  - id: musson-2026
+    cite: ["Musson 2026"]
+    authors: "Ian M. Musson"
+    title: "Geometry and coefficients of Šapovalov elements for KM Lie superalgebras"
+    venue: "arXiv:2607.29155"
+    year: 2026
+    url: "https://arxiv.org/abs/2607.29155"
+    file: null
+
+  - id: serganova-1996
+    cite: ["Serganova 1996"]
+    authors: "Vera Serganova"
+    title: "Kazhdan–Lusztig polynomials and character formula for the Lie superalgebra gl(m|n)"
+    venue: "Selecta Math. (N.S.) 2 (1996), 607–651"
+    year: 1996
+    url: null
+    file: null
+
+  - id: brundan-2003
+    cite: ["Brundan 2003"]
+    authors: "Jonathan Brundan"
+    title: "Kazhdan–Lusztig polynomials and character formulae for the Lie superalgebra gl(m|n)"
+    venue: "J. Amer. Math. Soc. 16 (2003), 185–231"
+    year: 2003
+    url: null
+    file: null
+
+  - id: cheng-wang-2017
+    cite: ["Cheng–Wang 2017"]
+    authors: "Shun-Jen Cheng, Weiqiang Wang"
+    title: "Character formulae in category O for exceptional Lie superalgebras D(2|1;ζ)"
+    venue: "Transform. Groups；arXiv:1704.00846"
+    year: 2017
+    url: "https://arxiv.org/abs/1704.00846"
+    file: null
+
+  - id: sale-2017
+    cite: ["Sale 2017"]
+    authors: "T. Sale"
+    title: "Singular vector formulas for Verma modules of simple Lie superalgebras"
+    venue: "J. Algebra；arXiv:1710.09966"
+    year: 2017
+    url: "https://arxiv.org/abs/1710.09966"
+    file: null

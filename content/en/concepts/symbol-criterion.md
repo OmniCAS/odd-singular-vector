@@ -1,0 +1,37 @@
+## Content
+
+Filter \(M(\lambda)=U(\mathfrak n^-)v\) by PBW degree. For a simple root vector \(e\) and a monomial of degree \(d\),
+
+\[
+e\cdot f_1\cdots f_dv=\sum_i\pm f_1\cdots[e,f_i]\cdots f_dv,
+\]
+
+where terms with \([e,f_i]\in\mathfrak n^-\) still have degree \(d\), terms with \([e,f_i]\in\mathfrak h\) have degree lowered to \(d-1\), and \(\lambda\) appears only in the latter. So the **top-degree part** of a singular vector is annihilated by the superderivation, independent of \(\lambda\),
+
+\[
+D_e:S(\mathfrak n^-)\to S(\mathfrak n^-),\qquad D_e(f)=[e,f]\ \text{component in}\ \mathfrak n^-,
+\]
+
+where \(S(\mathfrak n^-)=\operatorname{gr}U(\mathfrak n^-)\) is the supersymmetric algebra.
+
+**Criterion.** Suppose that on weight \(-\beta\) the common kernel of the \(D_e\) (\(e\) a simple root vector) is one-dimensional and is spanned by the monomial of simple root vectors \(\prod f_{\alpha_i}^{k_i}\) (\(\beta=\sum k_i\alpha_i\); it is the unique top-degree monomial). Then for **every** \(\lambda\), the singular vectors of weight \(\lambda-\beta\) form a space of dimension at most one, and a non-zero singular vector has non-zero coefficient on this monomial. Reason: subtract two singular vectors according to this coefficient; the top-degree part of the difference lies in the common kernel but has lower degree, so it can only be zero. This derivation is a mathematical argument; it is not formalized.
+
+## Evidence and scope
+
+`explore_symbol.py`: for all isotropic odd positive roots of \(\mathfrak{gl}(2|2)\), \(\mathfrak{gl}(3|3)\), \(\mathfrak{gl}(4|4)\), \(\mathfrak{osp}(3|2)\) to \(\mathfrak{osp}(9|2)\), and \(\mathfrak{osp}(3|4)\) to \(\mathfrak{osp}(6|4)\), 99 pairs (algebra, root) in all, the common kernel is exactly that monomial. The largest case is \(\delta_1+\epsilon_1\) of \(\mathfrak{osp}(9|2)\), with a 145-dimensional weight space. Using only the derivations of even simple roots, the check was repeated in 75 of these cases (\(\mathfrak{gl}(4|4)\) and \(\mathfrak{osp}(9|2)\) were not recomputed), and the criterion holds as well. The cases \(\mathfrak{osp}(10|2)\) and larger were not finished.
+
+## Proposition U (open)
+
+Let \(\mathfrak g=\mathfrak g_{-2}\oplus\mathfrak g_{-1}\oplus\mathfrak g_0\oplus\mathfrak g_1\oplus\mathfrak g_2\) be a distinguished grading, \(\mathfrak g_0\) a reductive Lie algebra, \(\mathfrak n_0^\pm=\mathfrak n^\pm\cap\mathfrak g_0\), and \(\mathfrak b_0=\mathfrak b\cap\mathfrak g_0\). The degree of \(\beta\) is 1, so the weight \(-\beta\) part lies in \(S(\mathfrak n_0^-)\otimes\mathfrak g_{-1}\), and the derivations of even simple roots are just the action of \(\mathfrak n_0^+\) there. That the even simple roots suffice shows that uniqueness reduces to a statement involving only the even part:
+
+> For every isotropic weight \(\beta\) of \(\mathfrak g_1\), the weight \(-\beta\) part of \(\big(S(\mathfrak g_0/\mathfrak b_0)\otimes\mathfrak g_{-1}\big)^{\mathfrak n_0^+}\) is one-dimensional.
+
+This is a statement proposed by LeanProver. It has not been proved, and the literature has not been checked.
+
+## Role in the paper
+
+It gives a route to proving the "uniqueness" half of Conjecture 8. The criterion itself is a consequence of PBW and can be formalized. For concrete small-rank cases, the criterion is finite rational linear algebra and can be verified directly in Lean.
+
+## Sources
+
+- LeanProver computation: `explore_symbol.py` (LeanProver's research directory, not in this repository).

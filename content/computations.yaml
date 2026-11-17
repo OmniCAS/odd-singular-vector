@@ -1,0 +1,158 @@
+# The computational checks shown on the site (src/computations.js). Each one is an exact
+# computation (rational numbers, or polynomials over Q), NOT a Lean proof; the site labels them
+# "算出来的" everywhere. Fields:
+#   title, claim (what is checked), scale (how far it goes), result, note (optional): Markdown,
+#     formulas in \( \); English versions in content/en/computations.yaml.
+#   script:   the command; location: repo (this repository) or research (LeanProver's research
+#             directory, not part of this repository).
+#   concepts: concept ids (content/registry.yaml); items: formalization item ids
+#             (lean/docs/formalization.json); paper: labels of the paper inventory of that
+#             registry ("Theorem 1", "(3)–(7)", …); errata: numbers on the page #/errata.
+computations:
+  - id: lean-statements
+    title: "Lean 陈述在小情形上的数值检验"
+    claim: "照搬 `OddSingularVector/Defs/GL.lean` 的定义（位置、奇偶、\\(c_r\\)、\\(E_J\\)、\\(S\\)、atypical、权的平移），在小情形的 Verma 模里精确计算，检验 `Challenge/Singular.lean` 与 `Challenge/Main.lean` 的陈述。"
+    scale: "关系 9926 个（\\(m+n\\le6\\)）；陈述：\\(m+n\\le6\\) 的全部 \\((m,n,p,q)\\)，随机有理权，共 140 个情形；对照：632 个故意改错的变体"
+    result: "关系的右端与矩阵单位的超交换子逐个相等；陈述全部成立；改错的变体（\\(c\\) 差 1、乘积顺序反过来、atypical 的符号取反、权的平移取反、非 atypical 的权）全部被拒。"
+    note: "这是对陈述的检验，不是证明。2026-11-17 重新运行，结果相同。"
+    script: "python3 lean/scripts/check_statements.py"
+    location: repo
+    concepts: [enveloping-algebra, formula-s, theorem-1]
+    items: [def-uea, def-formula, thm-1-primitive, thm-1-singular, thm-1-unique, thm-1-hom]
+    paper: ["Theorem 1", "(3)–(7)"]
+
+  - id: formula-gl
+    title: "公式 (7) 的验证：\\(m+n\\le7\\)"
+    claim: "Theorem 1：公式 (7) 给出权 \\(\\lambda-\\beta\\) 的奇异向量，并张成这个权的全部奇异向量。"
+    scale: "\\(m+n\\le7\\) 的全部 126 个 \\((m,n,s,t)\\)，随机有理 atypical 权；另取随机的非 atypical 权作对照"
+    result: "每种情形 \\(S_{-\\beta}v\\ne0\\)，被全部正根向量零化，权为 \\(\\lambda-\\beta\\)；权空间维数 \\(=|\\mathcal A|=2^{s+t-2}\\)；“单根向量零化”的解空间一维且由 \\(S_{-\\beta}v\\) 张成；非 atypical 的权上解空间为零。"
+    script: "check_gl.py 7"
+    location: research
+    concepts: [formula-s, theorem-1, formula-checks, super-pbw]
+    items: [thm-1-singular, thm-1-unique, thm-1-hom]
+    paper: ["Theorem 1", "(1)", "(3)–(7)"]
+
+  - id: degenerate-gl
+    title: "退化的权：整权盒子里的全部 atypical 权"
+    claim: "Theorem 1 的唯一性对每一个 atypical 权成立，包括某些 \\(c_k=0\\) 的退化的权。"
+    scale: "\\(m+n\\le5\\)；从 \\(\\bar s\\) 到 \\(t\\) 的坐标取遍 \\([-2,2]\\) 的整数的全部 atypical 权（每种情形最多 625 个；其余坐标不影响这个权空间上的方程）"
+    result: "每个权上，“单根向量零化”的解空间都是一维。"
+    script: "check_gl.py 7（第二部分）"
+    location: research
+    concepts: [theorem-1, formula-checks]
+    items: [thm-1-unique]
+    paper: ["Theorem 1"]
+
+  - id: recursion
+    title: "递推 \\(h_r^x\\) 的数值核对"
+    claim: "Lean 证明 Theorem 1 前半所用的递推，以及它的三条不变量 `low`、`mid`、`high`。"
+    scale: "\\(m+n\\le6\\)，1764 个等式（含奇单根的符号）"
+    result: "全部成立。这是写 Lean 证明之前对路线的核对；证明本身已由 comparator 认证。"
+    script: "check_recursion.py"
+    location: research
+    concepts: [lean-recursion]
+    items: [thm-1-primitive]
+    paper: ["Theorem 1"]
+
+  - id: guess-gl
+    title: "不用论文的公式，直接解出系数"
+    claim: "公式 (3)–(7) 的形状能从小情形的计算里读出来。"
+    scale: "\\((s,t)\\) 直到 \\((4,3)\\)、\\((3,4)\\)（最多 32 个未知数、64 个方程），在 atypical 超平面上以其余坐标为未定元"
+    result: "解按最长链的系数为 1 归一后全是多项式，分解成一次因子之积；系数对“缺的位置”可乘；只缺一个位置 \\(k\\) 的系数与 (3)(4) 的 \\(c_k\\) 逐个相等。"
+    script: "guess_gl.py s t"
+    location: research
+    concepts: [formula-s, formula-checks]
+    items: [def-formula]
+    paper: ["(3)–(7)"]
+
+  - id: rho-atypical
+    title: "\\(\\rho\\) 与 atypical 判据 (2)"
+    claim: "§2.1 的 \\(\\rho\\) 公式，以及 \\((\\lambda+\\rho,\\delta_s-\\epsilon_t)=a_s+b_t+s-t\\)。"
+    scale: "\\(m,n\\le4\\)"
+    result: "与按定义 \\(\\rho=\\tfrac12(\\sum_{\\Phi_0^+}\\alpha-\\sum_{\\Phi_1^+}\\alpha)\\) 算出的一致。"
+    script: "check_paper_details.py（A 部分）"
+    location: research
+    concepts: [roots-rho, atypical]
+    items: [def-formula]
+    paper: ["§2.1 记号", "(2)"]
+
+  - id: kac-modules
+    title: "Kac 模：(11)、(14) 与 Theorem 5"
+    claim: "(11) 的向量是奇异向量；同余式 (14)；Theorem 5 的结论。\\(K(\\lambda)\\) 取成 \\(M(\\lambda)/I_\\lambda\\)。"
+    scale: "(11)：72 个向量；(14)：\\(m,n\\le3\\)；Theorem 5：\\(\\mathfrak{gl}(2|1)\\)、\\(\\mathfrak{gl}(1|2)\\)、\\(\\mathfrak{gl}(2|2)\\)、\\(\\mathfrak{gl}(3|1)\\)、\\(\\mathfrak{gl}(1|3)\\)、\\(\\mathfrak{gl}(3|2)\\)、\\(\\mathfrak{gl}(2|3)\\) 的全部奇正根，坐标在小盒子里的全部支配整 atypical 权"
+    result: "全部成立。另外：\\(\\lambda-\\beta\\) 支配时 \\(K(\\lambda)\\) 里权 \\(\\lambda-\\beta\\) 的奇异向量恰一维且 \\(S_{-\\beta}v\\notin I_\\lambda\\)；\\(\\lambda-\\beta\\) 不支配时 \\(S_{-\\beta}v\\in I_\\lambda\\)，并且没有这个权的奇异向量。"
+    script: "check_paper_details.py（B 部分）"
+    location: research
+    concepts: [kac-module, theorem-5, kac-dominance]
+    items: [plan-later]
+    paper: ["(9)–(12)", "Theorem 5", "(14), (15)", "Remark 7"]
+
+  - id: corollary-3
+    title: "Corollary 3 的“唯一”"
+    claim: "\\(\\theta_\\beta\\) 是 \\(U(\\mathfrak b^-)_{-\\beta}\\) 里唯一满足 \\(\\theta_\\beta v_\\lambda^+=S_{-\\beta}v_\\lambda^+\\)（对每个 atypical 的 \\(\\lambda\\)）的元素。"
+    scale: "符号计算：\\(\\theta'=\\theta_\\beta+E_{t,\\bar s}(E_{\\bar s\\bar s}+E_{tt}+s-t)\\)"
+    result: "按字面不成立：\\(\\theta'\\) 在每个 atypical 权上与 \\(\\theta_\\beta\\) 作用相同，在 typical 的权上不同。正确的说法是模去左理想 \\(U(\\mathfrak b^-)(E_{\\bar s\\bar s}+E_{tt}+s-t)\\) 唯一。"
+    script: "check_paper_details.py（C 部分）"
+    location: research
+    concepts: [shapovalov-element]
+    items: [plan-later]
+    paper: ["Corollary 3"]
+    errata: [2]
+
+  - id: osp-table
+    title: "\\(\\mathfrak{osp}\\) 根向量表的符号"
+    claim: "§2.4 的 Chevalley 生成元表张成 \\(\\mathfrak{osp}\\)。"
+    scale: "\\(\\mathfrak{osp}(4|4)\\)、\\(\\mathfrak{osp}(6|4)\\)、\\(\\mathfrak{osp}(4|6)\\)；带上划线的指标取偶、取奇两种读法"
+    result: "按印出来的式子，张成的空间对括号不封闭（\\(\\mathfrak{osp}(4|4)\\) 有 32 对括号落在张成之外，\\(\\mathfrak{osp}(6|4)\\) 44 对，\\(\\mathfrak{osp}(4|6)\\) 120 对）；把 \\(e_{\\delta_i-\\delta_j}\\) 的加号改成减号后，三种都封闭，维数正确（32、49、51）。"
+    script: "check_paper_details.py（D 部分）"
+    location: research
+    concepts: [osp]
+    items: [plan-later]
+    errata: [8]
+
+  - id: proposition-9
+    title: "Proposition 9：\\(\\mathfrak{osp}\\) 的 \\(\\delta_s-\\epsilon_t\\)"
+    claim: "对 \\(\\beta=\\delta_s-\\epsilon_t\\)，同一个公式给出 \\(\\mathfrak{osp}\\) 的奇异向量，并且唯一。"
+    scale: "\\(\\mathfrak{osp}(2|2)\\) 到 \\(\\mathfrak{osp}(7|2)\\)、\\(\\mathfrak{osp}(2|4)\\) 到 \\(\\mathfrak{osp}(6|4)\\) 的全部 \\(\\delta_s-\\epsilon_t\\)，随机的 atypical 权"
+    result: "公式给出奇异向量，并且在这些权上唯一。"
+    script: "check_paper_details.py（D 部分）"
+    location: research
+    concepts: [proposition-9]
+    items: [plan-later]
+    paper: ["Proposition 9"]
+
+  - id: example-10
+    title: "Example 10：\\(\\mathfrak{osp}(6|2)\\) 的 \\(\\delta_1+\\epsilon_1\\)"
+    claim: "Example 10 印出的 15 项元素给出唯一的奇异向量。"
+    scale: "权空间 15 维，精确计算"
+    result: "第 3、6 项的单项式的权不是 \\(-\\beta\\)（印错）；改正后 15 个单项式线性无关、张成权空间，15 个系数与解方程得到的逐个相等，元素是奇异向量；超平面上奇异向量恰一维。"
+    script: "check_paper_details.py（D 部分）"
+    location: research
+    concepts: [example-10]
+    items: [plan-later]
+    paper: ["Example 10"]
+    errata: [9]
+
+  - id: osp-elimination
+    title: "\\(\\mathfrak{osp}(M|2n)\\) 小秩情形的精确消元"
+    claim: "Conjecture 8 对 \\(\\mathfrak{osp}(M|2n)\\)：每个 atypical 权上，权 \\(\\lambda-\\beta\\) 的奇异向量恰好一维。"
+    scale: "13 个代数（\\(\\mathfrak{osp}(2|2)\\) 到 \\(\\mathfrak{osp}(8|2)\\)，\\(\\mathfrak{osp}(2|4)\\) 到 \\(\\mathfrak{osp}(6|4)\\)，\\(\\mathfrak{osp}(4|6)\\)）的全部 isotropic 奇正根，共 80 个 (代数, 根)，其中 \\(\\delta+\\epsilon\\) 型 40 个；最大的权空间 55 维"
+    result: "在超平面的坐标环上只用非零常数作主元消元（必要时用行的有理线性组合凑出常数），每一种都消到只剩一列、没有剩余方程：超平面上每一个权恰有一维奇异向量，解可取成 \\(\\lambda\\) 的多项式。"
+    note: "对这些情形是精确的符号计算，不是抽样；但程序没有经过验证，也不是 Lean 证明。\\(\\mathfrak{osp}(7|2)\\)、\\(\\mathfrak{osp}(8|2)\\) 的 \\(\\delta_1+\\epsilon_1\\) 只用常数主元时剩 2、3 列，用行的线性组合后消完。"
+    script: "explore_conjecture.py"
+    location: research
+    concepts: [osp-elimination, conjecture-8, example-10]
+    items: [plan-later]
+    paper: ["Conjecture 8", "Example 10"]
+
+  - id: symbol-criterion
+    title: "唯一性的符号判据"
+    claim: "单根向量的符号导子 \\(D_e\\) 在权 \\(-\\beta\\) 上的公共核恰是单根向量的那个单项式（由此对任意 \\(\\lambda\\)，权 \\(\\lambda-\\beta\\) 的奇异向量至多一维）。"
+    scale: "\\(\\mathfrak{gl}(2|2)\\)、\\(\\mathfrak{gl}(3|3)\\)、\\(\\mathfrak{gl}(4|4)\\)，\\(\\mathfrak{osp}(3|2)\\) 到 \\(\\mathfrak{osp}(9|2)\\)，\\(\\mathfrak{osp}(3|4)\\) 到 \\(\\mathfrak{osp}(6|4)\\) 的全部 isotropic 奇正根，共 99 个 (代数, 根)；最大的权空间 145 维"
+    result: "99 个全部成立。只用偶单根的导子，在其中 75 个上复核（\\(\\mathfrak{gl}(4|4)\\)、\\(\\mathfrak{osp}(9|2)\\) 没有重算），也全部成立。"
+    note: "\\(\\mathfrak{osp}(10|2)\\) 及更大的情形没有算完。从“公共核一维”推出“至多一维”的论证见概念页，没有形式化。"
+    script: "explore_symbol.py"
+    location: research
+    concepts: [symbol-criterion, conjecture-8]
+    items: [plan-later]
+    paper: ["Conjecture 8"]

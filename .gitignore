@@ -1,3 +1,5 @@
 node_modules/
 dist/
 .DS_Store
+# The paper PDFs are not kept in Git (npm run papers copies them in, see README).
+public/papers/*.pdf

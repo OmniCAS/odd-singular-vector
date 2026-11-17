@@ -1,0 +1,27 @@
+## Content
+
+**Example 10** (LLW 2019). \(\mathfrak g=\mathfrak{osp}(6|2)\), \(\rho=(-2\mid2,1,0)\), \(\beta=\delta_1+\epsilon_1\), and \(\lambda=(a\mid b_1,b_2,b_3)\) satisfies \(a=b_1+4\), that is, \((\lambda+\rho,\beta)=0\). The paper writes down an element \(S_{-\beta}\) with 15 terms. Each term is a product of several negative root vectors \(e_\alpha\) times a polynomial in \(b\). For example, the leading term is \(e_{\epsilon_3-\epsilon_2}e_{-\epsilon_3-\epsilon_2}e_{\epsilon_2-\epsilon_1}^2e_{\epsilon_1-\delta}\) (coefficient 1), and the last term is
+
+\[
+(b_1-b_2+1)(b_1+b_2+3)(b_1-b_3+2)(b_1+b_3+2)\,e_{-\epsilon_1-\delta},
+\]
+
+and the paper says that direct computation shows \(S_{-\beta}v_\lambda^+\) is the unique singular vector (up to a scalar).
+
+## What the check found
+
+- The third term is printed as \(e_{-\epsilon_3-\epsilon_2}e_{\epsilon_3-\epsilon_2}e_{\epsilon_2-\epsilon_1}e_{\epsilon_1-\delta}\), whose weight is \(-\delta-\epsilon_2\), not \(-\beta\). It should be \(e_{-\epsilon_3-\epsilon_2}e_{\epsilon_3-\epsilon_1}e_{\epsilon_2-\epsilon_1}e_{\epsilon_1-\delta}\).
+- The sixth term is printed as \(e_{-\epsilon_3-\epsilon_1}e_{-\epsilon_3-\epsilon_1}e_{\epsilon_1-\delta}\), whose weight is \(-\delta-\epsilon_1-2\epsilon_3\). It should be \(e_{-\epsilon_3-\epsilon_1}e_{\epsilon_3-\epsilon_1}e_{\epsilon_1-\delta}\).
+- After the corrections: the weight space is 15-dimensional, the 15 monomials are linearly independent, the 15 coefficients agree one by one with those obtained by solving the equations, the element is a singular vector, and on the hyperplane the space of singular vectors is exactly one-dimensional ([computation](#/computations?at=example-10), [Erratum 9](#/errata)).
+
+## Intuition
+
+Roots of type \(\delta+\epsilon\) do not lie in a Levi subalgebra of type \(\mathfrak{gl}\), and the chain structure is gone: some coefficients are no longer products of linear factors. For example, the coefficient \(-\big[(b_1-b_2)(b_1+b_2+3)+(b_2-b_3+2)(b_2+b_3+2)\big]\) of the fifth term is an irreducible quadratic. This is why the paper says the formula is "not easy to generalize" to such roots.
+
+## Role in the paper
+
+An example supporting Conjecture 8, and the only example of type \(\delta+\epsilon\) in the paper. [[osp-elimination]] extends it to more algebras and obtains uniqueness for every weight on the hyperplane (computed).
+
+## Sources
+
+- LLW 2019 Example 10.

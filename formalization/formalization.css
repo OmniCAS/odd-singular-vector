@@ -1,0 +1,450 @@
+/* Formalization module: only what the site's styles do not already provide. */
+
+pre.lean {
+  margin: 8px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+pre.lean code {
+  padding: 0;
+  background: none;
+  white-space: pre;
+}
+
+.decl {
+  margin: 0 0 18px;
+}
+
+.decl-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.decl-head code {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.decl-doc {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  white-space: pre-wrap;
+}
+
+.f-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.f-table th,
+.f-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.f-table th {
+  background: var(--surface-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.f-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.f-table td code {
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+.f-table .nowrap {
+  white-space: nowrap;
+}
+
+.f-group {
+  margin-top: 30px;
+}
+
+.f-group > p {
+  margin: 2px 0 12px;
+  color: var(--muted);
+}
+
+.f-filter {
+  margin: 14px 0;
+}
+
+/* The three states the site keeps apart: certified (blue), stated only (amber), computed only
+   (teal); definitions are indigo, what is not written in Lean purple. */
+.status-f-proved { background: #dcfce7; color: #15803d; }
+.status-f-planned { background: #f3e8ff; color: #7e22ce; }
+.status-f-not-planned { background: #e7ecf3; color: #475569; }
+.status-f-certified { background: #dbeafe; color: #1d4ed8; }
+.status-f-stated { background: #fef3c7; color: #b45309; }
+.status-f-definition { background: #e0e7ff; color: #3730a3; }
+.status-f-computed { background: #ccfbf1; color: #0f766e; }
+
+:root[data-theme="dark"] [class*="status-f-"] {
+  filter: brightness(0.82) saturate(1.2);
+}
+
+/* ---------- the three states (overview of #/lean) ---------- */
+
+.f-states {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 12px 0 8px;
+}
+
+.f-state {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--c, var(--accent));
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 14px 16px 12px;
+  min-width: 0;
+}
+
+.f-state h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.f-state h3 strong {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--c, var(--accent));
+}
+
+.f-state > p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.f-state ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+
+.f-state li {
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+
+.f-state.certified { --c: #2563eb; }
+.f-state.stated { --c: #d97706; }
+.f-state.computed { --c: #0d9488; }
+
+@media (max-width: 900px) {
+  .f-states { grid-template-columns: 1fr; }
+}
+
+.f-source {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stats.f-stats {
+  grid-template-columns: repeat(2, 112px);
+}
+
+/* ---------- statuses of the paper inventory ---------- */
+
+/* The colours of .status-p-* are in src/styles.css (the paper reader of the main page uses them too). */
+
+:root[data-theme="dark"] [class*="status-p-"] {
+  filter: brightness(0.82) saturate(1.2);
+}
+
+.seg-certified { background: #2563eb; }
+.seg-proved { background: #16a34a; }
+.seg-stated { background: #d97706; }
+.seg-definition { background: #6366f1; }
+.seg-not-formalized { background: #9333ea; }
+.seg-informal { background: #94a3b8; }
+
+.cov-bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  min-width: 160px;
+}
+
+.cov-bar .seg {
+  display: block;
+  border-radius: 3px;
+}
+
+.cov-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 8px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cov-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cov-legend .seg {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.cov-table .cov-cell {
+  width: 60%;
+  vertical-align: middle;
+}
+
+.f-note {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.f-paper td:nth-child(2) {
+  min-width: 220px;
+}
+
+tr.f-hit > td {
+  background: color-mix(in srgb, #f59e0b 16%, transparent);
+}
+
+.group-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+.f-prose {
+  max-width: 860px;
+}
+
+/* ---------- the proof as a tree ---------- */
+
+.f-route {
+  margin: 10px 0 6px;
+}
+
+.route {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route .route {
+  margin-left: 18px;
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
+}
+
+.route > li {
+  margin: 8px 0;
+}
+
+.route-node {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.route-node p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.route-title {
+  margin-right: 8px;
+  font-weight: 600;
+}
+
+/* ---------- dependency graph page ---------- */
+
+.app.app-fill {
+  height: calc(100vh - var(--topbar-h));
+  overflow: hidden;
+}
+
+/* ---------- Lean source view ---------- */
+
+.f-external {
+  margin-left: 6px;
+}
+
+.f-code {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.f-code table {
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.f-code td {
+  padding: 0 8px;
+  vertical-align: top;
+  white-space: pre;
+}
+
+.f-code td.ln {
+  text-align: right;
+  user-select: none;
+  border-right: 1px solid var(--line);
+}
+
+.f-code td.ln a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.f-code td.mark {
+  padding: 0 2px;
+  user-select: none;
+}
+
+.f-code td.mark a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.f-code tr.f-decl-line > td.code {
+  background: color-mix(in srgb, #2563eb 7%, transparent);
+}
+
+.f-code .tok-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.f-code .tok-key {
+  color: #9333ea;
+}
+
+:root[data-theme="dark"] .f-code .tok-key {
+  color: #c084fc;
+}
+
+/* ---------- navigation inside the formalization pages ---------- */
+
+.lean-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.lean-nav a {
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lean-nav a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.lean-nav a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.graph-page > .lean-nav {
+  flex: none;
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--surface);
+}
+
+.lean-items-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lean-items-filter input {
+  width: min(320px, 100%);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+/* ---------- the section "Lean 里怎么表达" of concept pages (src/main.js) ---------- */
+
+.concept-lean {
+  margin-top: 28px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.concept-lean .decl-head .chip {
+  margin: 0;
+}
+
+pre.lean .tok-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+
+pre.lean .tok-key {
+  color: #9333ea;
+}
+
+:root[data-theme="dark"] pre.lean .tok-key {
+  color: #c084fc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) pre.lean .tok-key {
+    color: #c084fc;
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gl(m|n) 的奇奇异向量公式 · 概念、校对与形式化</title>
+    <script>
+      // Assets are relative and the /web router does not add the trailing slash itself.
+      if (!location.pathname.endsWith("/") && !/\.[a-z0-9]+$/i.test(location.pathname)) {
+        location.replace(location.pathname + "/" + location.search + location.hash);
+      }
+      try {
+        const theme = localStorage.getItem("site-theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="14.5" />
+          <path d="M9.5 9.5H24.5V24.5H9.5Z" />
+          <path d="M9.5 18.5H24.5M18.5 9.5V24.5" />
+          <circle class="brand-dot" cx="14" cy="21.5" r="1.9" />
+        </svg>
+        <span class="brand-text">
+          <strong>奇奇异向量公式</strong>
+          <small>gl(m|n) · 校对 · Lean 形式化</small>
+        </span>
+      </a>
+      <nav class="nav" id="tabs" aria-label="主导航"></nav>
+      <div class="tools">
+        <input id="search" type="search" placeholder="搜索概念、条目、正文…" autocomplete="off" />
+        <button id="lang" class="icon-button lang-button" type="button" title="English" lang="en">EN</button>
+        <button id="theme" class="icon-button" type="button" title="切换明暗主题">◐</button>
+      </div>
+    </header>
+    <main id="app" class="app"></main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

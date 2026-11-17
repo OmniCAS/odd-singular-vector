@@ -1,0 +1,38 @@
+{
+ "llw-2019": {
+  "pages": 9,
+  "labels": {
+   "chapter 1": 1,
+   "chapter 2": 2,
+   "section 2.1": 2,
+   "section 2.2": 3,
+   "section 2.3": 6,
+   "section 2.4": 7,
+   "eq 1": 1,
+   "eq 2": 3,
+   "eq 3": 3,
+   "eq 4": 3,
+   "eq 5": 3,
+   "eq 6": 3,
+   "eq 7": 3,
+   "eq 8": 5,
+   "eq 9": 6,
+   "eq 10": 6,
+   "eq 11": 6,
+   "eq 12": 6,
+   "eq 13": 6,
+   "eq 14": 7,
+   "eq 15": 7,
+   "theorem 1": 4,
+   "example 2": 5,
+   "corollary 3": 5,
+   "lemma 4": 6,
+   "theorem 5": 6,
+   "remark 6": 7,
+   "remark 7": 7,
+   "conjecture 8": 7,
+   "proposition 9": 8,
+   "example 10": 9
+  }
+ }
+}

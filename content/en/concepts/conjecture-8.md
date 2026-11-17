@@ -1,0 +1,33 @@
+## Statement
+
+**Conjecture 8** (LLW 2019). Let \(\mathfrak g\) be a basic Lie superalgebra, \(\beta\) an isotropic odd positive root, and \(\lambda\) a weight with \((\lambda+\rho,\beta)=0\). Then
+
+\[
+\mathrm{Hom}_{\mathfrak g}\big(M(\lambda-\beta),M(\lambda)\big)=\mathbb C .
+\]
+
+Equivalently: the vectors in \(M(\lambda)\) of weight \(\lambda-\beta\) that are annihilated by \(\mathfrak n^+\) form a one-dimensional space.
+
+## What is known
+
+- **Hom is non-zero**: the paper points out that Musson has already proved this using Šapovalov elements (Musson 2017). The main theorem of Musson 2013 gives the existence of a Šapovalov element \(\theta_\gamma=\sum_\pi e_{-\pi}H_\pi\), whose definition requires \(H_{\pi^0}=1\) (\(\pi^0\) is the partition that writes \(\gamma\) as a sum of simple roots), so \(\theta_\gamma v_\lambda^+\) is non-zero at every weight on the hyperplane. The hypothesis of the theorem is that the Borel subalgebra is distinguished or anti-distinguished, and that \(\gamma\) is obtained from a simple root by an element of the even Weyl group. The same theorem also says that \(\theta_\gamma\) is unique modulo a left ideal.
+- **Uniqueness** (for every \(\lambda\) on the hyperplane, including degenerate ones): \(\mathfrak{gl}(m|n)\) (Theorem 1), \(\mathfrak{osp}\) with \(\delta_s-\epsilon_t\) (Proposition 9), \(D(2|1;\zeta)\) (Cheng–Wang 2017 Lemma 2.3). In the remaining cases it was posed as a conjecture by LLW in 2019. LeanProver ran two literature searches and found no later paper solving it; the searches were not exhaustive, so one cannot conclude from them that it is still open.
+
+## Common pitfalls
+
+For semisimple Lie algebras, \(\dim\mathrm{Hom}(M(\mu),M(\lambda))\le1\) holds for all \(\mu,\lambda\) (Dixmier's book 7.6.6), and the proof uses that \(U(\mathfrak n^-)\) has no zero divisors. In the super case \(U(\mathfrak n^-)\) has zero divisors (for example \(E_{1\bar1}^2=0\)), so this proof does not carry over, and Conjecture 8 is not a direct consequence of the classical result.
+
+## Computational evidence
+
+- 13 algebras \(\mathfrak{osp}(M|2n)\), 80 pairs (algebra, root): each weight on the hyperplane has exactly a one-dimensional space of singular vectors ([[osp-elimination]], computed).
+- Uniqueness can be reduced to a criterion independent of \(\lambda\) and involving only the even part, which holds in 99 cases ([[symbol-criterion]], computed).
+
+## Role in the paper
+
+The question posed at the end of the paper, placing Theorem 1 in the framework of general basic Lie superalgebras. Related recent work includes Musson 2026 (coefficients of Šapovalov elements for Kac–Moody Lie superalgebras; this site has not read it closely).
+
+## Sources
+
+- LLW 2019 Conjecture 8.
+- Musson 2017, Musson 2013, Musson 2026.
+- Cheng–Wang 2017 Lemma 2.3.

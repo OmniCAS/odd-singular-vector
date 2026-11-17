@@ -1,0 +1,302 @@
+schemaVersion: 1
+
+# The concepts of the site: one page each (content/concepts/<id>.md), arranged in layers, with
+# their dependencies (`deps`, drawn as the dependency graph) and their sources (`sources`; an
+# entry that starts with a citation prefix of content/papers.yaml links to the paper and its page).
+# Summaries are plain text (no formulas: they are shown in cards and lists). English versions are
+# in content/en/registry.yaml. See content/AUTHORING.md.
+
+layers:
+  - id: L0
+    title: "基础：李超代数"
+    summary: "奇偶性与符号规则、超泛包络代数、超 PBW 定理：全文默认使用的工具。"
+  - id: L1
+    title: "gl(m|n)"
+    summary: "指标集与全序、矩阵单位与括号、根系、双线性型、ρ、权与支配整权。"
+  - id: L2
+    title: "Verma 模与奇异向量"
+    summary: "Verma 模、奇异向量（被 n⁺ 零化的非零向量）、atypical 条件 (2)。"
+  - id: L3
+    title: "奇奇异向量公式"
+    summary: "公式 (3)–(7)、Theorem 1、Lean 证明前半所用的递推、Corollary 3 的 Šapovalov 元。"
+  - id: L4
+    title: "Kac 模"
+    summary: "Kac 模 K(λ)、子模 I_λ 与 J_λ、Lemma 4、Theorem 5。"
+  - id: L5
+    title: "其他 basic 型"
+    summary: "osp(M|2n) 的根与生成元、Proposition 9、Example 10、Conjecture 8。"
+  - id: L6
+    title: "LeanProver：计算与新路线"
+    summary: "公式的计算核对、Kac 模的支配条件、osp 小秩情形的精确消元、唯一性的符号判据。都是算出来的，不是证明。"
+
+kinds:
+  background: 基础知识
+  definition: 定义
+  theorem: 定理
+  conjecture: 猜想
+  example: 例子
+  method: 方法
+  result: 结果
+
+# The states the site keeps apart: proved in Lean and certified by comparator; proved in the paper
+# (on paper, not in Lean); conjecture; computed only (exact computation, not a proof); classical.
+statuses:
+  lean-certified: Lean 证明并经 comparator 认证
+  paper: 论文证明（未经 Lean）
+  conjecture: 猜想（一般情形未解决）
+  computed: 算出来的（精确计算，不是证明）
+  classical: 经典定义与结果
+
+targets:
+  - id: theorem-1
+    title: "Theorem 1：奇奇异向量公式与唯一性"
+  - id: lean-recursion
+    title: "Theorem 1 前半：Lean 证明并经 comparator 认证"
+  - id: shapovalov-element
+    title: "Corollary 3：奇 Šapovalov 元（唯一性要改）"
+  - id: theorem-5
+    title: "Theorem 5：Kac 模里的奇异向量"
+  - id: conjecture-8
+    title: "Conjecture 8：一般的 basic 李超代数"
+  - id: osp-elimination
+    title: "osp 小秩情形：每个权恰有一维（算出来的）"
+  - id: symbol-criterion
+    title: "唯一性的符号判据（算出来的）"
+
+concepts:
+  # ---------------------------------------------------------------- L0
+  - id: lie-superalgebra
+    title: "李超代数"
+    en: "Lie superalgebra"
+    layer: L0
+    kind: background
+    status: classical
+    summary: "带 ℤ/2 分次的李代数类比：括号满足超反对称与超 Jacobi 恒等式，交换两个奇元素时多一个负号。gl(m|n) 是最基本的例子。"
+    deps: []
+    sources: ["Cheng–Wang 2012 Ch. 1", "LLW 2019 §2.1"]
+
+  - id: enveloping-algebra
+    title: "超泛包络代数"
+    en: "Universal enveloping superalgebra"
+    layer: L0
+    kind: definition
+    status: classical
+    summary: "U(𝔤) 是张量代数模去 x⊗y − (−1)^{|x||y|} y⊗x − [x,y]；对 gl(m|n)，就是生成元 E_{ij} 的自由代数模去超交换关系。Lean 的可信定义正是这样写的。"
+    deps: [lie-superalgebra]
+    sources: ["Cheng–Wang 2012 Ch. 1", "LLW 2019 §2.2"]
+
+  - id: super-pbw
+    title: "超 PBW 定理"
+    en: "Super PBW theorem"
+    layer: L0
+    kind: theorem
+    status: classical
+    summary: "偶基元任意次幂、奇基元至多一次的有序单项式构成 U(𝔤) 的基。论文多处默认使用；Mathlib 与 Tau Ceti 都没有超版本，Lean 形式化要自己处理：线性无关的一半给出非零，张成的一半给出唯一。"
+    deps: [enveloping-algebra]
+    sources: ["Cheng–Wang 2012 Ch. 1", "LLW 2019 Lemma 4"]
+
+  # ---------------------------------------------------------------- L1
+  - id: gl-mn
+    title: "gl(m|n) 与指标约定"
+    en: "gl(m|n) and the index conventions"
+    layer: L1
+    kind: definition
+    status: classical
+    summary: "指标集 I = {m̄ < ⋯ < 1̄ < 1 < ⋯ < n}，带上划线的为偶；基 E_{ij} 的奇偶性是 |i|+|j|；ℤ-分次 𝔤₋₁ ⊕ 𝔤₀ ⊕ 𝔤₁。Lean 用位置 0,…,m+n−1：位置 p < m 是 m−p 带上划线，位置 m+j−1 是 j。"
+    deps: [lie-superalgebra]
+    sources: ["LLW 2019 §2.1"]
+
+  - id: roots-rho
+    title: "根系、双线性型与 ρ"
+    en: "Roots, the bilinear form and ρ"
+    layer: L1
+    kind: definition
+    status: classical
+    summary: "(δᵢ,δⱼ) = δᵢⱼ，(εᵢ,εⱼ) = −δᵢⱼ；单根里只有 δ₁−ε₁ 是奇的；奇正根 δᵢ−ε_p 都是 isotropic；ρ = Σ iδᵢ − Σ jεⱼ − ((m+n+1)/2)·1_{m|n}。"
+    deps: [gl-mn]
+    sources: ["LLW 2019 §2.1"]
+
+  - id: weights
+    title: "权、整权与支配整权"
+    en: "Weights, integral and dominant weights"
+    layer: L1
+    kind: definition
+    status: classical
+    summary: "权记作 λ = (a_m,…,a₁ | b₁,…,b_n)，即 λ(E_{īī}) = aᵢ、λ(E_{jj}) = bⱼ；支配整权 P⁺ 指 a_m ≥ ⋯ ≥ a₁、b₁ ≥ ⋯ ≥ b_n 且差为整数。论文对“支配”的文字定义要改用余根（勘误 1）。"
+    deps: [roots-rho]
+    sources: ["LLW 2019 §2.1"]
+
+  # ---------------------------------------------------------------- L2
+  - id: verma-module
+    title: "Verma 模"
+    en: "Verma module"
+    layer: L2
+    kind: definition
+    status: classical
+    summary: "M(λ) = Ind_{𝔥⊕𝔫⁺}^𝔤 ℂ_λ，由最高权向量 v_λ⁺ 生成，作为 U(𝔫⁻)-模自由。Lean 把它定义为 U 模去由 E_{ij}（i<j）与 E_{ii} − λᵢ 生成的左理想。"
+    deps: [enveloping-algebra, weights, super-pbw]
+    sources: ["LLW 2019 §2.2"]
+
+  - id: singular-vector
+    title: "奇异向量"
+    en: "Singular vector"
+    layer: L2
+    kind: definition
+    status: classical
+    summary: "非零且被 𝔫⁺ 零化的向量；只要被单根向量零化即可。M(λ) 里权为 μ 的、被 𝔫⁺ 零化的向量与同态 M(μ) → M(λ) 一一对应。"
+    deps: [verma-module]
+    sources: ["LLW 2019 §2.2"]
+
+  - id: atypical
+    title: "atypical 权与判据 (2)"
+    en: "Atypical weights and criterion (2)"
+    layer: L2
+    kind: definition
+    status: classical
+    summary: "λ 对奇正根 β 是 atypical 的，指 (λ+ρ, β) = 0；对 β = δ_s − ε_t 即 a_s + b_t + s − t = 0。只有这时 λ−β 才可能与 λ 相连，这是超的情形特有的。"
+    deps: [roots-rho, weights]
+    sources: ["LLW 2019 §2.1", "LLW 2019 式 (2)"]
+
+  # ---------------------------------------------------------------- L3
+  - id: formula-s
+    title: "公式 (3)–(7)：c_k、𝒜、E_J、d_J 与 S₋β"
+    en: "Formulas (3)–(7): c_k, 𝒜, E_J, d_J and S₋β"
+    layer: L3
+    kind: definition
+    status: paper
+    summary: "S₋β = Σ_J d_J E_J：J 取遍 s̄ 与 t 之间的指标的子集（共 2^{s+t−2} 个），E_J 是沿降序链 t, j_p, …, j₁, s̄ 的矩阵单位之积，d_J 是不在 J 里的位置的 c_k 之积。最长链的系数是 1。"
+    deps: [atypical, enveloping-algebra]
+    sources: ["LLW 2019 式 (3)–(7)", "LLW 2019 Example 2"]
+
+  - id: theorem-1
+    title: "Theorem 1：奇奇异向量与唯一性"
+    en: "Theorem 1: the odd singular vector and its uniqueness"
+    layer: L3
+    kind: theorem
+    status: paper
+    summary: "λ 是 β-atypical 时，S₋β v_λ⁺ 是 M(λ) 里权为 λ−β 的奇异向量，相差标量唯一；所以 Hom(M(λ−β), M(λ)) = ℂ。Lean 里拆成六条命题，各自的状态见概念页与形式化一栏。"
+    deps: [formula-s, singular-vector, verma-module, super-pbw]
+    sources: ["LLW 2019 Theorem 1", "LLW 2019 式 (1)", "LLW 2019 式 (8)", "Serganova 1996"]
+
+  - id: lean-recursion
+    title: "Theorem 1 前半的递推证明"
+    en: "The recursion behind the Lean proof of the first half"
+    layer: L3
+    kind: method
+    status: lean-certified
+    summary: "Lean 证明不按论文“四项一组”重排求和，而用递推 h_p^x = E_{x,p}v、h_{r+1}^x = c_{r+1}h_r^x + E_{x,r+1}h_r^{r+1}，S v = h_{q−1}^q，对 r 归纳三条不变量。已证并经 comparator 认证（2 个目标）。"
+    deps: [formula-s, singular-vector]
+    sources: ["LLW 2019 Theorem 1"]
+
+  - id: shapovalov-element
+    title: "奇 Šapovalov 元（Corollary 3）"
+    en: "The odd Šapovalov element (Corollary 3)"
+    layer: L3
+    kind: theorem
+    status: paper
+    summary: "把 c_k 换成 U(𝔥) 里的 C_k，得到 θ_β = Σ_J E_J ∏_{k∉J} C_k，对每个 atypical λ 有 θ_β v_λ⁺ = S₋β v_λ⁺。论文说它“唯一”，按字面不成立：只在模去左理想 U(𝔟⁻)(E_{s̄s̄} + E_{tt} + s − t) 时唯一（勘误 2）。"
+    deps: [theorem-1]
+    sources: ["LLW 2019 Corollary 3", "Musson 2017", "Musson 2013"]
+
+  # ---------------------------------------------------------------- L4
+  - id: kac-module
+    title: "Kac 模"
+    en: "Kac module"
+    layer: L4
+    kind: definition
+    status: classical
+    summary: "λ 支配整时 K(λ) = Ind_{𝔤₀⊕𝔤₁}^𝔤 L⁰(λ)，有限维，作为 𝔤₀-模是 Λ(𝔤₋₁) ⊗ L⁰(λ)。论文用 K(λ) = M(λ)/I_λ，I_λ 由 (11) 的奇异向量生成；J_λ 由 E_{ī−1,ī}v 与 E_{j+1,j}v 生成。"
+    deps: [verma-module, weights, singular-vector, super-pbw]
+    sources: ["LLW 2019 §2.3", "LLW 2019 式 (9)–(12)", "LLW 2019 Lemma 4"]
+
+  - id: theorem-5
+    title: "Theorem 5：Kac 模里的奇异向量"
+    en: "Theorem 5: singular vectors in Kac modules"
+    layer: L4
+    kind: theorem
+    status: paper
+    summary: "λ、λ−β 都支配整且 (λ+ρ,β) = 0 时，S₋β v 在 K(λ) 里仍是奇异向量，相差标量唯一；所以 Hom(K(λ−β), K(λ)) = ℂ（Serganova 的结果，这里是构造性证明）。条件 λ−β ∈ P⁺ 不能去掉（Remark 7）。"
+    deps: [kac-module, theorem-1]
+    sources: ["LLW 2019 Theorem 5", "LLW 2019 式 (13)–(15)", "LLW 2019 Remark 6", "LLW 2019 Remark 7", "Serganova 1996"]
+
+  # ---------------------------------------------------------------- L5
+  - id: osp
+    title: "正交辛李超代数 osp(M|2n)"
+    en: "The ortho-symplectic Lie superalgebras osp(M|2n)"
+    layer: L5
+    kind: definition
+    status: classical
+    summary: "保持一个偶的超对称双线性型的算子，偶部是 so(M) ⊕ sp(2n)。奇正根 δᵢ ± ε_k 都是 isotropic。论文的根向量表里 e_{δᵢ−δⱼ} 的符号要改（勘误 8）。"
+    deps: [lie-superalgebra, roots-rho]
+    sources: ["LLW 2019 §2.4", "Cheng–Wang 2012 Ch. 1"]
+
+  - id: proposition-9
+    title: "Proposition 9：osp 的 δ_s − ε_t"
+    en: "Proposition 9: the roots δ_s − ε_t of osp"
+    layer: L5
+    kind: theorem
+    status: paper
+    summary: "对 osp(2m|2n) 与 osp(2m+1|2n) 的 β = δ_s − ε_t，把公式 (7) 里的 E 换成 Chevalley 生成元 e，同一个公式给出唯一的奇异向量。论文只写“证明同 Theorem 1”。"
+    deps: [osp, theorem-1]
+    sources: ["LLW 2019 Proposition 9"]
+
+  - id: example-10
+    title: "Example 10：osp(6|2) 的 δ₁ + ε₁"
+    en: "Example 10: δ₁ + ε₁ for osp(6|2)"
+    layer: L5
+    kind: example
+    status: paper
+    summary: "δ+ε 型的根没有已知的闭公式；论文给出 osp(6|2)、β = δ₁+ε₁ 的 15 项显式奇异向量。15 个系数都对，第 3、6 项的单项式印错（勘误 9）。"
+    deps: [osp, singular-vector, atypical]
+    sources: ["LLW 2019 Example 10"]
+
+  - id: conjecture-8
+    title: "Conjecture 8：一般的 basic 李超代数"
+    en: "Conjecture 8: basic Lie superalgebras in general"
+    layer: L5
+    kind: conjecture
+    status: conjecture
+    summary: "对 basic 李超代数与 isotropic 奇正根 β，(λ+ρ,β) = 0 时 Hom(M(λ−β), M(λ)) = ℂ。Hom 非零由 Musson 的 Šapovalov 元给出；唯一性在 gl(m|n)、osp 的 δ−ε、D(2|1;ζ) 已知，其余未解决（检索不完全）。"
+    deps: [theorem-1, proposition-9, osp]
+    sources: ["LLW 2019 Conjecture 8", "Musson 2017", "Musson 2013", "Cheng–Wang 2017"]
+
+  # ---------------------------------------------------------------- L6
+  - id: formula-checks
+    title: "公式的计算核对与“猜”法"
+    en: "Checking the formula and guessing it"
+    layer: L6
+    kind: result
+    status: computed
+    summary: "公式 (7) 在 m+n ≤ 7 的全部 126 个 (m,n,s,t) 上核对；不用论文公式直接解方程，归一后系数全是一次因子之积，对“缺的位置”可乘，只缺一个位置的系数就是 c_k。"
+    deps: [formula-s, theorem-1]
+    sources: ["LeanProver 计算：check_gl.py、guess_gl.py"]
+
+  - id: kac-dominance
+    title: "λ−β ∈ P⁺ 在算过的情形里是充要的"
+    en: "λ−β ∈ P⁺ is necessary and sufficient in the computed cases"
+    layer: L6
+    kind: result
+    status: computed
+    summary: "在算过的支配整 atypical 权上：λ−β 支配时 K(λ) 里权 λ−β 的奇异向量恰一维；λ−β 不支配时 S₋β v ∈ I_λ，并且没有这个权的奇异向量。比 Remark 7 的一个例子强，但只是计算。"
+    deps: [theorem-5, kac-module]
+    sources: ["LeanProver 计算：check_paper_details.py"]
+
+  - id: osp-elimination
+    title: "osp 小秩情形：每个权恰有一维"
+    en: "Small osp: exactly one singular vector at every weight"
+    layer: L6
+    kind: result
+    status: computed
+    summary: "13 个 osp(M|2n) 的全部 80 个 (代数, isotropic 奇正根)，含 40 个 δ+ε 型，在 atypical 超平面的坐标环上精确消元：超平面上每一个权的奇异向量恰好一维。精确计算，不是 Lean 证明。"
+    deps: [conjecture-8, osp]
+    sources: ["LeanProver 计算：explore_conjecture.py"]
+
+  - id: symbol-criterion
+    title: "唯一性的符号判据"
+    en: "The symbol criterion for uniqueness"
+    layer: L6
+    kind: result
+    status: computed
+    summary: "奇异向量的最高次部分被与 λ 无关的导子 D_e 零化；若它们在权 −β 上的公共核只有单根向量的单项式，则对任意 λ 至多一维。在 99 个 (代数, 根) 上成立，只用偶单根也够；一般情形归结为待证的“命题 U”。"
+    deps: [super-pbw, singular-vector, conjecture-8]
+    sources: ["LeanProver 计算：explore_symbol.py"]

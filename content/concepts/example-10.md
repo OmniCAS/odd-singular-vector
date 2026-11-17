@@ -1,0 +1,27 @@
+## 内容
+
+**Example 10**（LLW 2019）. \(\mathfrak g=\mathfrak{osp}(6|2)\)，\(\rho=(-2\mid2,1,0)\)，\(\beta=\delta_1+\epsilon_1\)，\(\lambda=(a\mid b_1,b_2,b_3)\) 满足 \(a=b_1+4\)，即 \((\lambda+\rho,\beta)=0\)。论文写出一个 15 项的元素 \(S_{-\beta}\)，每一项是若干负根向量 \(e_\alpha\) 的乘积乘一个 \(b\) 的多项式，例如领头项 \(e_{\epsilon_3-\epsilon_2}e_{-\epsilon_3-\epsilon_2}e_{\epsilon_2-\epsilon_1}^2e_{\epsilon_1-\delta}\)（系数 1）与末项
+
+\[
+(b_1-b_2+1)(b_1+b_2+3)(b_1-b_3+2)(b_1+b_3+2)\,e_{-\epsilon_1-\delta},
+\]
+
+并说直接计算表明 \(S_{-\beta}v_\lambda^+\) 是唯一的奇异向量（相差标量）。
+
+## 核对的结果
+
+- 第 3 项印成 \(e_{-\epsilon_3-\epsilon_2}e_{\epsilon_3-\epsilon_2}e_{\epsilon_2-\epsilon_1}e_{\epsilon_1-\delta}\)，它的权是 \(-\delta-\epsilon_2\)，不是 \(-\beta\)；应为 \(e_{-\epsilon_3-\epsilon_2}e_{\epsilon_3-\epsilon_1}e_{\epsilon_2-\epsilon_1}e_{\epsilon_1-\delta}\)。
+- 第 6 项印成 \(e_{-\epsilon_3-\epsilon_1}e_{-\epsilon_3-\epsilon_1}e_{\epsilon_1-\delta}\)，它的权是 \(-\delta-\epsilon_1-2\epsilon_3\)；应为 \(e_{-\epsilon_3-\epsilon_1}e_{\epsilon_3-\epsilon_1}e_{\epsilon_1-\delta}\)。
+- 改正后：权空间是 15 维的，这 15 个单项式线性无关，15 个系数与解方程得到的逐个相等，元素是奇异向量；超平面上奇异向量恰好一维（[计算](#/computations?at=example-10)，[勘误 9](#/errata)）。
+
+## 直观理解
+
+\(\delta+\epsilon\) 型的根不在 \(\mathfrak{gl}\) 型的 Levi 子代数里，链的结构没有了：有的系数不再是一次因子之积，例如第 5 项的系数 \(-\big[(b_1-b_2)(b_1+b_2+3)+(b_2-b_3+2)(b_2+b_3+2)\big]\) 是不可约的二次式。论文说公式“不容易推广”到这种根，原因就在这里。
+
+## 在论文中的作用
+
+支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性（算出来的）。
+
+## 出处
+
+- LLW 2019 Example 10。

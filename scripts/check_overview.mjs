@@ -1,0 +1,167 @@
+#!/usr/bin/env node
+// Validator for the guides content/overview/*.md and their English versions content/en/overview/*.md.
+// Usage: node scripts/check_overview.mjs
+// Renders each page with the site's own renderer and checks structure, formulas, links, wording,
+// citation spelling and the numbering of the paper (arXiv:1903.04683v1). Exit code 1 on any error.
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { renderMarkdown } from "../src/markdown.js";
+
+const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const require = createRequire(path.join(siteDir, "package.json"));
+const yaml = require("js-yaml");
+const katex = require("katex");
+
+const registry = yaml.load(fs.readFileSync(path.join(siteDir, "content", "registry.yaml"), "utf8"));
+const byId = new Map(registry.concepts.map((c) => [c.id, c]));
+const computations = new Set((yaml.load(fs.readFileSync(path.join(siteDir, "content", "computations.yaml"), "utf8")).computations ?? []).map(entry => entry.id));
+
+// Required H2 headings (a heading counts when it contains the text), Chinese and English.
+const PAGES = {
+  "paper.md": {
+    zh: ["论文证明了什么", "记号与约定", "主公式", "证明的结构", "其他 basic 型", "用到的外部结果", "编号条目一览", "阅读顺序"],
+    en: ["What the paper proves", "Notation", "The main formula", "How the proofs go", "Other basic types", "External results", "The numbered items", "Reading order"],
+  },
+  "lean-reading.md": {
+    zh: ["主命题", "位置记号与论文记号", "逐项对照", "一个算例", "其余五个陈述", "通用的读法", "需要人来读和信任的部分"],
+    en: ["The main statement", "Positions and the paper's indices", "Term by term", "A worked example", "The other five statements", "How to read", "What a human has to read and trust"],
+  },
+  "errata.md": {
+    zh: ["一览", "支配权的定义", "Corollary 3", "Lemma 4", "Theorem 5", "Frobenius", "Conjecture 8", "gl(2m|2n)", "根向量表", "Example 10", "拼写", "核对过"],
+    en: ["Overview", "dominant weights", "Corollary 3", "Lemma 4", "Theorem 5", "Frobenius", "Conjecture 8", "gl(2m|2n)", "root vectors", "Example 10", "Spelling", "Checked"],
+  },
+  "computations.md": {
+    zh: ["计算引擎", "验证公式", "猜", "Lean 陈述的数值检验", "Kac 模", "osp 型", "符号判据", "还没有算的"],
+    en: ["The engine", "Checking the formula", "Guessing", "testing the Lean statements", "Kac modules", "osp", "symbol criterion", "Not computed yet"],
+  },
+};
+
+const FORBIDDEN = [/学习路径/, /学习路线/, /已掌握/, /掌握程度/, /闯关/, /关卡/, /解锁/, /打卡/, /新手/];
+const PLACEHOLDERS = [/TODO/i, /TBD/, /FIXME/, /XXX/, /待补/, /待定/, /占位/, /\(\?\?\)/, /SITE(MATH|CODE)\d+TOKEN/];
+const BAD_CITES = [
+  [/Liu-Luo-Wang|Cheng-Wang|Mickelsson-Zhelobenko|Kazhdan-Lusztig/, "use an en dash in author names"],
+];
+
+// The numbered items of arXiv:1903.04683v1 (one shared counter): Theorem 1, Example 2, Corollary 3,
+// Lemma 4, Theorem 5, Remark 6, Remark 7, Conjecture 8, Proposition 9, Example 10; equations
+// (1)–(15); sections §1, §2, §2.1–§2.4.
+const LLW_LABELS = new Set(["theorem 1", "example 2", "corollary 3", "lemma 4", "theorem 5", "remark 6", "remark 7",
+  "conjecture 8", "proposition 9", "example 10"]);
+const LLW_SECTIONS = new Set(["1", "2", "2.1", "2.2", "2.3", "2.4"]);
+// Labels of other works that the guides may cite (each checked against its source).
+const EXTERNAL = {
+  "Serganova 1996": ["theorem 5.5", "lemma 5.4"],
+  "Musson 2017": ["theorem 9.1", "theorem 9.2"],
+  "Cheng–Wang 2017": ["lemma 2.3"],
+};
+const KIND_RE = /\b(Theorems?|Lemmas?|Propositions?|Corollar(?:y|ies)|Remarks?|Examples?|Definitions?|Conjectures?)\s+(\d+(?:\.\d+)*(?:\s*[–、,]\s*\d+(?:\.\d+)*)*)/g;
+const singular = (k) => k.toLowerCase().replace(/ies$/, "y").replace(/s$/, "");
+
+/** The citation in force at position i: the nearest external prefix in the same sentence. */
+function citeContext(text, i) {
+  let win = text.slice(Math.max(0, i - 60), i);
+  const cut = Math.max(win.lastIndexOf("。"), win.lastIndexOf("；"), win.lastIndexOf(". "), win.lastIndexOf("\n"), win.lastIndexOf("（"), win.lastIndexOf("("));
+  if (cut >= 0) win = win.slice(cut + 1);
+  let best = null, bestPos = -1;
+  for (const prefix of Object.keys(EXTERNAL)) {
+    const pos = win.lastIndexOf(prefix);
+    if (pos > bestPos) { best = prefix; bestPos = pos; }
+  }
+  return best;
+}
+
+const mathPattern = /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g;
+const wikiPattern = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+
+let totalErrors = 0;
+for (const [file, headings] of Object.entries(PAGES)) {
+  for (const [language, dir] of [["zh", path.join(siteDir, "content", "overview")], ["en", path.join(siteDir, "content", "en", "overview")]]) {
+    const full = path.join(dir, file);
+    const name = `${language === "en" ? "en/" : ""}${file}`;
+    if (!fs.existsSync(full)) {
+      if (language === "zh") { console.log(`${name}: missing`); totalErrors += 1; }
+      else console.log(`${name}: no English version (the Chinese text is shown)`);
+      continue;
+    }
+    const errors = [];
+    const src = fs.readFileSync(full, "utf8");
+
+    // Structure.
+    if (/^---\s*$/.test(src.split("\n")[0])) errors.push("front matter");
+    if (/^# /m.test(src)) errors.push("H1 heading present");
+    if (/^#/.test(src)) errors.push("must start with an intro paragraph, not a heading");
+    const h2 = [...src.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
+    for (const h of headings[language]) if (!h2.some((x) => x.includes(h))) errors.push(`missing H2 containing “${h}”`);
+    for (const h of h2) if (/\\\(|\\\[|\$/.test(h)) errors.push(`math in H2 “${h}” renders badly in the page TOC`);
+
+    // Math delimiters and KaTeX.
+    const count = (re) => (src.match(re) || []).length;
+    if (count(/\\\(/g) !== count(/\\\)/g)) errors.push("unbalanced \\( \\)");
+    if (count(/\\\[/g) !== count(/\\\]/g)) errors.push("unbalanced \\[ \\]");
+    const codeless = src.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+    const prose = codeless.replace(mathPattern, "M");
+    if (prose.includes("$")) errors.push("contains $ outside formulas");
+    for (const m of src.matchAll(mathPattern)) {
+      const tex = (m[1] ?? m[2]).trim();
+      try {
+        katex.renderToString(tex, { displayMode: m[1] !== undefined, throwOnError: true, strict: "ignore" });
+      } catch (e) {
+        errors.push(`KaTeX error in “${tex.slice(0, 70)}”: ${e.message.split("\n")[0]}`);
+      }
+    }
+    // A display formula inside a list item ends the list in this renderer.
+    let blockIsList = false;
+    for (const line of src.split("\n")) {
+      if (!line.trim()) { blockIsList = false; continue; }
+      if (/^\s*(?:[-*]|\d+\.)\s/.test(line)) blockIsList = true;
+      if (/^\s*\\\[/.test(line) && blockIsList) errors.push(`display formula inside a list item: “${line.trim().slice(0, 40)}”`);
+    }
+
+    // Links: concepts, computations, site routes.
+    const links = [...codeless.matchAll(wikiPattern)].map((m) => m[1].trim());
+    const unknown = [...new Set(links.filter((id) => !byId.has(id)))];
+    if (unknown.length) errors.push(`unknown concept ids: ${unknown.join(", ")}`);
+    for (const m of codeless.matchAll(wikiPattern)) {
+      const title = byId.get(m[1].trim())?.title ?? "";
+      if (!m[2] && /[_^{}]/.test(title)) errors.push(`[[${m[1]}]] would show the raw title “${title}”; give display text`);
+    }
+    for (const [, id] of codeless.matchAll(/#\/computations\?at=([a-z0-9-]+)/g)) if (!computations.has(id)) errors.push(`link to unknown computation ${id}`);
+    for (const [, route] of codeless.matchAll(/\]\(#\/([a-z-]+)/g))
+      if (!["c", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "list", "results", "graph"].includes(route)) errors.push(`link to unknown route #/${route}`);
+
+    // Render with the site renderer.
+    const { html } = renderMarkdown(src, (id) => byId.get(id));
+    if (html.includes("katex-error")) errors.push("rendered HTML contains katex-error");
+    if (/SITE(MATH|CODE)\d+TOKEN/.test(html)) errors.push("unreplaced placeholder token in HTML");
+    if (/class="wiki missing"/.test(html)) errors.push("rendered HTML contains a missing wiki link");
+    if (/\[\[|\]\]/.test(html.replace(/<[^>]+>/g, ""))) errors.push("leftover [[ ]] in rendered text");
+
+    // Wording, placeholders, citation spelling (prose only: formulas and code removed).
+    for (const re of FORBIDDEN) if (re.test(prose)) errors.push(`forbidden wording ${re}`);
+    for (const re of PLACEHOLDERS) if (re.test(prose.replace(/~~[\s\S]*?~~/g, ""))) errors.push(`placeholder token ${re}`);
+    for (const [re, why] of BAD_CITES) if (re.test(prose)) errors.push(`citation spelling ${re}: ${why}`);
+    if (language === "en" && /[一-鿿]/.test(prose)) errors.push("Chinese characters in the English version");
+
+    // Numbered items and sections of the paper.
+    for (const m of prose.matchAll(KIND_RE)) {
+      const kind = singular(m[1]);
+      const external = citeContext(prose, m.index);
+      for (const n of m[2].split(/\s*[–、,]\s*/)) {
+        const key = `${kind} ${n.toLowerCase()}`;
+        if (external) { if (!EXTERNAL[external].includes(key)) errors.push(`unchecked label “${external} ${m[1]} ${n}”`); }
+        else if (!LLW_LABELS.has(key)) errors.push(`not a label of the paper: “${m[1]} ${n}”`);
+      }
+    }
+    for (const m of prose.matchAll(/§\s*(\d+(?:\.\d+)*)/g)) if (!LLW_SECTIONS.has(m[1]) && !citeContext(prose, m.index)) errors.push(`not a section of the paper: §${m[1]}`);
+    for (const m of prose.matchAll(/(?:式|公式|[Ee]q\.|[Ff]ormulas?|[Ee]quations?)\s*\((\d+)\)/g)) if (Number(m[1]) < 1 || Number(m[1]) > 15) errors.push(`equation (${m[1]}) is not an equation of the paper`);
+
+    const han = (prose.match(/\p{Script=Han}/gu) || []).length;
+    console.log(`${name}: ${h2.length} sections, ${links.length} concept links, ${language === "zh" ? `${han} Han chars, ` : ""}${errors.length} errors`);
+    for (const e of errors) console.log(`  error: ${e}`);
+    totalErrors += errors.length;
+  }
+}
+console.log(totalErrors ? `FAIL (${totalErrors} errors)` : "OK (0 errors)");
+process.exit(totalErrors ? 1 : 0);

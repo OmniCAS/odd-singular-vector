@@ -1,0 +1,7 @@
+# English versions of the publication notes in content/papers.yaml (field `venue`), for the
+# papers whose note is in Chinese. Missing ones fall back to the Chinese text.
+venues:
+  llw-2019: "Bull. Inst. Math. Acad. Sinica (N.S.) 14 (2019), 389–402; the site's copy is arXiv:1903.04683v1 (the journal version was not available; the errata refer to the arXiv version)"
+  musson-2017: "arXiv:1710.10528 (the paper's [Mu17])"
+  cheng-wang-2017: "Transform. Groups; arXiv:1704.00846"
+  sale-2017: "J. Algebra; arXiv:1710.09966"

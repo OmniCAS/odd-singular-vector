@@ -1,0 +1,82 @@
+# English texts of content/computations.yaml: { <id>: { title, claim, scale, result, note } }.
+computations:
+  lean-statements:
+    title: "Numerical test of the Lean statements in small cases"
+    claim: "Copy the definitions of `OddSingularVector/Defs/GL.lean` (positions, parity, \\(c_r\\), \\(E_J\\), \\(S\\), atypical, shift of weights) and compute exactly in Verma modules of small cases, to test the statements of `Challenge/Singular.lean` and `Challenge/Main.lean`."
+    scale: "9926 relations (\\(m+n\\le6\\)); statements: all \\((m,n,p,q)\\) with \\(m+n\\le6\\), random rational weights, 140 cases in all; comparison: 632 deliberately wrong variants"
+    result: "The right-hand sides of the relations agree one by one with the supercommutators of matrix units; all statements hold; the wrong variants (\\(c\\) off by 1, product order reversed, sign of atypical flipped, shift of weights reversed, non-atypical weights) are all rejected."
+    note: "This tests the statements; it is not a proof. Rerun on 2026-11-17 with the same result."
+
+  formula-gl:
+    title: "Checking formula (7): \\(m+n\\le7\\)"
+    claim: "Theorem 1: formula (7) gives a singular vector of weight \\(\\lambda-\\beta\\), and spans all singular vectors of this weight."
+    scale: "All 126 tuples \\((m,n,s,t)\\) with \\(m+n\\le7\\), random rational atypical weights; random non-atypical weights as a control"
+    result: "In every case \\(S_{-\\beta}v\\ne0\\), it is annihilated by all positive root vectors, and its weight is \\(\\lambda-\\beta\\); the dimension of the weight space is \\(|\\mathcal A|=2^{s+t-2}\\); the solution space of \"annihilated by the simple root vectors\" is one-dimensional and spanned by \\(S_{-\\beta}v\\); at non-atypical weights the solution space is zero."
+
+  degenerate-gl:
+    title: "Degenerate weights: all atypical weights in a box of integral weights"
+    claim: "The uniqueness in Theorem 1 holds at every atypical weight, including degenerate weights with some \\(c_k=0\\)."
+    scale: "\\(m+n\\le5\\); all atypical weights whose coordinates from \\(\\bar s\\) to \\(t\\) run over the integers in \\([-2,2]\\) (at most 625 per case; the other coordinates do not affect the equations on this weight space)"
+    result: "At every weight the solution space of \"annihilated by the simple root vectors\" is one-dimensional."
+
+  recursion:
+    title: "Numerical check of the recursion \\(h_r^x\\)"
+    claim: "The recursion used in the Lean proof of the first half of Theorem 1, and its three invariants `low`, `mid`, `high`."
+    scale: "\\(m+n\\le6\\), 1764 equalities (including the sign for the odd simple root)"
+    result: "All hold. This was a check of the route before writing the Lean proof; the proof itself has been certified by comparator."
+
+  guess-gl:
+    title: "Solving for the coefficients without the paper's formula"
+    claim: "The shape of formulas (3)–(7) can be read off from computations in small cases."
+    scale: "\\((s,t)\\) up to \\((4,3)\\) and \\((3,4)\\) (at most 32 unknowns and 64 equations), with the remaining coordinates as indeterminates on the atypical hyperplane"
+    result: "After normalizing the coefficient of the longest chain to 1, the solutions are all polynomials and factor into linear factors; the coefficients are multiplicative in the missing positions; the coefficient with only position \\(k\\) missing agrees with \\(c_k\\) of (3), (4) one by one."
+
+  rho-atypical:
+    title: "\\(\\rho\\) and the atypicality criterion (2)"
+    claim: "The formula for \\(\\rho\\) in §2.1, and \\((\\lambda+\\rho,\\delta_s-\\epsilon_t)=a_s+b_t+s-t\\)."
+    scale: "\\(m,n\\le4\\)"
+    result: "Agrees with what is computed from the definition \\(\\rho=\\tfrac12(\\sum_{\\Phi_0^+}\\alpha-\\sum_{\\Phi_1^+}\\alpha)\\)."
+
+  kac-modules:
+    title: "Kac modules: (11), (14) and Theorem 5"
+    claim: "The vectors of (11) are singular; the congruence (14); the conclusion of Theorem 5. \\(K(\\lambda)\\) is taken as \\(M(\\lambda)/I_\\lambda\\)."
+    scale: "(11): 72 vectors; (14): \\(m,n\\le3\\); Theorem 5: all odd positive roots of \\(\\mathfrak{gl}(2|1)\\), \\(\\mathfrak{gl}(1|2)\\), \\(\\mathfrak{gl}(2|2)\\), \\(\\mathfrak{gl}(3|1)\\), \\(\\mathfrak{gl}(1|3)\\), \\(\\mathfrak{gl}(3|2)\\), \\(\\mathfrak{gl}(2|3)\\), at all dominant integral atypical weights with coordinates in a small box"
+    result: "All hold. Moreover: when \\(\\lambda-\\beta\\) is dominant, the singular vectors of weight \\(\\lambda-\\beta\\) in \\(K(\\lambda)\\) form exactly a one-dimensional space and \\(S_{-\\beta}v\\notin I_\\lambda\\); when \\(\\lambda-\\beta\\) is not dominant, \\(S_{-\\beta}v\\in I_\\lambda\\) and there is no singular vector of this weight."
+
+  corollary-3:
+    title: "\"Unique\" in Corollary 3"
+    claim: "\\(\\theta_\\beta\\) is the unique element of \\(U(\\mathfrak b^-)_{-\\beta}\\) with \\(\\theta_\\beta v_\\lambda^+=S_{-\\beta}v_\\lambda^+\\) (for every atypical \\(\\lambda\\))."
+    scale: "Symbolic computation: \\(\\theta'=\\theta_\\beta+E_{t,\\bar s}(E_{\\bar s\\bar s}+E_{tt}+s-t)\\)"
+    result: "False as written: \\(\\theta'\\) acts like \\(\\theta_\\beta\\) at every atypical weight and differently at typical weights. The correct statement is uniqueness modulo the left ideal \\(U(\\mathfrak b^-)(E_{\\bar s\\bar s}+E_{tt}+s-t)\\)."
+
+  osp-table:
+    title: "Signs in the table of root vectors of \\(\\mathfrak{osp}\\)"
+    claim: "The table of Chevalley generators in §2.4 spans \\(\\mathfrak{osp}\\)."
+    scale: "\\(\\mathfrak{osp}(4|4)\\), \\(\\mathfrak{osp}(6|4)\\), \\(\\mathfrak{osp}(4|6)\\); both readings (barred indices even, barred indices odd)"
+    result: "With the printed formula the span is not closed under the bracket (\\(\\mathfrak{osp}(4|4)\\) has 32 pairs of brackets outside the span, \\(\\mathfrak{osp}(6|4)\\) 44, \\(\\mathfrak{osp}(4|6)\\) 120); after changing the plus sign of \\(e_{\\delta_i-\\delta_j}\\) to a minus sign, all three are closed and the dimensions are correct (32, 49, 51)."
+
+  proposition-9:
+    title: "Proposition 9: \\(\\delta_s-\\epsilon_t\\) in \\(\\mathfrak{osp}\\)"
+    claim: "For \\(\\beta=\\delta_s-\\epsilon_t\\), the same formula gives a singular vector of \\(\\mathfrak{osp}\\), and it is unique."
+    scale: "All \\(\\delta_s-\\epsilon_t\\) in \\(\\mathfrak{osp}(2|2)\\) to \\(\\mathfrak{osp}(7|2)\\) and \\(\\mathfrak{osp}(2|4)\\) to \\(\\mathfrak{osp}(6|4)\\), random atypical weights"
+    result: "The formula gives a singular vector, and it is unique at these weights."
+
+  example-10:
+    title: "Example 10: \\(\\delta_1+\\epsilon_1\\) in \\(\\mathfrak{osp}(6|2)\\)"
+    claim: "The 15-term element printed in Example 10 gives the unique singular vector."
+    scale: "Weight space of dimension 15, exact computation"
+    result: "The monomials of terms 3 and 6 do not have weight \\(-\\beta\\) (misprints); after the correction the 15 monomials are linearly independent and span the weight space, the 15 coefficients agree one by one with those obtained by solving the equations, and the element is a singular vector; on the hyperplane the singular vectors form exactly a one-dimensional space."
+
+  osp-elimination:
+    title: "Exact elimination for \\(\\mathfrak{osp}(M|2n)\\) of small rank"
+    claim: "Conjecture 8 for \\(\\mathfrak{osp}(M|2n)\\): at every atypical weight, the singular vectors of weight \\(\\lambda-\\beta\\) form exactly a one-dimensional space."
+    scale: "All isotropic odd positive roots of 13 algebras (\\(\\mathfrak{osp}(2|2)\\) to \\(\\mathfrak{osp}(8|2)\\), \\(\\mathfrak{osp}(2|4)\\) to \\(\\mathfrak{osp}(6|4)\\), \\(\\mathfrak{osp}(4|6)\\)), 80 (algebra, root) pairs in all, 40 of them of type \\(\\delta+\\epsilon\\); the largest weight space has dimension 55"
+    result: "Eliminate over the coordinate ring of the hyperplane using only nonzero constants as pivots (using rational linear combinations of rows to produce a constant when necessary). Every case ends with a single column and no remaining equations: at every weight of the hyperplane the singular vectors form exactly a one-dimensional space, and the solution can be taken polynomial in \\(\\lambda\\)."
+    note: "For these cases this is an exact symbolic computation, not a sample; but the program has not been verified, and it is not a Lean proof. For \\(\\delta_1+\\epsilon_1\\) of \\(\\mathfrak{osp}(7|2)\\) and \\(\\mathfrak{osp}(8|2)\\), elimination with constant pivots alone leaves 2 and 3 columns; with linear combinations of rows it finishes."
+
+  symbol-criterion:
+    title: "The symbol criterion for uniqueness"
+    claim: "The common kernel, in weight \\(-\\beta\\), of the symbol derivations \\(D_e\\) of the simple root vectors is exactly the monomial of the simple root vector (hence, for every \\(\\lambda\\), the singular vectors of weight \\(\\lambda-\\beta\\) have dimension at most one)."
+    scale: "All isotropic odd positive roots of \\(\\mathfrak{gl}(2|2)\\), \\(\\mathfrak{gl}(3|3)\\), \\(\\mathfrak{gl}(4|4)\\), \\(\\mathfrak{osp}(3|2)\\) to \\(\\mathfrak{osp}(9|2)\\), \\(\\mathfrak{osp}(3|4)\\) to \\(\\mathfrak{osp}(6|4)\\), 99 (algebra, root) pairs in all; the largest weight space has dimension 145"
+    result: "All 99 hold. Using only the derivations of the even simple roots, rechecked on 75 of them (\\(\\mathfrak{gl}(4|4)\\) and \\(\\mathfrak{osp}(9|2)\\) were not recomputed), all hold as well."
+    note: "\\(\\mathfrak{osp}(10|2)\\) and larger cases were not finished. The argument from \"the common kernel is one-dimensional\" to \"at most one-dimensional\" is on the concept page and is not formalized."

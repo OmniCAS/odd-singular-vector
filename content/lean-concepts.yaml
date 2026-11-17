@@ -1,0 +1,110 @@
+# How the Lean formalization in lean/ relates to the concepts of the site.
+#
+#   items:    the formalization items (lean/docs/formalization.json) a concept is linked to; they
+#             are listed, with their state, in the panel "Lean 形式化" of the concept page. The
+#             registry belongs to the Lean project, so the site keeps these links here.
+#   decls:    declarations of lean/, by name without the namespace `OddSingularVector.`, in the
+#             order shown. A declaration listed in the registry is shown with its item; another
+#             one is written {name, file} with `file` relative to lean/. Definitions are shown in
+#             full, theorems with their statement only.
+#   mathlib:  Mathlib declarations used as they are: name, module, and the code as it reads in
+#             Mathlib (docstrings left out). scripts/check_formalization.mjs checks every line
+#             against the Mathlib checkout when lean/.lake is present.
+#   note:     markdown: formulas \( \), concept links [[id]], site links [text](#/…), registry
+#             items [text](#/item/<id>). An entry with a note gives the concept page the section
+#             "Lean 里怎么表达" (rendered by formalization/views.js); one with only `items` does not.
+#
+# The English notes are in content/en/lean-concepts.yaml (one for every entry with a note).
+concepts:
+  enveloping-algebra:
+    items: [def-uea]
+    mathlib:
+      - name: FreeAlgebra
+        module: Mathlib.Algebra.FreeAlgebra
+        code: |-
+          def FreeAlgebra :=
+            Quot (FreeAlgebra.Rel R X)
+      - name: RingQuot
+        module: Mathlib.Algebra.RingQuot
+        code: |-
+          structure RingQuot (r : R → R → Prop) where
+            toQuot : Quot (RingQuot.Rel r)
+    decls: [sgn, Rel, U, E]
+    note: |-
+      `U K m n` 是 Mathlib 的自由结合代数 `FreeAlgebra K (Idx m n × Idx m n)`（以有序对 \((i,j)\) 为生成元）模去关系 `Rel` 得到的商，商用 `RingQuot` 构造。`Rel` 只有一种：`bracket i j k l`，说 \(E_{ij}E_{kl}-(\pm)E_{kl}E_{ij}\) 等于括号的右端 \(\delta_{jk}E_{il}-(\pm)\delta_{li}E_{kj}\)。符号 `sgn K i j k l` 是 \((-1)^{|E_{ij}||E_{kl}|}\)：两个生成元都奇时为 \(-1\)，否则为 \(1\)；\(E_{ij}\) 为奇当且仅当 \(i,j\) 恰有一个 \(<m\)。`E K i j` 是生成元在商里的像。这就是 [[enveloping-algebra]] 按基写出的定义；仓库里的检验脚本把每条关系的右端与矩阵单位的超交换子对照过（\(m+n\le6\)，9926 个）。
+
+  gl-mn:
+    items: [def-uea]
+    decls: [Idx]
+    note: |-
+      `Idx m n` 是 `Fin (m + n)`，即位置 \(0,\dots,m+n-1\)。位置 \(p<m\) 是论文的 \(\overline{m-p}\)，位置 \(m+j-1\) 是 \(j\)；`Fin` 的序就是 \(I\) 的序，前 \(m\) 个位置为偶。根 \(\beta=\delta_s-\epsilon_t\) 写成一对位置 \(p=m-s<m\le q=m+t-1\)。完整的对照见[怎么读 Lean 陈述](#/lean-reading)。
+
+  verma-module:
+    items: [def-verma, thm-1-singular]
+    decls: [vermaIdeal, Verma, hwv, hwv_ne_zero]
+    note: |-
+      `vermaIdeal lam` 是 \(U\) 作为左模的子模（左理想），由 \(E_{ij}\)（\(i<j\)）与 \(E_{ii}-\lambda_i\) 张成；`Verma lam` 是商模 `U ⧸ vermaIdeal lam`，`hwv lam` 是 \(1\) 的类 \(v_\lambda^+\)。论文的诱导模 \(U(\mathfrak g)\otimes_{U(\mathfrak b)}\mathbb C_\lambda\) 就是这个商（张量积的右正合性），这样写不需要非交换环上的张量积。从定义看不出商非零，所以 \(v_\lambda^+\ne0\) 是一条单独的陈述 `hwv_ne_zero`，它现在的状态标在下面的声明旁。
+
+  singular-vector:
+    items: [def-verma]
+    decls: [IsPrimitive, IsSingular, HasWeight]
+    note: |-
+      三个谓词对任意 \(U\)-模 `M` 里的向量定义。`IsPrimitive K m n v`：对所有 \(i<j\)，\(E_{ij}\cdot v=0\)（被 \(\mathfrak n^+\) 零化，不要求非零）。`IsSingular`：非零且 `IsPrimitive`，这才是论文的“奇异向量”。`HasWeight μ v`：对所有 \(i\)，\(E_{ii}\cdot v=\mu_iv\)；`algebraMap K (U K m n) (mu i) • v` 就是标量乘 \(\mu_iv\)。Theorem 1 的前两条命题只用 `IsPrimitive` 与 `HasWeight`；`IsSingular` 出现在 `theorem_1_singular` 里。
+
+  atypical:
+    items: [def-formula]
+    decls: [Atypical, shift]
+    note: |-
+      `Atypical lam p q` 是 (2) 的位置写法：\(\lambda_p+\lambda_q+(m-p)-(q-m+1)=0\)，这里 \(a_s=\lambda_p\)，\(b_t=\lambda_q\)，\(s=m-p\)，\(t=q-m+1\)。`shift lam p q` 是 \(\lambda-\beta\)：在位置 \(p\) 减 1、在位置 \(q\) 加 1（\(\delta_s\)、\(\epsilon_t\) 分别是 \(E_{pp}\)、\(E_{qq}\) 的对偶）。
+
+  formula-s:
+    items: [def-formula]
+    decls: [cCoeff, chainProd, EJ, dJ, S]
+    note: |-
+      `cCoeff lam p q r` 是 \(c_r\)：位置 \(r<m\) 时 \(\lambda_p-\lambda_r+(r-p-1)\)，即 (3)；\(r\ge m\) 时 \(\lambda_q-\lambda_r-(q-r)\)，即 (4)。`chainProd K [i₀, i₁, …, i_k]` 是 \(E_{i_0i_1}E_{i_1i_2}\cdots E_{i_{k-1}i_k}\)；`EJ K p q J` 取降序表 `q :: (J 的降序排列 ++ [p])`，就是 \(E_J\)。`dJ` 是 `Finset.Ioo p q \ J` 上 \(c_r\) 的积，`S` 是对 `(Finset.Ioo p q).powerset` 的和，即 (6)(7)。
+
+  theorem-1:
+    items: [thm-1-primitive, thm-1-singular, thm-1-unique, thm-1-hom]
+    decls: [primitive_S_smul_hwv, hasWeight_S_smul_hwv, theorem_1_singular, theorem_1_unique, theorem_1_hom]
+    note: |-
+      每条声明旁边标出它现在的状态：已证并认证的是 comparator 的目标，只有陈述的还没有证明。另一条相关的陈述 `hwv_ne_zero`（\(v_\lambda^+\ne0\)）在 [[verma-module]] 一页。逐项读法见[怎么读 Lean 陈述](#/lean-reading)。
+
+  lean-recursion:
+    items: [thm-1-primitive]
+    decls:
+      - { name: HH, file: OddSingularVector/Recursion.lean }
+      - S_eq_HH
+      - sum_powerset_chainProd
+      - Stage
+      - kappa_step
+      - kappa_last
+      - isPrimitive_S_smul
+    note: |-
+      `HH c p L x` 是递推：`HH c p [] x` 是 \(E_{x,p}\)，`HH c p (r :: L) x` 是 \(c_r\,\mathrm{HH}(L,x)+E_{x,r}\,\mathrm{HH}(L,r)\)（表里最近的位置在前）。`S_eq_HH` 说 \(S_{-\beta}\) 就是沿降序表 \(q-1,\dots,p+1\) 的 `HH`，靠的是对任何有限集都成立的 `sum_powerset_chainProd`。`Stage` 是归纳的三条不变量，`kappa_step` 与 `kappa_last` 是标量进入的两处。`isPrimitive_S_smul` 对任意模里权为 \(\lambda\)、被 \(\mathfrak n^+\) 零化的向量成立；认证的 `primitive_S_smul_hwv` 是它在 \(v=v_\lambda^+\) 时的特例。
+
+  super-pbw:
+    items: [model, thm-1-unique]
+    note: |-
+      Lean 里没有完整的超 PBW 定理：Mathlib（v4.35.0）只有李代数泛包络代数的定义与泛性质；社区的 Tau Ceti 库（标签 v4.35.0）有非超的 PBW（`Module.Basis.pbwBasis`）、三角分解与 Verma 模，没有李超代数。形式化分开处理 PBW 的两半：“线性无关”一半由一个具体的模给出，即[Verma 模的模型](#/item/model)，它推出 \(v_\lambda^+\ne0\) 与 \(S_{-\beta}v_\lambda^+\ne0\)；“张成”一半（\(M(\lambda)\) 由有序单项式作用在 \(v_\lambda^+\) 上张成）是唯一性与 Hom 所需要的，见[唯一性的条目](#/item/thm-1-unique)。
+
+  # Concepts linked to items only (no section "Lean 里怎么表达").
+  shapovalov-element:
+    items: [plan-later]
+  kac-module:
+    items: [plan-later]
+  theorem-5:
+    items: [plan-later]
+  osp:
+    items: [plan-later]
+  proposition-9:
+    items: [plan-later]
+  example-10:
+    items: [plan-later]
+  conjecture-8:
+    items: [plan-later]
+  formula-checks:
+    items: [thm-1-singular, thm-1-unique]
+  osp-elimination:
+    items: [plan-later]
+  symbol-criterion:
+    items: [plan-later]
