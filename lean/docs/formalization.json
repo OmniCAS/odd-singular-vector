@@ -1007,7 +1007,7 @@
     }
   ],
   "source": {
-    "commit": "a013c0ddd405246d4fda4f7881630c23f2642fb0",
+    "commit": "23e774b8fecea2966af577fdb0c4523a02f836b1",
     "date": "2026-11-17",
     "certifiedTargets": 6,
     "leanLines": 3521
