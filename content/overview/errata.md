@@ -93,7 +93,7 @@ aformentioned（应为 aforementioned）、nutsell（nutshell）、superalgebas�
 ## 核对过、没有问题的
 
 - \(\rho\) 的公式与 (2)：\(m,n\le4\)，算。
-- (3)(4)(7) 与 Theorem 1：\(m+n\le7\) 的全部 126 种情形，算；Example 2 的三个式子与 (7) 一致，手。
+- (3)(4)(7) 与 Theorem 1：\(m+n\le7\) 的全部 126 种情形，算；Example 2 的三个式子与 (7) 一致，手；它们在 Lean 里也已证明（`example_2_1` 等 {{lean:example_2_1}}）。
 - Theorem 1 证明里的三段展开，以及唯一性证明里的两个递推关系：手。
 - (11) 的向量是奇异向量：72 个，算；(14)：\(m,n\le3\)，算；\(\lambda-\beta\in P^+\Rightarrow c_{\bar i}>0,\ 1+c_j<0\)：手。
 - \(\mathfrak{osp}\) 的 \(\rho\) 与 atypical 条件：手；Proposition 9：\(\mathfrak{osp}(2|2)\) 到 \(\mathfrak{osp}(7|2)\)、\(\mathfrak{osp}(2|4)\) 到 \(\mathfrak{osp}(6|4)\)，算；Example 10 的系数：算。

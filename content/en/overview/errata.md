@@ -93,7 +93,7 @@ aformentioned (should be aforementioned), nutsell (nutshell), superalgebas (supe
 ## Checked, no problems
 
 - The formula for \(\rho\) and (2): \(m,n\le4\), by computation.
-- (3), (4), (7) and Theorem 1: all 126 cases with \(m+n\le7\), by computation; the three formulas of Example 2 agree with (7), by hand.
+- (3), (4), (7) and Theorem 1: all 126 cases with \(m+n\le7\), by computation; the three formulas of Example 2 agree with (7), by hand; they are also proved in Lean (`example_2_1` and the others {{lean:example_2_1}}).
 - The three expansions in the proof of Theorem 1, and the two recursions in the uniqueness proof: by hand.
 - The vectors of (11) are singular: 72 of them, by computation; (14): \(m,n\le3\), by computation; \(\lambda-\beta\in P^+\Rightarrow c_{\bar i}>0,\ 1+c_j<0\): by hand.
 - \(\rho\) and the atypicality condition for \(\mathfrak{osp}\): by hand; Proposition 9: \(\mathfrak{osp}(2|2)\) to \(\mathfrak{osp}(7|2)\) and \(\mathfrak{osp}(2|4)\) to \(\mathfrak{osp}(6|4)\), by computation; the coefficients of Example 10: by computation.

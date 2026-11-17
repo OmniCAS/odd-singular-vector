@@ -2,9 +2,9 @@
 computations:
   lean-statements:
     title: "Numerical test of the Lean statements in small cases"
-    claim: "Copy the definitions of `OddSingularVector/Defs/GL.lean` (positions, parity, \\(c_r\\), \\(E_J\\), \\(S\\), atypical, shift of weights) and compute exactly in Verma modules of small cases, to test the statements of `Challenge/Singular.lean` and `Challenge/Main.lean`."
-    scale: "9926 relations (\\(m+n\\le6\\)); statements: all \\((m,n,p,q)\\) with \\(m+n\\le6\\), random rational weights, 140 cases in all; comparison: 632 deliberately wrong variants"
-    result: "The right-hand sides of the relations agree one by one with the supercommutators of matrix units; all statements hold; the wrong variants (\\(c\\) off by 1, product order reversed, sign of atypical flipped, shift of weights reversed, non-atypical weights) are all rejected."
+    claim: "Copy the definitions of `OddSingularVector/Defs/GL.lean` (positions, parity, \\(c_r\\), \\(E_J\\), \\(S\\), atypical, shift of weights) and compute exactly in Verma modules of small cases, to test the statements of the Challenge files; the three formulas of Example 2 are written in the paper's notation and compared with \\(S\\)."
+    scale: "9926 relations (\\(m+n\\le6\\)); statements: all \\((m,n,p,q)\\) with \\(m+n\\le6\\), random rational weights, 140 cases in all; Example 2: 88 cases; comparison: 720 deliberately wrong variants"
+    result: "The right-hand sides of the relations agree one by one with the supercommutators of matrix units; all statements hold; the formulas of Example 2 agree with \\(S\\); the wrong variants (\\(c\\) off by 1, product order reversed, sign of atypical flipped, shift of weights reversed, non-atypical weights) are all rejected."
     note: "This tests the statements; it is not a proof. Rerun on 2026-11-17 with the same result."
 
   formula-gl:

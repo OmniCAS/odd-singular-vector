@@ -35,6 +35,8 @@ S_{-\beta}=E_{1\bar1}E_{\bar1\bar2}E_{\bar2\bar3}+(a_3-a_2)E_{1\bar1}E_{\bar1\ba
 S_{-\beta}=E_{21}E_{1\bar1}E_{\bar1\bar2}+(a_2-a_1)E_{21}E_{1\bar2}+(b_2-b_1-1)E_{2\bar1}E_{\bar1\bar2}+(a_2-a_1)(b_2-b_1-1)E_{2\bar2}.
 \]
 
+这三个式子在 Lean 里也证明了：`example_2_1`、`example_2_2`、`example_2_3` {{lean:example_2_1}}，说的是定义 `S` 展开后就是论文印出的式子。它们是 \(U(\mathfrak{gl}(m|n))\) 里的恒等式，对任意 \(\lambda\) 成立，用处是检验可信定义。
+
 ## 在论文中的作用
 
 这是论文的主公式。Theorem 1 说它给出奇异向量；Corollary 3 把 \(c_k\) 换成 \(U(\mathfrak h)\) 里的 \(C_k\)，得到 Šapovalov 元；Proposition 9 把它搬到 \(\mathfrak{osp}\)。

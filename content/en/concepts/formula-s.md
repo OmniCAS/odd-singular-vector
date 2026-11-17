@@ -35,6 +35,8 @@ S_{-\beta}=E_{1\bar1}E_{\bar1\bar2}E_{\bar2\bar3}+(a_3-a_2)E_{1\bar1}E_{\bar1\ba
 S_{-\beta}=E_{21}E_{1\bar1}E_{\bar1\bar2}+(a_2-a_1)E_{21}E_{1\bar2}+(b_2-b_1-1)E_{2\bar1}E_{\bar1\bar2}+(a_2-a_1)(b_2-b_1-1)E_{2\bar2}.
 \]
 
+These three formulas are also proved in Lean: `example_2_1`, `example_2_2`, `example_2_3` {{lean:example_2_1}} say that the definition `S` expands to the formulas printed in the paper. They are identities in \(U(\mathfrak{gl}(m|n))\), valid for every \(\lambda\), and serve as a test of the trusted definitions.
+
 ## Role in the paper
 
 This is the main formula of the paper. Theorem 1 says it gives a singular vector. Corollary 3 replaces \(c_k\) by \(C_k\) in \(U(\mathfrak h)\) and obtains the Šapovalov element. Proposition 9 carries it over to \(\mathfrak{osp}\).

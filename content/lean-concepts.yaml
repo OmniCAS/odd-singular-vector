@@ -58,7 +58,7 @@ concepts:
       `Atypical lam p q` 是 (2) 的位置写法：\(\lambda_p+\lambda_q+(m-p)-(q-m+1)=0\)，这里 \(a_s=\lambda_p\)，\(b_t=\lambda_q\)，\(s=m-p\)，\(t=q-m+1\)。`shift lam p q` 是 \(\lambda-\beta\)：在位置 \(p\) 减 1、在位置 \(q\) 加 1（\(\delta_s\)、\(\epsilon_t\) 分别是 \(E_{pp}\)、\(E_{qq}\) 的对偶）。
 
   formula-s:
-    items: [def-formula]
+    items: [def-formula, ex-2]
     decls: [cCoeff, chainProd, EJ, dJ, S]
     note: |-
       `cCoeff lam p q r` 是 \(c_r\)：位置 \(r<m\) 时 \(\lambda_p-\lambda_r+(r-p-1)\)，即 (3)；\(r\ge m\) 时 \(\lambda_q-\lambda_r-(q-r)\)，即 (4)。`chainProd K [i₀, i₁, …, i_k]` 是 \(E_{i_0i_1}E_{i_1i_2}\cdots E_{i_{k-1}i_k}\)；`EJ K p q J` 取降序表 `q :: (J 的降序排列 ++ [p])`，就是 \(E_J\)。`dJ` 是 `Finset.Ioo p q \ J` 上 \(c_r\) 的积，`S` 是对 `(Finset.Ioo p q).powerset` 的和，即 (6)(7)。

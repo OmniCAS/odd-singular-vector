@@ -48,6 +48,16 @@ items:
       - `EJ`: multiply adjacent entries of the descending list \(q,j_p,\dots,j_1,p\).
 
       The conversion between the position notation and the paper's notation is checked by `scripts/check_statements.py`: the script writes (3), (4), (6) a second time in the paper's notation, and the coefficients agree one by one with those obtained by copying the Lean definitions.
+  ex-2:
+    title: 'Example 2: the three explicit formulas'
+    summary: 'For \(\beta=\delta_2-\epsilon_1,\ \delta_3-\epsilon_1,\ \delta_2-\epsilon_2\), the definition `S` expands to the three formulas printed in the paper.'
+    notes: |-
+      Proved and certified by comparator (`comparator/examples.json`). The three are identities in \(U(\mathfrak{gl}(m|n))\) and hold for every weight \(\lambda\) and every \(\mathfrak{gl}(m|n)\) containing the root (the paper writes them for atypical \(\lambda\); the identities do not need that condition).
+
+      Their use is to test the trusted definitions: `S` is written with `Finset.sort` and a sum over subsets, and here it is expanded completely on short intervals and matched term by term with the paper's formulas. For example, for \(\beta=\delta_2-\epsilon_2\):
+      \[S_{-\beta}=E_{2,1}E_{1,\bar1}E_{\bar1,\bar2}+(a_2-a_1)E_{2,1}E_{1,\bar2}+(b_2-b_1-1)E_{2,\bar1}E_{\bar1,\bar2}+(a_2-a_1)(b_2-b_1-1)E_{2,\bar2}.\]
+
+      Proof: `S_eq_HH` in the [recursion](#/item/thm-1-primitive) writes `S` as a recursion along the interval; when the interval has one or two positions it is expanded directly (`S_two`, `S_three`), and the scalars of (3) and (4) are substituted.
   thm-1-primitive:
     title: 'First half of Theorem 1: \(S_{-\beta}v_\lambda^+\) is annihilated by \(\mathfrak n^+\) and has weight \(\lambda-\beta\)'
     summary: 'When \(\lambda\) is \(\beta\)-atypical, \(E_{i,j}\,S_{-\beta}v_\lambda^+=0\) (\(i<j\)); for any \(\lambda\), the weight of \(S_{-\beta}v_\lambda^+\) is \(\lambda-\beta\).'

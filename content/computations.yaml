@@ -11,15 +11,15 @@
 computations:
   - id: lean-statements
     title: "Lean 陈述在小情形上的数值检验"
-    claim: "照搬 `OddSingularVector/Defs/GL.lean` 的定义（位置、奇偶、\\(c_r\\)、\\(E_J\\)、\\(S\\)、atypical、权的平移），在小情形的 Verma 模里精确计算，检验 `Challenge/Singular.lean` 与 `Challenge/Main.lean` 的陈述。"
-    scale: "关系 9926 个（\\(m+n\\le6\\)）；陈述：\\(m+n\\le6\\) 的全部 \\((m,n,p,q)\\)，随机有理权，共 140 个情形；对照：632 个故意改错的变体"
-    result: "关系的右端与矩阵单位的超交换子逐个相等；陈述全部成立；改错的变体（\\(c\\) 差 1、乘积顺序反过来、atypical 的符号取反、权的平移取反、非 atypical 的权）全部被拒。"
+    claim: "照搬 `OddSingularVector/Defs/GL.lean` 的定义（位置、奇偶、\\(c_r\\)、\\(E_J\\)、\\(S\\)、atypical、权的平移），在小情形的 Verma 模里精确计算，检验 Challenge 文件里的陈述，并把 Example 2 的三个式子按论文记号写出、与 \\(S\\) 比较。"
+    scale: "关系 9926 个（\\(m+n\\le6\\)）；陈述：\\(m+n\\le6\\) 的全部 \\((m,n,p,q)\\)，随机有理权，共 140 个情形；Example 2：88 个情形；对照：720 个故意改错的变体"
+    result: "关系的右端与矩阵单位的超交换子逐个相等；陈述全部成立；Example 2 的式子与 \\(S\\) 一致；改错的变体（\\(c\\) 差 1、乘积顺序反过来、atypical 的符号取反、权的平移取反、非 atypical 的权）全部被拒。"
     note: "这是对陈述的检验，不是证明。2026-11-17 重新运行，结果相同。"
     script: "python3 lean/scripts/check_statements.py"
     location: repo
     concepts: [enveloping-algebra, formula-s, theorem-1]
-    items: [def-uea, def-formula, thm-1-primitive, thm-1-singular, thm-1-unique, thm-1-hom]
-    paper: ["Theorem 1", "(3)–(7)"]
+    items: [def-uea, def-formula, thm-1-primitive, thm-1-singular, thm-1-unique, thm-1-hom, ex-2]
+    paper: ["Theorem 1", "(3)–(7)", "Example 2"]
 
   - id: formula-gl
     title: "公式 (7) 的验证：\\(m+n\\le7\\)"
