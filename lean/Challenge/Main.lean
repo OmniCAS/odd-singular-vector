@@ -13,8 +13,7 @@ Theorem 1 of the paper: let `β = δ_s - ε_t` and let `λ` be a `β`-atypical w
 `S_{-β} v_λ⁺` is the unique (up to a non-zero scalar multiple) singular vector in `M(λ)` of weight
 `λ - β`; in particular `Hom_g(M(λ - β), M(λ)) = ℂ`.
 
-That `S_{-β} v_λ⁺` is a singular vector of weight `λ - β` is stated in `Challenge/Existence.lean`
-(and proved). The two statements below are not proved yet: there is no `Solution/Main.lean`.
+That `S_{-β} v_λ⁺` is a singular vector of weight `λ - β` is stated in `Challenge/Existence.lean`.
 -/
 import OddSingularVector.Defs.GL
 import Mathlib.Basic.Complex.Basic

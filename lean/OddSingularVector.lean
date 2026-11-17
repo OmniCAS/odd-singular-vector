@@ -3,9 +3,12 @@ import OddSingularVector.Util
 import OddSingularVector.Basic
 import OddSingularVector.Recursion
 import OddSingularVector.Singular
+import OddSingularVector.Span
+import OddSingularVector.Weight
 import OddSingularVector.Model.Fock
 import OddSingularVector.Model.Super
 import OddSingularVector.Model.Step
 import OddSingularVector.Model.Closure
 import OddSingularVector.Model.Induct
 import OddSingularVector.Model.Rep
+import OddSingularVector.Model.Unique

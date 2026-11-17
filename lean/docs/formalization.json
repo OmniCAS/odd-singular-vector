@@ -23,7 +23,7 @@
     {
       "id": "main",
       "title": "Theorem 1：唯一性与 Hom",
-      "summary": "还需要 \\(M(\\lambda)\\) 被有序单项式张成（PBW 的另一半）。目前只有陈述。"
+      "summary": "\\(M(\\lambda)\\) 被有序单项式张成（PBW 的另一半），权 \\(\\lambda-\\beta\\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。"
     },
     {
       "id": "later",
@@ -86,7 +86,8 @@
       "usedBy": [
         "def-verma",
         "def-formula",
-        "model"
+        "model",
+        "span"
       ]
     },
     {
@@ -153,7 +154,8 @@
       "notes": "论文的定义是诱导模 \\(\\mathrm{Ind}_{\\mathfrak h\\oplus\\mathfrak n^+}^{\\mathfrak g}\\mathbb C_\\lambda=U(\\mathfrak g)\\otimes_{U(\\mathfrak b)}\\mathbb C_\\lambda\\)；它就是这个商（张量积的右正合性）。这样写不需要非交换环上的张量积，也不需要先有 PBW。\n\n代价是：从定义看不出商非零。所以“\\(v_\\lambda^+\\ne0\\)”和“\\(S v_\\lambda^+\\ne0\\)”都作为陈述的一部分（见 [Theorem 1 后半](#/item/thm-1-singular)）。\n\n`IsPrimitive`：被所有 \\(E_{i,j}\\ (i<j)\\) 零化。`IsSingular`：非零且 `IsPrimitive`。`HasWeight μ`：\\(E_{i,i}v=\\mu_i v\\)。\n",
       "usedBy": [
         "thm-1-primitive",
-        "model"
+        "model",
+        "span"
       ]
     },
     {
@@ -547,9 +549,133 @@
         "def-verma"
       ],
       "summary": "在 \\(K[\\text{偶变量}]\\otimes\\Lambda(\\text{奇变量})\\) 上给出算子 \\(\\rho(E_{i,j})\\)，满足 \\(U(\\mathfrak{gl}(m|n))\\) 的定义关系；真空被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda\\)。于是有 \\(U\\)-模同态 \\(M(\\lambda)\\to\\) 模型，\\(v_\\lambda^+\\mapsto\\) 真空。",
-      "notes": "这是超 PBW 定理里“线性无关”那一半所需要的东西，论文是直接引用的。对任意域成立。\n\n**空间。** 变量 \\(y_{r,c}\\)（\\(r>c\\) 时才用到），\\(r,c\\) 恰有一个小于 \\(m\\) 时为奇。Fock 空间是偶变量的多项式环张量奇变量的外代数；每个变量有产生算子 \\(y_v\\) 与湮灭算子 \\(d_v\\)（左导数），满足典范（反）交换关系 `d_mul_y`、`y_mul_y`、`d_mul_d`；真空被所有 \\(d_v\\) 零化，并且在产生算子下生成整个空间（`fock_span`）。\n\n**逐行构造**（`step`）。设 \\(r_{a,b}\\) 已经表示位置 \\(<\\kappa\\) 的 \\(\\mathfrak{gl}\\)。记 \\(y_c=y_{\\kappa,c}\\)、\\(d_c=d_{\\kappa,c}\\)：\n\\[\\rho_{a,b}=r_{a,b}\\mp y_bd_a,\\quad \\rho_{\\kappa,b}=y_b,\\quad \\rho_{\\kappa,\\kappa}=\\lambda_\\kappa+\\sum_cy_cd_c,\\quad \\rho_{a,\\kappa}=\\sum_c\\rho_{a,c}\\,d_c\\mp\\lambda_\\kappa d_a .\\]\n这是从 Levi 因子为 \\(\\mathfrak{gl}(\\kappa)\\oplus\\mathfrak{gl}(1)\\) 的抛物子代数诱导（幂零根基交换），写成坐标。符号见 `step` 的定义；公式先用程序在 \\(\\mathfrak{gl}(1|1)\\) 到 \\(\\mathfrak{gl}(3|2)\\)、\\(\\mathfrak{gl}(2|3)\\) 上核对过。\n\n**关系的证明**不逐对硬算：\n\n1. `step_bracket_row`：每个 \\(\\rho_{i,j}\\) 与新一行的产生算子 \\(y_c=\\rho_{\\kappa,c}\\) 的超括号正好是 \\(\\mathfrak{gl}\\) 的关系要求的。只有 \\(\\rho_{a,\\kappa}\\) 那一条需要算。\n2. `Df_closure`：“缺陷” \\(\\mathrm{Df}(X,Y)=[\\![\\rho X,\\rho Y]\\!]-\\rho[\\![X,Y]\\!]\\) 与 \\(y_c\\) 的括号是缺陷的线性组合。这是形式的 Jacobi 恒等式（`sbr_jacobi`），在算子代数里用一次、在矩阵代数里再用一次，不出现任何 Kronecker δ 的计算。\n3. `Df_ground`：缺陷在“第 \\(\\kappa\\) 行的基态”（被所有 \\(d_c\\) 零化的向量）上为零，用归纳假设和几条平凡的取值。\n4. `row_span`：Fock 空间由基态经 \\(y_c\\) 生成。所以缺陷处处为零（`stage_rel`）。\n\n超符号不用分次结构处理：`sbr ε x y = x*y − ε•(y*x)` 的符号由使用者声明，Leibniz 与 Jacobi 对任意声明的符号形式地成立。\n\n还没有的：\\(M(\\lambda)\\) 被有序单项式张成（PBW 的“张成”那一半）。有了它，这个模型就同构于 \\(M(\\lambda)\\)，唯一性才能做。\n",
+      "notes": "这是超 PBW 定理里“线性无关”那一半所需要的东西，论文是直接引用的。对任意域成立。\n\n**空间。** 变量 \\(y_{r,c}\\)（\\(r>c\\) 时才用到），\\(r,c\\) 恰有一个小于 \\(m\\) 时为奇。Fock 空间是偶变量的多项式环张量奇变量的外代数；每个变量有产生算子 \\(y_v\\) 与湮灭算子 \\(d_v\\)（左导数），满足典范（反）交换关系 `d_mul_y`、`y_mul_y`、`d_mul_d`；真空被所有 \\(d_v\\) 零化，并且在产生算子下生成整个空间（`fock_span`）。\n\n**逐行构造**（`step`）。设 \\(r_{a,b}\\) 已经表示位置 \\(<\\kappa\\) 的 \\(\\mathfrak{gl}\\)。记 \\(y_c=y_{\\kappa,c}\\)、\\(d_c=d_{\\kappa,c}\\)：\n\\[\\rho_{a,b}=r_{a,b}\\mp y_bd_a,\\quad \\rho_{\\kappa,b}=y_b,\\quad \\rho_{\\kappa,\\kappa}=\\lambda_\\kappa+\\sum_cy_cd_c,\\quad \\rho_{a,\\kappa}=\\sum_c\\rho_{a,c}\\,d_c\\mp\\lambda_\\kappa d_a .\\]\n这是从 Levi 因子为 \\(\\mathfrak{gl}(\\kappa)\\oplus\\mathfrak{gl}(1)\\) 的抛物子代数诱导（幂零根基交换），写成坐标。符号见 `step` 的定义；公式先用程序在 \\(\\mathfrak{gl}(1|1)\\) 到 \\(\\mathfrak{gl}(3|2)\\)、\\(\\mathfrak{gl}(2|3)\\) 上核对过。\n\n**关系的证明**不逐对硬算：\n\n1. `step_bracket_row`：每个 \\(\\rho_{i,j}\\) 与新一行的产生算子 \\(y_c=\\rho_{\\kappa,c}\\) 的超括号正好是 \\(\\mathfrak{gl}\\) 的关系要求的。只有 \\(\\rho_{a,\\kappa}\\) 那一条需要算。\n2. `Df_closure`：“缺陷” \\(\\mathrm{Df}(X,Y)=[\\![\\rho X,\\rho Y]\\!]-\\rho[\\![X,Y]\\!]\\) 与 \\(y_c\\) 的括号是缺陷的线性组合。这是形式的 Jacobi 恒等式（`sbr_jacobi`），在算子代数里用一次、在矩阵代数里再用一次，不出现任何 Kronecker δ 的计算。\n3. `Df_ground`：缺陷在“第 \\(\\kappa\\) 行的基态”（被所有 \\(d_c\\) 零化的向量）上为零，用归纳假设和几条平凡的取值。\n4. `row_span`：Fock 空间由基态经 \\(y_c\\) 生成。所以缺陷处处为零（`stage_rel`）。\n\n超符号不用分次结构处理：`sbr ε x y = x*y − ε•(y*x)` 的符号由使用者声明，Leibniz 与 Jacobi 对任意声明的符号形式地成立。\n\nPBW 的“张成”那一半见[有序单项式张成](#/item/span)。\n",
       "usedBy": [
-        "thm-1-singular"
+        "thm-1-singular",
+        "thm-1-unique"
+      ]
+    },
+    {
+      "id": "span",
+      "title": "有序单项式张成 \\(M(\\lambda)\\)；权 \\(\\lambda-\\beta\\) 的向量是链的组合",
+      "paper": "论文默认使用（超 PBW 定理）",
+      "group": "main",
+      "kind": "lemma",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "OddSingularVector.verma_mem_Lsp",
+          "file": "OddSingularVector/Span.lean",
+          "line": 298,
+          "keyword": "theorem",
+          "doc": "**The Verma module is spanned by the ordered monomials** in the lowering operators applied to\nthe highest weight vector.",
+          "code": "theorem verma_mem_Lsp (lam : Idx m n → K) (u : Verma lam) : u ∈ Lsp K m n (hwv lam) (m + n)"
+        },
+        {
+          "name": "OddSingularVector.smul_mem_Lsp",
+          "file": "OddSingularVector/Span.lean",
+          "line": 277,
+          "keyword": "theorem",
+          "doc": "**Spanning.** For a vector `w` of weight `λ` annihilated by `n⁺`, the span of the ordered\nmonomials applied to `w` is stable under `U`.",
+          "code": "theorem smul_mem_Lsp {w : M} (hw : IsPrimitive K m n w) (hwt : HasWeight K lam w) (x : U K m n) :\n    ∀ z ∈ Lsp K m n w (m + n), x • z ∈ Lsp K m n w (m + n)"
+        },
+        {
+          "name": "OddSingularVector.Lsp",
+          "file": "OddSingularVector/Span.lean",
+          "line": 107,
+          "keyword": "def",
+          "doc": "The `K`-span of the ordered monomials with rows `< κ` applied to `w`.",
+          "code": "def Lsp (w : M) (κ : ℕ) : Submodule K M"
+        },
+        {
+          "name": "OddSingularVector.OrdL",
+          "file": "OddSingularVector/Span.lean",
+          "line": 59,
+          "keyword": "def",
+          "doc": "A list of pairs `(a, b)` with `a > b` and `a < κ`, the first components weakly decreasing.",
+          "code": "def OrdL (κ : ℕ) (l : List (Idx m n × Idx m n)) : Prop"
+        },
+        {
+          "name": "OddSingularVector.Lsp_stab",
+          "file": "OddSingularVector/Span.lean",
+          "line": 211,
+          "keyword": "theorem",
+          "doc": "`Lsp w κ` is stable under the `E_{i,j}` with `i, j < κ`.",
+          "code": "theorem Lsp_stab {w : M} (hw : IsPrimitive K m n w) (hwt : HasWeight K lam w) :\n    ∀ (κ : ℕ) (i j : Idx m n), (i : ℕ) < κ → (j : ℕ) < κ →\n      ∀ z ∈ Lsp K m n w κ, E K i j • z ∈ Lsp K m n w κ"
+        },
+        {
+          "name": "OddSingularVector.Lsp_raise",
+          "file": "OddSingularVector/Span.lean",
+          "line": 136,
+          "keyword": "theorem",
+          "doc": "The raising operators `E_{i,j}` with `i < κ ≤ j` annihilate `Lsp w κ`.",
+          "code": "theorem Lsp_raise {w : M} (hw : IsPrimitive K m n w) {κ : ℕ} {z : M} (hz : z ∈ Lsp K m n w κ) :\n    ∀ i j : Idx m n, (i : ℕ) < κ → κ ≤ (j : ℕ) → E K i j • z = 0"
+        },
+        {
+          "name": "OddSingularVector.Lsp_diag",
+          "file": "OddSingularVector/Span.lean",
+          "line": 162,
+          "keyword": "theorem",
+          "doc": "`E_{j,j}` acts on `Lsp w κ` by `λ_j` for `j ≥ κ`.",
+          "code": "theorem Lsp_diag {w : M} (hwt : HasWeight K lam w) {κ : ℕ} {z : M} (hz : z ∈ Lsp K m n w κ) :\n    ∀ j : Idx m n, κ ≤ (j : ℕ) → E K j j • z = lam j • z"
+        },
+        {
+          "name": "OddSingularVector.U_induction",
+          "file": "OddSingularVector/Span.lean",
+          "line": 29,
+          "keyword": "theorem",
+          "doc": "Induction on `U(gl(m|n))`: it is generated by the `E_{i,j}`.",
+          "code": "theorem U_induction {P : U K m n → Prop} (h0 : ∀ c : K, P (algebraMap K (U K m n) c))\n    (h1 : ∀ i j : Idx m n, P (E K i j)) (hmul : ∀ x y, P x → P y → P (x * y))\n    (hadd : ∀ x y, P x → P y → P (x + y)) (x : U K m n) : P x"
+        },
+        {
+          "name": "OddSingularVector.hasWeight_mon",
+          "file": "OddSingularVector/Weight.lean",
+          "line": 41,
+          "keyword": "theorem",
+          "doc": "An ordered monomial applied to a vector of weight `λ` is a weight vector.",
+          "code": "theorem hasWeight_mon {w : M} (hwt : HasWeight K lam w) :\n    ∀ l : List (Idx m n × Idx m n), (∀ x ∈ l, x.2 < x.1) →\n      HasWeight K (fun i => lam i + (wtZ l i : K)) (mon K l • w)"
+        },
+        {
+          "name": "OddSingularVector.mem_span_of_weight",
+          "file": "OddSingularVector/Weight.lean",
+          "line": 92,
+          "keyword": "theorem",
+          "doc": "A vector of weight `λ + g` in the span of the ordered monomials is a combination of the ordered\nmonomials of weight `g`.",
+          "code": "theorem mem_span_of_weight [CharZero K] {w : M} (hwt : HasWeight K lam w) (g : Idx m n → ℤ)\n    {u : M} (hu : u ∈ Lsp K m n w (m + n)) (hug : HasWeight K (fun i => lam i + (g i : K)) u) :\n    u ∈ Submodule.span K\n      {z | ∃ l : List (Idx m n × Idx m n), OrdL (m + n) l ∧ wtZ l = g ∧ z = mon K l • w}"
+        },
+        {
+          "name": "OddSingularVector.ChnV",
+          "file": "OddSingularVector/Weight.lean",
+          "line": 147,
+          "keyword": "inductive",
+          "doc": "`ChnV K w p x z`: `z` is a combination of the chains from `x` down to `p` applied to `w`, i.e.\nof the vectors `E_{x,r₁} E_{r₁,r₂} ⋯ E_{r_k,p} w` with `x > r₁ > ⋯ > r_k > p`. For `x = p` these\nare the multiples of `w`.",
+          "code": "inductive ChnV (K : Type u) [Field K] {m n : ℕ} {M : Type v} [AddCommGroup M]\n    [Module (U K m n) M] [Module K M] (w : M) (p : Idx m n) : Idx m n → M → Prop\n  | base : ChnV K w p p w\n  | zero (x : Idx m n) : ChnV K w p x 0\n  | add {x : Idx m n} {z z' : M} : ChnV K w p x z → ChnV K w p x z' → ChnV K w p x (z + z')\n  | smul {x : Idx m n} (c : K) {z : M} : ChnV K w p x z → ChnV K w p x (c • z)\n  | cons {x r : Idx m n} {z : M} (hr : p ≤ r) (hx : r < x) :\n      ChnV K w p r z → ChnV K w p x (E K x r • z)"
+        },
+        {
+          "name": "OddSingularVector.chnV_of_wtZ",
+          "file": "OddSingularVector/Weight.lean",
+          "line": 190,
+          "keyword": "theorem",
+          "doc": "An ordered list of weight `ε_x - ε_p` is a chain from `x` down to `p`.",
+          "code": "theorem chnV_of_wtZ (w : M) (p : Idx m n) {κ : ℕ} :\n    ∀ (l : List (Idx m n × Idx m n)) (x : Idx m n), OrdL κ l →\n      (∀ i, wtZ l i = (if i = x then 1 else 0) - (if i = p then 1 else 0)) →\n      p ≤ x ∧ ChnV K w p x (mon K l • w)"
+        },
+        {
+          "name": "OddSingularVector.chnV_of_hasWeight",
+          "file": "OddSingularVector/Weight.lean",
+          "line": 227,
+          "keyword": "theorem",
+          "doc": "**The weight space of `λ + ε_x - ε_p`.** A vector of this weight in the span of the ordered\nmonomials is a combination of chains from `x` down to `p`.",
+          "code": "theorem chnV_of_hasWeight [CharZero K] {w : M} (hwt : HasWeight K lam w) {p x : Idx m n} {u : M}\n    (hu : u ∈ Lsp K m n w (m + n)) (hus : HasWeight K (shift lam p x) u) : ChnV K w p x u"
+        }
+      ],
+      "uses": [
+        "def-uea",
+        "def-verma"
+      ],
+      "summary": "设 \\(w\\) 被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda\\)。则 \\(Uw\\) 由 \\(E_{a_1,b_1}\\cdots E_{a_k,b_k}w\\)（\\(a_i>b_i\\)，\\(a_1\\ge\\cdots\\ge a_k\\)）张成；其中权为 \\(\\lambda+\\epsilon_x-\\epsilon_p\\) 的向量是链 \\(E_{x,r_1}E_{r_1,r_2}\\cdots E_{r_k,p}w\\)（\\(x>r_1>\\cdots>r_k>p\\)）的组合。",
+      "notes": "这是超 PBW 定理里“张成”那一半，论文是直接引用的。张成对任意域成立；分离权用到特征零。\n\n**张成**（`Span.lean`）。按行归纳。记 \\(L_\\kappa\\) 为行号 \\(<\\kappa\\) 的有序单项式作用在 \\(w\\) 上张成的空间。三件事一起归纳：\n\n1. \\(E_{i,j}\\)（\\(i<\\kappa\\le j\\)）零化 \\(L_\\kappa\\)（`Lsp_raise`）；\n2. \\(E_{j,j}\\)（\\(j\\ge\\kappa\\)）在 \\(L_\\kappa\\) 上是标量 \\(\\lambda_j\\)（`Lsp_diag`）；\n3. \\(L_\\kappa\\) 在 \\(E_{i,j}\\)（\\(i,j<\\kappa\\)）下稳定（`Lsp_stab`）。\n\n第 3 条从 \\(\\kappa\\) 到 \\(\\kappa+1\\)：把 \\(E_{i,j}\\) 与最左边的 \\(E_{\\kappa,b}\\) 交换，\n\\[E_{i,j}E_{\\kappa,b}=\\pm E_{\\kappa,b}E_{i,j}+\\delta_{j,\\kappa}E_{i,b}\\mp\\delta_{b,i}E_{\\kappa,j},\\]\n三项都落在归纳假设里（对单项式的长度归纳）。同一行里的因子不排序，后面用不到。\n\n**权**（`Weight.lean`）。有序单项式作用在 \\(w\\) 上是权向量（`hasWeight_mon`）。交换的算子 \\(E_{i,i}\\) 的公共特征空间相互独立（Mathlib 的 `independent_iInf_maxGenEigenspace_of_forall_mapsTo`），所以权为 \\(\\mu\\) 的向量只用到权为 \\(\\mu\\) 的单项式（`mem_span_of_weight`）。\n\n**链**（`chnV_of_wtZ`）。有序单项式的权等于 \\(\\epsilon_x-\\epsilon_p\\) 时：最左边因子的行号 \\(a\\) 是最大的行号，没有因子以 \\(a\\) 为列，所以权在 \\(a\\) 处的分量至少是 1，于是 \\(a=x\\) 且这一行只有一个因子 \\(E_{x,b}\\)；剩下的单项式权为 \\(\\epsilon_b-\\epsilon_p\\)，归纳。\n\n没有做的：模型与 \\(M(\\lambda)\\) 同构（完整的 PBW 定理）没有单独写成定理。唯一性只用到链这一部分的线性无关（`ChnV.eq_zero`，见[唯一性](#/item/thm-1-unique)）。\n",
+      "usedBy": [
+        "thm-1-unique"
       ]
     },
     {
@@ -558,22 +684,83 @@
       "paper": "Theorem 1",
       "group": "main",
       "kind": "theorem",
-      "status": "stated",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.theorem_1_unique"
+      ],
       "lean": [
         {
           "name": "OddSingularVector.theorem_1_unique",
           "file": "Challenge/Main.lean",
-          "line": 26,
+          "line": 25,
           "keyword": "theorem",
           "doc": "**Theorem 1, uniqueness.** For a `β`-atypical weight `λ`, every vector of `M(λ)` of weight\n`λ - β` that is annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺`.",
           "code": "theorem theorem_1_unique {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : Atypical lam p q) (w : Verma lam)\n    (hw : IsPrimitive ℂ m n w) (hwt : HasWeight ℂ (shift lam p q) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (U ℂ m n) c • (S lam p q • hwv lam)"
+        },
+        {
+          "name": "OddSingularVector.unique_of_primitive",
+          "file": "OddSingularVector/Model/Unique.lean",
+          "line": 406,
+          "keyword": "theorem",
+          "doc": "**Theorem 1, uniqueness** (characteristic zero). For a `β`-atypical weight `λ`, every vector\nof `M(λ)` of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺`.",
+          "code": "theorem unique_of_primitive [CharZero K] (lam : Idx m n → K) {p q : Idx m n} (hp : (p : ℕ) < m)\n    (hq : m ≤ (q : ℕ)) (hat : Atypical lam p q) {u : Verma lam} (hu : IsPrimitive K m n u)\n    (hw : HasWeight K (shift lam p q) u) : ∃ c : K, u = c • (S lam p q • hwv lam)"
+        },
+        {
+          "name": "OddSingularVector.Chn",
+          "file": "OddSingularVector/Model/Unique.lean",
+          "line": 37,
+          "keyword": "inductive",
+          "doc": "`Chn p x f`: `f` is a combination of the monomials `y_{x,r₁} y_{r₁,r₂} ⋯ y_{r_k,p} vac` with\n`x > r₁ > ⋯ > r_k > p`. For `x = p` these are the multiples of the vacuum.",
+          "code": "inductive Chn (p : Idx m n) : Idx m n → Fock K m n → Prop\n  | base : Chn p p vac\n  | zero (x : Idx m n) : Chn p x 0\n  | add {x : Idx m n} {f g : Fock K m n} : Chn p x f → Chn p x g → Chn p x (f + g)\n  | smul {x : Idx m n} (c : K) {f : Fock K m n} : Chn p x f → Chn p x (c • f)\n  | cons {x r : Idx m n} {f : Fock K m n} (hr : p ≤ r) (hx : r < x) :\n      Chn p r f → Chn p x (y (x, r) f)"
+        },
+        {
+          "name": "OddSingularVector.d_rho",
+          "file": "OddSingularVector/Model/Unique.lean",
+          "line": 194,
+          "keyword": "theorem",
+          "doc": "The coefficient of `y (x, r)` in `E_{a,b} f`, for a vector `f` without variables above the row\n`x` and of degree at most one in the row `x`.",
+          "code": "theorem d_rho (lam : Idx m n → K) {a b x r : Idx m n} (ha : a < x) (hb : b < x)\n    {f : Fock K m n} (hrow : ∀ a' b' : Idx m n, x < a' → d (a', b') f = 0)\n    (hdeg : ∀ c c' : Idx m n, d (x, c) (d (x, c') f) = 0) :\n    d (x, r) (rho lam a b f)\n      = sg K (pv (a, b)) (pv (x, r)) • rho lam a b (d (x, r) f)\n        - sg K (pv (a, b)) (pv (x, a)) • (if r = b then d (x, a) f else 0)"
+        },
+        {
+          "name": "OddSingularVector.Chn.eq_zero_of_top",
+          "file": "OddSingularVector/Model/Unique.lean",
+          "line": 227,
+          "keyword": "theorem",
+          "doc": "If the coefficient of the top variable `y (x, x - 1)` vanishes, so does the vector.",
+          "code": "theorem Chn.eq_zero_of_top {lam : Idx m n → K} {p x : Idx m n} {f : Fock K m n} (h : Chn p x f)\n    (hpx : p < x)\n    (hk : ∀ a b : Idx m n, p ≤ a → (b : ℕ) = a + 1 → b < x → rho lam a b f = 0)\n    {t : Idx m n} (ht : (x : ℕ) = t + 1) (htop : d (x, t) f = 0) : f = 0"
+        },
+        {
+          "name": "OddSingularVector.Chn.eq_zero_of_extr",
+          "file": "OddSingularVector/Model/Unique.lean",
+          "line": 261,
+          "keyword": "theorem",
+          "doc": "**The space of the combinations of chains annihilated by the `E_{a,a+1}`, `p ≤ a`, `a + 1 < x`,\nis at most one-dimensional**: such a vector vanishes when the coefficient of its longest chain\ndoes.",
+          "code": "theorem Chn.eq_zero_of_extr (lam : Idx m n → K) (p : Idx m n) :\n    ∀ (k : ℕ) (x : Idx m n) (f : Fock K m n), (x : ℕ) = p + k + 1 → Chn p x f →\n      (∀ a b : Idx m n, p ≤ a → (b : ℕ) = a + 1 → b < x → rho lam a b f = 0) →\n      extr p k x f = 0 → f = 0"
+        },
+        {
+          "name": "OddSingularVector.ChnV.image",
+          "file": "OddSingularVector/Model/Unique.lean",
+          "line": 323,
+          "keyword": "theorem",
+          "doc": "The image in the model of a combination of chains.",
+          "code": "theorem ChnV.image {lam : Idx m n → K} {p x : Idx m n} {z : Verma lam}\n    (h : ChnV K (hwv lam) p x z) :\n    ∃ f : Fock K m n, Chn p x f ∧ vermaToModel lam z = toModel lam f"
+        },
+        {
+          "name": "OddSingularVector.ChnV.eq_zero",
+          "file": "OddSingularVector/Model/Unique.lean",
+          "line": 344,
+          "keyword": "theorem",
+          "doc": "**The chains are linearly independent in the Verma module**: a combination of chains whose\nimage in the model vanishes is zero.",
+          "code": "theorem ChnV.eq_zero (lam : Idx m n → K) (p : Idx m n) :\n    ∀ (d' : ℕ) (x : Idx m n), (x : ℕ) = p + d' → ∀ z : Verma lam,\n      ChnV K (hwv lam) p x z → vermaToModel lam z = 0 → z = 0"
         }
       ],
       "uses": [
-        "thm-1-singular"
+        "thm-1-singular",
+        "model",
+        "span"
       ],
       "summary": "\\(\\lambda\\) 是 \\(\\beta\\)-atypical 时，\\(M(\\lambda)\\) 里权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量都是 \\(S_{-\\beta}v_\\lambda^+\\) 的倍数。",
-      "notes": "只有陈述。论文的证明是对 \\(|J|\\) 从大到小归纳；要从向量等式读出系数，需要相邻权空间里的 PBW 基：线性无关由[模型](#/item/model)给出，还缺“\\(M(\\lambda)\\) 被有序单项式张成”。\n",
+      "notes": "已证并通过 comparator（`comparator/main.json`）。内部定理 `unique_of_primitive` 对任意特征零的域成立。\n\n设 \\(u\\) 权为 \\(\\lambda-\\beta\\)。由[张成与权](#/item/span)，\\(u\\) 是从 \\(q\\) 到 \\(p\\) 的链的组合。把它送到[模型](#/item/model)里：链 \\(E_{x,r_1}\\cdots E_{r_k,p}v_\\lambda^+\\) 的像是单项式 \\(y_{x,r_1}\\cdots y_{r_k,p}\\,\\mathrm{vac}\\)（`ChnV.image`），湮灭算子可以取系数，所以链在 \\(M(\\lambda)\\) 里线性无关（`ChnV.eq_zero`），只需在模型里证。\n\n设 \\(f\\) 是从 \\(x\\) 出发的链单项式的组合，写成 \\(f=\\sum_{p\\le r<x}y_{x,r}f_r\\)，\\(f_r=d_{x,r}f\\)。在不含更高行变量的向量上，\\(E_{a,b}\\)（\\(a,b<x\\)）是上一阶段的算子减去 \\(\\pm y_{x,b}d_{x,a}\\)，于是（`d_rho`）\n\\[d_{x,r}\\bigl(E_{a,b}f\\bigr)=\\pm E_{a,b}f_r\\mp\\delta_{r,b}\\,f_a .\\]\n若 \\(E_{a,a+1}f=0\\)（\\(p\\le a\\)，\\(a+1<x\\)），就得到 \\(E_{a,a+1}f_r=0\\)（\\(r\\ne a+1\\)）与 \\(f_a=\\pm E_{a,a+1}f_{a+1}\\)。所以 \\(f\\) 由 \\(f_{x-1}\\) 决定，而 \\(f_{x-1}\\) 是低一行的同类向量。归纳下去：这样的 \\(f\\) 由最长链 \\(y_{x,x-1}\\cdots y_{p+1,p}\\) 的系数决定（`Chn.eq_zero_of_extr`）。\n\n\\(S_{-\\beta}v_\\lambda^+\\) 的最长链系数是 1（[非零性](#/item/thm-1-singular)里的 `extr_fvec`），所以 \\(u\\) 减去它的适当倍数后像为零，从而为零。\n\n注意这里只用到 \\(E_{a,a+1}\\)，\\(a\\le q-2\\)：被这些算子零化的权 \\(\\lambda-\\beta\\) 向量已经至多一维，最后一个 \\(E_{q-1,q}\\) 是否也零化它，正是 atypical 条件。这与论文的证明（对 \\(|J|\\) 从大到小归纳，比较系数）是同一个三角结构，只是按行组织，不出现对子集 \\(J\\) 的求和。\n",
       "usedBy": [
         "thm-1-hom"
       ]
@@ -584,15 +771,42 @@
       "paper": "Theorem 1，(1)",
       "group": "main",
       "kind": "theorem",
-      "status": "stated",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.theorem_1_hom"
+      ],
       "lean": [
         {
           "name": "OddSingularVector.theorem_1_hom",
           "file": "Challenge/Main.lean",
-          "line": 35,
+          "line": 34,
           "keyword": "theorem",
           "doc": "**Theorem 1, the space of homomorphisms.** For a `β`-atypical weight `λ`,\n`Hom_g(M(λ - β), M(λ)) = ℂ`: there is a non-zero homomorphism of `U(gl(m|n))`-modules\n`M(λ - β) → M(λ)`, and every homomorphism is a scalar multiple of it.",
           "code": "theorem theorem_1_hom {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : Atypical lam p q) :\n    ∃ f : Verma (shift lam p q) →ₗ[U ℂ m n] Verma lam, f ≠ 0 ∧\n      ∀ g : Verma (shift lam p q) →ₗ[U ℂ m n] Verma lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (U ℂ m n) c • f x"
+        },
+        {
+          "name": "OddSingularVector.hom_unique",
+          "file": "OddSingularVector/Model/Unique.lean",
+          "line": 477,
+          "keyword": "theorem",
+          "doc": "**`Hom_g(M(λ - β), M(λ))` is one-dimensional** (characteristic zero): for a `β`-atypical\nweight `λ` there is a non-zero homomorphism `M(λ - β) → M(λ)`, and every homomorphism is a scalar\nmultiple of it.",
+          "code": "theorem hom_unique [CharZero K] (lam : Idx m n → K) {p q : Idx m n} (hp : (p : ℕ) < m)\n    (hq : m ≤ (q : ℕ)) (hat : Atypical lam p q) :\n    ∃ f : Verma (shift lam p q) →ₗ[U K m n] Verma lam, f ≠ 0 ∧\n      ∀ g : Verma (shift lam p q) →ₗ[U K m n] Verma lam, ∃ c : K, ∀ x, g x = c • f x"
+        },
+        {
+          "name": "OddSingularVector.vermaLift",
+          "file": "OddSingularVector/Model/Unique.lean",
+          "line": 456,
+          "keyword": "def",
+          "doc": "The homomorphism `M(μ) → N` sending the highest weight vector to a given vector `v` of weight\n`μ` annihilated by `n⁺` (the universal property of the Verma module).",
+          "code": "noncomputable def vermaLift {N : Type u} [AddCommGroup N] [Module (U K m n) N] (mu : Idx m n → K)\n    (v : N) (hv : IsPrimitive K m n v) (hw : HasWeight K mu v) : Verma mu →ₗ[U K m n] N"
+        },
+        {
+          "name": "OddSingularVector.vermaLift_hwv",
+          "file": "OddSingularVector/Model/Unique.lean",
+          "line": 468,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem vermaLift_hwv {N : Type u} [AddCommGroup N] [Module (U K m n) N] (mu : Idx m n → K)\n    (v : N) (hv : IsPrimitive K m n v) (hw : HasWeight K mu v) :\n    vermaLift mu v hv hw (hwv mu) = v"
         }
       ],
       "uses": [
@@ -600,7 +814,7 @@
         "thm-1-unique"
       ],
       "summary": "存在非零的 \\(U\\)-模同态 \\(M(\\lambda-\\beta)\\to M(\\lambda)\\)，并且任何同态都是它的标量倍。",
-      "notes": "只有陈述。由商的泛性质，同态与“权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量”一一对应。\n",
+      "notes": "已证并通过 comparator（`comparator/main.json`）。\n\n由商的泛性质（`vermaLift`），权为 \\(\\mu\\)、被 \\(\\mathfrak n^+\\) 零化的向量 \\(v\\) 给出同态 \\(M(\\mu)\\to N\\)，\\(v_\\mu^+\\mapsto v\\)。取 \\(v=S_{-\\beta}v_\\lambda^+\\) 得到非零同态；任何同态 \\(g\\) 把 \\(v_{\\lambda-\\beta}^+\\) 送到一个权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量，由[唯一性](#/item/thm-1-unique)它是 \\(S_{-\\beta}v_\\lambda^+\\) 的倍数，而 \\(v_{\\lambda-\\beta}^+\\) 生成 \\(M(\\lambda-\\beta)\\)。\n",
       "usedBy": []
     },
     {
@@ -642,7 +856,7 @@
       "label": "(1)",
       "section": "s1",
       "title": "\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)",
-      "status": "stated",
+      "status": "certified",
       "items": [
         "thm-1-hom"
       ]
@@ -679,7 +893,7 @@
       "label": "Theorem 1",
       "section": "s22",
       "title": "\\(S_{-\\beta}v_\\lambda^+\\) 是权 \\(\\lambda-\\beta\\) 的奇异向量，相差标量唯一",
-      "status": "stated",
+      "status": "certified",
       "items": [
         "thm-1-primitive",
         "thm-1-singular",
@@ -691,7 +905,8 @@
       "label": "(8)",
       "section": "s22",
       "title": "唯一性证明里的归一化",
-      "status": "informal"
+      "status": "informal",
+      "note": "形式化里对应“最长链的系数”（`extr`）。"
     },
     {
       "label": "Example 2",
@@ -792,9 +1007,9 @@
     }
   ],
   "source": {
-    "commit": "1c69d4c087dc3f899ff7443da1159dafca8638fb",
+    "commit": "a013c0ddd405246d4fda4f7881630c23f2642fb0",
     "date": "2026-11-17",
-    "certifiedTargets": 4,
-    "leanLines": 2408
+    "certifiedTargets": 6,
+    "leanLines": 3521
   }
 }

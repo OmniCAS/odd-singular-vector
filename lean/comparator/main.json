@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge.Main",
+    "solution_module": "Solution.Main",
+    "theorem_names": [
+        "OddSingularVector.theorem_1_unique",
+        "OddSingularVector.theorem_1_hom"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

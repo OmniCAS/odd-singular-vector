@@ -1,7 +1,7 @@
 # 形式化条目清单：论文条目 ↔ Lean 声明 ↔ 状态 ↔ 证明要点。
 #
 # `scripts/export_formalization.py` 读取本文件，从 Lean 源码里取出每个声明的陈述和行号，
-# 写成 `docs/formalization.json`，网站（本仓库的根目录，尚未建立）直接读取它。
+# 写成 `docs/formalization.json`，网站（本仓库的根目录）直接读取它。
 #
 # 约定：
 # - `items`：形式化的单元。
@@ -34,7 +34,7 @@ groups:
   summary: 在超 Fock 空间上逐行构造 \(\mathfrak{gl}(m|n)\) 的表示，真空是权 \(\lambda\) 的最高权向量。由它得到 \(M(\lambda)\ne0\) 与 \(S_{-\beta}v_\lambda^+\ne0\)。已证并通过 comparator。
 - id: main
   title: Theorem 1：唯一性与 Hom
-  summary: 还需要 \(M(\lambda)\) 被有序单项式张成（PBW 的另一半）。目前只有陈述。
+  summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、§2.4 的 \(\mathfrak{osp}\) 与 Conjecture 8。尚未写成 Lean。
@@ -263,36 +263,129 @@ items:
 
     超符号不用分次结构处理：`sbr ε x y = x*y − ε•(y*x)` 的符号由使用者声明，Leibniz 与 Jacobi 对任意声明的符号形式地成立。
 
-    还没有的：\(M(\lambda)\) 被有序单项式张成（PBW 的“张成”那一半）。有了它，这个模型就同构于 \(M(\lambda)\)，唯一性才能做。
+    PBW 的“张成”那一半见[有序单项式张成](#/item/span)。
+- id: span
+  title: 有序单项式张成 \(M(\lambda)\)；权 \(\lambda-\beta\) 的向量是链的组合
+  paper: 论文默认使用（超 PBW 定理）
+  group: main
+  kind: lemma
+  status: proved
+  lean:
+  - name: OddSingularVector.verma_mem_Lsp
+    file: OddSingularVector/Span.lean
+  - name: OddSingularVector.smul_mem_Lsp
+    file: OddSingularVector/Span.lean
+  - name: OddSingularVector.Lsp
+    file: OddSingularVector/Span.lean
+  - name: OddSingularVector.OrdL
+    file: OddSingularVector/Span.lean
+  - name: OddSingularVector.Lsp_stab
+    file: OddSingularVector/Span.lean
+  - name: OddSingularVector.Lsp_raise
+    file: OddSingularVector/Span.lean
+  - name: OddSingularVector.Lsp_diag
+    file: OddSingularVector/Span.lean
+  - name: OddSingularVector.U_induction
+    file: OddSingularVector/Span.lean
+  - name: OddSingularVector.hasWeight_mon
+    file: OddSingularVector/Weight.lean
+  - name: OddSingularVector.mem_span_of_weight
+    file: OddSingularVector/Weight.lean
+  - name: OddSingularVector.ChnV
+    file: OddSingularVector/Weight.lean
+  - name: OddSingularVector.chnV_of_wtZ
+    file: OddSingularVector/Weight.lean
+  - name: OddSingularVector.chnV_of_hasWeight
+    file: OddSingularVector/Weight.lean
+  uses:
+  - def-uea
+  - def-verma
+  summary: 设 \(w\) 被 \(\mathfrak n^+\) 零化、权为 \(\lambda\)。则 \(Uw\) 由 \(E_{a_1,b_1}\cdots E_{a_k,b_k}w\)（\(a_i>b_i\)，\(a_1\ge\cdots\ge a_k\)）张成；其中权为 \(\lambda+\epsilon_x-\epsilon_p\) 的向量是链 \(E_{x,r_1}E_{r_1,r_2}\cdots E_{r_k,p}w\)（\(x>r_1>\cdots>r_k>p\)）的组合。
+  notes: |
+    这是超 PBW 定理里“张成”那一半，论文是直接引用的。张成对任意域成立；分离权用到特征零。
+
+    **张成**（`Span.lean`）。按行归纳。记 \(L_\kappa\) 为行号 \(<\kappa\) 的有序单项式作用在 \(w\) 上张成的空间。三件事一起归纳：
+
+    1. \(E_{i,j}\)（\(i<\kappa\le j\)）零化 \(L_\kappa\)（`Lsp_raise`）；
+    2. \(E_{j,j}\)（\(j\ge\kappa\)）在 \(L_\kappa\) 上是标量 \(\lambda_j\)（`Lsp_diag`）；
+    3. \(L_\kappa\) 在 \(E_{i,j}\)（\(i,j<\kappa\)）下稳定（`Lsp_stab`）。
+
+    第 3 条从 \(\kappa\) 到 \(\kappa+1\)：把 \(E_{i,j}\) 与最左边的 \(E_{\kappa,b}\) 交换，
+    \[E_{i,j}E_{\kappa,b}=\pm E_{\kappa,b}E_{i,j}+\delta_{j,\kappa}E_{i,b}\mp\delta_{b,i}E_{\kappa,j},\]
+    三项都落在归纳假设里（对单项式的长度归纳）。同一行里的因子不排序，后面用不到。
+
+    **权**（`Weight.lean`）。有序单项式作用在 \(w\) 上是权向量（`hasWeight_mon`）。交换的算子 \(E_{i,i}\) 的公共特征空间相互独立（Mathlib 的 `independent_iInf_maxGenEigenspace_of_forall_mapsTo`），所以权为 \(\mu\) 的向量只用到权为 \(\mu\) 的单项式（`mem_span_of_weight`）。
+
+    **链**（`chnV_of_wtZ`）。有序单项式的权等于 \(\epsilon_x-\epsilon_p\) 时：最左边因子的行号 \(a\) 是最大的行号，没有因子以 \(a\) 为列，所以权在 \(a\) 处的分量至少是 1，于是 \(a=x\) 且这一行只有一个因子 \(E_{x,b}\)；剩下的单项式权为 \(\epsilon_b-\epsilon_p\)，归纳。
+
+    没有做的：模型与 \(M(\lambda)\) 同构（完整的 PBW 定理）没有单独写成定理。唯一性只用到链这一部分的线性无关（`ChnV.eq_zero`，见[唯一性](#/item/thm-1-unique)）。
 - id: thm-1-unique
   title: Theorem 1：唯一性
   paper: Theorem 1
   group: main
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - OddSingularVector.theorem_1_unique
   lean:
   - name: OddSingularVector.theorem_1_unique
     file: Challenge/Main.lean
+  - name: OddSingularVector.unique_of_primitive
+    file: OddSingularVector/Model/Unique.lean
+  - name: OddSingularVector.Chn
+    file: OddSingularVector/Model/Unique.lean
+  - name: OddSingularVector.d_rho
+    file: OddSingularVector/Model/Unique.lean
+  - name: OddSingularVector.Chn.eq_zero_of_top
+    file: OddSingularVector/Model/Unique.lean
+  - name: OddSingularVector.Chn.eq_zero_of_extr
+    file: OddSingularVector/Model/Unique.lean
+  - name: OddSingularVector.ChnV.image
+    file: OddSingularVector/Model/Unique.lean
+  - name: OddSingularVector.ChnV.eq_zero
+    file: OddSingularVector/Model/Unique.lean
   uses:
   - thm-1-singular
+  - model
+  - span
   summary: \(\lambda\) 是 \(\beta\)-atypical 时，\(M(\lambda)\) 里权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量都是 \(S_{-\beta}v_\lambda^+\) 的倍数。
   notes: |
-    只有陈述。论文的证明是对 \(|J|\) 从大到小归纳；要从向量等式读出系数，需要相邻权空间里的 PBW 基：线性无关由[模型](#/item/model)给出，还缺“\(M(\lambda)\) 被有序单项式张成”。
+    已证并通过 comparator（`comparator/main.json`）。内部定理 `unique_of_primitive` 对任意特征零的域成立。
+
+    设 \(u\) 权为 \(\lambda-\beta\)。由[张成与权](#/item/span)，\(u\) 是从 \(q\) 到 \(p\) 的链的组合。把它送到[模型](#/item/model)里：链 \(E_{x,r_1}\cdots E_{r_k,p}v_\lambda^+\) 的像是单项式 \(y_{x,r_1}\cdots y_{r_k,p}\,\mathrm{vac}\)（`ChnV.image`），湮灭算子可以取系数，所以链在 \(M(\lambda)\) 里线性无关（`ChnV.eq_zero`），只需在模型里证。
+
+    设 \(f\) 是从 \(x\) 出发的链单项式的组合，写成 \(f=\sum_{p\le r<x}y_{x,r}f_r\)，\(f_r=d_{x,r}f\)。在不含更高行变量的向量上，\(E_{a,b}\)（\(a,b<x\)）是上一阶段的算子减去 \(\pm y_{x,b}d_{x,a}\)，于是（`d_rho`）
+    \[d_{x,r}\bigl(E_{a,b}f\bigr)=\pm E_{a,b}f_r\mp\delta_{r,b}\,f_a .\]
+    若 \(E_{a,a+1}f=0\)（\(p\le a\)，\(a+1<x\)），就得到 \(E_{a,a+1}f_r=0\)（\(r\ne a+1\)）与 \(f_a=\pm E_{a,a+1}f_{a+1}\)。所以 \(f\) 由 \(f_{x-1}\) 决定，而 \(f_{x-1}\) 是低一行的同类向量。归纳下去：这样的 \(f\) 由最长链 \(y_{x,x-1}\cdots y_{p+1,p}\) 的系数决定（`Chn.eq_zero_of_extr`）。
+
+    \(S_{-\beta}v_\lambda^+\) 的最长链系数是 1（[非零性](#/item/thm-1-singular)里的 `extr_fvec`），所以 \(u\) 减去它的适当倍数后像为零，从而为零。
+
+    注意这里只用到 \(E_{a,a+1}\)，\(a\le q-2\)：被这些算子零化的权 \(\lambda-\beta\) 向量已经至多一维，最后一个 \(E_{q-1,q}\) 是否也零化它，正是 atypical 条件。这与论文的证明（对 \(|J|\) 从大到小归纳，比较系数）是同一个三角结构，只是按行组织，不出现对子集 \(J\) 的求和。
 - id: thm-1-hom
   title: (1)：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)
   paper: Theorem 1，(1)
   group: main
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - OddSingularVector.theorem_1_hom
   lean:
   - name: OddSingularVector.theorem_1_hom
     file: Challenge/Main.lean
+  - name: OddSingularVector.hom_unique
+    file: OddSingularVector/Model/Unique.lean
+  - name: OddSingularVector.vermaLift
+    file: OddSingularVector/Model/Unique.lean
+  - name: OddSingularVector.vermaLift_hwv
+    file: OddSingularVector/Model/Unique.lean
   uses:
   - thm-1-singular
   - thm-1-unique
   summary: 存在非零的 \(U\)-模同态 \(M(\lambda-\beta)\to M(\lambda)\)，并且任何同态都是它的标量倍。
   notes: |
-    只有陈述。由商的泛性质，同态与“权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量”一一对应。
+    已证并通过 comparator（`comparator/main.json`）。
+
+    由商的泛性质（`vermaLift`），权为 \(\mu\)、被 \(\mathfrak n^+\) 零化的向量 \(v\) 给出同态 \(M(\mu)\to N\)，\(v_\mu^+\mapsto v\)。取 \(v=S_{-\beta}v_\lambda^+\) 得到非零同态；任何同态 \(g\) 把 \(v_{\lambda-\beta}^+\) 送到一个权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量，由[唯一性](#/item/thm-1-unique)它是 \(S_{-\beta}v_\lambda^+\) 的倍数，而 \(v_{\lambda-\beta}^+\) 生成 \(M(\lambda-\beta)\)。
 - id: plan-later
   title: Corollary 3、Theorem 5、§2.4
   paper: Corollary 3，Lemma 4，Theorem 5，Conjecture 8，Proposition 9，Example 10
@@ -317,7 +410,7 @@ paperItems:
 - label: (1)
   section: s1
   title: \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)
-  status: stated
+  status: certified
   items:
   - thm-1-hom
 - label: §2.1 记号
@@ -342,7 +435,7 @@ paperItems:
 - label: Theorem 1
   section: s22
   title: \(S_{-\beta}v_\lambda^+\) 是权 \(\lambda-\beta\) 的奇异向量，相差标量唯一
-  status: stated
+  status: certified
   items:
   - thm-1-primitive
   - thm-1-singular
@@ -352,6 +445,7 @@ paperItems:
   section: s22
   title: 唯一性证明里的归一化
   status: informal
+  note: 形式化里对应“最长链的系数”（`extr`）。
 - label: Example 2
   section: s22
   title: \(\beta=\delta_2-\epsilon_1,\ \delta_3-\epsilon_1,\ \delta_2-\epsilon_2\)
