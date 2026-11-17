@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge.Singular",
+    "solution_module": "Solution.Singular",
+    "theorem_names": [
+        "OddSingularVector.primitive_S_smul_hwv",
+        "OddSingularVector.hasWeight_S_smul_hwv"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

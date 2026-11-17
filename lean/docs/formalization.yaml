@@ -28,7 +28,7 @@ groups:
   summary: 陈述里用到的全部定义：\(U(\mathfrak{gl}(m|n))\)、Verma 模、奇异向量、公式 (7)。读这一组和 Challenge 文件就知道证的是什么。
 - id: singular
   title: Theorem 1 前半：公式给出的向量被 \(\mathfrak n^+\) 零化
-  summary: 泛包络代数里的恒等式，不需要 PBW 定理。
+  summary: 泛包络代数里的恒等式，不需要 PBW 定理。已证并通过 comparator。
 - id: main
   title: Theorem 1 后半：非零、唯一、Hom
   summary: 需要 Verma 模的一个具体模型（超 PBW 定理的一种形式）。目前只有陈述。
@@ -126,20 +126,47 @@ items:
   paper: Theorem 1
   group: singular
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - OddSingularVector.primitive_S_smul_hwv
+  - OddSingularVector.hasWeight_S_smul_hwv
   lean:
   - name: OddSingularVector.primitive_S_smul_hwv
     file: Challenge/Singular.lean
   - name: OddSingularVector.hasWeight_S_smul_hwv
     file: Challenge/Singular.lean
+  - name: OddSingularVector.isPrimitive_S_smul
+    file: OddSingularVector/Singular.lean
+  - name: OddSingularVector.hasWeight_S_smul
+    file: OddSingularVector/Singular.lean
+  - name: OddSingularVector.Stage
+    file: OddSingularVector/Singular.lean
+  - name: OddSingularVector.stage_succ
+    file: OddSingularVector/Singular.lean
+  - name: OddSingularVector.kappa_step
+    file: OddSingularVector/Singular.lean
+  - name: OddSingularVector.kappa_last
+    file: OddSingularVector/Singular.lean
+  - name: OddSingularVector.S_eq_HH
+    file: OddSingularVector/Recursion.lean
+  - name: OddSingularVector.sum_powerset_chainProd
+    file: OddSingularVector/Recursion.lean
+  - name: OddSingularVector.E_smul_E_smul
+    file: OddSingularVector/Basic.lean
   uses:
   - def-verma
   - def-formula
   summary: \(\lambda\) 是 \(\beta\)-atypical 时，\(E_{i,j}\,S_{-\beta}v_\lambda^+=0\)（\(i<j\)）；对任意 \(\lambda\)，\(S_{-\beta}v_\lambda^+\) 的权是 \(\lambda-\beta\)。
   notes: |
-    只有陈述，证明在写。
+    已证并通过 comparator。证明对任意域、任意 \(U\)-模里权为 \(\lambda\) 且被 \(\mathfrak n^+\) 零化的向量 \(v\) 成立（`isPrimitive_S_smul`、`hasWeight_S_smul`），不需要 PBW 定理。这一条只说“被零化”，不说“非零”；非零见 [后半](#/item/thm-1-singular)。
 
-    计划的证明不照论文“四项一组”地重排对子集的求和，而用一个递推族：\(h_p^x=E_{x,p}v\)，\(h_{r+1}^x=c_{r+1}h_r^x+E_{x,r+1}h_r^{r+1}\)，于是 \(Sv=h_{q-1}^q\)，再对 \(r\) 归纳三条不变量。这条路线已数值核对。
+    **与论文证明的差别。** 论文把对子集 \(J\) 的求和按“两个相邻位置是否在 \(J\) 里”四个一组重排。这里换成一个递推：记 \(c\) 为 (3)(4) 的标量，
+    \[h_p^x=E_{x,p}v,\qquad h_{r+1}^x=c_{r+1}h_r^x+E_{x,r+1}h_r^{r+1}\quad(x>r+1).\]
+
+    1. `sum_powerset_chainProd`、`S_eq_HH`：对子集的求和等于沿降序表的递推，所以 \(S_{-\beta}v=h_{q-1}^q\)。这一步对任何有限集与任何系数成立，用“添上最大元”的归纳。
+    2. `Stage`、`stage_succ`：对 \(r\) 归纳三条不变量。`low`：\(E_{j,j+1}h_r^x=0\)（\(j<r\)）。`mid`：\(E_{r,r+1}h_r^{r+1}=\kappa_rh_{r-1}^r\)，以及 \(x>r+1\) 时 \(E_{r,r+1}h_r^x=\mp E_{x,r+1}h_{r-1}^r\)。`high`：\(E_{j,j+1}h_r^x=[x=j+1]\,h_r^j\)（\(j>r\)）。每一步只用一两次交换关系 `E_smul_E_smul`。
+    3. 标量只在两处进入：`kappa_step`（\(\kappa_r=\pm c_{r+1}\)，用在 `low`）与 `kappa_last`（\(\kappa_{q-1}=0\)）。其中 \(\kappa_r=c_r+\lambda_r+1\mp\lambda_{r+1}\)。偶单根时它们是 \(c\) 之间的线性恒等式；奇单根（\(r=m-1\)）时恰好是 atypical 条件。
+    4. `isPrimitive_of_simple`：被单根向量 \(E_{j,j+1}\) 零化就被全部 \(E_{i,j}\)（\(i<j\)）零化。
 
     数值检验：`scripts/check_statements.py`，\(m+n\le6\) 的全部 \((m,n,p,q)\)，随机有理权。
 - id: thm-1-singular

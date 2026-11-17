@@ -13,7 +13,7 @@
     {
       "id": "singular",
       "title": "Theorem 1 前半：公式给出的向量被 \\(\\mathfrak n^+\\) 零化",
-      "summary": "泛包络代数里的恒等式，不需要 PBW 定理。"
+      "summary": "泛包络代数里的恒等式，不需要 PBW 定理。已证并通过 comparator。"
     },
     {
       "id": "main",
@@ -229,7 +229,11 @@
       "paper": "Theorem 1",
       "group": "singular",
       "kind": "theorem",
-      "status": "stated",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.primitive_S_smul_hwv",
+        "OddSingularVector.hasWeight_S_smul_hwv"
+      ],
       "lean": [
         {
           "name": "OddSingularVector.primitive_S_smul_hwv",
@@ -246,6 +250,78 @@
           "keyword": "theorem",
           "doc": "**Theorem 1 of the paper, the weight.** The vector `S_{-β} v_λ⁺` has weight `λ - β`.\n(This holds for every weight `λ`.)",
           "code": "theorem hasWeight_S_smul_hwv {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) :\n    HasWeight ℂ (shift lam p q) (S lam p q • hwv lam)"
+        },
+        {
+          "name": "OddSingularVector.isPrimitive_S_smul",
+          "file": "OddSingularVector/Singular.lean",
+          "line": 368,
+          "keyword": "theorem",
+          "doc": "**Theorem 1, first half, in any module.** If `v` has weight `λ` and is annihilated by `n⁺`,\nand `λ` is `β`-atypical, then `S_{-β} v` is annihilated by `n⁺`.",
+          "code": "theorem isPrimitive_S_smul (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ)) (hat : Atypical lam p q)\n    (hv : IsPrimitive K m n v) (hw : HasWeight K lam v) : IsPrimitive K m n (S lam p q • v)"
+        },
+        {
+          "name": "OddSingularVector.hasWeight_S_smul",
+          "file": "OddSingularVector/Singular.lean",
+          "line": 384,
+          "keyword": "theorem",
+          "doc": "The weight of `S_{-β} v` is `λ - β`, for every weight `λ`.",
+          "code": "theorem hasWeight_S_smul (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ)) (hw : HasWeight K lam v) :\n    HasWeight K (shift lam p q) (S lam p q • v)"
+        },
+        {
+          "name": "OddSingularVector.Stage",
+          "file": "OddSingularVector/Singular.lean",
+          "line": 250,
+          "keyword": "structure",
+          "doc": "The invariants of the recursion at the stage `r = p + k`.",
+          "code": "structure Stage (lam : Idx m n → K) (p q : Idx m n) (v : M) (k : ℕ) : Prop where\n  low : ∀ j j' x : Idx m n, (j' : ℕ) = j + 1 → (j' : ℕ) ≤ p + k → (p : ℕ) + k < x →\n    E K j j' • hvec lam p q v k x = 0\n  mid : ∀ r r' : Idx m n, (r : ℕ) = p + k → (r' : ℕ) = p + k + 1 →\n    E K r r' • hvec lam p q v k r' = kappa lam p q r r' • prevVec lam p q v k\n  mid' : ∀ r r' x : Idx m n, (r : ℕ) = p + k → (r' : ℕ) = p + k + 1 → (r' : ℕ) < x →\n    E K r r' • hvec lam p q v k x = (-sgn K r r' r' r) • E K x r' • prevVec lam p q v k\n  high : ∀ j j' x : Idx m n, (j' : ℕ) = j + 1 → (p : ℕ) + k < j → (p : ℕ) + k < x →\n    E K j j' • hvec lam p q v k x = if x = j' then hvec lam p q v k j else 0"
+        },
+        {
+          "name": "OddSingularVector.stage_succ",
+          "file": "OddSingularVector/Singular.lean",
+          "line": 293,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem stage_succ (hat : Atypical lam p q) (hw : HasWeight K lam v) (k : ℕ)\n    (hk : (p : ℕ) + k + 1 < q) (ih : Stage lam p q v k) : Stage lam p q v (k + 1)"
+        },
+        {
+          "name": "OddSingularVector.kappa_step",
+          "file": "OddSingularVector/Singular.lean",
+          "line": 93,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem kappa_step (lam : Idx m n → K) (p q r r' : Idx m n) (hat : Atypical lam p q)\n    (h : (r' : ℕ) = r + 1) :\n    kappa lam p q r r' = sgn K r r' r' r * cCoeff lam p q r'"
+        },
+        {
+          "name": "OddSingularVector.kappa_last",
+          "file": "OddSingularVector/Singular.lean",
+          "line": 120,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem kappa_last (lam : Idx m n → K) (p q r : Idx m n) (hq : m ≤ (q : ℕ))\n    (hat : Atypical lam p q) (h : (q : ℕ) = r + 1) :\n    kappa lam p q r q = 0"
+        },
+        {
+          "name": "OddSingularVector.S_eq_HH",
+          "file": "OddSingularVector/Recursion.lean",
+          "line": 75,
+          "keyword": "theorem",
+          "doc": "Formula (7) as a recursion.",
+          "code": "theorem S_eq_HH (lam : Idx m n → K) (p q : Idx m n) :\n    S lam p q = HH (cCoeff lam p q) p ((Finset.Ioo p q).sort (· ≥ ·)) q"
+        },
+        {
+          "name": "OddSingularVector.sum_powerset_chainProd",
+          "file": "OddSingularVector/Recursion.lean",
+          "line": 35,
+          "keyword": "theorem",
+          "doc": "The sum over the subsets of `A` is the recursion along the decreasing list of `A`.",
+          "code": "theorem sum_powerset_chainProd (c : Idx m n → K) (p : Idx m n) (A : Finset (Idx m n)) :\n    ∀ x : Idx m n,\n      ∑ J ∈ A.powerset, (∏ r ∈ A \\ J, c r) • chainProd K (x :: (J.sort (· ≥ ·) ++ [p]))\n        = HH c p (A.sort (· ≥ ·)) x"
+        },
+        {
+          "name": "OddSingularVector.E_smul_E_smul",
+          "file": "OddSingularVector/Basic.lean",
+          "line": 38,
+          "keyword": "theorem",
+          "doc": "The relation, acting on a vector.",
+          "code": "theorem E_smul_E_smul (i j k l : Idx m n) (w : M) :\n    E K i j • E K k l • w = sgn K i j k l • (E K k l • E K i j • w)\n      + (if j = k then E K i l • w else 0) - sgn K i j k l • (if l = i then E K k j • w else 0)"
         }
       ],
       "uses": [
@@ -253,7 +329,7 @@
         "def-formula"
       ],
       "summary": "\\(\\lambda\\) 是 \\(\\beta\\)-atypical 时，\\(E_{i,j}\\,S_{-\\beta}v_\\lambda^+=0\\)（\\(i<j\\)）；对任意 \\(\\lambda\\)，\\(S_{-\\beta}v_\\lambda^+\\) 的权是 \\(\\lambda-\\beta\\)。",
-      "notes": "只有陈述，证明在写。\n\n计划的证明不照论文“四项一组”地重排对子集的求和，而用一个递推族：\\(h_p^x=E_{x,p}v\\)，\\(h_{r+1}^x=c_{r+1}h_r^x+E_{x,r+1}h_r^{r+1}\\)，于是 \\(Sv=h_{q-1}^q\\)，再对 \\(r\\) 归纳三条不变量。这条路线已数值核对。\n\n数值检验：`scripts/check_statements.py`，\\(m+n\\le6\\) 的全部 \\((m,n,p,q)\\)，随机有理权。\n",
+      "notes": "已证并通过 comparator。证明对任意域、任意 \\(U\\)-模里权为 \\(\\lambda\\) 且被 \\(\\mathfrak n^+\\) 零化的向量 \\(v\\) 成立（`isPrimitive_S_smul`、`hasWeight_S_smul`），不需要 PBW 定理。这一条只说“被零化”，不说“非零”；非零见 [后半](#/item/thm-1-singular)。\n\n**与论文证明的差别。** 论文把对子集 \\(J\\) 的求和按“两个相邻位置是否在 \\(J\\) 里”四个一组重排。这里换成一个递推：记 \\(c\\) 为 (3)(4) 的标量，\n\\[h_p^x=E_{x,p}v,\\qquad h_{r+1}^x=c_{r+1}h_r^x+E_{x,r+1}h_r^{r+1}\\quad(x>r+1).\\]\n\n1. `sum_powerset_chainProd`、`S_eq_HH`：对子集的求和等于沿降序表的递推，所以 \\(S_{-\\beta}v=h_{q-1}^q\\)。这一步对任何有限集与任何系数成立，用“添上最大元”的归纳。\n2. `Stage`、`stage_succ`：对 \\(r\\) 归纳三条不变量。`low`：\\(E_{j,j+1}h_r^x=0\\)（\\(j<r\\)）。`mid`：\\(E_{r,r+1}h_r^{r+1}=\\kappa_rh_{r-1}^r\\)，以及 \\(x>r+1\\) 时 \\(E_{r,r+1}h_r^x=\\mp E_{x,r+1}h_{r-1}^r\\)。`high`：\\(E_{j,j+1}h_r^x=[x=j+1]\\,h_r^j\\)（\\(j>r\\)）。每一步只用一两次交换关系 `E_smul_E_smul`。\n3. 标量只在两处进入：`kappa_step`（\\(\\kappa_r=\\pm c_{r+1}\\)，用在 `low`）与 `kappa_last`（\\(\\kappa_{q-1}=0\\)）。其中 \\(\\kappa_r=c_r+\\lambda_r+1\\mp\\lambda_{r+1}\\)。偶单根时它们是 \\(c\\) 之间的线性恒等式；奇单根（\\(r=m-1\\)）时恰好是 atypical 条件。\n4. `isPrimitive_of_simple`：被单根向量 \\(E_{j,j+1}\\) 零化就被全部 \\(E_{i,j}\\)（\\(i<j\\)）零化。\n\n数值检验：`scripts/check_statements.py`，\\(m+n\\le6\\) 的全部 \\((m,n,p,q)\\)，随机有理权。\n",
       "usedBy": [
         "thm-1-singular"
       ]
@@ -544,9 +620,9 @@
     }
   ],
   "source": {
-    "commit": "0c3348efec2a829a94f22f1266eaa2c255fbc2f9",
+    "commit": "4b14e0951ad38f4515464f8ddeea8a3e3ad318ce",
     "date": "2026-11-17",
-    "certifiedTargets": 0,
-    "leanLines": 171
+    "certifiedTargets": 2,
+    "leanLines": 798
   }
 }

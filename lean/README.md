@@ -9,8 +9,9 @@ It formalizes
 
 Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 
-**Status.** The definitions and the statements of Theorem 1 are written and compile. Nothing is
-proved yet. See `STATUS.md`.
+**Status.** The first half of Theorem 1 (the vector given by the formula is annihilated by `n⁺` and
+has weight `λ - β`) is proved and checked by comparator. The second half (the vector is not zero, it
+is unique up to a scalar, `Hom = ℂ`) is stated and not proved. See `STATUS.md`.
 
 ## Main statement
 
@@ -58,10 +59,10 @@ Everything the statements depend on is in `OddSingularVector/Defs/GL.lean` (abou
 | Path | Content |
 | --- | --- |
 | `Challenge/` | the statements, with `sorry` (trusted) |
-| `Solution/` | the same statements, proved (none yet) |
+| `Solution/` | the same statements, proved (`Singular.lean`; there is no `Solution/Main.lean` yet) |
 | `comparator/` | one comparator configuration for each pair `Challenge/X.lean`, `Solution/X.lean` |
 | `OddSingularVector/Defs/` | the trusted definitions |
-| `OddSingularVector/` | the development that proves the statements |
+| `OddSingularVector/` | the development: `Basic.lean` (the relations, weights), `Recursion.lean` (formula (7) as a recursion), `Singular.lean` (the first half of Theorem 1) |
 | `scripts/check_statements.py`, `scripts/superpbw.py` | a numerical test of the statements on small `gl(m|n)` (not a proof) |
 | `scripts/comparator/` | acceptance check with `comparator` |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the items |
@@ -76,7 +77,7 @@ lake build                                   # definitions, statements, developm
 python3 scripts/check_statements.py          # the statements on small cases; controls must fail
 python3 scripts/export_formalization.py      # writes docs/formalization.json
 python3 scripts/export_formalization.py --check
-scripts/comparator/run-all.sh                # once there is a Solution file
+scripts/comparator/run-all.sh                # prints "Your solution is okay!" for each configuration
 ```
 
 A statement counts as proved only when [comparator](https://github.com/leanprover/comparator)
