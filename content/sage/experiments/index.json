@@ -1,0 +1,160 @@
+[
+ {
+  "id": "conjecture-8",
+  "title": "Conjecture 8 for osp, beta = delta_s + eps_t: exact computation",
+  "question": "Is the space of singular vectors of weight lam - beta in M(lam) one-dimensional for every beta-atypical lam?",
+  "method": "Symbol criterion (lam-independent ranks over QQ), exact solution over the polynomial ring of the hyperplane (constant pivots only), and the even-part reduction with divisibility by (lam + rho, beta); checks at random points.",
+  "scale": "50 algebras, 401 (algebra, root) cases; largest weight space 2625 (osp(14|2), d1+e1)",
+  "result": "All cases: for every lam, dim = 1 iff (lam + rho, beta) = 0, else 0.",
+  "outcome": "confirmed",
+  "reproduce": "python experiments/conjecture8.py --all",
+  "generated_at": "2026-11-18T04:47:45+00:00",
+  "software": {
+   "sage_library": "passagemath 10.8.14",
+   "python": "3.12.16"
+  },
+  "rows": 401
+ },
+ {
+  "id": "example-10",
+  "title": "Example 10 recomputed (osp(6|2), beta = delta_1 + eps_1)",
+  "question": "Are the 15 printed terms of Example 10 right?",
+  "method": "Root vectors from the matrices printed in Section 2.4; the unique singular vector on a = b1 + 4 written in the 15 printed monomials; exhaustive one-factor repairs of the monomials whose weight is wrong.",
+  "scale": "weight space of dimension 15; {'3': 3, '6': 2} one-factor repairs tried",
+  "result": "Monomials [3, 6] are misprinted (wrong weight); after the repair (unique up to the order of two commuting factors) all 15 printed coefficients are correct.",
+  "outcome": "confirmed",
+  "reproduce": "python experiments/example10.py",
+  "generated_at": "2026-11-18T04:45:24+00:00",
+  "software": {
+   "sage_library": "passagemath 10.8.14",
+   "python": "3.12.16"
+  },
+  "repairs_that_work": [
+   [
+    "-e3-e2 e3-e1 e2-e1 e1-d",
+    "e3-e1 -e3-e1 e1-d"
+   ],
+   [
+    "-e3-e2 e3-e1 e2-e1 e1-d",
+    "-e3-e1 e3-e1 e1-d"
+   ]
+  ],
+  "scalars_paper_vs_generators": {
+   "e3-e2": [
+    "('T', 3, 2)",
+    "1"
+   ],
+   "e2-e1": [
+    "('T', 2, 1)",
+    "1"
+   ],
+   "e3-e1": [
+    "('T', 3, 1)",
+    "1"
+   ],
+   "-e3-e2": [
+    "('Q', 2, 3)",
+    "-1"
+   ],
+   "-e3-e1": [
+    "('Q', 1, 3)",
+    "-1"
+   ],
+   "-e2-e1": [
+    "('Q', 1, 2)",
+    "-1"
+   ],
+   "e1-d": [
+    "('T', 1, 0)",
+    "1"
+   ],
+   "e2-d": [
+    "('T', 2, 0)",
+    "1"
+   ],
+   "e3-d": [
+    "('T', 3, 0)",
+    "1"
+   ],
+   "-e1-d": [
+    "('Q', 0, 1)",
+    "-1"
+   ],
+   "-e2-d": [
+    "('Q', 0, 2)",
+    "-1"
+   ],
+   "-e3-d": [
+    "('Q', 0, 3)",
+    "-1"
+   ]
+  },
+  "rows": 15
+ },
+ {
+  "id": "fbeta-coefficient",
+  "title": "Conjecture C1: the coefficient of f[beta] (guess, tested)",
+  "question": "Is the coefficient of the root vector f[beta] in the normalised singular vector a product of linear factors, and which?",
+  "method": "Compare the computed coefficient with c * prod_{gamma in Delta_0^+, (beta,gamma^vee)>0} prod_{j<(beta,gamma^vee)} ((lam+rho,gamma^vee) - j).",
+  "scale": "35 delta+eps cases (20 of them computed only after the guess), 6 delta-eps cases",
+  "result": "Holds, with the constant rule, in all 35 delta+eps cases; for delta-eps the product holds with constant (-1)^(t-1) (it is d_empty of formula (7)).",
+  "outcome": "evidence",
+  "reproduce": "python experiments/fbeta.py",
+  "generated_at": "2026-11-18T04:45:33+00:00",
+  "software": {
+   "sage_library": "passagemath 10.8.14",
+   "python": "3.12.16"
+  },
+  "status": "conjecture (computed evidence, not a proof)",
+  "rows": 41
+ },
+ {
+  "id": "gl-so-factorisation",
+  "title": "The singular vector factors as gl(N) part x osp(M|2) part",
+  "question": "For beta = delta_s + eps_t in osp(M|2N), how does the singular vector depend on N and s?",
+  "method": "Compute the g_0-singular vectors over QQ[lam] for osp(M|2N) and osp(M|2); split every PBW word into its delta-delta letters, eps letters and odd letter; test that the coefficient matrix is an outer product.",
+  "scale": "8 cases",
+  "result": "In all cases the coefficient is A(delta part) * B(eps part), B = the osp(M|2) coefficient; every A is a product of linear factors in the a's (the shape of formula (7)).",
+  "outcome": "confirmed",
+  "reproduce": "python experiments/factorization.py",
+  "generated_at": "2026-11-18T04:45:27+00:00",
+  "software": {
+   "sage_library": "passagemath 10.8.14",
+   "python": "3.12.16"
+  },
+  "rows": 8
+ },
+ {
+  "id": "llw-formula",
+  "title": "The formula S_{-beta} of Theorem 1 and Proposition 9, recomputed",
+  "question": "Does formula (7) give the singular vector for gl(m|n) (Theorem 1) and, with the generators T a b, for beta = delta_s - eps_t in osp (Proposition 9)?",
+  "method": "Apply S_{-beta} to the highest weight vector at random rational atypical weights; compare with the kernel of the singular system; control at a non-atypical weight.",
+  "scale": "gl(m|n) with m + n <= 6: 70 cases; osp: 41 cases",
+  "result": "In every case S_{-beta} v spans the solution space (one-dimensional); the controls fail as they should.",
+  "outcome": "confirmed",
+  "reproduce": "python experiments/llw_formula.py",
+  "generated_at": "2026-11-18T04:45:25+00:00",
+  "software": {
+   "sage_library": "passagemath 10.8.14",
+   "python": "3.12.16"
+  },
+  "note": "points only (random rational atypical weights); Theorem 1 itself is proved in Lean",
+  "rows": 111
+ },
+ {
+  "id": "singular-vectors",
+  "title": "The singular vectors, written out (case files)",
+  "question": "What does the singular vector of weight lam - beta look like, term by term?",
+  "method": "Exact solution on the hyperplane, normalised by the word in the simple root vectors; coefficients factored.",
+  "scale": "28 (algebra, root) cases; full term lists up to 60 terms",
+  "result": "Every PBW word of the weight space occurs with a non-zero coefficient in every case: True.",
+  "outcome": "confirmed",
+  "reproduce": "python experiments/singular_cases.py",
+  "generated_at": "2026-11-18T04:45:34+00:00",
+  "software": {
+   "sage_library": "passagemath 10.8.14",
+   "python": "3.12.16"
+  },
+  "rows": 28
+ }
+]

@@ -17,6 +17,9 @@ const katex = require("katex");
 const registry = yaml.load(fs.readFileSync(path.join(siteDir, "content", "registry.yaml"), "utf8"));
 const byId = new Map(registry.concepts.map((c) => [c.id, c]));
 const computations = new Set((yaml.load(fs.readFileSync(path.join(siteDir, "content", "computations.yaml"), "utf8")).computations ?? []).map(entry => entry.id));
+const experimentIds = new Set(JSON.parse(fs.readFileSync(path.join(siteDir, "content", "sage", "experiments", "index.json"), "utf8")).map(entry => entry.id));
+const caseIds = new Set(JSON.parse(fs.readFileSync(path.join(siteDir, "content", "sage", "cases", "index.json"), "utf8")).map(entry => entry.id));
+const ROUTES = ["c", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "experiments", "exp", "cases", "case", "list", "results", "graph"];
 
 // Required H2 headings (a heading counts when it contains the text), Chinese and English.
 const PAGES = {
@@ -35,6 +38,14 @@ const PAGES = {
   "computations.md": {
     zh: ["计算引擎", "验证公式", "猜", "Lean 陈述的数值检验", "Kac 模", "osp 型", "符号判据", "还没有算的"],
     en: ["The engine", "Checking the formula", "Guessing", "testing the Lean statements", "Kac modules", "osp", "symbol criterion", "Not computed yet"],
+  },
+  "experiments.md": {
+    zh: ["数据从哪里来", "怎么复现", "方法", "怎么读结果"],
+    en: ["Where the data come from", "Reproducing", "Method", "Reading the results"],
+  },
+  "cases.md": {
+    zh: ["记号", "三条结论", "读系数"],
+    en: ["Notation", "The three statements", "Reading the coefficients"],
   },
 };
 
@@ -129,7 +140,9 @@ for (const [file, headings] of Object.entries(PAGES)) {
     }
     for (const [, id] of codeless.matchAll(/#\/computations\?at=([a-z0-9-]+)/g)) if (!computations.has(id)) errors.push(`link to unknown computation ${id}`);
     for (const [, route] of codeless.matchAll(/\]\(#\/([a-z-]+)/g))
-      if (!["c", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "list", "results", "graph"].includes(route)) errors.push(`link to unknown route #/${route}`);
+      if (!ROUTES.includes(route)) errors.push(`link to unknown route #/${route}`);
+    for (const [, id] of codeless.matchAll(/\]\(#\/exp\/([a-z0-9-]+)\)/g)) if (!experimentIds.has(id)) errors.push(`link to unknown experiment ${id}`);
+    for (const [, id] of codeless.matchAll(/\]\(#\/case\/([a-z0-9-]+)\)/g)) if (!caseIds.has(id)) errors.push(`link to unknown case ${id}`);
 
     // Render with the site renderer.
     const { html } = renderMarkdown(src, (id) => byId.get(id));

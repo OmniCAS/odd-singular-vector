@@ -50,9 +50,11 @@ function escapeLinkLabel(label) {
  * Renders Markdown with formulas (\\( \\), \\[ \\], $$ $$) and concept links [[id]] / [[id|text]].
  * `{{lean:<name>}}` marks the state of a Lean declaration of the registry (certified, stated
  * only, …): `leanBadge(name)` gives its HTML, so that prose need not repeat a state that changes
- * as the formalization goes on; without `leanBadge` the mark renders as nothing.
+ * as the formalization goes on; without `leanBadge` the mark renders as nothing. Links
+ * `#/exp/<id>` (the SageMath experiments) are marked like concept links when `experiment(id)`
+ * is given and left as plain links otherwise (`resolve` knows concepts only).
  */
-export function renderMarkdown(source, resolve, { missingLinks = "link", pageTitle, leanBadge = null } = {}) {
+export function renderMarkdown(source, resolve, { missingLinks = "link", pageTitle, leanBadge = null, experiment = null } = {}) {
   // The page already renders this heading. Omit only an exact duplicate in
   // the displayed body; the saved note and original source stay unchanged.
   const title = /^\s*# ([^\n]+)\r?\n/.exec(source);
@@ -100,8 +102,9 @@ export function renderMarkdown(source, resolve, { missingLinks = "link", pageTit
     html = html.replaceAll(formula.token, () => formula.html);
   }
 
-  html = html.replace(/<a href="#\/(c|exp)\/([a-z0-9-]+)">/g, (_, kind, id) => {
-    const target = resolve?.(id);
+  html = html.replace(/<a href="#\/(c|exp)\/([a-z0-9-]+)">/g, (link, kind, id) => {
+    if (kind === "exp" && !experiment) return link;
+    const target = kind === "exp" ? experiment(id) : resolve?.(id);
     const title = target?.summary ? ` title="${escapeHTML(target.summary)}"` : "";
     const missing = target ? "" : " missing";
     return `<a class="wiki${kind === "exp" ? " exp" : ""}${missing}" data-id="${id}" href="#/${kind}/${id}"${title}>`;

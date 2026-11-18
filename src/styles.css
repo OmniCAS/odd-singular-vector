@@ -3301,3 +3301,50 @@ a.card:hover {
   .comp-card dl { grid-template-columns: 1fr; }
   .comp-card dt { margin-top: 4px; }
 }
+
+/* SageMath experiments and cases (src/sage-views.js). */
+.status-p-guess { background: #fee2e2; color: #b91c1c; }
+.sage-card.sage-evidence { border-left-color: #dc2626; }
+.sage-card.sage-evidence.comp-hit {
+  background: color-mix(in srgb, #dc2626 7%, var(--surface));
+  box-shadow: 0 0 0 2px color-mix(in srgb, #dc2626 30%, transparent);
+}
+.sage-more { margin: 8px 0 0; font-size: 13.5px; }
+.sage-head h1 .katex { font-size: 1em; }
+.sage-statement { margin: 8px 0 4px; }
+.sage-statement .prose { padding: 4px 16px; border: 1px solid color-mix(in srgb, #dc2626 35%, var(--line)); border-radius: 10px; background: color-mix(in srgb, #dc2626 4%, var(--surface)); }
+.sage-note { margin: 4px 0 12px; }
+.sage-rows-section { margin-top: 26px; }
+.sage-family { margin: 20px 0 8px; font-size: 15.5px; }
+.sage-family small { color: var(--muted); font-weight: 400; }
+.sage-scroll { overflow-x: auto; margin: 8px 0 14px; }
+.sage-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.sage-table th, .sage-table td { padding: 5px 9px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.sage-table th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+.sage-table.narrow { width: auto; }
+.sage-table.inner { font-size: 13px; }
+.sage-table .sage-detail > td { padding: 6px 8px 2px 28px; background: color-mix(in srgb, var(--surface-2) 45%, var(--surface)); }
+.sage-table tr.sage-misprint > td { background: color-mix(in srgb, #f59e0b 12%, var(--surface)); }
+.sage-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.sage-toggle::before { content: "▸ "; color: var(--muted); }
+.sage-toggle[aria-expanded="true"]::before { content: "▾ "; }
+.sage-filters { margin: 6px 0 4px; }
+.sage-ok { color: #0f766e; font-weight: 700; }
+.sage-no { color: #b91c1c; font-weight: 700; }
+.sage-some { color: #b91c1c; font-weight: 600; }
+.sage-roots { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.sage-roots small { color: var(--muted); }
+.sage-a, .sage-list { margin: 0; padding-left: 18px; }
+.sage-a li, .sage-list li { margin: 2px 0; }
+.sage-pbw { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.sage-pbw .sage-odd { padding: 0 4px; border: 1px solid var(--accent); border-radius: 4px; }
+.sage-table .katex, .sage-pbw .katex, .sage-card dd .katex { white-space: nowrap; }
+.sage-table td:first-child { white-space: nowrap; }
+.sage-roots > span { white-space: nowrap; }

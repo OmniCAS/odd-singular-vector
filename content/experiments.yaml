@@ -1,0 +1,101 @@
+# The SageMath experiments shown on #/experiments and #/exp/<id> (src/sage.js). The data are in
+# content/sage/ (copied by scripts/sync-sage.mjs from the repository SingularVector.sage, which makes
+# them); this file gives the site's texts and links. Everything here is COMPUTED (exact arithmetic
+# over Q and Q[λ]), not proved in Lean; an experiment whose outcome is "evidence" is a guess and the
+# site labels it so. Fields:
+#   id:            the experiment (content/sage/experiments/<id>.json); the order here is the order
+#                  of the page
+#   title, question, method, scale, result, note (optional): Markdown, formulas in \( \); the
+#                  English versions are in content/en/experiments.yaml
+#   concepts:      concept ids (content/registry.yaml)
+#   items:         formalization item ids (lean/docs/formalization.json)
+#   computations:  earlier computed checks this experiment continues (content/computations.yaml)
+#   paper:         labels of the paper ("Conjecture 8", "Example 10", "(7)")
+#   errata:        numbers on the page #/errata
+experiments:
+  - id: conjecture-8
+    title: "Conjecture 8 的 \\(\\delta_s+\\epsilon_t\\)：50 个代数、401 个情形"
+    question: "对 \\(\\mathfrak{osp}(M|2N)\\) 与 \\(\\beta=\\delta_s+\\epsilon_t\\)，\\(M(\\lambda)\\) 里权 \\(\\lambda-\\beta\\) 的奇异向量是否对每个 \\(\\beta\\)-atypical 的 \\(\\lambda\\) 都恰好一维？"
+    method: "三步，全是 \\(\\mathbb Q\\) 或 \\(\\mathbb Q[\\lambda]\\) 上的精确运算（见上面的“方法”）：符号判据给出对每个 \\(\\lambda\\) 至多一维；在超平面 \\((\\lambda+\\rho,\\beta)=0\\) 的多项式环上从顶次往下解出处处非零的多项式解；只用偶单根重做这两步，再检查奇单根向量的作用被 \\((\\lambda+\\rho,\\beta)\\) 整除。另在超平面上、超平面外各取随机有理点直接核对。"
+    scale: "50 个代数：\\(\\mathfrak{osp}(2|2)\\)–\\(\\mathfrak{osp}(14|2)\\)、\\(\\mathfrak{osp}(2|4)\\)–\\(\\mathfrak{osp}(12|4)\\)、\\(\\mathfrak{osp}(2|6)\\)–\\(\\mathfrak{osp}(10|6)\\)、\\(\\mathfrak{osp}(2|8)\\)–\\(\\mathfrak{osp}(10|8)\\)、\\(\\mathfrak{osp}(2|10)\\)–\\(\\mathfrak{osp}(8|10)\\)（缺 \\(\\mathfrak{osp}(3|10)\\)）、\\(\\mathfrak{osp}(4|12)\\)、\\(\\mathfrak{osp}(6|12)\\)；每个代数的全部 \\(\\delta_s+\\epsilon_t\\)，共 401 个 (代数, 根)；最大的权空间 2625 维（\\(\\mathfrak{osp}(14|2)\\)，\\(\\delta_1+\\epsilon_1\\)）"
+    result: "401 个全部成立，而且得到的比猜想更强：对**每个** \\(\\lambda\\)，权 \\(\\lambda-\\beta\\) 的奇异向量空间在 \\((\\lambda+\\rho,\\beta)=0\\) 时是一维，否则是零。只用偶单根的符号判据也在 401 个上全部成立。"
+    note: "对表中每个情形，结论对无穷多个 \\(\\lambda\\) 成立（多项式环上的计算），但程序没有经过验证，也不是 Lean 证明；Lean 里这一类根仍是只有陈述的猜想 `conjecture_8_plus` {{lean:conjecture_8_plus}}。更大的 \\(\\mathfrak{osp}(15|2)\\)（6875 维）起没有算：按内存外推要 12 GB 以上。"
+    concepts: [conjecture-8, osp-elimination, symbol-criterion]
+    items: [conj-8-plus]
+    computations: [osp-elimination, symbol-criterion, osp-definitions]
+    paper: ["Conjecture 8"]
+
+  - id: llw-formula
+    title: "公式 (7) 的重算：Theorem 1 与 Proposition 9"
+    question: "公式 (7) 是否给出 \\(\\mathfrak{gl}(m|n)\\) 的奇异向量（Theorem 1）？换成生成元 \\(T_{a,b}\\) 后，是否给出 \\(\\mathfrak{osp}\\) 的 \\(\\beta=\\delta_s-\\epsilon_t\\) 的奇异向量（Proposition 9）？"
+    method: "在随机的有理 atypical 权上把 \\(S_{-\\beta}\\) 作用到最高权向量，与“单根向量零化”方程组的解空间比较；在不 atypical 的权上作对照。"
+    scale: "\\(\\mathfrak{gl}(m|n)\\)，\\(m+n\\le6\\)：70 个 (代数, 根)；\\(\\mathfrak{osp}\\)：41 个 (代数, 根)"
+    result: "每一例里 \\(S_{-\\beta}v_\\lambda^+\\) 都张成解空间，解空间一维；\\(\\mathfrak{gl}\\) 的权空间维数都是 \\(2^{s+t-2}\\)；对照全部按预期被拒。"
+    note: "只在随机点上核对。Theorem 1 与 Proposition 9 本身已在 Lean 里证明并经 comparator 认证；这里是另一套实现的独立重算，不增加它们的可信度，只核对这套实现。"
+    concepts: [formula-s, theorem-1, proposition-9, formula-checks]
+    items: [thm-1-singular, thm-1-unique, prop-9-singular, prop-9-unique]
+    computations: [formula-gl, proposition-9]
+    paper: ["Theorem 1", "(3)–(7)", "Proposition 9"]
+
+  - id: example-10
+    title: "Example 10 的重算：\\(\\mathfrak{osp}(6|2)\\)，\\(\\beta=\\delta_1+\\epsilon_1\\)"
+    question: "论文 Example 10 印出的 15 项对不对？"
+    method: "根向量直接按论文 §2.4 的矩阵构造；在 \\(a=b_1+4\\) 上求出唯一的奇异向量，写成印出的 15 个单项式的组合；对权不对的单项式，穷举“只改一个因子使权正确”的全部改法。"
+    scale: "权空间 15 维；第 3 项有 3 种改法，第 6 项有 2 种"
+    result: "第 3、6 项的单项式印错（权不是 \\(-\\beta\\)）。能让 15 个印出的系数恰好给出奇异向量的改法只有一种（第 6 项的两个因子对易，次序不计）；改正后，按第 1 项归一的 15 个系数与印出的逐项相等。"
+    note: "与本站原来的核对（[计算](#/computations?at=example-10)、[勘误 9](#/errata)）结论相同，这次用的是另一套实现、另一种根向量来源，并且多了“改法唯一”。"
+    concepts: [example-10, osp]
+    items: []
+    computations: [example-10, osp-table]
+    paper: ["Example 10", "§2.4 记号"]
+    errata: [9]
+
+  - id: singular-vectors
+    title: "奇异向量逐项写出：28 个案例"
+    question: "权 \\(\\lambda-\\beta\\) 的奇异向量逐项长什么样？"
+    method: "在超平面的多项式环上精确求解，按单根向量单项式的系数为 1 归一，每个系数展开并因式分解。"
+    scale: "28 个 (代数, 根)：26 个 \\(\\delta_s+\\epsilon_t\\)，2 个 \\(\\delta_s-\\epsilon_t\\) 作对照；不超过 60 项的列出全部项（25 个），其余 3 个只给摘要"
+    result: "每个情形里，权空间的每一个 PBW 单项式的系数都不为零。逐项数据见[案例](#/cases)。"
+    concepts: [conjecture-8, example-10, osp-elimination]
+    items: [conj-8-plus]
+    computations: [osp-elimination]
+    paper: ["Conjecture 8", "Example 10"]
+
+  - id: gl-so-factorisation
+    title: "奇异向量分解成 \\(\\mathfrak{gl}(N)\\) 部分与 \\(\\mathfrak{osp}(M|2)\\) 部分"
+    question: "对 \\(\\mathfrak{osp}(M|2N)\\) 的 \\(\\beta=\\delta_s+\\epsilon_t\\)，奇异向量怎样依赖 \\(N\\) 与 \\(s\\)？"
+    method: "在 \\(\\mathbb Q[\\lambda]\\) 上分别算出 \\(\\mathfrak{osp}(M|2N)\\) 与 \\(\\mathfrak{osp}(M|2)\\) 里只被偶单根零化的向量；把每个 PBW 单项式拆成 \\(\\delta\\)-\\(\\delta\\) 型因子、\\(\\epsilon\\) 型因子与奇因子 \\(f_{\\delta_j\\pm\\epsilon_k}\\)，检查系数矩阵是不是外积。"
+    scale: "8 个情形，\\(N=2,3,4\\)"
+    result: "8 个全部分解：系数 \\(=A(\\delta\\text{ 部分},j)\\times B(\\epsilon\\text{ 部分},\\pm k)\\)，\\(B\\) 就是 \\(\\mathfrak{osp}(M|2)\\) 里 \\(\\delta_1+\\epsilon_t\\) 的系数；每个 \\(A\\) 都是 \\(a_i\\) 的一次因子之积，形状与公式 (7) 的链相同。"
+    note: "直观的解释：\\(\\beta\\) 在 distinguished 分次里的次数是 1，所以权 \\(-\\beta\\) 的部分落在 \\(S(\\mathfrak n_0^-)\\otimes\\mathfrak g_{-1}\\) 里，其中 \\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}(M)\\)，\\(\\mathfrak g_{-1}=\\mathbb C^N\\otimes\\mathbb C^M\\)。这是解释，不是证明。由此，新的组合结构只在 \\(\\mathfrak{osp}(M|2)\\) 的 \\(\\delta_1+\\epsilon_t\\) 一族里。"
+    concepts: [conjecture-8, formula-s]
+    items: []
+    computations: []
+    paper: ["Conjecture 8", "(3)–(7)"]
+
+  - id: fbeta-coefficient
+    title: "猜测 C1：根向量 \\(f_\\beta\\) 那一项的系数"
+    question: "归一后的奇异向量里，根向量 \\(f_\\beta\\) 本身那一项（PBW 次数 1）的系数是不是一次因子之积？是哪些因子？"
+    statement: |-
+      对 \(\mathfrak{osp}(M|2N)\)（字典序的正根系）与 \(\beta=\delta_s+\epsilon_t\)，奇异向量按单根向量单项式的系数为 1 归一。猜测：\(f_\beta\) 的系数是
+
+      \[
+      c\prod_{\gamma\in\Delta_0^+,\ n_\gamma>0}\ \prod_{j=0}^{n_\gamma-1}\big((\lambda+\rho,\gamma^\vee)-j\big),\qquad n_\gamma=(\beta,\gamma^\vee).
+      \]
+
+      这里 \(\Delta_0^+\) 是 \(\mathfrak g_0=\mathfrak{gl}(N)\oplus\mathfrak{so}(M)\)（distinguished 分次的零次部分）的正根，\(\gamma^\vee=2\gamma/(\gamma,\gamma)\)，\((\delta_i,\delta_i)=-1\)，\((\epsilon_k,\epsilon_k)=1\)；常数 \(c=(-1)^{m+1}\)（\(M=2m\)）或 \((-1)^{m+1}/2\)（\(M=2m+1\)）。参与乘积的 \(\gamma\) 是 \(\delta_s-\delta_j\)（\(j<s\)）、\(\epsilon_k+\epsilon_t\)（\(k<t\)）、\(\epsilon_t\pm\epsilon_l\)（\(l>t\)），\(M\) 奇时再加短根 \(\epsilon_t\)（\(n_\gamma=2\)）。例：\(\mathfrak{osp}(6|2)\) 的 \(\delta_1+\epsilon_1\) 给出 \((b_1-b_2+1)(b_1+b_2+3)(b_1-b_3+2)(b_1+b_3+2)\)，就是 Example 10 第 15 项的系数。
+    method: "把算出的系数与猜测的乘积公式逐例比较。公式是看了一部分数据之后写下的（下表“猜之前看过的”）；之后新算的情形才是检验。"
+    scale: "35 个 \\(\\delta_s+\\epsilon_t\\)，其中 20 个是猜出之后才算的；另有 6 个 \\(\\delta_s-\\epsilon_t\\)"
+    result: "35 个 \\(\\delta_s+\\epsilon_t\\) 全部相符，常数也相符。对 \\(\\delta_s-\\epsilon_t\\)，同一个乘积给出系数，常数是 \\((-1)^{t-1}\\)：这正是公式 (7) 里 \\(J=\\varnothing\\) 的 \\(d_\\varnothing\\)。"
+    note: "**这是猜测**，不是论文的结果，也没有证明；它只管 \\(f_\\beta\\) 这一项，其余各项的系数没有公式。常数 \\(c\\) 依赖根向量的归一（这里是 `Defs/OSP.lean` 的生成元）。与文献的对照没有做。"
+    concepts: [conjecture-8, example-10]
+    items: []
+    computations: []
+    paper: ["Conjecture 8", "Example 10", "(3)–(7)"]
+
+# Notes shown on single case pages (#/case/<id>), and the concepts a case is linked to besides
+# conjecture-8 (δ+ε) or proposition-9 (δ−ε).
+case_notes:
+  osp6-2-d1pe1: "这是论文 [[example-10|Example 10]] 的情形。这里用 Lean 的生成元、按 PBW 次序排列的单项式，论文用 §2.4 的根向量矩阵（与生成元差 \\(\\pm1\\)，见[实验](#/exp/example-10)）和它自己的 15 个单项式，所以中间各项的系数不必与论文逐项相同；领头项都归一为 1，末项 \\(f_\\beta\\) 的系数与论文第 15 项相同。"
+case_concepts:
+  osp6-2-d1pe1: [example-10]

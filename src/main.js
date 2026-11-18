@@ -19,7 +19,9 @@ import {
   targets,
 } from "./data.js";
 import { escapeHTML, renderMarkdown, renderMathText } from "./markdown.js";
-import { computations, computationsByConcept, computationsByPaperLabel, LOCATIONS } from "./computations.js";
+import { computationById, computations, computationsByConcept, computationsByPaperLabel, LOCATIONS } from "./computations.js";
+import { casesHeadings, casesSection, computationFollowUps, experimentsHeadings, experimentsSection, sagePanel, sageTitle, viewCase, viewExperiment } from "./sage-views.js";
+import { cases as sageCases, experiments as sageExperiments } from "./sage.js";
 import { parseHash } from "./route.js";
 import { citations, paperById, paperFileUrl, paperDownloadUrl, papers, sourceRefs, sourceDisplayRefs, isPdf, paperFormat } from "./papers.js";
 import { PAPER_ID, matchesQuery, plainTitle } from "../formalization/model.js";
@@ -59,7 +61,11 @@ function siteNav() {
       { route: "paper-guide", href: "#/paper-guide", label: tr("论文导读", "The paper"), hint: tr("记号、主公式、证明的结构、用到的外部结果", "Notation, the main formula, how the proofs go, what they use") },
       { route: "lean-reading", href: "#/lean-reading", label: tr("怎么读 Lean 陈述", "Reading the Lean statements"), hint: tr("位置记号与论文记号的对照，主命题逐项读", "Positions against the paper's indices; the main statements term by term") },
       { route: "errata", href: "#/errata", label: tr("勘误", "Errata"), hint: tr("arXiv 版需要更正的细节，逐条写依据", "Details of the arXiv version to correct, each with its grounds") },
-      { route: "computations", href: "#/computations", label: tr("计算", "Computations"), hint: tr("公式的验证、从小情形猜公式、osp 型的实验：算出来的，不是证明", "Checking the formula, guessing it from small cases, experiments for osp: computed, not proved") },
+    ] },
+    { id: "compute", label: tr("计算", "Computation"), items: [
+      { route: "computations", href: "#/computations", label: tr("计算核对", "Computed checks"), hint: tr("公式的验证、从小情形猜公式、osp 型的消元：算出来的，不是证明", "Checking the formula, guessing it from small cases, elimination for osp: computed, not proved") },
+      { route: "experiments", href: "#/experiments", label: tr("SageMath 实验", "SageMath experiments"), hint: tr("Conjecture 8 推到 401 个情形、公式与 Example 10 的重算、猜测 C1", "Conjecture 8 in 401 cases, the formula and Example 10 recomputed, conjecture C1") },
+      { route: "cases", href: "#/cases", label: tr("案例", "Cases"), hint: tr("28 个 osp 奇异向量的逐项数据", "The singular vectors of 28 cases of osp, term by term") },
     ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念", "All concepts, filtered by layer, kind and status") },
@@ -121,7 +127,7 @@ const OVERVIEW_DOCS = {
     get crumb() { return tr("论文导读", "The paper"); },
     get title() { return tr("论文导读：Liu–Luo–Wang 证明了什么", "The paper: what Liu–Luo–Wang proved"); },
     get subtitle() { return tr("gl(m|n) 的 Verma 模里，atypical 权给出一个奇奇异向量的闭公式：记号、公式、证明的结构与用到的外部结果", "A closed formula for an odd singular vector of a Verma module of gl(m|n) at an atypical weight: notation, the formula, how the proofs go and what they use"); },
-    get other() { return [["lean-reading", tr("怎么读 Lean 陈述", "How to read the Lean statements")], ["errata", tr("勘误", "Errata")], ["computations", tr("计算", "Computations")]]; },
+    get other() { return [["lean-reading", tr("怎么读 Lean 陈述", "How to read the Lean statements")], ["errata", tr("勘误", "Errata")], ["computations", tr("计算核对", "Computed checks")]]; },
     concepts: ["gl-mn", "atypical", "formula-s", "theorem-1", "shapovalov-element", "kac-module", "theorem-5", "conjecture-8"],
   },
   "lean-reading": {
@@ -137,16 +143,32 @@ const OVERVIEW_DOCS = {
     get crumb() { return tr("勘误", "Errata"); },
     get title() { return tr("勘误：arXiv 版需要更正的细节", "Errata: details of the arXiv version to correct"); },
     get subtitle() { return tr("逐条写原文、应为与依据；主结论不受影响", "Each with the printed text, the correction and its grounds; the main results are not affected"); },
-    get other() { return [["paper-guide", tr("论文导读", "The paper")], ["computations", tr("计算", "Computations")]]; },
+    get other() { return [["paper-guide", tr("论文导读", "The paper")], ["computations", tr("计算核对", "Computed checks")]]; },
     concepts: ["weights", "shapovalov-element", "kac-module", "theorem-5", "osp", "example-10", "conjecture-8"],
   },
   computations: {
     file: "computations",
-    get crumb() { return tr("计算", "Computations"); },
-    get title() { return tr("计算：验证、猜公式与 osp 型的实验", "Computations: checking, guessing the formula, experiments for osp"); },
+    get crumb() { return tr("计算核对", "Computed checks"); },
+    get title() { return tr("计算核对：验证公式、猜公式与 osp 型的消元", "Computed checks: checking and guessing the formula, elimination for osp"); },
     get subtitle() { return tr("全部是精确计算（有理数或多项式），不是 Lean 证明", "All of them exact computations (rational numbers or polynomials), none of them a Lean proof"); },
-    get other() { return [["paper-guide", tr("论文导读", "The paper")], ["errata", tr("勘误", "Errata")]]; },
+    get other() { return [["experiments", tr("SageMath 实验", "SageMath experiments")], ["paper-guide", tr("论文导读", "The paper")], ["errata", tr("勘误", "Errata")]]; },
     concepts: ["formula-checks", "formula-s", "kac-dominance", "osp-elimination", "symbol-criterion", "conjecture-8", "example-10"],
+  },
+  experiments: {
+    file: "experiments",
+    get crumb() { return tr("SageMath 实验", "SageMath experiments"); },
+    get title() { return tr("SageMath 实验：osp 型的奇异向量", "SageMath experiments: singular vectors of osp"); },
+    get subtitle() { return tr("全部是精确计算，不是 Lean 证明；C1 是猜测", "All of them exact computations, none of them a Lean proof; C1 is a conjecture"); },
+    get other() { return [["cases", tr("案例", "Cases")], ["computations", tr("计算核对", "Computed checks")], ["errata", tr("勘误", "Errata")]]; },
+    concepts: ["conjecture-8", "osp", "symbol-criterion", "osp-elimination", "example-10", "proposition-9", "formula-s"],
+  },
+  cases: {
+    file: "cases",
+    get crumb() { return tr("案例", "Cases"); },
+    get title() { return tr("案例：osp 的奇异向量逐项", "Cases: singular vectors of osp, term by term"); },
+    get subtitle() { return tr("28 个 (代数, 根)，精确计算，不是证明", "28 pairs (algebra, root), exact computation, not a proof"); },
+    get other() { return [["experiments", tr("SageMath 实验", "SageMath experiments")], ["computations", tr("计算核对", "Computed checks")]]; },
+    concepts: ["conjecture-8", "example-10", "proposition-9", "osp", "singular-vector", "verma-module"],
   },
 };
 
@@ -423,8 +445,8 @@ function viewHome() {
         "Let \\(\\mathfrak g=\\mathfrak{gl}(m|n)\\), let \\(\\beta=\\delta_s-\\epsilon_t\\) be an odd positive root, and let the weight \\(\\lambda=(a_m,\\dots,a_1\\mid b_1,\\dots,b_n)\\) be \\(\\beta\\)-atypical: \\((\\lambda+\\rho,\\beta)=0\\), that is \\(a_s+b_t+s-t=0\\)."),
       tr("Liu–Luo–Wang 给出闭公式 \\(S_{-\\beta}=\\sum_Jd_JE_J\\)：\\(S_{-\\beta}v_\\lambda^+\\) 是 Verma 模 \\(M(\\lambda)\\) 里权为 \\(\\lambda-\\beta\\) 的奇异向量，在相差标量的意义下唯一，因而 \\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)（Theorem 1）；\\(\\lambda\\) 与 \\(\\lambda-\\beta\\) 都是支配整权时，它下降为 Kac 模里唯一的奇异向量（Theorem 5）。",
         "Liu–Luo–Wang give a closed formula \\(S_{-\\beta}=\\sum_Jd_JE_J\\): \\(S_{-\\beta}v_\\lambda^+\\) is a singular vector of weight \\(\\lambda-\\beta\\) in the Verma module \\(M(\\lambda)\\), unique up to a scalar, hence \\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\) (Theorem 1); when \\(\\lambda\\) and \\(\\lambda-\\beta\\) are both dominant integral, it descends to the unique singular vector of the Kac module (Theorem 5)."),
-      ...(formalizationItems.length ? [tr(`本站分三种状态讲。**已证并经 comparator 认证**（${certifiedTotal} 个目标）：${stateTitles("certified")}。**只有 Lean 陈述**（${statedTotal} 个命题）：${stateTitles("stated")}。**只是算出来的**：其余一切，包括公式在小情形上的验证、勘误的依据、Kac 模的结论和 \\(\\mathfrak{osp}\\) 型猜想的小秩证据，都是精确计算，不是证明。[三种状态的清单](#/lean)`,
-        `The site keeps three states apart. **Proved and certified by comparator** (${certifiedTotal} targets): ${stateTitles("certified")}. **Stated in Lean only** (${statedTotal} statements): ${stateTitles("stated")}. **Computed only**: everything else, including the checks of the formula on small cases, the grounds of the errata, the results on Kac modules and the small-rank evidence for the conjecture on \\(\\mathfrak{osp}\\); these are exact computations, not proofs. [The three states, item by item](#/lean)`)] : []),
+      ...(formalizationItems.length ? [tr(`本站分三种状态讲。**已证并经 comparator 认证**（${certifiedTotal} 个目标）：${stateTitles("certified")}。**只有 Lean 陈述**（${statedTotal} 个命题）：${stateTitles("stated")}。**只是算出来的**：其余一切，包括公式在小情形上的验证、勘误的依据、Kac 模的结论和 \\(\\mathfrak{osp}\\) 型猜想的计算证据（[SageMath 实验](#/experiments)），都是精确计算，不是证明。[三种状态的清单](#/lean)`,
+        `The site keeps three states apart. **Proved and certified by comparator** (${certifiedTotal} targets): ${stateTitles("certified")}. **Stated in Lean only** (${statedTotal} statements): ${stateTitles("stated")}. **Computed only**: everything else, including the checks of the formula on small cases, the grounds of the errata, the results on Kac modules and the computed evidence for the conjecture on \\(\\mathfrak{osp}\\) ([SageMath experiments](#/experiments)); these are exact computations, not proofs. [The three states, item by item](#/lean)`)] : []),
     ].join("\n\n"),
     resolve,
   ).html;
@@ -542,11 +564,11 @@ function viewHome() {
           "The “unique” of Corollary 3 holds only modulo a left ideal; the sign of \\(e_{\\delta_i-\\delta_j}\\) in the root vectors of \\(\\mathfrak{osp}\\); two monomials of Example 10; and points of notation and wording. Each with its grounds."),
       )}
       ${entry(
-        "#/computations",
-        tr("计算", "Computations"),
+        "#/experiments",
+        tr("计算", "Computation"),
         tr("算出来的，不是证明", "Computed, not proved"),
-        tr("公式 (7) 在 \\(m+n\\le7\\) 的全部 126 种情形上核对；不用论文公式直接解方程“猜”出 \\(c_k\\)；\\(\\mathfrak{osp}(M|2n)\\) 共 80 个 (代数, 根) 的精确消元：超平面上每个权恰有一维奇异向量。",
-          "Formula (7) checked in all 126 cases with \\(m+n\\le7\\); the \\(c_k\\) “guessed” by solving the equations without the paper's formula; exact elimination for 80 pairs (algebra, root) of \\(\\mathfrak{osp}(M|2n)\\): exactly one singular vector at every weight of the hyperplane."),
+        tr(`公式 (7) 在 \\(m+n\\le7\\) 的全部 126 种情形上核对；SageMath 实验把 Conjecture 8 的 \\(\\delta_s+\\epsilon_t\\) 推到 50 个代数、401 个 (代数, 根)：对每个 \\(\\lambda\\)，奇异向量一维当且仅当 \\(\\lambda\\) 在超平面上；${sageCases.length} 个案例的逐项数据；一个关于 \\(f_\\beta\\) 系数的猜测。`,
+          `Formula (7) checked in all 126 cases with \\(m+n\\le7\\); SageMath experiments push Conjecture 8 for \\(\\delta_s+\\epsilon_t\\) to 50 algebras and 401 pairs (algebra, root): for every \\(\\lambda\\), the singular vectors form one dimension exactly when \\(\\lambda\\) is on the hyperplane; the data of ${sageCases.length} cases term by term; a conjecture on the coefficient of \\(f_\\beta\\).`),
       )}
       ${leanEntry}
     </section>`;
@@ -583,7 +605,7 @@ function viewHome() {
             <div><dt>${concepts.length}</dt><dd>${tr("概念", "Concepts")}</dd></div>
             <div><dt>${edgeCount}</dt><dd>${tr("依赖关系", "Dependencies")}</dd></div>
             <div><dt>${statementCount}</dt><dd>${tr("定理、猜想与结果", "Theorems, conjectures, results")}</dd></div>
-            <div class="stat-computed"><dt>${computations.length}</dt><dd>${tr("计算核对（不是证明）", "Computed checks (not proofs)")}</dd></div>
+            <div class="stat-computed"><dt>${computations.length + sageExperiments.length}</dt><dd>${tr("计算核对与实验（不是证明）", "Computed checks and experiments (not proofs)")}</dd></div>
             ${leanStats}
           </dl>
         </section>
@@ -612,7 +634,9 @@ function viewOverviewDoc(route, params = new URLSearchParams()) {
   const untranslated = lang === "en" && !english && source;
   const { html, headings } = renderMarkdown(source, resolve, { leanBadge });
   const main = paperById.get(PAPER_ID);
-  const extraHeadings = route === "computations" ? [{ id: "all-computations", text: tr("全部计算核对", "All computed checks") }] : [];
+  const extraHeadings = route === "computations" ? [{ id: "all-computations", text: tr("全部计算核对", "All computed checks") }]
+    : route === "experiments" ? experimentsHeadings()
+    : route === "cases" ? casesHeadings() : [];
   app.innerHTML = `
     <div class="page concept-layout">
       <article class="article">
@@ -622,6 +646,8 @@ function viewOverviewDoc(route, params = new URLSearchParams()) {
         ${untranslated ? '<p class="untranslated">This page has not been translated into English yet; the text below is the Chinese original.</p>' : ""}
         <div class="prose">${html || `<p class="muted-text">${tr("正文撰写中。", "This page is being written.")}</p>`}</div>
         ${route === "computations" ? computationsTable(params.get("at")) : ""}
+        ${route === "experiments" ? experimentsSection(sageContext, params.get("at")) : ""}
+        ${route === "cases" ? casesSection(sageContext) : ""}
       </article>
       <aside class="aside">
         <section class="panel">
@@ -861,6 +887,7 @@ function viewConcept(id, params = new URLSearchParams()) {
         }
         ${formalizationPanel(id)}
         ${computationsPanel(id)}
+        ${sagePanel(id, sageContext)}
         <section class="panel">
           <h4>${tr("直接依赖", "Direct dependencies")} <small>${concept.deps.length}</small></h4>
           ${concept.deps.length ? `<div class="chips">${sortIds(concept.deps).map((item) => conceptLink(item)).join("")}</div>` : `<p class="muted-text">${tr("无", "None")}</p>`}
@@ -887,6 +914,18 @@ function viewConcept(id, params = new URLSearchParams()) {
 function inlineMath(text) {
   return renderMarkdown(text ?? "", resolve).html.replace(/^<p>|<\/p>\n?$/g, "");
 }
+
+/** What the pages of the SageMath experiments (src/sage-views.js) need from this module. */
+const sageContext = {
+  inline: text => renderMarkdown(text ?? "", resolve, { leanBadge }).html.replace(/^<p>|<\/p>\n?$/g, ""),
+  block: text => renderMarkdown(text ?? "", resolve, { leanBadge }).html,
+  conceptLink: id => (byId.has(id) ? conceptLink(byId.get(id)) : ""),
+  itemLink: id => {
+    const item = loadFormalization ? formalizationItems.find(entry => entry.id === id) : null;
+    return item ? `<a href="#/lean/item/${item.id}">${renderMathText(item.title)}</a> ${leanStateBadge(item)}` : "";
+  },
+  computationLink: id => (computationById.has(id) ? `<a href="#/computations?at=${id}">${renderMathText(computationById.get(id).title)}</a>` : ""),
+};
 
 // What the main page shows about the formalization module, embedded by the build when the module
 // is part of the site (see vite.config.js): the index "concept id → formalization items" and the
@@ -1118,6 +1157,7 @@ function computationsTable(highlight) {
             ${field(tr("结果", "Result"), inlineMath(entry.result))}
             ${entry.note ? field(tr("说明", "Note"), inlineMath(entry.note)) : ""}
             ${field(tr("脚本", "Script"), `<code>${escapeHTML(entry.script)}</code> <span class="muted-text">${escapeHTML(LOCATIONS[entry.location] ?? "")}</span>`)}
+            ${computationFollowUps(entry.id, sageContext) ? field(tr("后续", "Continued in"), computationFollowUps(entry.id, sageContext)) : ""}
           </dl>
         </article>`).join("")}
     </section>`;
@@ -1511,6 +1551,10 @@ function render() {
     "lean-reading": () => viewOverviewDoc("lean-reading", route.params),
     errata: () => viewOverviewDoc("errata", route.params),
     computations: () => viewOverviewDoc("computations", route.params),
+    experiments: () => viewOverviewDoc("experiments", route.params),
+    cases: () => viewOverviewDoc("cases", route.params),
+    exp: () => viewExperiment(app, sageContext, route.arg, () => token === renderToken),
+    case: () => viewCase(app, sageContext, route.arg, () => token === renderToken),
     results: () => viewResults(route.params),
     list: () => viewList(route.params),
     c: () => viewConcept(route.arg, route.params),
@@ -1533,7 +1577,7 @@ function render() {
   };
   const token = ++renderToken;
   const name = routes[route.name] ? route.name : "home";
-  setActiveTab({ c: "list", paper: "papers" }[name] ?? name);
+  setActiveTab({ c: "list", paper: "papers", exp: "experiments", case: "cases" }[name] ?? name);
   if (name === "list") {
     const query = route.params.get("q") ?? "";
     if (searchInput.value !== query) searchInput.value = query;
@@ -1549,13 +1593,15 @@ function render() {
         ? byId.get(route.arg).title
         : name === "paper" && paperById.get(route.arg)
           ? paperById.get(route.arg).cite[0]
+          : (name === "exp" || name === "case") && sageTitle(name, route.arg)
+            ? sageTitle(name, route.arg)
           : OVERVIEW_DOCS[name]
             ? OVERVIEW_DOCS[name].crumb
             : { list: tr("概念检索", "Concepts"), results: tr("结论总表", "Results"), graph: tr("依赖图", "Dependency graph"), papers: tr("文献", "Papers") }[name] ?? null;
   document.title = title ? `${title} · ${siteName()}` : tr(`${siteName()} · 概念、校对与形式化`, `${siteName()} · concepts, proofreading and formalization`);
-  // `#/computations?at=<id>` opens the page at that computation.
-  const at = name === "computations" ? route.params.get("at") : null;
-  const hit = at ? document.getElementById(`comp-${at}`) : null;
+  // `#/computations?at=<id>` (and `#/experiments?at=<id>`) opens the page at that entry.
+  const at = name === "computations" || name === "experiments" ? route.params.get("at") : null;
+  const hit = at ? document.getElementById(`${name === "computations" ? "comp" : "exp"}-${at}`) : null;
   if (hit) requestAnimationFrame(() => hit.scrollIntoView({ block: "center" }));
   else window.scrollTo(0, 0);
 }

@@ -13,6 +13,7 @@
 - 第 3 项印成 \(e_{-\epsilon_3-\epsilon_2}e_{\epsilon_3-\epsilon_2}e_{\epsilon_2-\epsilon_1}e_{\epsilon_1-\delta}\)，它的权是 \(-\delta-\epsilon_2\)，不是 \(-\beta\)；应为 \(e_{-\epsilon_3-\epsilon_2}e_{\epsilon_3-\epsilon_1}e_{\epsilon_2-\epsilon_1}e_{\epsilon_1-\delta}\)。
 - 第 6 项印成 \(e_{-\epsilon_3-\epsilon_1}e_{-\epsilon_3-\epsilon_1}e_{\epsilon_1-\delta}\)，它的权是 \(-\delta-\epsilon_1-2\epsilon_3\)；应为 \(e_{-\epsilon_3-\epsilon_1}e_{\epsilon_3-\epsilon_1}e_{\epsilon_1-\delta}\)。
 - 改正后：权空间是 15 维的，这 15 个单项式线性无关，15 个系数与解方程得到的逐个相等，元素是奇异向量；超平面上奇异向量恰好一维（[计算](#/computations?at=example-10)，[勘误 9](#/errata)）。
+- SageMath 的重算用另一套实现、直接按 §2.4 的矩阵构造根向量，结论相同，并且穷举“只改一个因子”的改法，得到上面的改法是唯一的（[实验](#/exp/example-10)，算出来的）。用 Lean 生成元写出的 15 项见[案例](#/case/osp6-2-d1pe1)。
 
 ## 直观理解
 
@@ -20,7 +21,7 @@
 
 ## 在论文中的作用
 
-支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。Example 10 本身没有写成 Lean；这一类根的一维性写成了猜想陈述 `conjecture_8_plus` {{lean:conjecture_8_plus}}。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性（算出来的）。
+支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。Example 10 本身没有写成 Lean；这一类根的一维性写成了猜想陈述 `conjecture_8_plus` {{lean:conjecture_8_plus}}。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性；SageMath 实验推到 50 个代数、401 个情形，并且对每个权给出完整的结论（[实验](#/exp/conjecture-8)；都是算出来的）。末项 \(f_\beta\) 的系数是一次因子之积，[猜测 C1](#/exp/fbeta-coefficient) 把它推广成一般的乘积公式（猜测）。
 
 ## 出处
 

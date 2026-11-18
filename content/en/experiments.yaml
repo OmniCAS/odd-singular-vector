@@ -1,0 +1,54 @@
+# English texts of content/experiments.yaml (the SageMath experiments); missing ones fall back to
+# Chinese. Keys: experiments.<id>.{title, question, method, scale, result, note}; case_notes.<id>.
+experiments:
+  conjecture-8:
+    title: "Conjecture 8 for \\(\\delta_s+\\epsilon_t\\): 50 algebras, 401 cases"
+    question: "For \\(\\mathfrak{osp}(M|2N)\\) and \\(\\beta=\\delta_s+\\epsilon_t\\), is the space of singular vectors of weight \\(\\lambda-\\beta\\) in \\(M(\\lambda)\\) one-dimensional for every \\(\\beta\\)-atypical \\(\\lambda\\)?"
+    method: "Three steps, all exact arithmetic over \\(\\mathbb Q\\) or \\(\\mathbb Q[\\lambda]\\) (see “Method” above): the symbol criterion gives dimension at most one for every \\(\\lambda\\); over the polynomial ring of the hyperplane \\((\\lambda+\\rho,\\beta)=0\\) a polynomial solution, non-zero everywhere, is found from the top degree down; both steps are redone with the even simple roots only, and the action of the odd simple root vectors is checked to be divisible by \\((\\lambda+\\rho,\\beta)\\). In addition, random rational points on and off the hyperplane are checked directly."
+    scale: "50 algebras: \\(\\mathfrak{osp}(2|2)\\)–\\(\\mathfrak{osp}(14|2)\\), \\(\\mathfrak{osp}(2|4)\\)–\\(\\mathfrak{osp}(12|4)\\), \\(\\mathfrak{osp}(2|6)\\)–\\(\\mathfrak{osp}(10|6)\\), \\(\\mathfrak{osp}(2|8)\\)–\\(\\mathfrak{osp}(10|8)\\), \\(\\mathfrak{osp}(2|10)\\)–\\(\\mathfrak{osp}(8|10)\\) (without \\(\\mathfrak{osp}(3|10)\\)), \\(\\mathfrak{osp}(4|12)\\), \\(\\mathfrak{osp}(6|12)\\); every \\(\\delta_s+\\epsilon_t\\) of each, 401 pairs (algebra, root) in all; the largest weight space has dimension 2625 (\\(\\mathfrak{osp}(14|2)\\), \\(\\delta_1+\\epsilon_1\\))"
+    result: "All 401 hold, and in a stronger form than the conjecture: for **every** \\(\\lambda\\), the space of singular vectors of weight \\(\\lambda-\\beta\\) is one-dimensional if \\((\\lambda+\\rho,\\beta)=0\\) and zero otherwise. The symbol criterion with the even simple roots only also holds in all 401."
+    note: "For each case in the table the conclusion holds for infinitely many \\(\\lambda\\) (a computation over polynomial rings), but the program is not verified and this is not a Lean proof; in Lean this class of roots is still the conjecture `conjecture_8_plus` {{lean:conjecture_8_plus}}, stated only. From \\(\\mathfrak{osp}(15|2)\\) (dimension 6875) on nothing was computed: by extrapolating the memory it would need more than 12 GB."
+  llw-formula:
+    title: "Formula (7) recomputed: Theorem 1 and Proposition 9"
+    question: "Does formula (7) give the singular vector of \\(\\mathfrak{gl}(m|n)\\) (Theorem 1)? Written with the generators \\(T_{a,b}\\), does it give the singular vector of \\(\\mathfrak{osp}\\) for \\(\\beta=\\delta_s-\\epsilon_t\\) (Proposition 9)?"
+    method: "At random rational atypical weights, apply \\(S_{-\\beta}\\) to the highest weight vector and compare with the solution space of the system “annihilated by the simple root vectors”; a weight that is not atypical serves as a control."
+    scale: "\\(\\mathfrak{gl}(m|n)\\) with \\(m+n\\le6\\): 70 pairs (algebra, root); \\(\\mathfrak{osp}\\): 41 pairs (algebra, root)"
+    result: "In every case \\(S_{-\\beta}v_\\lambda^+\\) spans the solution space, which is one-dimensional; for \\(\\mathfrak{gl}\\) the weight space always has dimension \\(2^{s+t-2}\\); the controls all fail as they should."
+    note: "Random points only. Theorem 1 and Proposition 9 themselves are proved in Lean and certified by comparator; this is an independent recomputation with another implementation, which adds nothing to their reliability and only checks that implementation."
+  example-10:
+    title: "Example 10 recomputed: \\(\\mathfrak{osp}(6|2)\\), \\(\\beta=\\delta_1+\\epsilon_1\\)"
+    question: "Are the 15 printed terms of Example 10 right?"
+    method: "The root vectors are built directly from the matrices of §2.4 of the paper; the unique singular vector on \\(a=b_1+4\\) is written in the 15 printed monomials; for the monomials whose weight is wrong, every way of changing a single factor so that the weight is right is tried."
+    scale: "Weight space of dimension 15; 3 repairs of term 3 and 2 of term 6"
+    result: "The monomials of terms 3 and 6 are misprinted (their weight is not \\(-\\beta\\)). Only one repair makes the 15 printed coefficients give a singular vector (the two factors of term 6 commute, so their order does not count); after it, the 15 coefficients normalized by term 1 equal the printed ones term by term."
+    note: "The same conclusion as the site's earlier check ([computation](#/computations?at=example-10), [erratum 9](#/errata)), this time with another implementation and another source of the root vectors, and with the uniqueness of the repair in addition."
+  singular-vectors:
+    title: "The singular vectors written out: 28 cases"
+    question: "What does the singular vector of weight \\(\\lambda-\\beta\\) look like, term by term?"
+    method: "Exact solution over the polynomial ring of the hyperplane, normalized so that the monomial in the simple root vectors has coefficient 1; every coefficient expanded and factored."
+    scale: "28 pairs (algebra, root): 26 of type \\(\\delta_s+\\epsilon_t\\), 2 of type \\(\\delta_s-\\epsilon_t\\) for comparison; all terms are listed when there are at most 60 (25 cases), a summary is given for the other 3"
+    result: "In every case, every PBW monomial of the weight space has a non-zero coefficient. The data term by term are on the page [Cases](#/cases)."
+  gl-so-factorisation:
+    title: "The singular vector splits into a \\(\\mathfrak{gl}(N)\\) part and an \\(\\mathfrak{osp}(M|2)\\) part"
+    question: "For \\(\\beta=\\delta_s+\\epsilon_t\\) in \\(\\mathfrak{osp}(M|2N)\\), how does the singular vector depend on \\(N\\) and \\(s\\)?"
+    method: "Over \\(\\mathbb Q[\\lambda]\\), compute the vectors annihilated by the even simple roots in \\(\\mathfrak{osp}(M|2N)\\) and in \\(\\mathfrak{osp}(M|2)\\); split every PBW monomial into its \\(\\delta\\)-\\(\\delta\\) factors, its \\(\\epsilon\\) factors and the odd factor \\(f_{\\delta_j\\pm\\epsilon_k}\\), and test whether the matrix of coefficients is an outer product."
+    scale: "8 cases, \\(N=2,3,4\\)"
+    result: "All 8 split: the coefficient is \\(A(\\delta\\text{ part},j)\\times B(\\epsilon\\text{ part},\\pm k)\\), where \\(B\\) is the coefficient of \\(\\delta_1+\\epsilon_t\\) in \\(\\mathfrak{osp}(M|2)\\); every \\(A\\) is a product of linear factors in the \\(a_i\\), of the same shape as the chains of formula (7)."
+    note: "An intuitive explanation: \\(\\beta\\) has degree 1 in the distinguished grading, so the part of weight \\(-\\beta\\) lies in \\(S(\\mathfrak n_0^-)\\otimes\\mathfrak g_{-1}\\), with \\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}(M)\\) and \\(\\mathfrak g_{-1}=\\mathbb C^N\\otimes\\mathbb C^M\\). This is an explanation, not a proof. It follows that the new combinatorics lives only in the family \\(\\delta_1+\\epsilon_t\\) of \\(\\mathfrak{osp}(M|2)\\)."
+  fbeta-coefficient:
+    title: "Conjecture C1: the coefficient of the root vector \\(f_\\beta\\)"
+    question: "In the normalized singular vector, is the coefficient of the root vector \\(f_\\beta\\) itself (the term of PBW degree 1) a product of linear factors, and which?"
+    statement: |-
+      Take \(\mathfrak{osp}(M|2N)\) (with the lexicographic positive system) and \(\beta=\delta_s+\epsilon_t\), and normalize the singular vector so that the monomial in the simple root vectors has coefficient 1. Conjecture: the coefficient of \(f_\beta\) is
+
+      \[
+      c\prod_{\gamma\in\Delta_0^+,\ n_\gamma>0}\ \prod_{j=0}^{n_\gamma-1}\big((\lambda+\rho,\gamma^\vee)-j\big),\qquad n_\gamma=(\beta,\gamma^\vee).
+      \]
+
+      Here \(\Delta_0^+\) is the set of positive roots of \(\mathfrak g_0=\mathfrak{gl}(N)\oplus\mathfrak{so}(M)\) (the part of degree zero of the distinguished grading), \(\gamma^\vee=2\gamma/(\gamma,\gamma)\), \((\delta_i,\delta_i)=-1\), \((\epsilon_k,\epsilon_k)=1\), and the constant is \(c=(-1)^{m+1}\) for \(M=2m\) and \((-1)^{m+1}/2\) for \(M=2m+1\). The \(\gamma\) in the product are \(\delta_s-\delta_j\) (\(j<s\)), \(\epsilon_k+\epsilon_t\) (\(k<t\)), \(\epsilon_t\pm\epsilon_l\) (\(l>t\)), and for odd \(M\) also the short root \(\epsilon_t\) (\(n_\gamma=2\)). Example: \(\delta_1+\epsilon_1\) in \(\mathfrak{osp}(6|2)\) gives \((b_1-b_2+1)(b_1+b_2+3)(b_1-b_3+2)(b_1+b_3+2)\), the coefficient of term 15 of Example 10.
+    method: "Compare the computed coefficient with the guessed product formula, case by case. The formula was written down after looking at part of the data (“looked at before the guess” in the table below); only the cases computed afterwards test it."
+    scale: "35 cases \\(\\delta_s+\\epsilon_t\\), 20 of them computed only after the guess; 6 cases \\(\\delta_s-\\epsilon_t\\) besides"
+    result: "All 35 cases \\(\\delta_s+\\epsilon_t\\) agree, the constant included. For \\(\\delta_s-\\epsilon_t\\) the same product gives the coefficient, with constant \\((-1)^{t-1}\\): this is \\(d_\\varnothing\\), the coefficient of \\(J=\\varnothing\\) in formula (7)."
+    note: "**This is a conjecture**: it is not a result of the paper and it is not proved. It concerns the term \\(f_\\beta\\) only; there is no formula for the coefficients of the other terms. The constant \\(c\\) depends on the normalization of the root vectors (here the generators of `Defs/OSP.lean`). No comparison with the literature has been made."
+case_notes:
+  osp6-2-d1pe1: "This is the case of the paper's [[example-10|Example 10]]. Here the monomials are in the Lean generators and in PBW order; the paper uses the root vector matrices of §2.4 (they differ from the generators by \\(\\pm1\\), see the [experiment](#/exp/example-10)) and its own 15 monomials, so the coefficients of the middle terms need not agree with the paper's term by term. Both leading terms are normalized to 1, and the coefficient of the last term \\(f_\\beta\\) is the paper's term 15."

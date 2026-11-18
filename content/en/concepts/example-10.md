@@ -13,6 +13,7 @@ and the paper says that direct computation shows \(S_{-\beta}v_\lambda^+\) is th
 - The third term is printed as \(e_{-\epsilon_3-\epsilon_2}e_{\epsilon_3-\epsilon_2}e_{\epsilon_2-\epsilon_1}e_{\epsilon_1-\delta}\), whose weight is \(-\delta-\epsilon_2\), not \(-\beta\). It should be \(e_{-\epsilon_3-\epsilon_2}e_{\epsilon_3-\epsilon_1}e_{\epsilon_2-\epsilon_1}e_{\epsilon_1-\delta}\).
 - The sixth term is printed as \(e_{-\epsilon_3-\epsilon_1}e_{-\epsilon_3-\epsilon_1}e_{\epsilon_1-\delta}\), whose weight is \(-\delta-\epsilon_1-2\epsilon_3\). It should be \(e_{-\epsilon_3-\epsilon_1}e_{\epsilon_3-\epsilon_1}e_{\epsilon_1-\delta}\).
 - After the corrections: the weight space is 15-dimensional, the 15 monomials are linearly independent, the 15 coefficients agree one by one with those obtained by solving the equations, the element is a singular vector, and on the hyperplane the space of singular vectors is exactly one-dimensional ([computation](#/computations?at=example-10), [Erratum 9](#/errata)).
+- The SageMath recomputation, with another implementation and root vectors built directly from the matrices of §2.4, reaches the same conclusion, and by trying every repair that changes a single factor it finds that the repair above is unique ([experiment](#/exp/example-10), computed). The 15 terms written in the Lean generators are on a [case page](#/case/osp6-2-d1pe1).
 
 ## Intuition
 
@@ -20,7 +21,7 @@ Roots of type \(\delta+\epsilon\) do not lie in a Levi subalgebra of type \(\mat
 
 ## Role in the paper
 
-An example supporting Conjecture 8, and the only example of type \(\delta+\epsilon\) in the paper. Example 10 itself is not written in Lean; the one-dimensionality for this kind of root is written as the conjectural statement `conjecture_8_plus` {{lean:conjecture_8_plus}}. [[osp-elimination]] extends it to more algebras and obtains uniqueness for every weight on the hyperplane (computed).
+An example supporting Conjecture 8, and the only example of type \(\delta+\epsilon\) in the paper. Example 10 itself is not written in Lean; the one-dimensionality for this kind of root is written as the conjectural statement `conjecture_8_plus` {{lean:conjecture_8_plus}}. [[osp-elimination]] extends it to more algebras and obtains uniqueness for every weight on the hyperplane; the SageMath experiments go to 50 algebras and 401 cases and give the full statement for every weight ([experiment](#/exp/conjecture-8); all of it computed). The coefficient of the last term \(f_\beta\) is a product of linear factors, and [conjecture C1](#/exp/fbeta-coefficient) generalizes it to a product formula (a conjecture).
 
 ## Sources
 

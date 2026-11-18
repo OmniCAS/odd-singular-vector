@@ -18,7 +18,7 @@ D_e:S(\mathfrak n^-)\to S(\mathfrak n^-),\qquad D_e(f)=[e,f]\ \text{在}\ \mathf
 
 ## 证据与范围
 
-`explore_symbol.py`：\(\mathfrak{gl}(2|2)\)、\(\mathfrak{gl}(3|3)\)、\(\mathfrak{gl}(4|4)\)，\(\mathfrak{osp}(3|2)\) 到 \(\mathfrak{osp}(9|2)\)，\(\mathfrak{osp}(3|4)\) 到 \(\mathfrak{osp}(6|4)\) 的全部 isotropic 奇正根，共 99 个 (代数, 根)，公共核都恰好是那个单项式；最大的是 \(\mathfrak{osp}(9|2)\) 的 \(\delta_1+\epsilon_1\)，权空间 145 维。只用偶单根的导子，在其中 75 个情形上复核过（\(\mathfrak{gl}(4|4)\)、\(\mathfrak{osp}(9|2)\) 没有重算），判据同样成立。\(\mathfrak{osp}(10|2)\) 及更大的情形没有算完。
+`explore_symbol.py`：\(\mathfrak{gl}(2|2)\)、\(\mathfrak{gl}(3|3)\)、\(\mathfrak{gl}(4|4)\)，\(\mathfrak{osp}(3|2)\) 到 \(\mathfrak{osp}(9|2)\)，\(\mathfrak{osp}(3|4)\) 到 \(\mathfrak{osp}(6|4)\) 的全部 isotropic 奇正根，共 99 个 (代数, 根)，公共核都恰好是那个单项式；最大的是 \(\mathfrak{osp}(9|2)\) 的 \(\delta_1+\epsilon_1\)，权空间 145 维。只用偶单根的导子，在其中 75 个情形上复核过（\(\mathfrak{gl}(4|4)\)、\(\mathfrak{osp}(9|2)\) 没有重算），判据同样成立。`explore_symbol.py` 没有算完 \(\mathfrak{osp}(10|2)\) 及更大的情形；SageMath 实验在 50 个代数的全部 401 个 \(\delta_s+\epsilon_t\) 上算了判据（最大到 \(\mathfrak{osp}(14|2)\) 的 2625 维），只用偶单根的导子也全部成立（[实验](#/exp/conjecture-8)）。只用偶单根的判据仍没有重算的：\(\mathfrak{gl}(4|4)\)，以及 \(\mathfrak{osp}(9|2)\) 的 \(\delta_s-\epsilon_t\)。
 
 ## 命题 U（待证）
 

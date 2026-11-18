@@ -19,6 +19,7 @@ For semisimple Lie algebras, \(\dim\mathrm{Hom}(M(\mu),M(\lambda))\le1\) holds f
 
 ## Computational evidence
 
+- SageMath experiments: every \(\delta_s+\epsilon_t\) of 50 algebras (up to \(\mathfrak{osp}(14|2)\), \(\mathfrak{osp}(10|8)\), \(\mathfrak{osp}(6|12)\)), 401 pairs (algebra, root), the largest weight space of dimension 2625: for **every** \(\lambda\), the singular vectors of weight \(\lambda-\beta\) form a one-dimensional space if \((\lambda+\rho,\beta)=0\) and zero otherwise ([experiment](#/exp/conjecture-8), computed). The singular vectors of 28 cases are written out term by term among the [cases](#/cases).
 - 13 algebras \(\mathfrak{osp}(M|2n)\), 80 pairs (algebra, root): each weight on the hyperplane has exactly a one-dimensional space of singular vectors ([[osp-elimination]], computed).
 - Uniqueness can be reduced to a criterion independent of \(\lambda\) and involving only the even part, which holds in 99 cases ([[symbol-criterion]], computed).
 - The script `lean/scripts/check_osp.py`, which transcribes the Lean definitions, recomputes \(\beta=\delta_s+\epsilon_t\) at 10 random atypical points, with exactly one dimension at each ([computation](#/computations?at=osp-definitions), computed).
@@ -30,7 +31,7 @@ For \(\mathfrak{osp}\) the two kinds of isotropic odd positive roots are in diff
 - \(\beta=\delta_s-\epsilon_t\): `prop_9_hom` {{lean:prop_9_hom}} says that \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\); it is proved and certified, and follows from the uniqueness in [[proposition-9]].
 - \(\beta=\delta_s+\epsilon_t\): `conjecture_8_plus` {{lean:conjecture_8_plus}} is the same statement. It is a conjecture, stated only; there is no known formula for these roots ([[example-10]]).
 
-For \(\delta_s+\epsilon_t\), one-dimensionality has computational evidence in small rank only (previous section; computed, not a proof). The exceptional types (\(D(2|1;\zeta)\), \(G(3)\), \(F(4)\)) are not written in Lean and have not been computed on this site; for \(D(2|1;\zeta)\) uniqueness is a known result of Cheng–Wang.
+For \(\delta_s+\epsilon_t\), one-dimensionality has computational evidence only (previous section: 50 algebras, 401 cases; computed, not a proof). The exceptional types (\(D(2|1;\zeta)\), \(G(3)\), \(F(4)\)) are not written in Lean and have not been computed on this site; for \(D(2|1;\zeta)\) uniqueness is a known result of Cheng–Wang.
 
 ## Role in the paper
 

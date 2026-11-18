@@ -19,6 +19,7 @@ This is 80 pairs (algebra, root), of which 40 are of type \(\delta+\epsilon\). E
 
 - For the cases in the table this is an exact symbolic computation, not sampling. But the program itself has not been verified, and it is not a Lean proof, so this site lists it as "computed".
 - It covers only the algebras in the table. For general \(\mathfrak{osp}(M|2n)\), Conjecture 8 is still a conjecture.
+- The later SageMath experiments change the method (blocks by PBW degree, inverting only the blocks that do not depend on \(\lambda\)), push \(\delta_s+\epsilon_t\) to 50 algebras and 401 cases, and give the full statement for every \(\lambda\) ([experiment](#/exp/conjecture-8), computed as well).
 
 ## Role in the paper
 
