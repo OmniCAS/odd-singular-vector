@@ -70,9 +70,11 @@ const table = (head, body, cls = "") => `<div class="sage-scroll"><table class="
 function sourceLine() {
   const short = sageSource.commit.slice(0, 7);
   const date = sageSource.committed?.slice(0, 10) ?? "";
-  const repo = `<a href="https://github.com/${escapeHTML(sageSource.repository)}">${escapeHTML(sageSource.repository)}</a>`;
-  return tr(`数据：${repo}，分支 <code>${escapeHTML(sageSource.branch)}</code>，提交 <code title="${sageSource.commit}">${short}</code>（${date}），由 <code>scripts/sync-sage.mjs</code> 原样复制。`,
-    `Data: ${repo}, branch <code>${escapeHTML(sageSource.branch)}</code>, commit <code title="${sageSource.commit}">${short}</code> (${date}), copied unchanged by <code>scripts/sync-sage.mjs</code>.`);
+  const base = `https://github.com/${escapeHTML(sageSource.repository)}`;
+  const repo = `<a href="${base}">${escapeHTML(sageSource.repository)}</a>`;
+  const commit = `<a href="${base}/tree/${sageSource.commit}" title="${sageSource.commit}"><code>${short}</code></a>`;
+  return tr(`数据：${repo}，分支 <code>${escapeHTML(sageSource.branch)}</code>，提交 ${commit}（${date}），由 <code>scripts/sync-sage.mjs</code> 原样复制。`,
+    `Data: ${repo}, branch <code>${escapeHTML(sageSource.branch)}</code>, commit ${commit} (${date}), copied unchanged by <code>scripts/sync-sage.mjs</code>.`);
 }
 
 // ---------------------------------------------------------------- #/experiments
