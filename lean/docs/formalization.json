@@ -28,7 +28,7 @@
     {
       "id": "osp",
       "title": "§2.4：\\(\\mathfrak{osp}\\) 型",
-      "summary": "\\(U(\\mathfrak{osp})\\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\\(\\beta=\\delta_s+\\epsilon_t\\) 的 Conjecture 8：对 \\(\\mathfrak{osp}(2M+1|2N)\\) 已证并通过 comparator（存在性、唯一性、合起来的 Hom 一维）；对 \\(\\mathfrak{osp}(2M|2N)\\) 存在性已证并通过 comparator，唯一性没有证，所以两型合在一起的陈述只有陈述。"
+      "summary": "\\(U(\\mathfrak{osp})\\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\\(\\beta=\\delta_s+\\epsilon_t\\) 的 Conjecture 8：对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）；证明没有给出奇异向量的公式。"
     },
     {
       "id": "later",
@@ -1059,6 +1059,7 @@
       "usedBy": [
         "prop-9-primitive",
         "conj-8-plus-unique-b",
+        "conj-8-plus-unique-d",
         "conj-8-plus-exists",
         "conj-8-plus"
       ]
@@ -1629,10 +1630,170 @@
         "prop-9-singular"
       ],
       "summary": "对 \\(\\mathfrak{osp}(2M+1|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\) 和任意权 \\(\\lambda\\)（不要求 atypical），\\(M(\\lambda-\\beta)\\to M(\\lambda)\\) 的两个同态成比例：\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))\\) 至多一维。",
-      "notes": "已证并通过 comparator（`comparator/osp-plus-unique.json`）。这是 [Conjecture 8](#/item/conj-8-plus) 对这一类根的唯一性一半；存在性一半见[另一条](#/item/conj-8-plus-exists)，两者合起来是 [\\(\\mathfrak{osp}(2M+1|2N)\\) 的 Conjecture 8](#/item/conj-8-plus-b)。\\(\\mathfrak{osp}(2M|2N)\\) 的唯一性没有证。内部定理 `hom_unique_plus_B` 对任意特征零的域成立。\n\n**按 \\(\\delta\\)-次数分次。** \\(C_\\delta=\\sum_{a\\text{ 是 }\\delta}T_{a,a}\\) 的伴随作用把 \\(\\mathfrak g\\) 分成 \\(\\mathfrak g_{-2}\\oplus\\dots\\oplus\\mathfrak g_2\\)，\\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}(2M+1)\\)。Verma 模由降根向量的字张成，按 \\(C_\\delta\\) 的特征值分离（`verma_mem_iSup_Zs`、`mem_Zs_of_Cd`）：权 \\(\\lambda-\\beta\\) 的向量在次数 \\(-1\\)，形如 \\(\\sum_cf_c\\,u_c\\,v\\)（`verma_deg_neg_one`），\\(f_c\\) 取遍奇降根向量，\\(u_c\\) 是 \\(\\mathfrak g_0\\) 的偶降根向量的有序单项式的组合。\n\n**PBW 定理的两片。** 在[模型](#/item/prop-9-singular)里按产生算子的个数取首项：\\(f_c\\,u\\,\\mathrm{vac}\\) 的首项是一个多项式乘一个奇变量（`Qu_top`、`osymb_top`）。于是这些向量线性无关（`QuO_vac_injective`），一个向量有确定的“符号” \\((P_c)_c\\)，\\(P_c\\) 是偶降根向量上的多项式。\n\n**符号方程。** 若向量被 \\(\\mathfrak g_0\\) 的一个正根向量 \\(E\\) 零化，它最高次的符号满足 \\(D_EP_c+\\sum_{c'}a_{c,c'}P_{c'}=0\\)（`sym_eq`）；\\(D_E\\) 是 \\(E\\) 在 \\(\\mathfrak g_0/\\mathfrak b_0\\) 上的作用诱导的导子，\\(a_{c,c'}\\) 是 \\(E\\) 在奇降根向量上的伴随作用的系数。\n\n**一般元。** 取 \\(\\mathcal Y=\\sum_hX_h\\,M_h^{T}\\)，\\(h\\) 取遍 \\(\\mathfrak g_0\\) 的偶降根向量，\\(M_h\\) 是它的矩阵，\\(X_h\\) 是变量：这是 \\(\\mathfrak n_0^+\\) 的一般元。由迹的循环性（`cgE_anti`）有 \\(\\sum_hX_h\\,D_{M_h^T}=0\\)（`neat`），所以 \\(\\mathcal Y\\) 与符号矩阵 \\(\\Phi=\\sum_cP_c\\,M_c\\) 交换（`Y_eq`），而且 \\(\\mathfrak{gl}(N)\\)、\\(\\mathfrak{so}\\) 两块各自如此。\n\n**消元。** \\(\\mathcal Y\\) 的次对角元都是非零的变量。逐列（`col_elim`）、逐行（`row_elimB`）消元，\\(\\Phi\\) 只在最高的位置非零：符号是 \\(P\\cdot f_{\\rm top}\\)，\\(f_{\\rm top}\\) 是单奇根 \\(\\delta_1-\\epsilon_1\\) 的降根向量。\n\n**不变量只含单根变量。** 这时 \\(P\\) 被所有 \\(D_{M_h^T}\\) 零化，即它的梯度矩阵与 \\(\\mathcal Y\\) 的换位子在对角线以下为零；沿对角线做链式归纳（`grad_chain`），\\(P\\) 对非单根的变量的偏导数都是零（`pderiv_eq_zero_of_invB`）。\\(P\\) 又是权向量，而单根的权线性无关（`simple_exp_unique`），所以 \\(P\\) 是一个由权决定的单项式的倍数（`singFam_top`）。\n\n**结论。** 所有非零的这种向量有相同的首项次数、相差标量的首项；两个向量的适当组合次数更低，只能是零（`singFam_unique`）。Hom 的陈述由 Verma 模的生成性得到。\n\n\\(\\mathfrak{osp}(2M|2N)\\) 的情形：\\(\\mathfrak{so}(2M)\\) 的一般元在 \\(\\pm\\epsilon_M\\) 两个位置之间没有主元，行消元与链式归纳都要修改，没有写完。\n",
+      "notes": "已证并通过 comparator（`comparator/osp-plus-unique.json`）。这是 [Conjecture 8](#/item/conj-8-plus) 对这一类根的唯一性一半；存在性一半见[另一条](#/item/conj-8-plus-exists)，两者合起来是 [\\(\\mathfrak{osp}(2M+1|2N)\\) 的 Conjecture 8](#/item/conj-8-plus-b)。\\(\\mathfrak{osp}(2M|2N)\\) 的唯一性见[另一条](#/item/conj-8-plus-unique-d)。内部定理 `hom_unique_plus_B` 对任意特征零的域成立。\n\n**按 \\(\\delta\\)-次数分次。** \\(C_\\delta=\\sum_{a\\text{ 是 }\\delta}T_{a,a}\\) 的伴随作用把 \\(\\mathfrak g\\) 分成 \\(\\mathfrak g_{-2}\\oplus\\dots\\oplus\\mathfrak g_2\\)，\\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}(2M+1)\\)。Verma 模由降根向量的字张成，按 \\(C_\\delta\\) 的特征值分离（`verma_mem_iSup_Zs`、`mem_Zs_of_Cd`）：权 \\(\\lambda-\\beta\\) 的向量在次数 \\(-1\\)，形如 \\(\\sum_cf_c\\,u_c\\,v\\)（`verma_deg_neg_one`），\\(f_c\\) 取遍奇降根向量，\\(u_c\\) 是 \\(\\mathfrak g_0\\) 的偶降根向量的有序单项式的组合。\n\n**PBW 定理的两片。** 在[模型](#/item/prop-9-singular)里按产生算子的个数取首项：\\(f_c\\,u\\,\\mathrm{vac}\\) 的首项是一个多项式乘一个奇变量（`Qu_top`、`osymb_top`）。于是这些向量线性无关（`QuO_vac_injective`），一个向量有确定的“符号” \\((P_c)_c\\)，\\(P_c\\) 是偶降根向量上的多项式。\n\n**符号方程。** 若向量被 \\(\\mathfrak g_0\\) 的一个正根向量 \\(E\\) 零化，它最高次的符号满足 \\(D_EP_c+\\sum_{c'}a_{c,c'}P_{c'}=0\\)（`sym_eq`）；\\(D_E\\) 是 \\(E\\) 在 \\(\\mathfrak g_0/\\mathfrak b_0\\) 上的作用诱导的导子，\\(a_{c,c'}\\) 是 \\(E\\) 在奇降根向量上的伴随作用的系数。\n\n**一般元。** 取 \\(\\mathcal Y=\\sum_hX_h\\,M_h^{T}\\)，\\(h\\) 取遍 \\(\\mathfrak g_0\\) 的偶降根向量，\\(M_h\\) 是它的矩阵，\\(X_h\\) 是变量：这是 \\(\\mathfrak n_0^+\\) 的一般元。由迹的循环性（`cgE_anti`）有 \\(\\sum_hX_h\\,D_{M_h^T}=0\\)（`neat`），所以 \\(\\mathcal Y\\) 与符号矩阵 \\(\\Phi=\\sum_cP_c\\,M_c\\) 交换（`Y_eq`），而且 \\(\\mathfrak{gl}(N)\\)、\\(\\mathfrak{so}\\) 两块各自如此。\n\n**消元。** \\(\\mathcal Y\\) 的次对角元都是非零的变量。逐列（`col_elim`）、逐行（`row_elimB`）消元，\\(\\Phi\\) 只在最高的位置非零：符号是 \\(P\\cdot f_{\\rm top}\\)，\\(f_{\\rm top}\\) 是单奇根 \\(\\delta_1-\\epsilon_1\\) 的降根向量。\n\n**不变量只含单根变量。** 这时 \\(P\\) 被所有 \\(D_{M_h^T}\\) 零化，即它的梯度矩阵与 \\(\\mathcal Y\\) 的换位子在对角线以下为零；沿对角线做链式归纳（`grad_chain`），\\(P\\) 对非单根的变量的偏导数都是零（`pderiv_eq_zero_of_invB`）。\\(P\\) 又是权向量，而单根的权线性无关（`simple_exp_unique`），所以 \\(P\\) 是一个由权决定的单项式的倍数（`singFam_top`）。\n\n**结论。** 所有非零的这种向量有相同的首项次数、相差标量的首项；两个向量的适当组合次数更低，只能是零（`singFam_unique`）。Hom 的陈述由 Verma 模的生成性得到。\n\n\\(\\mathfrak{osp}(2M|2N)\\) 的情形：\\(\\mathfrak{so}(2M)\\) 的一般元在 \\(\\pm\\epsilon_M\\) 两个位置之间没有主元，行消元与链式归纳都要修改，见[那一条](#/item/conj-8-plus-unique-d)。\n",
       "usedBy": [
+        "conj-8-plus-unique-d",
         "conj-8-plus-exists",
-        "conj-8-plus-b"
+        "conj-8-plus-b",
+        "conj-8-plus"
+      ]
+    },
+    {
+      "id": "conj-8-plus-unique-d",
+      "title": "Conjecture 8 的唯一性一半：\\(\\mathfrak{osp}(2M|2N)\\)，\\(\\beta=\\delta_s+\\epsilon_t\\)",
+      "paper": "Conjecture 8",
+      "group": "osp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.conjecture_8_plus_unique_even"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.conjecture_8_plus_unique_even",
+          "file": "Challenge/OspPlusUnique.lean",
+          "line": 36,
+          "keyword": "theorem",
+          "doc": "**Conjecture 8 for `osp(2M|2N)` and `β = δ_s + ε_t`, uniqueness.** For every weight `λ`,\ntwo homomorphisms `M(λ - β) → M(λ)` are proportional: if `f ≠ 0`, every homomorphism is a scalar\nmultiple of `f`.",
+          "code": "theorem conjecture_8_plus_unique_even {N M : ℕ} (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ)\n    (f g : VermaO false (shiftPlus lam p q) →ₗ[UO ℂ false N M] VermaO false lam) (hf : f ≠ 0) :\n    ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (UO ℂ false N M) c • f x"
+        },
+        {
+          "name": "OddSingularVector.hom_unique_plus_D",
+          "file": "OddSingularVector/OSP/UniqueD.lean",
+          "line": 435,
+          "keyword": "theorem",
+          "doc": "**Uniqueness for `osp(2M|2N)` and `β = δ_s + ε_t`** (characteristic zero, every weight\n`λ`): two homomorphisms `M(λ - β) → M(λ)` are proportional.",
+          "code": "theorem hom_unique_plus_D [CharZero K] (lam : Idx N M → K) {p q : Idx N M} (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ))\n    (f g : VermaO false (shiftPlus lam p q) →ₗ[UO K false N M] VermaO false lam) (hf : f ≠ 0) :\n    ∃ c : K, ∀ x, g x = c • f x"
+        },
+        {
+          "name": "OddSingularVector.topData_D2",
+          "file": "OddSingularVector/OSP/UniqueD.lean",
+          "line": 311,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem topData_D2 [CharZero K] (hN : 0 < N) (hM : 2 ≤ M) (lam mu : Idx N M → K) :\n    TopData false lam mu (ctopD hN (by omega)) IsSimpleD where\n  zero"
+        },
+        {
+          "name": "OddSingularVector.topData_D1",
+          "file": "OddSingularVector/OSP/UniqueD.lean",
+          "line": 423,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem topData_D1 [CharZero K] (hN : 0 < N) (lam mu : Idx N 1 → K)\n    (hmu : ∀ n : Idx N 1, (n : ℕ) = N → mu n - lam n = -1) :\n    TopData false lam mu (ctopD1 hN) IsSimpleD where\n  zero"
+        },
+        {
+          "name": "OddSingularVector.hc_zero_D1",
+          "file": "OddSingularVector/OSP/UniqueD.lean",
+          "line": 351,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem hc_zero_D1 [CharZero K] (hN : 0 < N) {lam mu : Idx N 1 → K}\n    (hmu : ∀ n : Idx N 1, (n : ℕ) = N → mu n - lam n = -1)\n    {p : LO false N 1 → MvPolynomial (LE false N 1) K} (hs : IsSingFam false lam mu p) (k : ℕ)\n    (hp : ∀ c, (p c).totalDegree ≤ k) (c : LO false N 1) (hc : c ≠ ctopD1 hN) :\n    MvPolynomial.homogeneousComponent k (p c) = 0"
+        },
+        {
+          "name": "OddSingularVector.simple_exp_uniqueD",
+          "file": "OddSingularVector/OSP/UniqueD.lean",
+          "line": 50,
+          "keyword": "theorem",
+          "doc": "Two exponent vectors supported on the simple generators and of the same weight are equal.",
+          "code": "theorem simple_exp_uniqueD [CharZero K] (e e' : LE false N M →₀ ℕ)\n    (hs : ∀ g : LE false N M, ¬ IsSimpleD g.1 → e g = 0)\n    (hs' : ∀ g : LE false N M, ¬ IsSimpleD g.1 → e' g = 0)\n    (hw : ∀ a : Idx N M, wtE K false e a = wtE K false e' a) : e = e'"
+        },
+        {
+          "name": "OddSingularVector.row_elimD",
+          "file": "OddSingularVector/OSP/RowD.lean",
+          "line": 728,
+          "keyword": "theorem",
+          "doc": "For `osp(2M|2N)` with `M ≥ 2`: in a column of the block of the `δ`'s, the matrix of the\nsymbols vanishes in all the rows of the block of the `ε`'s except the first one.",
+          "code": "theorem row_elimD [CharZero K] (hM : 2 ≤ M)\n    (P : LO false N M → MvPolynomial (LE false N M) K)\n    (hsym : ∀ (h : LE false N M) (c : LO false N M),\n      DE false (mat K false h.1)ᵀ (P c) + ∑ c', aE false (mat K false h.1)ᵀ c c' • P c' = 0)\n    (j : IdxO N M) (hj : pO j = true) :\n    ∀ (n : ℕ) (k : IdxO N M), pO k = false → k ≠ none →\n      N < ((posV k : Idx (DV N M) 0) : ℕ) →\n      2 * (N + M) - ((posV k : Idx (DV N M) 0) : ℕ) = n → PhiM false P k j = 0"
+        },
+        {
+          "name": "OddSingularVector.mid_elimD",
+          "file": "OddSingularVector/OSP/RowD.lean",
+          "line": 571,
+          "keyword": "theorem",
+          "doc": "**The middle entry.** If the entries of a column below the two middle positions vanish, so\ndoes the entry at the position `(1, L)`.",
+          "code": "theorem mid_elimD [CharZero K] (hM : 2 ≤ M) (P : LO false N M → MvPolynomial (LE false N M) K)\n    (hsym : ∀ (h : LE false N M) (c : LO false N M),\n      DE false (mat K false h.1)ᵀ (P c) + ∑ c', aE false (mat K false h.1)ᵀ c c' • P c' = 0)\n    (j : IdxO N M) (hj : pO j = true)\n    (hlow : ∀ b : Idx N M, N ≤ (b : ℕ) → (b : ℕ) < N + M - 1 →\n      PhiM false P (some (true, b)) j = 0) :\n    PhiM false P (some (true, lD hM)) j = 0"
+        },
+        {
+          "name": "OddSingularVector.EqC",
+          "file": "OddSingularVector/OSP/RowD.lean",
+          "line": 496,
+          "keyword": "theorem",
+          "doc": "The equation given by the vanishing combination of derivations, on the first row of the\nmatrix of the symbols.",
+          "code": "theorem EqC [CharZero K] (hM : 2 ≤ M) (P : LO false N M → MvPolynomial (LE false N M) K)\n    (hsym : ∀ (h : LE false N M) (c : LO false N M),\n      DE false (mat K false h.1)ᵀ (P c) + ∑ c', aE false (mat K false h.1)ᵀ c c' • P c' = 0)\n    (z : Idx N M → MvPolynomial (LE false N M) K) (w : MvPolynomial (LE false N M) K)\n    (hz : ∀ x : Idx N M, (x : ℕ) ≤ N → z x = 0)\n    (hD : ∀ Q, DzD hM z w Q = 0) (j : IdxO N M) (hj : pO j = true) :\n    ∑ x : Idx N M, z x * PhiM false P (some (true, x)) j\n      - w * PhiM false P (some (false, lD hM)) j = 0"
+        },
+        {
+          "name": "OddSingularVector.tri_solve",
+          "file": "OddSingularVector/OSP/RowD.lean",
+          "line": 449,
+          "keyword": "theorem",
+          "doc": "**A solution of the triangular system** with a non-zero last entry.",
+          "code": "theorem tri_solve (hM : 2 ≤ M) :\n    ∃ (z : Idx N M → MvPolynomial (LE false N M) K) (d : MvPolynomial (LE false N M) K),\n      d ≠ 0 ∧ z (lD hM) = d * tD K hM ∧ (∀ x : Idx N M, (x : ℕ) ≤ N → z x = 0)\n        ∧ ∀ y : Idx N M, N < (y : ℕ) → (y : ℕ) < N + M - 1 →\n          ∑ x, z x * gradY K false (some (false, y)) (some (false, x))\n            + (-(d * sD K hM)) * gradY K false (some (false, lD hM)) (some (true, y)) = 0"
+        },
+        {
+          "name": "OddSingularVector.DzD_X",
+          "file": "OddSingularVector/OSP/RowD.lean",
+          "line": 229,
+          "keyword": "theorem",
+          "doc": "**The combination vanishes on the variables** when `z`, `w` satisfy the triangular system.",
+          "code": "theorem DzD_X [CharZero K] (hM : 2 ≤ M) (z : Idx N M → MvPolynomial (LE false N M) K)\n    (w : MvPolynomial (LE false N M) K) (hz : ∀ x : Idx N M, (x : ℕ) ≤ N → z x = 0)\n    (hR : ∀ y : Idx N M, N < (y : ℕ) → (y : ℕ) < N + M - 1 →\n      ∑ x, z x * gradY K false (some (false, y)) (some (false, x))\n        + w * gradY K false (some (false, lD hM)) (some (true, y)) = 0)\n    (g : LE false N M) : DzD hM z w (MvPolynomial.X g) = 0"
+        },
+        {
+          "name": "OddSingularVector.DzD_of_X",
+          "file": "OddSingularVector/OSP/RowD.lean",
+          "line": 160,
+          "keyword": "theorem",
+          "doc": "If the combination vanishes on the variables, it vanishes.",
+          "code": "theorem DzD_of_X (hM : 2 ≤ M) (z : Idx N M → MvPolynomial (LE false N M) K)\n    (w : MvPolynomial (LE false N M) K)\n    (hX : ∀ g : LE false N M, DzD hM z w (MvPolynomial.X g) = 0)\n    (Q : MvPolynomial (LE false N M) K) : DzD hM z w Q = 0"
+        },
+        {
+          "name": "OddSingularVector.pderiv_eq_zero_of_invD",
+          "file": "OddSingularVector/OSP/GradientD.lean",
+          "line": 516,
+          "keyword": "theorem",
+          "doc": "An invariant polynomial involves only the variables of the simple generators.",
+          "code": "theorem pderiv_eq_zero_of_invD [CharZero K] (P : MvPolynomial (LE false N M) K)\n    (hinv : ∀ h : LE false N M, DE false (mat K false h.1)ᵀ P = 0)\n    (g : LE false N M) (hg : ¬ IsSimpleD g.1) : MvPolynomial.pderiv g P = 0"
+        },
+        {
+          "name": "OddSingularVector.gradM_eq_zero_soD",
+          "file": "OddSingularVector/OSP/GradientD.lean",
+          "line": 488,
+          "keyword": "theorem",
+          "doc": "In the block `so(2M)`, the gradient matrix of an invariant polynomial vanishes at the\npositions whose places differ by at least two.",
+          "code": "theorem gradM_eq_zero_soD [CharZero K] (P : MvPolynomial (LE false N M) K)\n    (hinv : ∀ h : LE false N M, DE false (mat K false h.1)ᵀ P = 0)\n    {a c : IdxO N M} (ha : soD a) (hc : soD c) (hac : placeD c + 2 ≤ placeD a) :\n    gradM false P a c = 0"
+        },
+        {
+          "name": "OddSingularVector.grad_fork",
+          "file": "OddSingularVector/OSP/GradientD.lean",
+          "line": 66,
+          "keyword": "theorem",
+          "doc": "**The fork lemma.** Let `S` be a block of positions with places `q`, stable under an involution\n`bar` without fixed points which reflects the places in `c₀`. The places of the block form an\ninterval, and two positions of the block have the same place only if they are the two positions of\nplace `c₀`, exchanged by `bar` (the fork). Let `Y` be a matrix which preserves the block, raises\nthe places and does not vanish between positions whose places differ by one, and let `G` be a\nmatrix which commutes with `Y` at the positions `(i, j)` of the block with `q j < q i`. If `G` and\n`Y` are antisymmetric for `bar` and `2 ≠ 0`, then `G a c = 0` as soon as `q c + 2 ≤ q a`.\n\nThe proof is a descending induction on the height `q a - q c`. By the antisymmetry of `G` one may\nassume `q a + q c ≤ 2 c₀`, and for these positions one proceeds by induction on the column `q c`.\nLet `i` be a position one step before `a`. In the equation at `(i, c)` the right side vanishes by\ninduction. If `a` is not at the fork, the left side is `Y i a * G a c`. If `a` is at the fork, the\nequation reads `s A + t B = 0` with `A = G a c`, `B = G (bar a) c`, `s = Y i a`, `t = Y i (bar a)`;\nwith `c'` one step after `c`, the equations at `(a, c')` and `(bar a, c')` read `-t C = A y` and\n`-s C = B y`, where `C = G (bar i) c'` and `y = Y c c'`. Hence `2 s t C = 0`, so `C = 0` and\n`A = 0`.",
+          "code": "theorem grad_fork {ι A : Type*} [Fintype ι] [CommRing A] [NoZeroDivisors A] (h2 : (2 : A) ≠ 0)\n    (q : ι → ℕ) (c₀ : ℕ) (S : ι → Prop) (bar : ι → ι) (G Y : ι → ι → A)\n    (hbS : ∀ i, S i → S (bar i))\n    (hbq : ∀ i, S i → q (bar i) + q i = 2 * c₀)\n    (hbb : ∀ i, S i → bar (bar i) = i)\n    (hbne : ∀ i, S i → bar i ≠ i)\n    (hq : ∀ i j, S i → S j → q i = q j → i = j ∨ (q j = c₀ ∧ i = bar j))\n    (hex : ∀ c a, S c → S a → ∀ n, q c ≤ n → n ≤ q a → ∃ k, S k ∧ q k = n)\n    (hYS : ∀ i k, Y i k ≠ 0 → (S i ↔ S k))\n    (hYq : ∀ i k, S i → S k → Y i k ≠ 0 → q i < q k)\n    (hpiv : ∀ i k, S i → S k → q k = q i + 1 → Y i k ≠ 0)\n    (hGm : ∀ a c, S a → S c → G (bar c) (bar a) = -G a c)\n    (hYm : ∀ i k, S i → S k → Y (bar k) (bar i) = -Y i k)\n    (heq : ∀ i j, S i → S j → q j < q i → ∑ k, Y i k * G k j = ∑ k, G i k * Y k j)\n    {a c : ι} (ha : S a) (hc : S c) (hac : q c + 2 ≤ q a) : G a c = 0"
+        },
+        {
+          "name": "OddSingularVector.singFam_unique_gen",
+          "file": "OddSingularVector/OSP/UniqueGen.lean",
+          "line": 81,
+          "keyword": "theorem",
+          "doc": "**Two families are proportional.**",
+          "code": "theorem singFam_unique_gen [CharZero K] {odd : Bool} {lam mu : Idx N M → K} {c₀ : LO odd N M}\n    {Simple : Gen N M → Prop} (D : TopData odd lam mu c₀ Simple)\n    {p p' : LO odd N M → MvPolynomial (LE odd N M) K} (hs : IsSingFam odd lam mu p)\n    (hs' : IsSingFam odd lam mu p') (hp0 : p ≠ 0) : ∃ s : K, p' = fun c => s • p c"
+        },
+        {
+          "name": "OddSingularVector.hom_unique_of_singFam",
+          "file": "OddSingularVector/OSP/UniqueGen.lean",
+          "line": 134,
+          "keyword": "theorem",
+          "doc": "If two families of weight `λ - β` annihilated by the positive part of `g_0` are always\nproportional, so are two homomorphisms `M(λ - β) → M(λ)`.",
+          "code": "theorem hom_unique_of_singFam [CharZero K] (odd : Bool) (lam : Idx N M → K) {p q : Idx N M}\n    (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ))\n    (huq : ∀ P P' : LO odd N M → MvPolynomial (LE odd N M) K,\n      IsSingFam odd lam (shiftPlus lam p q) P → IsSingFam odd lam (shiftPlus lam p q) P' →\n      P ≠ 0 → ∃ s : K, P' = fun c => s • P c)\n    (f g : VermaO odd (shiftPlus lam p q) →ₗ[UO K odd N M] VermaO odd lam) (hf : f ≠ 0) :\n    ∃ c : K, ∀ x, g x = c • f x"
+        }
+      ],
+      "uses": [
+        "def-osp",
+        "conj-8-plus-unique-b"
+      ],
+      "summary": "对 \\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\) 和任意权 \\(\\lambda\\)（不要求 atypical），\\(M(\\lambda-\\beta)\\to M(\\lambda)\\) 的两个同态成比例：\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))\\) 至多一维。",
+      "notes": "已证并通过 comparator（`comparator/osp-plus-unique.json`）。内部定理 `hom_unique_plus_D` 对任意特征零的域成立。框架与 [\\(\\mathfrak{osp}(2M+1|2N)\\) 的情形](#/item/conj-8-plus-unique-b)相同（\\(\\delta\\)-分次、首项符号、符号方程、一般元恒等式、列消元），最后几步（首项是由权决定的单项式 ⟹ 两个族成比例 ⟹ 两个同态成比例）抽成了对两型通用的 `singFam_unique_gen`、`hom_unique_of_singFam`。不同的地方有三处，都来自 \\(\\mathfrak{so}(2M)\\) 的一般元 \\(\\mathcal Y\\) 在中间两个位置 \\(\\epsilon_M\\)、\\(-\\epsilon_M\\) 之间没有元素（\\(2\\epsilon_M\\) 不是根）。\n\n**行消元（`row_elimD`，\\(M\\ge2\\)）。** 设 \\(a\\) 是符号矩阵的一列（\\(\\epsilon\\) 块的 \\(2M\\) 个分量）。\\(\\mathcal Ya=0\\) 从下往上给出 \\(a_{\\bar k}=0\\)（\\(k<M\\)），但中间两个分量只满足一条方程 \\(s\\,a_M-t\\,a_{\\bar M}=0\\)，\\(s,t\\) 是单根 \\(\\epsilon_{M-1}\\mp\\epsilon_M\\) 的变量。第二条方程来自另一个与 \\(\\mathcal Y\\) 交换的元 \\(e_1\\wedge\\zeta\\)，\\(\\zeta\\in\\ker\\mathcal Y\\)：导子的组合 \\(\\sum_xz_x\\,D_{E(\\epsilon_1+\\epsilon_x)}+w\\,D_{E(\\epsilon_1-\\epsilon_M)}\\) 在所有变量上为零（`DzD_X`、`DzD_of_X`），只要 \\(z,w\\) 满足一个三角方程组；这个方程组有解，最后一个分量是 \\(d\\,t\\)、\\(w=-d\\,s\\)，\\(d\\ne0\\) 是主元的乘积（`tri_solve`）。把它用在首行的符号上得到 \\(t\\,a_{\\bar M}+s\\,a_M=0\\)（`EqC`）。两条方程相加减，\\(2s\\,a_M=2t\\,a_{\\bar M}=0\\)（`mid_elimD`）。其余各行照常用主元消去。\n\n**不变量只含单根变量（`pderiv_eq_zero_of_invD`）。** 单根变量是 \\(X_{\\epsilon_i-\\epsilon_{i+1}}\\) 与 \\(X_{\\epsilon_{M-1}+\\epsilon_M}\\)。梯度矩阵按根的高度从高到低归纳；在 Dynkin 图的分叉处（根 \\(\\epsilon_x\\mp\\epsilon_M\\)，高度相同）一条方程含两个未知量，要与另外两条方程联立，三个未知量的系数行列式是 \\(2\\,s\\,t\\) 乘一个变量（`grad_fork`、`gradM_eq_zero_soD`）。\n\n**权。** 单根的权线性无关（`simple_exp_uniqueD`）：分叉处的两个单根由最后两个指标的方程分开。\n\n**\\(M=1\\)。** \\(\\mathfrak{so}(2)\\) 没有根向量，行消元不适用：位置 \\(T_{N,N-1}\\) 上的符号因权不对而为零，首项落在 \\(Q_{N-1,N}\\) 上（`hc_zero_D1`、`topData_D1`）。\n",
+      "usedBy": [
+        "conj-8-plus"
       ]
     },
     {
@@ -1649,7 +1810,7 @@
         {
           "name": "OddSingularVector.conjecture_8_plus_exists",
           "file": "Challenge/OspPlus.lean",
-          "line": 30,
+          "line": 29,
           "keyword": "theorem",
           "doc": "**Conjecture 8 for `osp` and `β = δ_s + ε_t`, existence.** For a `β`-atypical weight `λ` there\nis a non-zero homomorphism `M(λ - β) → M(λ)` (`odd = true` is `osp(2M+1|2N)`, `odd = false` is\n`osp(2M|2N)`).",
           "code": "theorem conjecture_8_plus_exists {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : AtypicalPlus odd lam p q) :\n    ∃ f : VermaO odd (shiftPlus lam p q) →ₗ[UO ℂ odd N M] VermaO odd lam, f ≠ 0"
@@ -1863,7 +2024,8 @@
       "summary": "对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\)：\\(\\lambda\\) 是 \\(\\beta\\)-atypical 时，存在非零同态 \\(M(\\lambda-\\beta)\\to M(\\lambda)\\)。",
       "notes": "已证并通过 comparator（`comparator/osp-plus.json`）。这是 [Conjecture 8](#/item/conj-8-plus) 对这一类根的存在性一半，两型都有。同态的存在是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）；这里的证明不走那条路，也没有给出奇异向量的公式。内部定理 `hom_exists_plus` 对任意特征零的域成立。记号沿用[唯一性一半](#/item/conj-8-plus-unique-b)：\\(\\delta\\)-分次、\\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}\\)、模型里的首项与 PBW 的两片。\n\n**第一步：只需被 \\(\\mathfrak g_0\\) 的正部分零化（`lemmaA`、`hom_of_singFam`）。** 设 \\(w\\) 的权是 \\(\\lambda-\\beta\\)，被 \\(\\mathfrak n_0^+\\) 零化。\\(\\mathfrak{osp}\\) 的二次 Casimir 算子 \\(\\Omega=\\sum_{i,j}(-1)^{p_j}F_{ij}F_{ji}\\) 与所有生成元交换（`Cas_comm`），在模型里由真空上的值决定，是标量 \\(H(\\lambda)\\)。把它写成正规序（`Cas_normal`、`Cas_apply`）作用在 \\(w\\) 上：对角部分给 \\(H(\\lambda-\\beta)\\)，\\(\\mathfrak g_0\\) 的项被假设消去，次数 \\(\\pm2\\) 的项因次数为零，剩下 \\(\\sum_cf_c\\,e_c\\,w\\)，\\(c\\) 取遍次数 \\(\\mp1\\) 的奇根向量对。而 \\(H(\\lambda)-H(\\lambda-\\beta)=-4(\\lambda+\\rho,\\beta)\\)（`Hval_shiftPlus`），atypical 时为零，所以 \\(\\sum_cf_c\\,e_cw=0\\)；\\(e_cw\\) 的次数是 \\(0\\)，由 PBW 的无关性每个 \\(e_cw=0\\)（`lemmaA_pos`）。于是 \\(w\\) 被 \\(\\mathfrak n^+\\) 零化，给出同态。\n\n**第二步：构造（`chain_gl`、`chain_so`、`kill_gl`、`kill_so`、`wCas`）。** 记 \\(\\varphi_{i,j}\\) 为次数 \\(-1\\) 的奇根向量（\\(i\\) 是 \\(\\epsilon\\) 一侧的指标，\\(j\\) 是 \\(\\delta\\) 指标），\\(\\varphi=\\varphi_{i_0,j_0}\\) 的权是 \\(-\\beta\\)。\\(\\mathfrak{gl}(N)\\) 与 \\(\\mathfrak{so}\\) 的 Casimir 算子 \\(\\Omega'\\)、\\(\\Omega''\\) 与 \\(\\mathfrak g_0\\) 交换，在 \\(u\\,\\varphi_{i,j}\\,\\mathrm{vac}\\)（\\(u\\in U(\\mathfrak n_0^-)\\)）上是标量 \\(c'_j\\)、\\(c''_i\\) 加上“列更高”（“行更高”）的同类向量。所以\n\\[w=\\prod_{j>j_0}(\\Omega'-c'_j)\\prod_{i<i_0}(\\Omega''-c''_i)\\,\\varphi\\,\\mathrm{vac}\\]\n被 \\(\\mathfrak n_0^+\\) 零化（`wCas_raise`）：升算子把 \\(\\varphi\\,\\mathrm{vac}\\) 送进更高的行或列张成的子空间，而两个乘积分别零化它们。\\(w\\) 的权是 \\(\\lambda-\\beta\\)（`wCas_wt`），并且 \\(w\\equiv\\kappa(\\lambda)\\,\\varphi\\,\\mathrm{vac}\\) 模其余位置的张成（`wCas_congr`），\\(\\kappa(\\lambda)=\\prod_j(c'_{j_0}-c'_j)\\prod_i(c''_{i_0}-c''_i)\\)。“奇字母在后”的有序字线性无关（`OLof_injective`），所以 \\(\\kappa(\\lambda)\\ne0\\) 时 \\(w\\ne0\\)（`wCas_ne_zero`）。\n\n**第三步：取极限（`kap_line_finite`、`exists_singFam`）。** \\(\\kappa(\\lambda)\\) 可能为零。沿直线 \\(\\lambda+\\tau\\beta\\)（\\(\\beta\\) 是 isotropic 的，直线留在 atypical 超平面里），\\(\\kappa\\) 的每个因子是 \\(\\tau\\) 的仿射函数，斜率是 \\(2\\)、\\(-4\\) 或 \\(-8\\)，所以只有有限个 \\(\\tau\\) 使 \\(\\kappa=0\\)。另一方面“权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n_0^+\\) 零化”是一组关于 \\(\\tau\\) 仿射的线性方程（`Theta_affine`），未知向量在一个与 \\(\\tau\\) 无关的有限维空间里（次数有界的族的向量，`wCas_eq_Wof`、`wCas_mem_Fle`；降算子在模型里不依赖 \\(\\lambda\\)）。一族仿射依赖于 \\(\\tau\\) 的线性方程若对无穷多个 \\(\\tau\\) 有非零解，就对每个 \\(\\tau\\) 有非零解（`lim_ker_of_infinite`），特别是 \\(\\tau=0\\)。\n",
       "usedBy": [
-        "conj-8-plus-b"
+        "conj-8-plus-b",
+        "conj-8-plus"
       ]
     },
     {
@@ -1880,7 +2042,7 @@
         {
           "name": "OddSingularVector.conjecture_8_plus_odd",
           "file": "Challenge/OspPlus.lean",
-          "line": 38,
+          "line": 37,
           "keyword": "theorem",
           "doc": "**Conjecture 8 for `osp(2M+1|2N)` and `β = δ_s + ε_t`.** For a `β`-atypical weight `λ`,\n`Hom_g(M(λ - β), M(λ)) = ℂ`: there is a non-zero homomorphism `M(λ - β) → M(λ)`, and every\nhomomorphism is a scalar multiple of it.",
           "code": "theorem conjecture_8_plus_odd {N M : ℕ} (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : AtypicalPlus true lam p q) :\n    ∃ f : VermaO true (shiftPlus lam p q) →ₗ[UO ℂ true N M] VermaO true lam, f ≠ 0 ∧\n      ∀ g : VermaO true (shiftPlus lam p q) →ₗ[UO ℂ true N M] VermaO true lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (UO ℂ true N M) c • f x"
@@ -1907,7 +2069,7 @@
         "conj-8-plus-unique-b"
       ],
       "summary": "对 \\(\\mathfrak{osp}(2M+1|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\) 和 \\(\\beta\\)-atypical 的 \\(\\lambda\\)：\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)，即存在非零同态，且任何同态都是它的标量倍。",
-      "notes": "已证并通过 comparator（`comparator/osp-plus.json`）。这是论文 Conjecture 8 对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与根 \\(\\delta_s+\\epsilon_t\\) 的情形，由[存在性](#/item/conj-8-plus-exists)与[唯一性](#/item/conj-8-plus-unique-b)合起来得到。加上 [Proposition 9](#/item/prop-9-unique)（根 \\(\\delta_s-\\epsilon_t\\)），\\(\\mathfrak{osp}(2M+1|2N)\\) 的全部 isotropic 奇正根都有了。\n\n认证的是 Lean 里的这条陈述；它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），这些定义与 Proposition 9 用的是同一套。没有得到奇异向量的公式。\n",
+      "notes": "已证并通过 comparator（`comparator/osp-plus.json`）。这是论文 Conjecture 8 对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与根 \\(\\delta_s+\\epsilon_t\\) 的情形，由[存在性](#/item/conj-8-plus-exists)与[唯一性](#/item/conj-8-plus-unique-b)合起来得到。加上 [Proposition 9](#/item/prop-9-unique)（根 \\(\\delta_s-\\epsilon_t\\)），\\(\\mathfrak{osp}(2M+1|2N)\\) 的全部 isotropic 奇正根都有了。两个系列合在一起的陈述见 [Conjecture 8（\\(\\mathfrak{osp}\\)）](#/item/conj-8-plus)。\n\n认证的是 Lean 里的这条陈述；它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），这些定义与 Proposition 9 用的是同一套。没有得到奇异向量的公式。\n",
       "usedBy": []
     },
     {
@@ -1915,23 +2077,53 @@
       "title": "Conjecture 8（\\(\\mathfrak{osp}\\)，\\(\\beta=\\delta_s+\\epsilon_t\\)）",
       "paper": "Conjecture 8",
       "group": "osp",
-      "kind": "conjecture",
-      "status": "stated",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.conjecture_8_plus"
+      ],
       "lean": [
         {
           "name": "OddSingularVector.conjecture_8_plus",
           "file": "Challenge/OspConjecture.lean",
-          "line": 28,
+          "line": 25,
           "keyword": "theorem",
-          "doc": "**Conjecture 8 for `osp` and `β = δ_s + ε_t`** (not proved here for `odd = false`). For a\n`β`-atypical weight `λ`, `Hom_g(M(λ - β), M(λ)) = ℂ`: there is a non-zero homomorphism\n`M(λ - β) → M(λ)`, and every homomorphism is a scalar multiple of it. No formula for the singular\nvector is known in general.",
+          "doc": "**Conjecture 8 for `osp` and `β = δ_s + ε_t`.** For a `β`-atypical weight `λ`,\n`Hom_g(M(λ - β), M(λ)) = ℂ`: there is a non-zero homomorphism `M(λ - β) → M(λ)`, and every\nhomomorphism is a scalar multiple of it (`odd = true` is `osp(2M+1|2N)`, `odd = false` is\n`osp(2M|2N)`). No formula for the singular vector is obtained.",
           "code": "theorem conjecture_8_plus {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : AtypicalPlus odd lam p q) :\n    ∃ f : VermaO odd (shiftPlus lam p q) →ₗ[UO ℂ odd N M] VermaO odd lam, f ≠ 0 ∧\n      ∀ g : VermaO odd (shiftPlus lam p q) →ₗ[UO ℂ odd N M] VermaO odd lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (UO ℂ odd N M) c • f x"
+        },
+        {
+          "name": "OddSingularVector.hom_exists_plus",
+          "file": "OddSingularVector/OSP/Family.lean",
+          "line": 372,
+          "keyword": "theorem",
+          "doc": "**Existence**: for a `β`-atypical weight, `β = δ_p + ε_q`, there is a non-zero homomorphism\n`M(λ - β) → M(λ)`.",
+          "code": "theorem hom_exists_plus [CharZero K] (odd : Bool) (lam : Idx N M → K) {p q : Idx N M}\n    (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) (hat : AtypicalPlus odd lam p q) :\n    ∃ f : VermaO odd (shiftPlus lam p q) →ₗ[UO K odd N M] VermaO odd lam, f ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.hom_unique_plus_B",
+          "file": "OddSingularVector/OSP/UniqueB.lean",
+          "line": 297,
+          "keyword": "theorem",
+          "doc": "**Uniqueness for `osp(2M+1|2N)` and `β = δ_s + ε_t`** (characteristic zero, every weight\n`λ`): two homomorphisms `M(λ - β) → M(λ)` are proportional.",
+          "code": "theorem hom_unique_plus_B [CharZero K] (lam : Idx N M → K) {p q : Idx N M} (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ))\n    (f g : VermaO true (shiftPlus lam p q) →ₗ[UO K true N M] VermaO true lam) (hf : f ≠ 0) :\n    ∃ c : K, ∀ x, g x = c • f x"
+        },
+        {
+          "name": "OddSingularVector.hom_unique_plus_D",
+          "file": "OddSingularVector/OSP/UniqueD.lean",
+          "line": 435,
+          "keyword": "theorem",
+          "doc": "**Uniqueness for `osp(2M|2N)` and `β = δ_s + ε_t`** (characteristic zero, every weight\n`λ`): two homomorphisms `M(λ - β) → M(λ)` are proportional.",
+          "code": "theorem hom_unique_plus_D [CharZero K] (lam : Idx N M → K) {p q : Idx N M} (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ))\n    (f g : VermaO false (shiftPlus lam p q) →ₗ[UO K false N M] VermaO false lam) (hf : f ≠ 0) :\n    ∃ c : K, ∀ x, g x = c • f x"
         }
       ],
       "uses": [
-        "def-osp"
+        "def-osp",
+        "conj-8-plus-exists",
+        "conj-8-plus-unique-b",
+        "conj-8-plus-unique-d"
       ],
-      "summary": "\\(\\lambda\\) 对 \\(\\beta=\\delta_s+\\epsilon_t\\) atypical 时，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)。",
-      "notes": "猜想，只有陈述。这是论文 Conjecture 8 限制到 \\(\\mathfrak{osp}\\) 与另一半 isotropic 奇正根的情形（\\(\\beta=\\delta_s-\\epsilon_t\\) 的情形是 Proposition 9，[已证](#/item/prop-9-unique)）。论文说这一类根没有现成的公式，只给了 \\(\\mathfrak{osp}(6|2)\\) 的一个例子（Example 10）。\n\n这条陈述把两型合在一起（`odd` 是参数），所以仍然只有陈述：\\(\\mathfrak{osp}(2M+1|2N)\\) 的情形[已证并认证](#/item/conj-8-plus-b)；\\(\\mathfrak{osp}(2M|2N)\\) 的存在性[已证并认证](#/item/conj-8-plus-exists)，唯一性（至多一维）没有证。同态的存在本来是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）。\n\n算出来的（不是证明）：对 \\(\\mathfrak{osp}(M|2n)\\)，\\(M|2n\\) 从 \\(2|2\\) 到 \\(8|2\\)、\\(6|4\\)、\\(4|6\\) 的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元，见探索报告第 7 节）；`scripts/check_osp.py` 用本仓库的定义在 \\(N+M\\le3\\) 的随机点上重算了 10 例。更大的秩正在用 SageMath 算。\n",
+      "summary": "对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\)：\\(\\lambda\\) 对 \\(\\beta=\\delta_s+\\epsilon_t\\) atypical 时，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)。",
+      "notes": "已证并通过 comparator（`comparator/osp-conjecture.json`）。这是论文 Conjecture 8 限制到 \\(\\mathfrak{osp}\\)（标准 Borel）与另一半 isotropic 奇正根的情形（\\(\\beta=\\delta_s-\\epsilon_t\\) 的情形是 Proposition 9，[已证](#/item/prop-9-unique)）；两个系列写在一条陈述里（`odd` 是参数）。由[存在性](#/item/conj-8-plus-exists)与两个系列的唯一性（[\\(\\mathfrak{osp}(2M+1|2N)\\)](#/item/conj-8-plus-unique-b)、[\\(\\mathfrak{osp}(2M|2N)\\)](#/item/conj-8-plus-unique-d)）合起来得到。\n\n范围与限制：认证的是 Lean 里的这条陈述，它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），与 Proposition 9 用的是同一套。证明没有给出奇异向量的公式；论文说这一类根没有现成的公式，只给了 \\(\\mathfrak{osp}(6|2)\\) 的一个例子（Example 10）。同态的存在本来是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）。例外型李超代数的 Conjecture 8 没有写成 Lean。\n\n此前算出来的（不是证明，现在只作对照）：对 \\(\\mathfrak{osp}(M|2n)\\)，\\(M|2n\\) 从 \\(2|2\\) 到 \\(8|2\\)、\\(6|4\\)、\\(4|6\\) 的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元，见探索报告第 7 节）；`scripts/check_osp.py` 用本仓库的定义在 \\(N+M\\le3\\) 的随机点上重算了 10 例。\n",
       "usedBy": []
     },
     {
@@ -2109,15 +2301,16 @@
       "label": "Conjecture 8",
       "section": "s24",
       "title": "basic 李超代数与 isotropic 奇正根：\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)",
-      "status": "stated",
+      "status": "certified",
       "items": [
         "prop-9-unique",
+        "conj-8-plus",
         "conj-8-plus-b",
         "conj-8-plus-exists",
         "conj-8-plus-unique-b",
-        "conj-8-plus"
+        "conj-8-plus-unique-d"
       ],
-      "note": "\\(\\mathfrak{osp}\\) 与 \\(\\beta=\\delta_s-\\epsilon_t\\) 的情形已证并认证（`prop_9_hom`）；\\(\\beta=\\delta_s+\\epsilon_t\\) 的情形：\\(\\mathfrak{osp}(2M+1|2N)\\) 已证并认证（`conjecture_8_plus_odd`），\\(\\mathfrak{osp}(2M|2N)\\) 的存在性已证并认证（`conjecture_8_plus_exists`）、唯一性没有证；\\(\\mathfrak{gl}\\) 的情形是 Theorem 1；例外型没有写。"
+      "note": "认证的范围是 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\)（标准 Borel）的两类根：\\(\\beta=\\delta_s-\\epsilon_t\\)（`prop_9_hom`）与 \\(\\beta=\\delta_s+\\epsilon_t\\)（`conjecture_8_plus`）；\\(\\mathfrak{gl}(m|n)\\) 的情形是 Theorem 1。例外型李超代数没有写成 Lean，所以论文的 Conjecture 8 并没有全部形式化。"
     },
     {
       "label": "Proposition 9",
@@ -2141,9 +2334,9 @@
     }
   ],
   "source": {
-    "commit": "ee38330a1f8d32febda20825b540548908cb3346",
+    "commit": "4f9ad3a668df9d5c11cf43c100d8ff29d42166ae",
     "date": "2026-11-18",
-    "certifiedTargets": 18,
-    "leanLines": 17027
+    "certifiedTargets": 20,
+    "leanLines": 19029
   }
 }
