@@ -100,14 +100,14 @@ concepts:
     note: |-
       `Gen N M` 列出生成元的名字：\(T_{a,b}\)、\(P_{a,b}\)、\(Q_{a,b}\)、\(R^\pm_a\)；`mat odd x` 是它们的矩阵（论文 §2.4 的根向量，\(e_{\delta_i-\delta_j}\) 用改正后的减号）。`UO` 是这些符号上的自由代数模去关系 `RelO`：矩阵之间的线性关系，以及“超交换子等于矩阵的超括号”，所以没有手写的结构常数。`IsPos` 选出正根向量；`SO` 是公式 (7) 把 \(E_{a,b}\) 换成 \(T_{a,b}\)；`AtypicalPlus` 是 \(\beta=\delta_s+\epsilon_t\) 的 atypical 条件。Lean 的 \(N,M\) 是论文的 \(n,m\)。
   proposition-9:
-    items: [prop-9-primitive, prop-9-singular]
+    items: [prop-9-primitive, prop-9-singular, prop-9-unique]
   example-10:
     items: [plan-later]
   conjecture-8:
-    items: [conj-8-plus]
+    items: [prop-9-unique, conj-8-plus]
   formula-checks:
     items: [thm-1-singular, thm-1-unique]
   osp-elimination:
-    items: [conj-8-plus]
+    items: [prop-9-unique, conj-8-plus]
   symbol-criterion:
     items: [conj-8-plus]

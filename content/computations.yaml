@@ -30,7 +30,7 @@ computations:
     script: "python3 lean/scripts/check_osp.py 4"
     location: repo
     concepts: [osp, proposition-9, conjecture-8]
-    items: [def-osp, prop-9-primitive, prop-9-singular, conj-8-plus]
+    items: [def-osp, prop-9-primitive, prop-9-singular, prop-9-unique, conj-8-plus]
     paper: ["§2.4 记号", "Proposition 9", "Conjecture 8"]
 
   - id: formula-gl
@@ -128,10 +128,11 @@ computations:
     claim: "对 \\(\\beta=\\delta_s-\\epsilon_t\\)，同一个公式给出 \\(\\mathfrak{osp}\\) 的奇异向量，并且唯一。"
     scale: "\\(\\mathfrak{osp}(2|2)\\) 到 \\(\\mathfrak{osp}(7|2)\\)、\\(\\mathfrak{osp}(2|4)\\) 到 \\(\\mathfrak{osp}(6|4)\\) 的全部 \\(\\delta_s-\\epsilon_t\\)，随机的 atypical 权"
     result: "公式给出奇异向量，并且在这些权上唯一。"
+    note: "写 Lean 之前的核对。Proposition 9 现在在 Lean 里已证并经 comparator 认证，对所有秩成立。"
     script: "check_paper_details.py（D 部分）"
     location: research
     concepts: [proposition-9]
-    items: [prop-9-primitive, prop-9-singular]
+    items: [prop-9-primitive, prop-9-singular, prop-9-unique]
     paper: ["Proposition 9"]
 
   - id: example-10

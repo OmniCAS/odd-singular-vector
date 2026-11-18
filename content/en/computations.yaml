@@ -67,6 +67,7 @@ computations:
     claim: "For \\(\\beta=\\delta_s-\\epsilon_t\\), the same formula gives a singular vector of \\(\\mathfrak{osp}\\), and it is unique."
     scale: "All \\(\\delta_s-\\epsilon_t\\) in \\(\\mathfrak{osp}(2|2)\\) to \\(\\mathfrak{osp}(7|2)\\) and \\(\\mathfrak{osp}(2|4)\\) to \\(\\mathfrak{osp}(6|4)\\), random atypical weights"
     result: "The formula gives a singular vector, and it is unique at these weights."
+    note: "A check made before the Lean work. Proposition 9 is now proved in Lean and certified by comparator, in every rank."
 
   example-10:
     title: "Example 10: \\(\\delta_1+\\epsilon_1\\) in \\(\\mathfrak{osp}(6|2)\\)"

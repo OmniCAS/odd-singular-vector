@@ -235,8 +235,8 @@ concepts:
     en: "Proposition 9: the roots δ_s − ε_t of osp"
     layer: L5
     kind: theorem
-    status: paper
-    summary: "对 osp(2m|2n) 与 osp(2m+1|2n) 的 β = δ_s − ε_t，把公式 (7) 里的 E 换成 Chevalley 生成元 e，同一个公式给出唯一的奇异向量。论文只写“证明同 Theorem 1”。"
+    status: lean-certified
+    summary: "对 osp(2m|2n) 与 osp(2m+1|2n) 的 β = δ_s − ε_t，把公式 (7) 里的 E 换成 Chevalley 生成元 e，同一个公式给出唯一的奇异向量。论文只写“证明同 Theorem 1”；Lean 里全部已证并经 comparator 认证。"
     deps: [osp, theorem-1]
     sources: ["LLW 2019 Proposition 9"]
 

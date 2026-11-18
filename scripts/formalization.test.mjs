@@ -63,6 +63,21 @@ test("the line numbers of the registry point at the declarations in lean/", () =
   assert.match(checkAgainstCheckout(moved, leanCheckout).join("\n"), /is not at lean\//);
 });
 
+test("each certified target is listed in the comparator configuration the site names", () => {
+  // Challenge/OspExistence.lean is checked by comparator/osp-existence.json.
+  const existence = data.items.find(item => certifiedTargets(item).some(name => /hwvO_ne_zero$/.test(name)));
+  if (existence) assert.equal(challengeConfig(existence, "OddSingularVector.hwvO_ne_zero"), "comparator/osp-existence.json");
+  // A target moved to a Challenge file whose configuration does not list it is reported.
+  const wrong = structuredClone(data);
+  const item = wrong.items.find(entry => certifiedTargets(entry).length);
+  const other = wrong.items.flatMap(entry => certifiedTargets(entry).map(name => ({ entry, name })))
+    .find(({ entry, name }) => challengeConfig(entry, name) !== challengeConfig(item, certifiedTargets(item)[0]));
+  const declaration = other.entry.lean.find(entry => entry.name === other.name);
+  item.certified = [...certifiedTargets(item), other.name];
+  item.lean.push({ ...declaration, file: item.lean.find(entry => entry.name === certifiedTargets(item)[0]).file });
+  assert.match(checkAgainstCheckout(wrong, leanCheckout).join("\n"), /does not list/);
+});
+
 test("the three states: certified, stated only, and the rest", () => {
   const statements = challengeStatements(data);
   const short = ({ entry }) => entry.name.replace("OddSingularVector.", "");
@@ -74,7 +89,7 @@ test("the three states: certified, stated only, and the rest", () => {
   for (const name of ["primitive_S_smul_hwv", "hasWeight_S_smul_hwv"]) assert.ok(certified.includes(name), name);
   for (const { item, entry } of statements.certified) {
     assert.equal(item.status, "proved");
-    assert.match(challengeConfig(item, entry.name), /^comparator\/[a-z]+\.json$/);
+    assert.match(challengeConfig(item, entry.name), /^comparator\/[a-z]+(?:-[a-z]+)*\.json$/);
   }
   for (const { item } of statements.stated) assert.deepEqual(certifiedTargets(item), []);
   assert.equal(statements.certified.length, data.source.certifiedTargets);

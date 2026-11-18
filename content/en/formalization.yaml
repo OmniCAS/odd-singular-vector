@@ -15,7 +15,7 @@ groups:
     summary: '\(M(\lambda)\) is spanned by the ordered monomials (the other half of PBW), and a vector of weight \(\lambda-\beta\) is a combination of “chains”; taking coefficients row by row in the model, such a vector is determined by the coefficient of the longest chain. Proved and certified by comparator.'
   osp:
     title: '§2.4: the \(\mathfrak{osp}\) types'
-    summary: 'The trusted definition of \(U(\mathfrak{osp})\) (given by the root vector matrices of the paper). The first half of Proposition 9 (annihilated by \(\mathfrak n^+\), weight) is proved and certified by comparator; non-vanishing, uniqueness, and Conjecture 8 for \(\beta=\delta_s+\epsilon_t\) are stated only.'
+    summary: 'The trusted definition of \(U(\mathfrak{osp})\) (given by the root vector matrices of the paper). All of Proposition 9 (a singular vector, unique, Hom one-dimensional) is proved and certified by comparator; Conjecture 8 for \(\beta=\delta_s+\epsilon_t\) is an open conjecture, stated only.'
   later:
     title: 'What comes later'
     summary: 'Corollary 3, Kac modules (Theorem 5), Example 10. Not yet written in Lean.'
@@ -81,12 +81,12 @@ items:
 
       **How these definitions are checked** (by program, not a proof). `scripts/check_osp.py` transcribes the definitions above one by one and checks, for the 12 algebras with \(N+M\le4\): the span of the matrices has the dimension of \(\mathfrak{osp}\); all 23684 brackets fall back into the span; every matrix preserves one even supersymmetric bilinear form; the matrices agree one by one with the 130 root vectors printed in the paper; the positive generators are exactly those of positive weight; the two atypicality conditions agree with \((\lambda+\rho,\beta)=0\) computed from \(\rho\). Changing any sign function makes a check fail; with \(e_{\delta_i-\delta_j}\) as printed (plus sign) the brackets do not close.
 
-      Not proved in Lean: that the span of these matrices is closed under brackets (the proof only uses brackets of three kinds, \(T\)–\(T\), \(P\)–\(T\) and \(R^+\)–\(T\)).
+      Not proved in Lean as a single theorem: that the span of these matrices is closed under brackets. The proofs use, and prove, brackets of nine kinds (\(T\)–\(T\), \(P\)–\(T\), \(R^+\)–\(T\), \(T\)–\(Q\), \(T\)–\(R^-\), \(P\)–\(Q\), \(P\)–\(R^-\), \(R^+\)–\(Q\), \(R^+\)–\(R^-\)), all agreeing with the script; moreover, through the model of \(\mathfrak{gl}(V)\) these matrices give a representation of \(U\) (see [existence](#/item/prop-9-singular)).
   prop-9-primitive:
     title: 'Proposition 9, first half: \(S_{-\beta}v_\lambda^+\) is annihilated by \(\mathfrak n^+\) and has weight \(\lambda-\beta\)'
     summary: 'For \(\mathfrak{osp}(2M|2N)\) and \(\mathfrak{osp}(2M+1|2N)\), \(\beta=\delta_s-\epsilon_t\) and \(\beta\)-atypical \(\lambda\): every positive root vector annihilates \(S_{-\beta}v_\lambda^+\), and its weight is \(\lambda-\beta\).'
     notes: |-
-      Proved and certified by comparator (`comparator/osp.json`). The proof holds over any field and for any vector of weight \(\lambda\) annihilated by \(\mathfrak n^+\) in any \(U(\mathfrak{osp})\)-module. This item does not say "non-zero"; for non-vanishing and uniqueness see [the second half](#/item/prop-9-singular).
+      Proved and certified by comparator (`comparator/osp.json`). The proof holds over any field and for any vector of weight \(\lambda\) annihilated by \(\mathfrak n^+\) in any \(U(\mathfrak{osp})\)-module. This item does not say "non-zero"; for non-vanishing see [existence](#/item/prop-9-singular), for uniqueness see [uniqueness](#/item/prop-9-unique).
 
       The paper's proof is one sentence: "the same as the proof of Theorem 1". Here that sentence is carried out in two steps.
 
@@ -98,17 +98,42 @@ items:
 
       Every relation of \(U(\mathfrak{osp})\) comes from a matrix identity (`gen_bracket`); the matrix identities are verified case by case, according to which indices are equal and whether they are \(\delta\) or \(\epsilon\).
   prop-9-singular:
-    title: 'Proposition 9, second half: non-vanishing and uniqueness'
-    summary: '\(M(\lambda)\ne0\); \(S_{-\beta}v_\lambda^+\ne0\); every vector of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\) is a multiple of it.'
+    title: 'Proposition 9: \(S_{-\beta}v_\lambda^+\) is a singular vector (nonzero)'
+    summary: 'The Verma module of \(\mathfrak{osp}\) is nonzero; when \(\lambda\) is \(\beta\)-atypical, \(S_{-\beta}v_\lambda^+\ne0\), it is annihilated by \(\mathfrak n^+\), and its weight is \(\lambda-\beta\).'
     notes: |-
-      Stated only. It needs a model of the Verma module of \(\mathfrak{osp}\) (for \(\mathfrak{gl}\) see the [model](#/item/model)). A possible route: \(\mathfrak{osp}(2M|2N)=\mathfrak g_{-2}\oplus\mathfrak{gl}(N|M)\oplus\mathfrak g_2\), where \(\mathfrak g_{\pm2}\) (spanned by the \(Q\), the \(P\)) are supercommutative, so one more parabolic induction with abelian nilradical on top of the model for \(\mathfrak{gl}(N|M)\); in the odd case \(\mathfrak g_{-1}\oplus\mathfrak g_{-2}\) is two-step nilpotent, which takes one more layer.
+      Proved and certified by comparator (`comparator/osp-existence.json`). Nonvanishing holds over any field and for any weight.
 
-      Computed (`scripts/check_osp.py`, \(N+M\le4\), 30 random atypical weights): \(Sv\ne0\), and the singular vectors of this weight form exactly a one-dimensional space, spanned by \(Sv\).
+      No separate model is built for \(\mathfrak{osp}\): instead \(\mathfrak{osp}\) is placed inside a general linear Lie superalgebra and the [existing model](#/item/model) is reused.
+
+      **The embedding.** The generator matrices act on a space \(V\). Order the basis of \(V\) as
+      \[(0,0)<(0,1)<\dots<(0,r-1)<z<(1,r-1)<\dots<(1,0),\qquad r=N+M\]
+      (`posV`). Then all positive root vectors of \(\mathfrak{osp}\) are strictly upper triangular, so the Borel subalgebra of \(\mathfrak{osp}\) lies in the Borel subalgebra of \(\mathfrak{gl}(V)\) for this order. The price is that the parity sequence of \(V\) is not the standard one (the odd vectors sit at both ends), so the [model](#/item/model) has to work for any parity sequence. It used the actual parities in only one place, and the parity sequence is now a parameter (`Parity`).
+
+      **The representation.** Send a matrix \(X\) to \(\sum X_{ij}\,\rho(E_{ij})\) (`Theta`); super brackets of homogeneous matrices go to super brackets of operators (`Theta_bracket`). The defining relations of \(U(\mathfrak{osp})\) are exactly "the linear relations among the matrices" and "the super brackets of the matrices", so this gives at once a representation of \(U(\mathfrak{osp})\) on the Fock space (`repO`), without computing a single bracket of \(\mathfrak{osp}\). The vacuum is annihilated by the positive root vectors and has weight \(\lambda\) (take the highest weight of \(\mathfrak{gl}(V)\) equal to \(\lambda\) on the \((0,a)\) and 0 elsewhere), so the Verma module maps to it and is nonzero.
+
+      **\(Sv\ne0\).** The positions \((0,a)\) form a block that is a copy of \(\mathfrak{gl}(N|M)\). Setting the variables outside the block to zero gives a map `Phi` to the model of \(\mathfrak{gl}(N|M)\); it commutes with the creation and annihilation operators inside the block and kills the creation operators outside it. Comparing the two models stage by stage (`Phi_Rst_block`, `Phi_Rst_out`) gives
+      \[\Phi(T_{a,b}\,u)=\rho^{\mathfrak{gl}}(E_{a,b})\,\Phi(u)\]
+      (`Phi_T`): the matrix of \(T_{a,b}\) is \(E_{(0,a),(0,b)}\) plus a matrix unit whose row lies outside the block, and \(\Phi\) kills the latter (this uses that the highest weight is 0 outside the block). So \(\Phi\) is a homomorphism of \(U(\mathfrak{gl}(N|M))\)-modules (`PhiL`), and \(\Phi(Sv)=S\,\mathrm{vac}\ne0\) (the \(\mathfrak{gl}\) case is [proved](#/item/thm-1-singular)).
+  prop-9-unique:
+    title: 'Proposition 9: uniqueness; \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)'
+    summary: 'Every vector of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\) is a multiple of \(S_{-\beta}v_\lambda^+\); hence \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\) is one-dimensional, that is, Conjecture 8 holds for \(\mathfrak{osp}\) and the roots \(\delta_s-\epsilon_t\).'
+    notes: |-
+      Proved and certified by comparator (`comparator/osp-unique.json`). The internal theorems `unique_of_primitiveO` and `hom_uniqueO` hold over any field of characteristic zero.
+
+      The idea is to reduce the question to \(\mathfrak{gl}(N|M)\), in three steps.
+
+      **Spanning** (`smul_mem_Wsp`). \(U(\mathfrak{osp})v\) is spanned by the \(x_1\cdots x_k\,u\,v\), where \(u\in U(\mathfrak{gl}(N|M))\) and the \(x_i\) are negative root vectors outside \(\mathfrak{gl}(N|M)\), namely \(Q_{a,b}\) and \(R^-_a\). This is a reordering argument and uses brackets of six kinds: \([T,Q]\) and \([T,R^-]\) lie in the span of the \(Q\), \(R^-\); \([P,Q]\) lies in \(\mathfrak{gl}\); \([P,R^-]\) in the span of the \(R^+\); \([R^+,Q]\) in the span of the \(R^-\); \([R^+,R^-]\) in \(\mathfrak{gl}\) (`OSP/Basic.lean`, each from a matrix identity).
+
+      **Separating with \(C=\sum_aT_{a,a}\)** (`Lev.eig`, `mem_gl_of_Cel`). \(C\) is the image of the central element \(\sum_aE_{a,a}\) of \(U(\mathfrak{gl}(N|M))\) and acts on \(uv\) by the scalar \(\sum_a\lambda_a\); each factor \(Q_{a,b}\) lowers the eigenvalue by 2 and each \(R^-_a\) by 1. A vector of weight \(\lambda-\beta\) has eigenvalue exactly \(\sum_a\lambda_a\) (the coordinates of \(\beta=\delta_s-\epsilon_t\) add up to 0), so in characteristic zero it lies in \(U(\mathfrak{gl}(N|M))v\).
+
+      **Reducing to \(\mathfrak{gl}(N|M)\).** As a \(U(\mathfrak{gl}(N|M))\)-module, the Verma module of \(\mathfrak{osp}\) maps by the `Phi` of [existence](#/item/prop-9-singular) to the model of \(\mathfrak{gl}(N|M)\), with the highest weight vector going to the vacuum. The argument for [uniqueness in Theorem 1](#/item/thm-1-unique) only used "a \(U(\mathfrak{gl})\)-module with a homomorphism to the model" (`unique_of_chain`), so it applies unchanged: such a vector is a combination of chains and is determined by the coefficient of the longest chain.
+
+      The statement about Hom follows from the universal property of the Verma module, as in the \(\mathfrak{gl}\) [case](#/item/thm-1-hom).
   conj-8-plus:
     title: 'Conjecture 8 (\(\mathfrak{osp}\), \(\beta=\delta_s+\epsilon_t\))'
     summary: 'When \(\lambda\) is atypical for \(\beta=\delta_s+\epsilon_t\), \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\).'
     notes: |-
-      A conjecture, stated only. This is the paper's Conjecture 8 restricted to \(\mathfrak{osp}\) and the other half of the isotropic odd positive roots (the case \(\beta=\delta_s-\epsilon_t\) is Proposition 9). The paper says there is no known formula for these roots, and gives only one example, for \(\mathfrak{osp}(6|2)\) (Example 10).
+      A conjecture, stated only. This is the paper's Conjecture 8 restricted to \(\mathfrak{osp}\) and the other half of the isotropic odd positive roots (the case \(\beta=\delta_s-\epsilon_t\) is Proposition 9, [proved](#/item/prop-9-unique)). The paper says there is no known formula for these roots, and gives only one example, for \(\mathfrak{osp}(6|2)\) (Example 10).
 
       Known: a homomorphism exists (Musson's Šapovalov elements, arXiv:1311.0570). Unknown: that the space is one-dimensional.
 
@@ -160,6 +185,8 @@ items:
       The super signs are not handled through a grading structure: the sign in `sbr ε x y = x*y − ε•(y*x)` is declared by the user, and the Leibniz and Jacobi identities hold formally for any declared sign.
 
       For the "spanning" half of PBW see [ordered monomials span](#/item/span).
+
+      **Any parity sequence.** The parity of the positions is a parameter (the class `Parity`): the whole construction only uses "whether two positions have the same parity", and it holds for any parity sequence (`rho_rel'`). \(\mathfrak{gl}(m|n)\) uses the standard sequence (`stdParity`, positions \(\ge m\) odd); [\(\mathfrak{osp}\)](#/item/prop-9-singular) uses a different one.
   span:
     title: 'Ordered monomials span \(M(\lambda)\); a vector of weight \(\lambda-\beta\) is a combination of chains'
     paper: 'used tacitly by the paper (super PBW theorem)'
@@ -250,9 +277,8 @@ paperItems:
     note: 'The sign of \(e_{\delta_i-\delta_j}\) in the table of root vectors is misprinted (see the errata); the formalization uses the corrected one. The paper does not print the root vectors of \(\mathfrak{osp}(2m+1|2n)\).'
   "Conjecture 8":
     title: 'Basic Lie superalgebras and isotropic odd positive roots: \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)'
-    note: 'What is written in Lean is the case of \(\mathfrak{osp}\) and \(\beta=\delta_s+\epsilon_t\); the exceptional types are not written.'
+    note: 'The case of \(\mathfrak{osp}\) and \(\beta=\delta_s-\epsilon_t\) is proved and certified (`prop_9_hom`); the case \(\beta=\delta_s+\epsilon_t\) is stated only (a conjecture); the exceptional types are not written.'
   "Proposition 9":
     title: '\(\beta=\delta_s-\epsilon_t\) in \(\mathfrak{osp}\): the same formula'
-    note: 'The first half (annihilated by \(\mathfrak n^+\), weight) is proved and certified; non-vanishing and uniqueness are stated only.'
   "Example 10":
     title: '\(\mathfrak{osp}(6|2)\), \(\beta=\delta_1+\epsilon_1\)'

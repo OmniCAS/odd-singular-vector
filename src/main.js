@@ -423,8 +423,8 @@ function viewHome() {
         "Let \\(\\mathfrak g=\\mathfrak{gl}(m|n)\\), let \\(\\beta=\\delta_s-\\epsilon_t\\) be an odd positive root, and let the weight \\(\\lambda=(a_m,\\dots,a_1\\mid b_1,\\dots,b_n)\\) be \\(\\beta\\)-atypical: \\((\\lambda+\\rho,\\beta)=0\\), that is \\(a_s+b_t+s-t=0\\)."),
       tr("Liu–Luo–Wang 给出闭公式 \\(S_{-\\beta}=\\sum_Jd_JE_J\\)：\\(S_{-\\beta}v_\\lambda^+\\) 是 Verma 模 \\(M(\\lambda)\\) 里权为 \\(\\lambda-\\beta\\) 的奇异向量，在相差标量的意义下唯一，因而 \\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)（Theorem 1）；\\(\\lambda\\) 与 \\(\\lambda-\\beta\\) 都是支配整权时，它下降为 Kac 模里唯一的奇异向量（Theorem 5）。",
         "Liu–Luo–Wang give a closed formula \\(S_{-\\beta}=\\sum_Jd_JE_J\\): \\(S_{-\\beta}v_\\lambda^+\\) is a singular vector of weight \\(\\lambda-\\beta\\) in the Verma module \\(M(\\lambda)\\), unique up to a scalar, hence \\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\) (Theorem 1); when \\(\\lambda\\) and \\(\\lambda-\\beta\\) are both dominant integral, it descends to the unique singular vector of the Kac module (Theorem 5)."),
-      ...(formalizationItems.length ? [tr(`本站分三种状态讲。**已证并经 comparator 认证**（${certifiedTotal} 个目标）：${stateTitles("certified")}。**只有 Lean 陈述**（${statedTotal} 个命题）：${stateTitles("stated")}。**只是算出来的**：其余一切，包括公式在小情形上的验证、勘误的依据、Kac 模的结论和 \\(\\mathfrak{osp}\\) 型的猜想，都是精确计算，不是证明。[三种状态的清单](#/lean)`,
-        `The site keeps three states apart. **Proved and certified by comparator** (${certifiedTotal} targets): ${stateTitles("certified")}. **Stated in Lean only** (${statedTotal} statements): ${stateTitles("stated")}. **Computed only**: everything else, including the checks of the formula on small cases, the grounds of the errata, the results on Kac modules and the conjecture for \\(\\mathfrak{osp}\\); these are exact computations, not proofs. [The three states, item by item](#/lean)`)] : []),
+      ...(formalizationItems.length ? [tr(`本站分三种状态讲。**已证并经 comparator 认证**（${certifiedTotal} 个目标）：${stateTitles("certified")}。**只有 Lean 陈述**（${statedTotal} 个命题）：${stateTitles("stated")}。**只是算出来的**：其余一切，包括公式在小情形上的验证、勘误的依据、Kac 模的结论和 \\(\\mathfrak{osp}\\) 型猜想的小秩证据，都是精确计算，不是证明。[三种状态的清单](#/lean)`,
+        `The site keeps three states apart. **Proved and certified by comparator** (${certifiedTotal} targets): ${stateTitles("certified")}. **Stated in Lean only** (${statedTotal} statements): ${stateTitles("stated")}. **Computed only**: everything else, including the checks of the formula on small cases, the grounds of the errata, the results on Kac modules and the small-rank evidence for the conjecture on \\(\\mathfrak{osp}\\); these are exact computations, not proofs. [The three states, item by item](#/lean)`)] : []),
     ].join("\n\n"),
     resolve,
   ).html;
@@ -990,9 +990,9 @@ function formalizationEntry(entry) {
   return entry(
     "#/lean",
     tr("形式化", "Lean"),
-    tr("Theorem 1 的 Lean 形式化", "Theorem 1 in Lean"),
-    tr("Theorem 1 拆成若干条 Lean 命题，每条标明状态：已证并经 comparator 认证，或只有陈述。按论文逐条对照，附条目依赖图和 Lean 源码。",
-      "Theorem 1 split into Lean statements, each marked with its state: proved and certified by comparator, or stated only. Item by item against the paper, with the items' dependency graph and the Lean source."),
+    tr("Theorem 1 与 Proposition 9 的 Lean 形式化", "Theorem 1 and Proposition 9 in Lean"),
+    tr("Theorem 1、Proposition 9 与 Conjecture 8 的 \\(\\mathfrak{osp}\\) 情形拆成若干条 Lean 命题，每条标明状态：已证并经 comparator 认证，或只有陈述。按论文逐条对照，附条目依赖图和 Lean 源码。",
+      "Theorem 1, Proposition 9 and the \\(\\mathfrak{osp}\\) case of Conjecture 8 split into Lean statements, each marked with its state: proved and certified by comparator, or stated only. Item by item against the paper, with the items' dependency graph and the Lean source."),
   );
 }
 

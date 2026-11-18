@@ -83,10 +83,12 @@ export function certifiedTargets(item) {
 
 /** The comparator configuration that checks a certified target of an item. */
 export function challengeConfig(item, target = certifiedTargets(item)[0]) {
-  // Challenge/<Name>.lean → comparator/<name>.json (Challenge/Singular.lean → comparator/singular.json).
+  // Challenge/<Name>.lean → comparator/<name>.json, CamelCase written with hyphens
+  // (Challenge/Singular.lean → comparator/singular.json, Challenge/OspExistence.lean →
+  // comparator/osp-existence.json). scripts/check_formalization.mjs checks that the file exists.
   const file = item.lean?.find(entry => entry.name === target)?.file ?? "";
   const name = /^Challenge\/(\w+)\.lean$/.exec(file)?.[1] ?? "Main";
-  return `comparator/${name.toLowerCase()}.json`;
+  return `comparator/${name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}.json`;
 }
 
 /**

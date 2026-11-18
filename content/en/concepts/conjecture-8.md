@@ -11,7 +11,7 @@ Equivalently: the vectors in \(M(\lambda)\) of weight \(\lambda-\beta\) that are
 ## What is known
 
 - **Hom is non-zero**: the paper points out that Musson has already proved this using Šapovalov elements (Musson 2017). The main theorem of Musson 2013 gives the existence of a Šapovalov element \(\theta_\gamma=\sum_\pi e_{-\pi}H_\pi\), whose definition requires \(H_{\pi^0}=1\) (\(\pi^0\) is the partition that writes \(\gamma\) as a sum of simple roots), so \(\theta_\gamma v_\lambda^+\) is non-zero at every weight on the hyperplane. The hypothesis of the theorem is that the Borel subalgebra is distinguished or anti-distinguished, and that \(\gamma\) is obtained from a simple root by an element of the even Weyl group. The same theorem also says that \(\theta_\gamma\) is unique modulo a left ideal.
-- **Uniqueness** (for every \(\lambda\) on the hyperplane, including degenerate ones): \(\mathfrak{gl}(m|n)\) (Theorem 1; in Lean `theorem_1_unique` {{lean:theorem_1_unique}}), \(\mathfrak{osp}\) with \(\delta_s-\epsilon_t\) (Proposition 9), \(D(2|1;\zeta)\) (Cheng–Wang 2017 Lemma 2.3). In the remaining cases it was posed as a conjecture by LLW in 2019. LeanProver ran two literature searches and found no later paper solving it; the searches were not exhaustive, so one cannot conclude from them that it is still open.
+- **Uniqueness** (for every \(\lambda\) on the hyperplane, including degenerate ones): \(\mathfrak{gl}(m|n)\) (Theorem 1; in Lean `theorem_1_unique` {{lean:theorem_1_unique}}), \(\mathfrak{osp}\) with \(\delta_s-\epsilon_t\) (Proposition 9; in Lean `prop_9_hom` {{lean:prop_9_hom}}), \(D(2|1;\zeta)\) (Cheng–Wang 2017 Lemma 2.3). In the remaining cases it was posed as a conjecture by LLW in 2019. LeanProver ran two literature searches and found no later paper solving it; the searches were not exhaustive, so one cannot conclude from them that it is still open.
 
 ## Common pitfalls
 
@@ -25,7 +25,12 @@ For semisimple Lie algebras, \(\dim\mathrm{Hom}(M(\mu),M(\lambda))\le1\) holds f
 
 ## State in Lean
 
-What is written in Lean is the case of \(\mathfrak{osp}\) and \(\beta=\delta_s+\epsilon_t\): `conjecture_8_plus` {{lean:conjecture_8_plus}} says that \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\) is one-dimensional. It is a conjecture, stated only. The case \(\beta=\delta_s-\epsilon_t\) is [[proposition-9]]; the exceptional types (\(D(2|1;\zeta)\), \(G(3)\), \(F(4)\)) are not written in Lean.
+For \(\mathfrak{osp}\) the two kinds of isotropic odd positive roots are in different states:
+
+- \(\beta=\delta_s-\epsilon_t\): `prop_9_hom` {{lean:prop_9_hom}} says that \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\); it is proved and certified, and follows from the uniqueness in [[proposition-9]].
+- \(\beta=\delta_s+\epsilon_t\): `conjecture_8_plus` {{lean:conjecture_8_plus}} is the same statement. It is a conjecture, stated only; there is no known formula for these roots ([[example-10]]).
+
+For \(\delta_s+\epsilon_t\), one-dimensionality has computational evidence in small rank only (previous section; computed, not a proof). The exceptional types (\(D(2|1;\zeta)\), \(G(3)\), \(F(4)\)) are not written in Lean and have not been computed on this site; for \(D(2|1;\zeta)\) uniqueness is a known result of Cheng–Wang.
 
 ## Role in the paper
 

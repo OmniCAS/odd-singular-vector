@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import katex from "katex";
 import yaml from "js-yaml";
 
-import { STATUS_LABEL, KIND_LABEL, PAPER_STATUS, certifiedTargets } from "../formalization/model.js";
+import { STATUS_LABEL, KIND_LABEL, PAPER_STATUS, certifiedTargets, challengeConfig } from "../formalization/model.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const leanCheckout = path.join(root, "lean");
@@ -132,6 +132,15 @@ export function checkAgainstCheckout(data, checkout, commit = data.source?.commi
     const short = entry.name.split(".").pop();
     if (!(lines[entry.line - 1] ?? "").includes(short))
       errors.push(`item ${item.id}: ${entry.name} is not at lean/${entry.file}:${entry.line}`);
+  }
+  // The comparator configuration the site names for each certified target exists and lists it.
+  for (const item of data.items ?? []) for (const target of certifiedTargets(item)) {
+    const config = challengeConfig(item, target);
+    const text = leanSource(checkout, config, commit);
+    let names = null;
+    try { names = text ? JSON.parse(text).theorem_names ?? [] : null; } catch { names = null; }
+    if (!names) errors.push(`item ${item.id}: lean/${config} (for ${target}) is missing or not JSON`);
+    else if (!names.includes(target)) errors.push(`item ${item.id}: lean/${config} does not list ${target}`);
   }
   return errors;
 }

@@ -29,7 +29,7 @@ a_s-m+s=\pm(b_t+m-t).
 - \(U(\mathfrak{osp})\) 是这些符号上的自由代数，模去矩阵之间的线性关系，以及“超交换子等于矩阵的超括号”。结构常数不手写，由矩阵算出，所以读者只需核对那些矩阵。
 - Verma 模、被 \(\mathfrak n^+\) 零化、权的定义与 \(\mathfrak{gl}\) 的同样构造；正根向量是 \(T_{a,b}\)（\(a<b\)）、全部 \(P_{a,b}\) 与 \(R^+_a\)。
 
-这些定义由仓库里的 `lean/scripts/check_osp.py` 用计算核对过（[计算](#/computations?at=osp-definitions)，不是证明）。在 Lean 里没有证明的是：这些矩阵的张成对括号封闭；Proposition 9 的证明只用到其中三类括号。
+这些定义由仓库里的 `lean/scripts/check_osp.py` 用计算核对过（[计算](#/computations?at=osp-definitions)，不是证明）。在 Lean 里没有作为一条定理证明的是：这些矩阵的张成对括号封闭。Proposition 9 的证明用到并证了其中九类括号；另外，把 \(\mathfrak{osp}\) 放进 \(\mathfrak{gl}(V)\)，这些矩阵给出 \(U(\mathfrak{osp})\) 在 Fock 空间上的一个表示，Verma 模因此非零（[存在性](#/lean/item/prop-9-singular)）。
 
 ## 在论文中的作用
 

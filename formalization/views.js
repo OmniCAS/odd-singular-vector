@@ -52,8 +52,8 @@ const sourceLoaders = {
 };
 const sourceLoader = file => sourceLoaders[`../lean/${file}`];
 
-// One colour per group of the registry: the trusted definitions, the certified first half of
-// Theorem 1, the stated second half, and what is not yet written in Lean.
+// One colour per group of the registry: the trusted definitions, the first half of Theorem 1,
+// the model, uniqueness and Hom, the osp group, and what is not yet written in Lean.
 const GROUP_COLORS = {
   statement: "#6366f1",
   singular: "#2563eb",
@@ -183,11 +183,15 @@ const ROUTE = () => [
       { id: "span", text: tr("PBW 的“张成”一半：有序单项式张成 \\(M(\\lambda)\\)，权 \\(\\lambda-\\beta\\) 的向量是链的组合。链的线性无关在模型里取系数得到。", "The “spanning” half of PBW: ordered monomials span \\(M(\\lambda)\\), and a vector of weight \\(\\lambda-\\beta\\) is a combination of chains. The chains are linearly independent: take coefficients in the model.") },
     ] },
   ] },
-  { id: "prop-9-singular", text: tr("Proposition 9（\\(\\mathfrak{osp}\\)，\\(\\beta=\\delta_s-\\epsilon_t\\)）：同一个公式给出唯一的奇异向量。非零与唯一需要 \\(\\mathfrak{osp}\\) 的 Verma 模的模型。", "Proposition 9 (\\(\\mathfrak{osp}\\), \\(\\beta=\\delta_s-\\epsilon_t\\)): the same formula gives the unique singular vector. Non-vanishing and uniqueness need a model of the Verma module of \\(\\mathfrak{osp}\\)."), children: [
-    { id: "prop-9-primitive", text: tr("被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda-\\beta\\)：\\(E_{a,b}\\mapsto T_{a,b}\\) 把 \\(U(\\mathfrak{gl}(N|M))\\) 映到 \\(U(\\mathfrak{osp})\\)，Theorem 1 的前半对任意模成立，直接可用；其余正根向量张成的空间与 \\(\\mathfrak{gl}\\) 的括号封闭。", "Annihilated by \\(\\mathfrak n^+\\), weight \\(\\lambda-\\beta\\): \\(E_{a,b}\\mapsto T_{a,b}\\) maps \\(U(\\mathfrak{gl}(N|M))\\) to \\(U(\\mathfrak{osp})\\), and the first half of Theorem 1, proved for any module, applies; the span of the other positive root vectors is closed under brackets with \\(\\mathfrak{gl}\\)."), children: [
-      { id: "def-osp", text: tr("\\(U(\\mathfrak{osp})\\) 的可信定义：生成元是论文 §2.4 的根向量矩阵，关系由矩阵的超括号给出。", "The trusted definition of \\(U(\\mathfrak{osp})\\): the generators are the root vector matrices of §2.4, the relations are given by the super brackets of the matrices.") },
-      { id: "thm-1-primitive", text: tr("Theorem 1 的前半（见上）。", "The first half of Theorem 1 (above).") },
+  { id: "prop-9-unique", text: tr("Proposition 9（\\(\\mathfrak{osp}\\)，\\(\\beta=\\delta_s-\\epsilon_t\\)）：同一个公式给出唯一的奇异向量，Hom 一维，即 Conjecture 8 对这一类根成立。唯一性化到 \\(\\mathfrak{gl}(N|M)\\)：\\(C=\\sum_aT_{a,a}\\) 的特征值把权 \\(\\lambda-\\beta\\) 的向量限制在 \\(U(\\mathfrak{gl}(N|M))v\\) 里，再套用 Theorem 1 唯一性的论证。", "Proposition 9 (\\(\\mathfrak{osp}\\), \\(\\beta=\\delta_s-\\epsilon_t\\)): the same formula gives the unique singular vector, and Hom is one-dimensional, that is, Conjecture 8 holds for these roots. Uniqueness is reduced to \\(\\mathfrak{gl}(N|M)\\): the eigenvalue of \\(C=\\sum_aT_{a,a}\\) confines a vector of weight \\(\\lambda-\\beta\\) to \\(U(\\mathfrak{gl}(N|M))v\\), and the uniqueness argument of Theorem 1 applies."), children: [
+    { id: "prop-9-singular", text: tr("存在：\\(\\mathfrak{osp}\\) 的 Verma 模非零，\\(S_{-\\beta}v_\\lambda^+\\ne0\\)。把 \\(\\mathfrak{osp}\\) 放进 \\(\\mathfrak{gl}(V)\\)，借用 Theorem 1 的模型；把 \\(\\mathfrak{gl}(N|M)\\) 块外的变量设为零，\\(S_{-\\beta}v\\) 映到 \\(\\mathfrak{gl}(N|M)\\) 模型里的 \\(S\\,\\mathrm{vac}\\ne0\\)。", "Existence: the Verma module of \\(\\mathfrak{osp}\\) is non-zero and \\(S_{-\\beta}v_\\lambda^+\\ne0\\). Place \\(\\mathfrak{osp}\\) inside \\(\\mathfrak{gl}(V)\\) and reuse the model of Theorem 1; setting the variables outside the \\(\\mathfrak{gl}(N|M)\\) block to zero sends \\(S_{-\\beta}v\\) to \\(S\\,\\mathrm{vac}\\ne0\\) in the model of \\(\\mathfrak{gl}(N|M)\\)."), children: [
+      { id: "prop-9-primitive", text: tr("被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda-\\beta\\)：\\(E_{a,b}\\mapsto T_{a,b}\\) 把 \\(U(\\mathfrak{gl}(N|M))\\) 映到 \\(U(\\mathfrak{osp})\\)，Theorem 1 的前半对任意模成立，直接可用；其余正根向量张成的空间与 \\(\\mathfrak{gl}\\) 的括号封闭。", "Annihilated by \\(\\mathfrak n^+\\), weight \\(\\lambda-\\beta\\): \\(E_{a,b}\\mapsto T_{a,b}\\) maps \\(U(\\mathfrak{gl}(N|M))\\) to \\(U(\\mathfrak{osp})\\), and the first half of Theorem 1, proved for any module, applies; the span of the other positive root vectors is closed under brackets with \\(\\mathfrak{gl}\\)."), children: [
+        { id: "def-osp", text: tr("\\(U(\\mathfrak{osp})\\) 的可信定义：生成元是论文 §2.4 的根向量矩阵，关系由矩阵的超括号给出。", "The trusted definition of \\(U(\\mathfrak{osp})\\): the generators are the root vector matrices of §2.4, the relations are given by the super brackets of the matrices.") },
+        { id: "thm-1-primitive", text: tr("Theorem 1 的前半（见上）。", "The first half of Theorem 1 (above).") },
+      ] },
+      { id: "model", text: tr("Theorem 1 的模型（见上），现在对任意奇偶序列成立：\\(V\\) 按这个次序的奇偶序列不是标准的。", "The model of Theorem 1 (above), now valid for any parity sequence: the parity sequence of \\(V\\) in this order is not the standard one.") },
     ] },
+    { id: "thm-1-unique", text: tr("Theorem 1 唯一性的论证（见上）：只用到一个 \\(U(\\mathfrak{gl})\\)-模和一个到模型的同态，原样适用。", "The uniqueness argument of Theorem 1 (above): it only uses a \\(U(\\mathfrak{gl})\\)-module with a homomorphism to the model, so it applies unchanged.") },
   ] },
   { id: "conj-8-plus", text: tr("Conjecture 8（\\(\\mathfrak{osp}\\)，\\(\\beta=\\delta_s+\\epsilon_t\\)）：Hom 一维。同态存在由 Musson 的 Šapovalov 元给出；一维是猜想，小秩情形只有计算证据。", "Conjecture 8 (\\(\\mathfrak{osp}\\), \\(\\beta=\\delta_s+\\epsilon_t\\)): Hom is one-dimensional. A homomorphism exists by Musson's Šapovalov elements; one-dimensionality is conjectural, with computational evidence in small rank only.") },
   { id: "plan-later", text: tr("Corollary 3、Kac 模（Theorem 5）、Example 10：尚未写成 Lean，现有的只是计算核对。", "Corollary 3, Kac modules (Theorem 5), Example 10: not yet written in Lean; what exists is computation only.") },

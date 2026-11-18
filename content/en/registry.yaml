@@ -97,7 +97,7 @@ concepts:
   osp:
     summary: "The operators preserving an even supersymmetric bilinear form; the even part is so(M) ⊕ sp(2n). The odd positive roots δᵢ ± ε_k are all isotropic. The sign of e_{δᵢ−δⱼ} in the paper's table of root vectors has to be changed (erratum 8)."
   proposition-9:
-    summary: "For β = δ_s − ε_t in osp(2m|2n) and osp(2m+1|2n), replacing the E in formula (7) by Chevalley generators e, the same formula gives the unique singular vector. The paper only writes that the proof is the same as for Theorem 1."
+    summary: "For β = δ_s − ε_t in osp(2m|2n) and osp(2m+1|2n), replacing the E in formula (7) by Chevalley generators e, the same formula gives the unique singular vector. The paper only writes that the proof is the same as for Theorem 1; in Lean all of it is proved and certified by comparator."
   example-10:
     summary: "For roots of type δ+ε there is no known closed formula; the paper gives an explicit 15-term singular vector for osp(6|2), β = δ₁+ε₁. All 15 coefficients are correct; the monomials of terms 3 and 6 are misprinted (erratum 9)."
   conjecture-8:

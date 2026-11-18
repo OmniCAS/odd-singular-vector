@@ -29,7 +29,7 @@ The trusted definitions are in `lean/OddSingularVector/Defs/OSP.lean`; its heade
 - \(U(\mathfrak{osp})\) is the free algebra on these symbols modulo the linear relations among the matrices and "the supercommutator equals the super bracket of the matrices". No structure constants are written by hand; they are computed from the matrices, so a reader only has to check those matrices.
 - Verma modules, being annihilated by \(\mathfrak n^+\), and weights are defined as for \(\mathfrak{gl}\); the positive root vectors are the \(T_{a,b}\) (\(a<b\)), all \(P_{a,b}\) and the \(R^+_a\).
 
-These definitions are checked by computation with `lean/scripts/check_osp.py` in the repository ([computation](#/computations?at=osp-definitions), not a proof). Not proved in Lean: that the span of these matrices is closed under brackets; the proof of Proposition 9 uses only three kinds of brackets among them.
+These definitions are checked by computation with `lean/scripts/check_osp.py` in the repository ([computation](#/computations?at=osp-definitions), not a proof). Not proved in Lean as a single theorem: that the span of these matrices is closed under brackets. The proof of Proposition 9 uses, and proves, brackets of nine kinds among them; moreover, placing \(\mathfrak{osp}\) inside \(\mathfrak{gl}(V)\), these matrices give a representation of \(U(\mathfrak{osp})\) on a Fock space, so the Verma module is non-zero ([existence](#/lean/item/prop-9-singular)).
 
 ## Role in the paper
 
