@@ -1,12 +1,13 @@
 # Status
 
-Updated 2026-11-17.
+Updated 2026-11-18.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the seven configurations
-(15 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements) and Proposition 9
-(6 statements).
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the eight configurations
+(16 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+(6 statements), and the uniqueness half of Conjecture 8 for `osp(2M+1|2N)` and `β = δ_s + ε_t`
+(1 statement).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -23,10 +24,11 @@ Updated 2026-11-17.
 | `prop_9_singular` | `Challenge/OspExistence.lean` | Proposition 9: `S_{-β} v_λ⁺` is a singular vector (not zero, annihilated by `n⁺`) of weight `λ - β` |
 | `prop_9_unique` | `Challenge/OspUnique.lean` | Proposition 9: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺` |
 | `prop_9_hom` | `Challenge/OspUnique.lean` | Conjecture 8 for `osp` and `β = δ_s - ε_t`: `Hom_g(M(λ - β), M(λ)) = ℂ` |
+| `conjecture_8_plus_unique_odd` | `Challenge/OspPlusUnique.lean` | Conjecture 8, uniqueness half, for `osp(2M+1|2N)` and `β = δ_s + ε_t`: for every `λ`, two homomorphisms `M(λ - β) → M(λ)` are proportional |
 
 The challenge statements are over `ℂ`. The proofs work over any field, except those of the
-uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `prop_9_hom`), which
-need characteristic zero.
+uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `prop_9_hom`,
+`conjecture_8_plus_unique_odd`), which need characteristic zero.
 
 * `OddSingularVector/Singular.lean`: the vector is annihilated by `n⁺`, for any vector of weight
   `λ` annihilated by `n⁺` in any `U(gl(m|n))`-module. The sum over subsets is replaced by the
@@ -59,9 +61,30 @@ need characteristic zero.
   generators separates the part with `k = 0`, which contains the vectors of weight `λ - β`; and the
   uniqueness argument of `gl(N|M)`, proved for any module that maps to the model, applies.
 
+* `OddSingularVector/OSP/` (`Star`, `Lower`, `PBW`, `Graded`, `Symbol`, `Invariant`, `Gradient`,
+  `Weights`, `SingFam`, `UniqueB`) and `Model/Degree.lean`: the uniqueness half of Conjecture 8 for
+  `osp(2M+1|2N)` and `β = δ_s + ε_t`. The algebra is graded by the eigenvalues of
+  `C_δ = ∑ T a a` over the `δ`'s, with `g_0 = gl(N) ⊕ so(2M+1)`; a vector of weight `λ - β` has
+  degree `-1`, so it is `∑_c f_c u_c v` with `f_c` the odd lowering root vectors and `u_c` in
+  `U(n_0^-)` (`Graded.lean`). In the model these vectors have leading terms, polynomials times an
+  odd variable, which gives their linear independence and a symbol `(P_c)` (`PBW.lean`). If the
+  vector is annihilated by the positive part of `g_0`, the symbols of top degree satisfy linear
+  differential equations (`Symbol.lean`), the generic element of `n_0^+` commutes with the matrix
+  of the symbols (`Invariant.lean`, by the cyclicity of the trace), and elimination leaves only
+  the symbol at the root vector of the simple odd root, an invariant polynomial. An invariant
+  polynomial involves only the simple root vectors (`Gradient.lean`), hence is a monomial fixed by
+  the weight; so two such vectors are proportional (`UniqueB.lean`). No atypicality is used.
+  The files `OSP/Casimir.lean`, `OSP/CasScalar.lean`, `OSP/HvalShift.lean`, `OSP/LemmaA.lean`,
+  `OSP/OddLast.lean` and `Model/Affine.lean` (Casimir operators and their scalars, the reduction
+  of the annihilation by `n⁺` to the annihilation by the positive part of `g_0`, and the linear
+  independence of the ordered words with the odd letter at the end) are steps towards the
+  existence half; they prove no statement of `Challenge/` yet.
+
 ## Stated, not proved
 
-`Challenge/OspConjecture.lean` has no solution file. It contains one statement, an open conjecture:
+`Challenge/OspConjecture.lean` has no solution file. It contains one statement, an open conjecture
+(its uniqueness half for `osp(2M+1|2N)` is `conjecture_8_plus_unique_odd` above; the existence of a
+non-zero homomorphism, and the case of `osp(2M|2N)`, are not proved here):
 
 | Statement | Paper |
 | --- | --- |

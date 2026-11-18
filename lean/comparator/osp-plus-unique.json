@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge.OspPlusUnique",
+    "solution_module": "Solution.OspPlusUnique",
+    "theorem_names": [
+        "OddSingularVector.conjecture_8_plus_unique_odd"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

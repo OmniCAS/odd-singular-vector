@@ -10,14 +10,17 @@ It formalizes
 Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 
 **Status.** Theorem 1, Example 2 and Proposition 9 of the paper are proved and checked by
-comparator (15 statements, over `ℂ`). Theorem 1:
+comparator (15 statements, over `ℂ`), and so is the uniqueness half of Conjecture 8 for
+`osp(2M+1|2N)` and the roots `δ_s + ε_t` (1 statement). Theorem 1:
 the Verma module is not zero; for a `β`-atypical weight the vector given by the formula is a singular
 vector (not zero, annihilated by `n⁺`) of weight `λ - β`; every vector of that weight annihilated by
 `n⁺` is a scalar multiple of it; `Hom_g(M(λ - β), M(λ))` is one-dimensional. Example 2: the
 definition of `S_{-β}` gives the three formulas printed in the paper. Proposition 9 (for `osp`):
 the vector given by the same formula is the unique singular vector of weight `λ - β`, and
-`Hom_g(M(λ - β), M(λ))` is one-dimensional. Conjecture 8 for the roots `δ_s + ε_t` of `osp` is stated
-and not proved (it is open). Corollary 3
+`Hom_g(M(λ - β), M(λ))` is one-dimensional. For the roots `δ_s + ε_t` of `osp`: for
+`osp(2M+1|2N)` and every weight `λ`, `Hom_g(M(λ - β), M(λ))` has dimension at most one (proved and
+checked by comparator); the existence of a non-zero homomorphism, the case of `osp(2M|2N)`, and so
+the full statement of Conjecture 8 for these roots, are stated and not proved. Corollary 3
 and the Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement

@@ -37,7 +37,7 @@ groups:
   summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。
 - id: osp
   title: §2.4：\(\mathfrak{osp}\) 型
-  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator；\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8 是公开的猜想，只有陈述。
+  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 唯一性一半（Hom 至多一维）已证并通过 comparator；完整的陈述只有陈述。
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -653,6 +653,73 @@ items:
     **化到 \(\mathfrak{gl}(N|M)\)**。\(\mathfrak{osp}\) 的 Verma 模作为 \(U(\mathfrak{gl}(N|M))\)-模，经[存在性](#/item/prop-9-singular)里的 `Phi` 映到 \(\mathfrak{gl}(N|M)\) 的模型，最高权向量映到真空。[Theorem 1 的唯一性](#/item/thm-1-unique)的论证本来只用到“一个 \(U(\mathfrak{gl})\)-模、一个到模型的同态”（`unique_of_chain`），于是原样适用：这样的向量是链的组合，由最长链的系数决定。
 
     Hom 的陈述由 Verma 模的泛性质得到，与 \(\mathfrak{gl}\) 的[情形](#/item/thm-1-hom)相同。
+- id: conj-8-plus-unique-b
+  title: Conjecture 8 的唯一性一半：\(\mathfrak{osp}(2M+1|2N)\)，\(\beta=\delta_s+\epsilon_t\)
+  paper: Conjecture 8
+  group: osp
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.conjecture_8_plus_unique_odd
+  lean:
+  - name: OddSingularVector.conjecture_8_plus_unique_odd
+    file: Challenge/OspPlusUnique.lean
+  - name: OddSingularVector.hom_unique_plus_B
+    file: OddSingularVector/OSP/UniqueB.lean
+  - name: OddSingularVector.singFam_unique
+    file: OddSingularVector/OSP/UniqueB.lean
+  - name: OddSingularVector.singFam_top
+    file: OddSingularVector/OSP/UniqueB.lean
+  - name: OddSingularVector.simple_exp_unique
+    file: OddSingularVector/OSP/UniqueB.lean
+  - name: OddSingularVector.pderiv_eq_zero_of_invB
+    file: OddSingularVector/OSP/Gradient.lean
+  - name: OddSingularVector.grad_chain
+    file: OddSingularVector/OSP/Gradient.lean
+  - name: OddSingularVector.row_elimB
+    file: OddSingularVector/OSP/Invariant.lean
+  - name: OddSingularVector.col_elim
+    file: OddSingularVector/OSP/Invariant.lean
+  - name: OddSingularVector.Y_eq
+    file: OddSingularVector/OSP/Invariant.lean
+  - name: OddSingularVector.neat
+    file: OddSingularVector/OSP/Invariant.lean
+  - name: OddSingularVector.cgE_anti
+    file: OddSingularVector/OSP/Invariant.lean
+  - name: OddSingularVector.sym_eq
+    file: OddSingularVector/OSP/Symbol.lean
+  - name: OddSingularVector.Theta_up_word
+    file: OddSingularVector/OSP/Symbol.lean
+  - name: OddSingularVector.singFam_of_primitive
+    file: OddSingularVector/OSP/SingFam.lean
+  - name: OddSingularVector.verma_deg_neg_one
+    file: OddSingularVector/OSP/Graded.lean
+  - name: OddSingularVector.QuO_vac_injective
+    file: OddSingularVector/OSP/PBW.lean
+  - name: OddSingularVector.Qu_top
+    file: OddSingularVector/OSP/PBW.lean
+  uses:
+  - def-osp
+  - prop-9-singular
+  summary: 对 \(\mathfrak{osp}(2M+1|2N)\)、\(\beta=\delta_s+\epsilon_t\) 和任意权 \(\lambda\)（不要求 atypical），\(M(\lambda-\beta)\to M(\lambda)\) 的两个同态成比例：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\) 至多一维。
+  notes: |
+    已证并通过 comparator（`comparator/osp-plus-unique.json`）。这是 [Conjecture 8](#/item/conj-8-plus) 对这一类根的唯一性一半；存在性一半（atypical 时有非零同态）和 \(\mathfrak{osp}(2M|2N)\) 的情形没有证。内部定理 `hom_unique_plus_B` 对任意特征零的域成立。
+
+    **按 \(\delta\)-次数分次。** \(C_\delta=\sum_{a\text{ 是 }\delta}T_{a,a}\) 的伴随作用把 \(\mathfrak g\) 分成 \(\mathfrak g_{-2}\oplus\dots\oplus\mathfrak g_2\)，\(\mathfrak g_0=\mathfrak{gl}(N)\oplus\mathfrak{so}(2M+1)\)。Verma 模由降根向量的字张成，按 \(C_\delta\) 的特征值分离（`verma_mem_iSup_Zs`、`mem_Zs_of_Cd`）：权 \(\lambda-\beta\) 的向量在次数 \(-1\)，形如 \(\sum_cf_c\,u_c\,v\)（`verma_deg_neg_one`），\(f_c\) 取遍奇降根向量，\(u_c\) 是 \(\mathfrak g_0\) 的偶降根向量的有序单项式的组合。
+
+    **PBW 定理的两片。** 在[模型](#/item/prop-9-singular)里按产生算子的个数取首项：\(f_c\,u\,\mathrm{vac}\) 的首项是一个多项式乘一个奇变量（`Qu_top`、`osymb_top`）。于是这些向量线性无关（`QuO_vac_injective`），一个向量有确定的“符号” \((P_c)_c\)，\(P_c\) 是偶降根向量上的多项式。
+
+    **符号方程。** 若向量被 \(\mathfrak g_0\) 的一个正根向量 \(E\) 零化，它最高次的符号满足 \(D_EP_c+\sum_{c'}a_{c,c'}P_{c'}=0\)（`sym_eq`）；\(D_E\) 是 \(E\) 在 \(\mathfrak g_0/\mathfrak b_0\) 上的作用诱导的导子，\(a_{c,c'}\) 是 \(E\) 在奇降根向量上的伴随作用的系数。
+
+    **一般元。** 取 \(\mathcal Y=\sum_hX_h\,M_h^{T}\)，\(h\) 取遍 \(\mathfrak g_0\) 的偶降根向量，\(M_h\) 是它的矩阵，\(X_h\) 是变量：这是 \(\mathfrak n_0^+\) 的一般元。由迹的循环性（`cgE_anti`）有 \(\sum_hX_h\,D_{M_h^T}=0\)（`neat`），所以 \(\mathcal Y\) 与符号矩阵 \(\Phi=\sum_cP_c\,M_c\) 交换（`Y_eq`），而且 \(\mathfrak{gl}(N)\)、\(\mathfrak{so}\) 两块各自如此。
+
+    **消元。** \(\mathcal Y\) 的次对角元都是非零的变量。逐列（`col_elim`）、逐行（`row_elimB`）消元，\(\Phi\) 只在最高的位置非零：符号是 \(P\cdot f_{\rm top}\)，\(f_{\rm top}\) 是单奇根 \(\delta_1-\epsilon_1\) 的降根向量。
+
+    **不变量只含单根变量。** 这时 \(P\) 被所有 \(D_{M_h^T}\) 零化，即它的梯度矩阵与 \(\mathcal Y\) 的换位子在对角线以下为零；沿对角线做链式归纳（`grad_chain`），\(P\) 对非单根的变量的偏导数都是零（`pderiv_eq_zero_of_invB`）。\(P\) 又是权向量，而单根的权线性无关（`simple_exp_unique`），所以 \(P\) 是一个由权决定的单项式的倍数（`singFam_top`）。
+
+    **结论。** 所有非零的这种向量有相同的首项次数、相差标量的首项；两个向量的适当组合次数更低，只能是零（`singFam_unique`）。Hom 的陈述由 Verma 模的生成性得到。
+
+    \(\mathfrak{osp}(2M|2N)\) 的情形：\(\mathfrak{so}(2M)\) 的一般元在 \(\pm\epsilon_M\) 两个位置之间没有主元，行消元与链式归纳都要修改，没有写完。
 - id: conj-8-plus
   title: Conjecture 8（\(\mathfrak{osp}\)，\(\beta=\delta_s+\epsilon_t\)）
   paper: Conjecture 8
@@ -668,7 +735,7 @@ items:
   notes: |
     猜想，只有陈述。这是论文 Conjecture 8 限制到 \(\mathfrak{osp}\) 与另一半 isotropic 奇正根的情形（\(\beta=\delta_s-\epsilon_t\) 的情形是 Proposition 9，[已证](#/item/prop-9-unique)）。论文说这一类根没有现成的公式，只给了 \(\mathfrak{osp}(6|2)\) 的一个例子（Example 10）。
 
-    已知的：同态存在（Musson 的 Šapovalov 元，arXiv:1311.0570）。未知的：一维。
+    已知的：同态存在（Musson 的 Šapovalov 元，arXiv:1311.0570）。一维：对 \(\mathfrak{osp}(2M+1|2N)\) 至多一维[已证并认证](#/item/conj-8-plus-unique-b)（对任意权）；对 \(\mathfrak{osp}(2M|2N)\) 没有证。存在性没有写成 Lean，所以这条陈述本身仍然只有陈述。
 
     算出来的（不是证明）：对 \(\mathfrak{osp}(M|2n)\)，\(M|2n\) 从 \(2|2\) 到 \(8|2\)、\(6|4\)、\(4|6\) 的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元，见探索报告第 7 节）；`scripts/check_osp.py` 用本仓库的定义在 \(N+M\le3\) 的随机点上重算了 10 例。更大的秩正在用 SageMath 算。
 - id: plan-later
@@ -791,8 +858,9 @@ paperItems:
   status: stated
   items:
   - prop-9-unique
+  - conj-8-plus-unique-b
   - conj-8-plus
-  note: \(\mathfrak{osp}\) 与 \(\beta=\delta_s-\epsilon_t\) 的情形已证并认证（`prop_9_hom`）；\(\beta=\delta_s+\epsilon_t\) 的情形只有陈述（猜想）；例外型没有写。
+  note: \(\mathfrak{osp}\) 与 \(\beta=\delta_s-\epsilon_t\) 的情形已证并认证（`prop_9_hom`）；\(\beta=\delta_s+\epsilon_t\) 的情形：\(\mathfrak{osp}(2M+1|2N)\) 的唯一性一半已证并认证（`conjecture_8_plus_unique_odd`），完整的陈述只有陈述；例外型没有写。
 - label: Proposition 9
   section: s24
   title: \(\mathfrak{osp}\) 的 \(\beta=\delta_s-\epsilon_t\)：同一个公式
