@@ -4,10 +4,11 @@ Updated 2026-11-18.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the eight configurations
-(16 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
-(6 statements), and the uniqueness half of Conjecture 8 for `osp(2M+1|2N)` and `β = δ_s + ε_t`
-(1 statement).
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the nine configurations
+(18 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+(6 statements), and Conjecture 8 for `β = δ_s + ε_t` (3 statements: the uniqueness for
+`osp(2M+1|2N)`, the existence for `osp(2M+1|2N)` and `osp(2M|2N)`, and the conjecture for
+`osp(2M+1|2N)`).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -25,10 +26,13 @@ Updated 2026-11-18.
 | `prop_9_unique` | `Challenge/OspUnique.lean` | Proposition 9: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺` |
 | `prop_9_hom` | `Challenge/OspUnique.lean` | Conjecture 8 for `osp` and `β = δ_s - ε_t`: `Hom_g(M(λ - β), M(λ)) = ℂ` |
 | `conjecture_8_plus_unique_odd` | `Challenge/OspPlusUnique.lean` | Conjecture 8, uniqueness half, for `osp(2M+1|2N)` and `β = δ_s + ε_t`: for every `λ`, two homomorphisms `M(λ - β) → M(λ)` are proportional |
+| `conjecture_8_plus_exists` | `Challenge/OspPlus.lean` | Conjecture 8, existence half, for `osp(2M+1|2N)` and `osp(2M|2N)` and `β = δ_s + ε_t`: for a `β`-atypical `λ` there is a non-zero homomorphism `M(λ - β) → M(λ)` |
+| `conjecture_8_plus_odd` | `Challenge/OspPlus.lean` | Conjecture 8 for `osp(2M+1|2N)` and `β = δ_s + ε_t`: for a `β`-atypical `λ`, `Hom_g(M(λ - β), M(λ)) = ℂ` |
 
 The challenge statements are over `ℂ`. The proofs work over any field, except those of the
 uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `prop_9_hom`,
-`conjecture_8_plus_unique_odd`), which need characteristic zero.
+`conjecture_8_plus_unique_odd`) and of the statements for `β = δ_s + ε_t`
+(`conjecture_8_plus_exists`, `conjecture_8_plus_odd`), which need characteristic zero.
 
 * `OddSingularVector/Singular.lean`: the vector is annihilated by `n⁺`, for any vector of weight
   `λ` annihilated by `n⁺` in any `U(gl(m|n))`-module. The sum over subsets is replaced by the
@@ -74,17 +78,37 @@ uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `pr
   the symbol at the root vector of the simple odd root, an invariant polynomial. An invariant
   polynomial involves only the simple root vectors (`Gradient.lean`), hence is a monomial fixed by
   the weight; so two such vectors are proportional (`UniqueB.lean`). No atypicality is used.
-  The files `OSP/Casimir.lean`, `OSP/CasScalar.lean`, `OSP/HvalShift.lean`, `OSP/LemmaA.lean`,
-  `OSP/OddLast.lean` and `Model/Affine.lean` (Casimir operators and their scalars, the reduction
-  of the annihilation by `n⁺` to the annihilation by the positive part of `g_0`, and the linear
-  independence of the ordered words with the odd letter at the end) are steps towards the
-  existence half; they prove no statement of `Challenge/` yet.
+
+* `OddSingularVector/OSP/` (`Casimir`, `CasScalar`, `HvalShift`, `LemmaA`, `Reduce`, `OddLast`,
+  `Chain`, `Exist`, `Limit`, `Line`, `Family`) and `Model/Affine.lean`: the existence half of
+  Conjecture 8 for `β = δ_s + ε_t`, for the two series. With the grading above, `g_0 = gl(N) ⊕ so`.
+  (1) Reduction (`LemmaA.lean`, `Reduce.lean`): a vector `w` of weight `λ - β` annihilated by the
+  positive part of `g_0` is annihilated by `n⁺` when `λ` is `β`-atypical. The quadratic Casimir
+  operator of `osp` acts on the model by a scalar; in its ordered form, on `w`, the terms of `g_0`
+  vanish and the scalar parts differ by `-4 (λ + ρ, β)` (`HvalShift.lean`), so
+  `∑_c f_c e_c w = 0`, the sum over the odd root vectors of degree `∓1`; the `e_c w` have degree
+  `0` and the linear independence of `PBW.lean` gives `e_c w = 0`.
+  (2) Construction (`Chain.lean`, `Exist.lean`): let `φ` be the odd root vector of weight `-β`.
+  The Casimir operators `Ω'` of `gl(N)` and `Ω''` of `so` act on a vector `u φ' vac` (`u` in
+  `U(n_0^-)`, `φ'` an odd root vector of degree `-1`) by a scalar modulo the vectors of the same
+  kind with a higher `φ'`. The product of the factors `Ω' - c'`, `Ω'' - c''` over the root
+  vectors higher than `φ`, applied to `φ vac`, is annihilated by the positive part of `g_0`, has
+  weight `λ - β`, and equals `κ(λ) φ vac` modulo the vectors with another `φ'`; so it is not zero
+  when the product `κ(λ)` of the differences of the scalars is not zero (`OddLast.lean`: the
+  vectors `u φ' vac` are linearly independent).
+  (3) Limit (`Line.lean`, `Limit.lean`, `Family.lean`): along the line `λ + τ β` the factors of
+  `κ` are affine in `τ` with slopes `2`, `-4` or `-8`, so `κ` vanishes at finitely many points.
+  The equations "weight `λ - β`, annihilated by the positive part of `g_0`" are affine in `τ`
+  (`Model/Affine.lean`), on a finite-dimensional space of vectors that does not depend on `τ`;
+  a linear system that has a non-zero solution for infinitely many `τ` has one for every `τ`,
+  in particular at `τ = 0`. No formula for the vector is obtained.
 
 ## Stated, not proved
 
-`Challenge/OspConjecture.lean` has no solution file. It contains one statement, an open conjecture
-(its uniqueness half for `osp(2M+1|2N)` is `conjecture_8_plus_unique_odd` above; the existence of a
-non-zero homomorphism, and the case of `osp(2M|2N)`, are not proved here):
+`Challenge/OspConjecture.lean` has no solution file. It contains one statement, Conjecture 8 for
+the two series `osp(2M+1|2N)` and `osp(2M|2N)` together. The case of `osp(2M+1|2N)` is
+`conjecture_8_plus_odd` above, and the existence for `osp(2M|2N)` is `conjecture_8_plus_exists`;
+what is not proved here is the uniqueness for `osp(2M|2N)`:
 
 | Statement | Paper |
 | --- | --- |

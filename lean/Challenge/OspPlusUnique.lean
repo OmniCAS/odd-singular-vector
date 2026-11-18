@@ -9,9 +9,9 @@ It states, with `sorry` as proof, the uniqueness half of Conjecture 8 of
 for `g = osp(2M+1|2N)` and the odd roots `β = δ_s + ε_t`: for every weight `λ` (atypical or not),
 the space `Hom_g(M(λ - β), M(λ))` has dimension at most one.
 
-The existence half (a non-zero homomorphism for a `β`-atypical weight), and the case of
-`osp(2M|2N)`, are NOT proved here: the full statement is `Challenge/OspConjecture.lean`, which has
-no solution file.
+The existence half (a non-zero homomorphism for a `β`-atypical weight) is in
+`Challenge/OspPlus.lean`. The uniqueness for `osp(2M|2N)` is NOT proved: the statement for the two
+series together is `Challenge/OspConjecture.lean`, which has no solution file.
 
 `Solution/OspPlusUnique.lean` must prove the very same statement. Everything it depends on is in
 `OddSingularVector/Defs/OSP.lean`, `OddSingularVector/Defs/GL.lean` and Mathlib.
