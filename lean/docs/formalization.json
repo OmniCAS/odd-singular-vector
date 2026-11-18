@@ -1692,7 +1692,7 @@
     }
   ],
   "source": {
-    "commit": "457d5c6d29f305d1f83ddfe625281a1f07306344",
+    "commit": "5dc58ab0eddecd7dafecc48bd5c473125fee3097",
     "date": "2026-11-17",
     "certifiedTargets": 15,
     "leanLines": 6177
