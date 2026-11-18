@@ -21,6 +21,16 @@ a_s-m+s=\pm(b_t+m-t).
 
 \(\mathfrak{osp}(6|2)\)（\(m=3\)，\(n=1\)）：\(\rho=(-2\mid2,1,0)\)。\(\beta=\delta_1+\epsilon_1\) 的 atypical 条件是 \(a-3+1=b_1+3-1\)，即 \(a=b_1+4\)，与 Example 10 一致。
 
+## 在形式化里
+
+可信定义在 `lean/OddSingularVector/Defs/OSP.lean`，文件头有与论文记号的对照。Lean 里的 \(N,M\) 就是论文 §2.4 的 \(n,m\)；`odd = false` 是 \(\mathfrak{osp}(2M|2N)\)，`odd = true` 是 \(\mathfrak{osp}(2M+1|2N)\)。
+
+- 生成元是论文 §2.4 的根向量与 Cartan 元，写成矩阵：\(T_{a,b}\)（权 \(\epsilon_a-\epsilon_b\)，它们张成一份 \(\mathfrak{gl}(N|M)\)）、\(P_{a,b}\)、\(Q_{a,b}\)（权 \(\pm(\epsilon_a+\epsilon_b)\)），奇数情形再加 \(R^\pm_a\)（权 \(\pm\epsilon_a\)），这里 \(\epsilon_a\) 统一记 \(\delta\) 与 \(\epsilon\)。\(e_{\delta_i-\delta_j}\) 用改正后的减号（勘误 8）；\(\mathfrak{osp}(2m+1|2n)\) 的根向量论文没有印，取与其余生成元保持同一个双线性型的那一组。
+- \(U(\mathfrak{osp})\) 是这些符号上的自由代数，模去矩阵之间的线性关系，以及“超交换子等于矩阵的超括号”。结构常数不手写，由矩阵算出，所以读者只需核对那些矩阵。
+- Verma 模、被 \(\mathfrak n^+\) 零化、权的定义与 \(\mathfrak{gl}\) 的同样构造；正根向量是 \(T_{a,b}\)（\(a<b\)）、全部 \(P_{a,b}\) 与 \(R^+_a\)。
+
+这些定义由仓库里的 `lean/scripts/check_osp.py` 用计算核对过（[计算](#/computations?at=osp-definitions)，不是证明）。在 Lean 里没有证明的是：这些矩阵的张成对括号封闭；Proposition 9 的证明只用到其中三类括号。
+
 ## 在论文中的作用
 
 §2.4 用它检验 Conjecture 8：\(\delta_s-\epsilon_t\) 型有与 \(\mathfrak{gl}\) 相同的公式（Proposition 9）；\(\delta_s+\epsilon_t\) 型只有 Example 10 一个例子。

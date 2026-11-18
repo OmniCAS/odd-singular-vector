@@ -28,6 +28,7 @@ export const STATUS_LABEL = labelMap({
 export function statusLabel(item) {
   if (item.kind === "definition") return tr("可信定义", "Trusted definition");
   if (item.status === "proved" && certifiedTargets(item).length) return tr("已证并经 comparator 认证", "Proved, certified by comparator");
+  if (item.status === "stated" && item.kind === "conjecture") return tr("猜想，只有陈述", "Conjecture, stated only");
   return STATUS_LABEL[item.status] ?? item.status;
 }
 

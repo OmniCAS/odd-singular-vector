@@ -76,7 +76,7 @@ Each item states its grounds: **by hand** means a hand computation or a logical 
 
 **Should be**: \(e_{\delta_i-\delta_j}=E_{\bar i,\bar j}-E_{\overline{j+n},\overline{i+n}}\).
 
-**Grounds** (by computation): With the printed formula, the span of this table is not closed under the bracket: \(\mathfrak{osp}(4|4)\) has 32 pairs of brackets that fall outside the span, \(\mathfrak{osp}(6|4)\) has 44, and \(\mathfrak{osp}(4|6)\) has 120. With a minus sign, all three cases are closed and the dimensions are correct (32, 49, 51) ([computations](#/computations?at=osp-table)). This agrees with the usual form for the symplectic Lie algebra: in the block matrices \(\begin{pmatrix}A&B\\C&-A^{T}\end{pmatrix}\) preserving the symplectic form, \(A=E_{ij}\) corresponds to \(E_{ij}-E_{j+n,i+n}\). The entry \(e_{\epsilon_k-\epsilon_l}=E_{kl}-E_{l+m,k+m}\) in the table already has a minus sign.
+**Grounds** (by computation): With the printed formula, the span of this table is not closed under the bracket: \(\mathfrak{osp}(4|4)\) has 32 pairs of brackets that fall outside the span, \(\mathfrak{osp}(6|4)\) has 44, and \(\mathfrak{osp}(4|6)\) has 120. With a minus sign, all three cases are closed and the dimensions are correct (32, 49, 51) ([computations](#/computations?at=osp-table)). This agrees with the usual form for the symplectic Lie algebra: in the block matrices \(\begin{pmatrix}A&B\\C&-A^{T}\end{pmatrix}\) preserving the symplectic form, \(A=E_{ij}\) corresponds to \(E_{ij}-E_{j+n,i+n}\). The entry \(e_{\epsilon_k-\epsilon_l}=E_{kl}-E_{l+m,k+m}\) in the table already has a minus sign. The trusted definition of \(\mathfrak{osp}\) in Lean (`Defs/OSP.lean`) uses the corrected minus sign.
 
 ## 9. Two monomials in Example 10
 

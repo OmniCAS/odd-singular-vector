@@ -59,6 +59,7 @@ const GROUP_COLORS = {
   singular: "#2563eb",
   model: "#0891b2",
   main: "#d97706",
+  osp: "#db2777",
   later: "#9333ea",
 };
 const groupColor = id => GROUP_COLORS[id] ?? "#64748b";
@@ -182,7 +183,14 @@ const ROUTE = () => [
       { id: "span", text: tr("PBW 的“张成”一半：有序单项式张成 \\(M(\\lambda)\\)，权 \\(\\lambda-\\beta\\) 的向量是链的组合。链的线性无关在模型里取系数得到。", "The “spanning” half of PBW: ordered monomials span \\(M(\\lambda)\\), and a vector of weight \\(\\lambda-\\beta\\) is a combination of chains. The chains are linearly independent: take coefficients in the model.") },
     ] },
   ] },
-  { id: "plan-later", text: tr("Corollary 3、Kac 模（Theorem 5）、\\(\\mathfrak{osp}\\) 与 Conjecture 8：尚未写成 Lean，现有的只是计算核对。", "Corollary 3, Kac modules (Theorem 5), \\(\\mathfrak{osp}\\) and Conjecture 8: not yet written in Lean; what exists is computation only.") },
+  { id: "prop-9-singular", text: tr("Proposition 9（\\(\\mathfrak{osp}\\)，\\(\\beta=\\delta_s-\\epsilon_t\\)）：同一个公式给出唯一的奇异向量。非零与唯一需要 \\(\\mathfrak{osp}\\) 的 Verma 模的模型。", "Proposition 9 (\\(\\mathfrak{osp}\\), \\(\\beta=\\delta_s-\\epsilon_t\\)): the same formula gives the unique singular vector. Non-vanishing and uniqueness need a model of the Verma module of \\(\\mathfrak{osp}\\)."), children: [
+    { id: "prop-9-primitive", text: tr("被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda-\\beta\\)：\\(E_{a,b}\\mapsto T_{a,b}\\) 把 \\(U(\\mathfrak{gl}(N|M))\\) 映到 \\(U(\\mathfrak{osp})\\)，Theorem 1 的前半对任意模成立，直接可用；其余正根向量张成的空间与 \\(\\mathfrak{gl}\\) 的括号封闭。", "Annihilated by \\(\\mathfrak n^+\\), weight \\(\\lambda-\\beta\\): \\(E_{a,b}\\mapsto T_{a,b}\\) maps \\(U(\\mathfrak{gl}(N|M))\\) to \\(U(\\mathfrak{osp})\\), and the first half of Theorem 1, proved for any module, applies; the span of the other positive root vectors is closed under brackets with \\(\\mathfrak{gl}\\)."), children: [
+      { id: "def-osp", text: tr("\\(U(\\mathfrak{osp})\\) 的可信定义：生成元是论文 §2.4 的根向量矩阵，关系由矩阵的超括号给出。", "The trusted definition of \\(U(\\mathfrak{osp})\\): the generators are the root vector matrices of §2.4, the relations are given by the super brackets of the matrices.") },
+      { id: "thm-1-primitive", text: tr("Theorem 1 的前半（见上）。", "The first half of Theorem 1 (above).") },
+    ] },
+  ] },
+  { id: "conj-8-plus", text: tr("Conjecture 8（\\(\\mathfrak{osp}\\)，\\(\\beta=\\delta_s+\\epsilon_t\\)）：Hom 一维。同态存在由 Musson 的 Šapovalov 元给出；一维是猜想，小秩情形只有计算证据。", "Conjecture 8 (\\(\\mathfrak{osp}\\), \\(\\beta=\\delta_s+\\epsilon_t\\)): Hom is one-dimensional. A homomorphism exists by Musson's Šapovalov elements; one-dimensionality is conjectural, with computational evidence in small rank only.") },
+  { id: "plan-later", text: tr("Corollary 3、Kac 模（Theorem 5）、Example 10：尚未写成 Lean，现有的只是计算核对。", "Corollary 3, Kac modules (Theorem 5), Example 10: not yet written in Lean; what exists is computation only.") },
 ];
 
 function routeTree(nodes) {
@@ -279,7 +287,7 @@ function viewHome() {
       <p class="muted-text">${tr("本站把关于论文的结论分成三种，处处分开标出：已证并经 comparator 认证的，只有 Lean 陈述的，只是算出来的。", "The site sorts what it says about the paper into three states and marks them apart everywhere: proved and certified by comparator, stated in Lean only, and computed only.")}</p>
       ${threeStates()}
 
-      <h2 class="section-title">${tr("Theorem 1 的各部分", "The parts of Theorem 1")}</h2>
+      <h2 class="section-title">${tr("各定理的组成", "How the theorems are put together")}</h2>
       <p class="muted-text">${tr(`每个方框是清单里的一个条目，点开可以看 Lean 陈述和证明要点。完整的依赖关系见<a href="#/lean/graph">条目依赖图</a>；论文的证明见<a href="#/paper-guide">论文导读</a>。`, `Each box is an item of the registry; open it for its Lean statement and the outline of its proof. All the dependencies are in the <a href="#/lean/graph">dependency graph</a>; the paper's proof is described in the <a href="#/paper-guide">guide to the paper</a>.`)}</p>
       <div class="f-route">${routeTree(ROUTE())}</div>
 

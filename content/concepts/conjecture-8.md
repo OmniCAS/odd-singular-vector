@@ -21,6 +21,11 @@
 
 - \(\mathfrak{osp}(M|2n)\) 的 13 个代数、80 个 (代数, 根)：超平面上每个权恰有一维奇异向量（[[osp-elimination]]，算出来的）。
 - 唯一性可以归结为一个与 \(\lambda\) 无关、只涉及偶部的判据，在 99 个情形上成立（[[symbol-criterion]]，算出来的）。
+- 用 Lean 的定义转写的 `lean/scripts/check_osp.py` 在 \(\beta=\delta_s+\epsilon_t\) 的 10 个随机 atypical 点上重算，每个点恰有一维（[计算](#/computations?at=osp-definitions)，算出来的）。
+
+## Lean 里的状态
+
+写成 Lean 的是 \(\mathfrak{osp}\) 与 \(\beta=\delta_s+\epsilon_t\) 的情形：`conjecture_8_plus` {{lean:conjecture_8_plus}} 说 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\) 是一维的。它是猜想，只有陈述。\(\beta=\delta_s-\epsilon_t\) 的情形是 [[proposition-9]]；例外型（\(D(2|1;\zeta)\)、\(G(3)\)、\(F(4)\)）没有写成 Lean。
 
 ## 在论文中的作用
 

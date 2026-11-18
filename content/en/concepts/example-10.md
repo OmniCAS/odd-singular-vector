@@ -20,7 +20,7 @@ Roots of type \(\delta+\epsilon\) do not lie in a Levi subalgebra of type \(\mat
 
 ## Role in the paper
 
-An example supporting Conjecture 8, and the only example of type \(\delta+\epsilon\) in the paper. [[osp-elimination]] extends it to more algebras and obtains uniqueness for every weight on the hyperplane (computed).
+An example supporting Conjecture 8, and the only example of type \(\delta+\epsilon\) in the paper. Example 10 itself is not written in Lean; the one-dimensionality for this kind of root is written as the conjectural statement `conjecture_8_plus` {{lean:conjecture_8_plus}}. [[osp-elimination]] extends it to more algebras and obtains uniqueness for every weight on the hyperplane (computed).
 
 ## Sources
 

@@ -7,6 +7,13 @@ computations:
     result: "The right-hand sides of the relations agree one by one with the supercommutators of matrix units; all statements hold; the formulas of Example 2 agree with \\(S\\); the wrong variants (\\(c\\) off by 1, product order reversed, sign of atypical flipped, shift of weights reversed, non-atypical weights) are all rejected."
     note: "This tests the statements; it is not a proof. Rerun on 2026-11-17 with the same result."
 
+  osp-definitions:
+    title: "Numerical test of the Lean definitions and statements for \\(\\mathfrak{osp}\\)"
+    claim: "Copy the definitions of `OddSingularVector/Defs/OSP.lean` (generator matrices, parity, positive generators, \\(S\\), the two atypicality conditions), test the definitions themselves, and test the statements of Proposition 9 and of Conjecture 8 (\\(\\beta=\\delta_s+\\epsilon_t\\)) in Verma modules of small cases."
+    scale: "12 algebras with \\(N+M\\le4\\) (\\(\\mathfrak{osp}(2M|2N)\\) and \\(\\mathfrak{osp}(2M+1|2N)\\)); 23684 brackets; 130 root vectors printed in the paper; Proposition 9: 30 cases; Conjecture 8: 10 random atypical points; comparison: 64 deliberately wrong variants"
+    result: "The span of the matrices has the dimension of \\(\\mathfrak{osp}\\), all brackets fall back into the span, every matrix preserves one even supersymmetric bilinear form, and the matrices agree one by one with the root vectors printed in the paper (with the sign of \\(e_{\\delta_i-\\delta_j}\\) corrected); the four parts of Proposition 9 (annihilated, weight, non-zero, unique) hold; at the points of Conjecture 8 the singular vectors form exactly a one-dimensional space; the wrong variants are all rejected."
+    note: "This tests the definitions and statements; it is not a proof. The default run covers \\(N+M\\le3\\); the figures above are those of `check_osp.py 4`, run on 2026-11-17."
+
   formula-gl:
     title: "Checking formula (7): \\(m+n\\le7\\)"
     claim: "Theorem 1: formula (7) gives a singular vector of weight \\(\\lambda-\\beta\\), and spans all singular vectors of this weight."

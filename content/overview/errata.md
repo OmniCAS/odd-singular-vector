@@ -76,7 +76,7 @@ LeanProver 逐条校对了论文的公式与证明中的系数。依据是 arXiv
 
 **应为**：\(e_{\delta_i-\delta_j}=E_{\bar i,\bar j}-E_{\overline{j+n},\overline{i+n}}\)。
 
-**依据**（算）：按印出来的式子，这张表的张成对括号不封闭：\(\mathfrak{osp}(4|4)\) 有 32 对括号落在张成之外，\(\mathfrak{osp}(6|4)\) 有 44 对，\(\mathfrak{osp}(4|6)\) 有 120 对；改成减号后，三种情形都封闭，维数正确（32、49、51）（[计算](#/computations?at=osp-table)）。这和辛李代数的通常写法一致：保持辛型的分块矩阵 \(\begin{pmatrix}A&B\\C&-A^{T}\end{pmatrix}\) 里，\(A=E_{ij}\) 对应 \(E_{ij}-E_{j+n,i+n}\)。表里 \(e_{\epsilon_k-\epsilon_l}=E_{kl}-E_{l+m,k+m}\) 本来就是减号。
+**依据**（算）：按印出来的式子，这张表的张成对括号不封闭：\(\mathfrak{osp}(4|4)\) 有 32 对括号落在张成之外，\(\mathfrak{osp}(6|4)\) 有 44 对，\(\mathfrak{osp}(4|6)\) 有 120 对；改成减号后，三种情形都封闭，维数正确（32、49、51）（[计算](#/computations?at=osp-table)）。这和辛李代数的通常写法一致：保持辛型的分块矩阵 \(\begin{pmatrix}A&B\\C&-A^{T}\end{pmatrix}\) 里，\(A=E_{ij}\) 对应 \(E_{ij}-E_{j+n,i+n}\)。表里 \(e_{\epsilon_k-\epsilon_l}=E_{kl}-E_{l+m,k+m}\) 本来就是减号。Lean 里 \(\mathfrak{osp}\) 的可信定义（`Defs/OSP.lean`）用的是改正后的减号。
 
 ## 9. Example 10 的两个单项式
 

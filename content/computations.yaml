@@ -21,6 +21,18 @@ computations:
     items: [def-uea, def-formula, thm-1-primitive, thm-1-singular, thm-1-unique, thm-1-hom, ex-2]
     paper: ["Theorem 1", "(3)–(7)", "Example 2"]
 
+  - id: osp-definitions
+    title: "\\(\\mathfrak{osp}\\) 的 Lean 定义与陈述的数值检验"
+    claim: "照搬 `OddSingularVector/Defs/OSP.lean` 的定义（生成元矩阵、奇偶、正生成元、\\(S\\)、两种 atypical 条件），检验定义本身，并在小情形的 Verma 模里检验 Proposition 9 与 Conjecture 8（\\(\\beta=\\delta_s+\\epsilon_t\\)）的陈述。"
+    scale: "\\(N+M\\le4\\) 的 12 个代数（\\(\\mathfrak{osp}(2M|2N)\\) 与 \\(\\mathfrak{osp}(2M+1|2N)\\)）；括号 23684 个；论文印出的根向量 130 个；Proposition 9：30 个情形；Conjecture 8：10 个随机 atypical 点；对照：64 个故意改错的变体"
+    result: "矩阵张成的空间维数等于 \\(\\dim\\mathfrak{osp}\\)，括号全部落回张成，每个矩阵保持同一个偶的超对称双线性型，与论文印出的根向量（\\(e_{\\delta_i-\\delta_j}\\) 改正符号后）逐个相等；Proposition 9 的四条（零化、权、非零、唯一）都成立；Conjecture 8 的点上奇异向量恰好一维；改错的变体全部被拒。"
+    note: "这是对定义与陈述的检验，不是证明。默认运行 \\(N+M\\le3\\)；上面的数字是 `check_osp.py 4` 的，2026-11-17 运行。"
+    script: "python3 lean/scripts/check_osp.py 4"
+    location: repo
+    concepts: [osp, proposition-9, conjecture-8]
+    items: [def-osp, prop-9-primitive, prop-9-singular, conj-8-plus]
+    paper: ["§2.4 记号", "Proposition 9", "Conjecture 8"]
+
   - id: formula-gl
     title: "公式 (7) 的验证：\\(m+n\\le7\\)"
     claim: "Theorem 1：公式 (7) 给出权 \\(\\lambda-\\beta\\) 的奇异向量，并张成这个权的全部奇异向量。"
@@ -107,7 +119,8 @@ computations:
     script: "check_paper_details.py（D 部分）"
     location: research
     concepts: [osp]
-    items: [plan-later]
+    items: [def-osp]
+    paper: ["§2.4 记号"]
     errata: [8]
 
   - id: proposition-9
@@ -118,7 +131,7 @@ computations:
     script: "check_paper_details.py（D 部分）"
     location: research
     concepts: [proposition-9]
-    items: [plan-later]
+    items: [prop-9-primitive, prop-9-singular]
     paper: ["Proposition 9"]
 
   - id: example-10
@@ -142,7 +155,7 @@ computations:
     script: "explore_conjecture.py"
     location: research
     concepts: [osp-elimination, conjecture-8, example-10]
-    items: [plan-later]
+    items: [conj-8-plus]
     paper: ["Conjecture 8", "Example 10"]
 
   - id: symbol-criterion
@@ -154,5 +167,5 @@ computations:
     script: "explore_symbol.py"
     location: research
     concepts: [symbol-criterion, conjecture-8]
-    items: [plan-later]
+    items: [conj-8-plus]
     paper: ["Conjecture 8"]

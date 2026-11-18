@@ -640,7 +640,7 @@ function viewOverviewDoc(route, params = new URLSearchParams()) {
         <section class="panel">
           <h4>${tr("要人来读的文件", "The files a human reads")}</h4>
           <ul class="exp-mini">
-            <li><a href="#/lean/src/${encodeURIComponent("OddSingularVector/Defs/GL.lean")}">OddSingularVector/Defs/GL.lean</a> <span class="mini-state status-p-definition">${tr("可信定义", "trusted definitions")}</span></li>
+            ${definitionFiles().map(file => `<li><a href="#/lean/src/${encodeURIComponent(file)}">${escapeHTML(file)}</a> <span class="mini-state status-p-definition">${tr("可信定义", "trusted definitions")}</span></li>`).join("")}
             ${challengeFiles().map(([file, { certified, stated }]) => `<li><a href="#/lean/src/${encodeURIComponent(file)}">${escapeHTML(file)}</a>${certified.length ? ` <span class="mini-state status-p-certified">${tr(`${certified.length} 条已证并认证`, `${certified.length} certified`)}</span>` : ""}${stated.length ? ` <span class="mini-state status-p-stated">${tr(`${stated.length} 条只有陈述`, `${stated.length} stated only`)}</span>` : ""}</li>`).join("")}
           </ul>
         </section>` : ""}
@@ -937,11 +937,20 @@ const DECLARATION_STATE = {
 /** The mark {{lean:<name>}} of the prose: the current state of that declaration, linked to its item. */
 function leanBadge(name) {
   const known = leanDeclarations.get(name);
+  if (known?.state === "stated" && known.item.kind === "conjecture") {
+    const label = escapeHTML(tr("猜想，只有陈述", "conjecture, stated only"));
+    return loadFormalization ? `<a class="mini-state status-p-stated" href="#/lean/item/${known.item.id}" title="${escapeHTML(plainTitle(known.item.title))}">${label}</a>` : `<span class="mini-state status-p-stated">${label}</span>`;
+  }
   if (!known) return loadFormalization ? `<span class="mini-state status-p-not-formalized">${escapeHTML(tr("不在清单里", "not in the registry"))}</span>` : "";
   const label = escapeHTML(DECLARATION_STATE[known.state]);
   return loadFormalization
     ? `<a class="mini-state status-p-${known.state}" href="#/lean/item/${known.item.id}" title="${escapeHTML(plainTitle(known.item.title))}">${label}</a>`
     : `<span class="mini-state status-p-${known.state}">${label}</span>`;
+}
+
+/** The files of the trusted definitions (OddSingularVector/Defs/), from the registry. */
+function definitionFiles() {
+  return [...new Set([...leanDeclarations.values()].filter(({ state, file }) => state === "definition" && /\/Defs\//.test(file ?? "")).map(({ file }) => file))].sort();
 }
 
 /** The Challenge files with the number of statements in each state (the page "怎么读 Lean 陈述"). */
@@ -990,6 +999,7 @@ function formalizationEntry(entry) {
 /** How the site states the status of a formalization item outside the formalization pages. */
 function leanState(item) {
   if (item.kind === "definition") return tr("可信定义", "trusted definition");
+  if (item.status === "stated" && item.kind === "conjecture") return tr("猜想，只有陈述", "conjecture, stated only");
   if (item.certified === true || item.certified?.length) return tr("已证并经 comparator 认证", "proved, certified by comparator");
   if (item.status === "stated") return tr("只有陈述（未证）", "stated only, not proved");
   if (item.status === "proved") return tr("已证明", "proved");

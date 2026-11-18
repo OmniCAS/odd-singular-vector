@@ -21,6 +21,16 @@ a_s-m+s=\pm(b_t+m-t).
 
 \(\mathfrak{osp}(6|2)\) (\(m=3\), \(n=1\)): \(\rho=(-2\mid2,1,0)\). The atypicality condition for \(\beta=\delta_1+\epsilon_1\) is \(a-3+1=b_1+3-1\), that is, \(a=b_1+4\), in agreement with Example 10.
 
+## In the formalization
+
+The trusted definitions are in `lean/OddSingularVector/Defs/OSP.lean`; its header has a dictionary with the paper's notation. Lean's \(N,M\) are the \(n,m\) of §2.4 of the paper; `odd = false` is \(\mathfrak{osp}(2M|2N)\) and `odd = true` is \(\mathfrak{osp}(2M+1|2N)\).
+
+- The generators are the root vectors and Cartan elements of §2.4 of the paper, written as matrices: \(T_{a,b}\) (weight \(\epsilon_a-\epsilon_b\); they span a copy of \(\mathfrak{gl}(N|M)\)), \(P_{a,b}\), \(Q_{a,b}\) (weights \(\pm(\epsilon_a+\epsilon_b)\)), and in the odd case also \(R^\pm_a\) (weights \(\pm\epsilon_a\)); here \(\epsilon_a\) stands for both the \(\delta\) and the \(\epsilon\). \(e_{\delta_i-\delta_j}\) has the corrected minus sign (erratum 8); the paper does not print the root vectors of \(\mathfrak{osp}(2m+1|2n)\), and the formalization takes those that preserve the same bilinear form as the other generators.
+- \(U(\mathfrak{osp})\) is the free algebra on these symbols modulo the linear relations among the matrices and "the supercommutator equals the super bracket of the matrices". No structure constants are written by hand; they are computed from the matrices, so a reader only has to check those matrices.
+- Verma modules, being annihilated by \(\mathfrak n^+\), and weights are defined as for \(\mathfrak{gl}\); the positive root vectors are the \(T_{a,b}\) (\(a<b\)), all \(P_{a,b}\) and the \(R^+_a\).
+
+These definitions are checked by computation with `lean/scripts/check_osp.py` in the repository ([computation](#/computations?at=osp-definitions), not a proof). Not proved in Lean: that the span of these matrices is closed under brackets; the proof of Proposition 9 uses only three kinds of brackets among them.
+
 ## Role in the paper
 
 §2.4 uses it to test Conjecture 8: roots of type \(\delta_s-\epsilon_t\) have the same formula as in \(\mathfrak{gl}\) (Proposition 9); for type \(\delta_s+\epsilon_t\) there is only the single example, Example 10.

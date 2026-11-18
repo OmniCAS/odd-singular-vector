@@ -21,6 +21,11 @@ For semisimple Lie algebras, \(\dim\mathrm{Hom}(M(\mu),M(\lambda))\le1\) holds f
 
 - 13 algebras \(\mathfrak{osp}(M|2n)\), 80 pairs (algebra, root): each weight on the hyperplane has exactly a one-dimensional space of singular vectors ([[osp-elimination]], computed).
 - Uniqueness can be reduced to a criterion independent of \(\lambda\) and involving only the even part, which holds in 99 cases ([[symbol-criterion]], computed).
+- The script `lean/scripts/check_osp.py`, which transcribes the Lean definitions, recomputes \(\beta=\delta_s+\epsilon_t\) at 10 random atypical points, with exactly one dimension at each ([computation](#/computations?at=osp-definitions), computed).
+
+## State in Lean
+
+What is written in Lean is the case of \(\mathfrak{osp}\) and \(\beta=\delta_s+\epsilon_t\): `conjecture_8_plus` {{lean:conjecture_8_plus}} says that \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\) is one-dimensional. It is a conjecture, stated only. The case \(\beta=\delta_s-\epsilon_t\) is [[proposition-9]]; the exceptional types (\(D(2|1;\zeta)\), \(G(3)\), \(F(4)\)) are not written in Lean.
 
 ## Role in the paper
 

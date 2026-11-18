@@ -20,7 +20,7 @@
 
 ## 在论文中的作用
 
-支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性（算出来的）。
+支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。Example 10 本身没有写成 Lean；这一类根的一维性写成了猜想陈述 `conjecture_8_plus` {{lean:conjecture_8_plus}}。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性（算出来的）。
 
 ## 出处
 

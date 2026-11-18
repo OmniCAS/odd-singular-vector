@@ -24,7 +24,7 @@
 
 ## Lean 陈述的数值检验
 
-仓库里的 `lean/scripts/check_statements.py` 把 `OddSingularVector/Defs/GL.lean` 的定义逐条照搬（位置、奇偶、\(c_r\)、\(E_J\)、\(S\)、atypical、权的平移），在小情形的 Verma 模里检验 Challenge 文件里的陈述：关系的右端与矩阵单位的超交换子对照 9926 个；\(m+n\le6\) 的 140 个情形里陈述都成立；Example 2 的三个式子在 88 个情形里与 \(S\) 一致；720 个故意改错的变体（\(c\) 差 1、乘积顺序反过来、atypical 的符号取反、权的平移取反、非 atypical 的权）全部被拒。它检验的是“陈述说的就是论文的意思”，不是证明；哪些陈述已有证明并经 comparator 认证，见[形式化](#/lean)。
+仓库里的 `lean/scripts/check_statements.py` 把 `OddSingularVector/Defs/GL.lean` 的定义逐条照搬（位置、奇偶、\(c_r\)、\(E_J\)、\(S\)、atypical、权的平移），在小情形的 Verma 模里检验 Challenge 文件里的陈述：关系的右端与矩阵单位的超交换子对照 9926 个；\(m+n\le6\) 的 140 个情形里陈述都成立；Example 2 的三个式子在 88 个情形里与 \(S\) 一致；720 个故意改错的变体（\(c\) 差 1、乘积顺序反过来、atypical 的符号取反、权的平移取反、非 atypical 的权）全部被拒。同一目录里的 `lean/scripts/check_osp.py` 对 \(\mathfrak{osp}\) 做同样的事：转写 `Defs/OSP.lean` 的定义，核对矩阵的张成、括号封闭、保持同一个双线性型、与论文印出的根向量相等，并检验 Proposition 9 与 Conjecture 8 的陈述（[规模与结果](#/computations?at=osp-definitions)）。它们检验的是“陈述说的就是论文的意思”，不是证明；哪些陈述已有证明并经 comparator 认证，见[形式化](#/lean)。
 
 ## Kac 模与论文细节
 

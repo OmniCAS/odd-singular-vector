@@ -13,9 +13,12 @@ groups:
   main:
     title: 'Theorem 1: uniqueness and Hom'
     summary: '\(M(\lambda)\) is spanned by the ordered monomials (the other half of PBW), and a vector of weight \(\lambda-\beta\) is a combination of “chains”; taking coefficients row by row in the model, such a vector is determined by the coefficient of the longest chain. Proved and certified by comparator.'
+  osp:
+    title: '§2.4: the \(\mathfrak{osp}\) types'
+    summary: 'The trusted definition of \(U(\mathfrak{osp})\) (given by the root vector matrices of the paper). The first half of Proposition 9 (annihilated by \(\mathfrak n^+\), weight) is proved and certified by comparator; non-vanishing, uniqueness, and Conjecture 8 for \(\beta=\delta_s+\epsilon_t\) are stated only.'
   later:
     title: 'What comes later'
-    summary: 'Corollary 3, Kac modules (Theorem 5), \(\mathfrak{osp}\) and Conjecture 8 of §2.4. Not yet written in Lean.'
+    summary: 'Corollary 3, Kac modules (Theorem 5), Example 10. Not yet written in Lean.'
 
 items:
   def-uea:
@@ -58,6 +61,58 @@ items:
       \[S_{-\beta}=E_{2,1}E_{1,\bar1}E_{\bar1,\bar2}+(a_2-a_1)E_{2,1}E_{1,\bar2}+(b_2-b_1-1)E_{2,\bar1}E_{\bar1,\bar2}+(a_2-a_1)(b_2-b_1-1)E_{2,\bar2}.\]
 
       Proof: `S_eq_HH` in the [recursion](#/item/thm-1-primitive) writes `S` as a recursion along the interval; when the interval has one or two positions it is expanded directly (`S_two`, `S_three`), and the scalars of (3) and (4) are substituted.
+  def-osp:
+    title: '\(U(\mathfrak{osp}(2M|2N))\), \(U(\mathfrak{osp}(2M+1|2N))\) and Verma modules'
+    summary: 'The generators are the root vectors and Cartan elements of §2.4 of the paper (written as matrices); \(U\) is the free algebra on these symbols modulo the linear relations among the matrices and "the supercommutator equals the super bracket of the matrices".'
+    notes: |-
+      This is the trusted definition of the \(\mathfrak{osp}\) group, all in `OddSingularVector/Defs/OSP.lean` (about 260 lines; its header has a dictionary with the paper's notation).
+
+      **Positions.** As for \(\mathfrak{gl}(N|M)\), a position \(a\) stands for one of \(\delta_N,\dots,\delta_1,\epsilon_1,\dots,\epsilon_M\) (the paper's \(n=N\), \(m=M\)); write it \(\epsilon_a\).
+
+      **Generators** (`Gen`, `mat`). The matrices act on the space with basis \((0,a)\) (weight \(\epsilon_a\)), \((1,a)\) (weight \(-\epsilon_a\)) and one vector of weight 0 (only for \(2M+1\)):
+      \[T_{a,b}=E_{(0,a),(0,b)}+\sigma E_{(1,b),(1,a)},\quad P_{a,b}=E_{(0,a),(1,b)}+\tau E_{(0,b),(1,a)},\quad Q_{a,b}=E_{(1,a),(0,b)}+\tau' E_{(1,b),(0,a)},\]
+      of weights \(\epsilon_a-\epsilon_b\), \(\epsilon_a+\epsilon_b\), \(-\epsilon_a-\epsilon_b\); in the odd case also \(R^\pm_a\) (weight \(\pm\epsilon_a\)). The \(T_{a,b}\) span a copy of \(\mathfrak{gl}(N|M)\), and the \(T_{a,a}\) are the Cartan elements. For \(\mathfrak{osp}(2m|2n)\) these are exactly the root vectors printed in the paper (\(e_{\pm2\delta_i}\) is half of \(P_{a,a}\), \(Q_{a,a}\)), with the sign of \(e_{\delta_i-\delta_j}\) changed to minus as in the [errata](#/item/plan-later). The paper does not print the root vectors of \(\mathfrak{osp}(2m+1|2n)\); the formalization takes those that preserve the same bilinear form as the other generators.
+
+      **The enveloping algebra** (`RelO`, `UO`). No structure constants are written by hand: the relation `bracket` says that "\(xy-(-1)^{|x||y|}yx\) equals the combination given by expanding the super bracket of the matrices in the generator matrices", and the relation `lin` carries the linear relations among the matrices (such as \(P_{b,a}=\tau P_{a,b}\)) to the symbols. So \(U\) is the universal enveloping algebra of the Lie superalgebra spanned by these matrices.
+
+      **Verma modules.** The positive root vectors are the \(T_{a,b}\) (\(a<b\)), all \(P_{a,b}\) and all \(R^+_a\) (`IsPos`), matching the paper's positive root system; `VermaO`, `IsPrimitiveO`, `HasWeightO` are built as for \(\mathfrak{gl}\). A weight \(\lambda=\sum a_i\delta_i+\sum b_k\epsilon_k\) is the function \(\lambda(T_{a,a})\) on positions.
+
+      **The formula and the atypicality conditions.** \(\beta=\delta_s-\epsilon_t\): `SO` is (7) with \(E_{a,b}\) replaced by \(T_{a,b}\), and the condition \((\lambda+\rho,\beta)=0\) is the same expression as `Atypical` for \(\mathfrak{gl}(N|M)\). \(\beta=\delta_s+\epsilon_t\): the condition is \(a_s-b_t+s+t-\dim V_0=0\) (`AtypicalPlus`).
+
+      **How these definitions are checked** (by program, not a proof). `scripts/check_osp.py` transcribes the definitions above one by one and checks, for the 12 algebras with \(N+M\le4\): the span of the matrices has the dimension of \(\mathfrak{osp}\); all 23684 brackets fall back into the span; every matrix preserves one even supersymmetric bilinear form; the matrices agree one by one with the 130 root vectors printed in the paper; the positive generators are exactly those of positive weight; the two atypicality conditions agree with \((\lambda+\rho,\beta)=0\) computed from \(\rho\). Changing any sign function makes a check fail; with \(e_{\delta_i-\delta_j}\) as printed (plus sign) the brackets do not close.
+
+      Not proved in Lean: that the span of these matrices is closed under brackets (the proof only uses brackets of three kinds, \(T\)–\(T\), \(P\)–\(T\) and \(R^+\)–\(T\)).
+  prop-9-primitive:
+    title: 'Proposition 9, first half: \(S_{-\beta}v_\lambda^+\) is annihilated by \(\mathfrak n^+\) and has weight \(\lambda-\beta\)'
+    summary: 'For \(\mathfrak{osp}(2M|2N)\) and \(\mathfrak{osp}(2M+1|2N)\), \(\beta=\delta_s-\epsilon_t\) and \(\beta\)-atypical \(\lambda\): every positive root vector annihilates \(S_{-\beta}v_\lambda^+\), and its weight is \(\lambda-\beta\).'
+    notes: |-
+      Proved and certified by comparator (`comparator/osp.json`). The proof holds over any field and for any vector of weight \(\lambda\) annihilated by \(\mathfrak n^+\) in any \(U(\mathfrak{osp})\)-module. This item does not say "non-zero"; for non-vanishing and uniqueness see [the second half](#/item/prop-9-singular).
+
+      The paper's proof is one sentence: "the same as the proof of Theorem 1". Here that sentence is carried out in two steps.
+
+      **The \(\mathfrak{gl}(N|M)\) part.** The \(T_{a,b}\) satisfy the relations of \(\mathfrak{gl}(N|M)\) (`gen_T_T`), so there is a homomorphism \(U(\mathfrak{gl}(N|M))\to U(\mathfrak{osp})\), \(E_{a,b}\mapsto T_{a,b}\) (`glToOsp`), which sends the \(S\) of (7) to `SO`. A \(U(\mathfrak{osp})\)-module thus becomes a \(U(\mathfrak{gl}(N|M))\)-module, and [the first half of Theorem 1](#/item/thm-1-primitive), which was proved for any module, gives directly: the \(T_{a,b}\) (\(a<b\)) annihilate \(Sv\), and its weight is \(\lambda-\beta\).
+
+      **The other positive root vectors.** The span \(\mathfrak u\) of the \(P_{c,d}\) and \(R^+_c\) satisfies \([\mathfrak u,\mathfrak{gl}]\subseteq\mathfrak u\):
+      \[[P_{c,d},T_{a,b}]=\delta_{b,d}\,\sigma P_{c,a}+\delta_{b,c}\,\sigma\tau P_{d,a},\qquad [R^+_c,T_{a,b}]=\mp\delta_{b,c}R^+_a\]
+      (`gen_P_T`, `gen_Rp_T`). So if they annihilate \(v\), they annihilate \(xv\) for every \(x\) in the image of \(U(\mathfrak{gl}(N|M))\) (`pos_kill`, induction on \(x\)), in particular \(Sv\).
+
+      Every relation of \(U(\mathfrak{osp})\) comes from a matrix identity (`gen_bracket`); the matrix identities are verified case by case, according to which indices are equal and whether they are \(\delta\) or \(\epsilon\).
+  prop-9-singular:
+    title: 'Proposition 9, second half: non-vanishing and uniqueness'
+    summary: '\(M(\lambda)\ne0\); \(S_{-\beta}v_\lambda^+\ne0\); every vector of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\) is a multiple of it.'
+    notes: |-
+      Stated only. It needs a model of the Verma module of \(\mathfrak{osp}\) (for \(\mathfrak{gl}\) see the [model](#/item/model)). A possible route: \(\mathfrak{osp}(2M|2N)=\mathfrak g_{-2}\oplus\mathfrak{gl}(N|M)\oplus\mathfrak g_2\), where \(\mathfrak g_{\pm2}\) (spanned by the \(Q\), the \(P\)) are supercommutative, so one more parabolic induction with abelian nilradical on top of the model for \(\mathfrak{gl}(N|M)\); in the odd case \(\mathfrak g_{-1}\oplus\mathfrak g_{-2}\) is two-step nilpotent, which takes one more layer.
+
+      Computed (`scripts/check_osp.py`, \(N+M\le4\), 30 random atypical weights): \(Sv\ne0\), and the singular vectors of this weight form exactly a one-dimensional space, spanned by \(Sv\).
+  conj-8-plus:
+    title: 'Conjecture 8 (\(\mathfrak{osp}\), \(\beta=\delta_s+\epsilon_t\))'
+    summary: 'When \(\lambda\) is atypical for \(\beta=\delta_s+\epsilon_t\), \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\).'
+    notes: |-
+      A conjecture, stated only. This is the paper's Conjecture 8 restricted to \(\mathfrak{osp}\) and the other half of the isotropic odd positive roots (the case \(\beta=\delta_s-\epsilon_t\) is Proposition 9). The paper says there is no known formula for these roots, and gives only one example, for \(\mathfrak{osp}(6|2)\) (Example 10).
+
+      Known: a homomorphism exists (Musson's Šapovalov elements, arXiv:1311.0570). Unknown: that the space is one-dimensional.
+
+      Computed (not a proof): for \(\mathfrak{osp}(M|2n)\) with \(M|2n\) from \(2|2\) to \(8|2\), \(6|4\), \(4|6\), for all isotropic odd positive roots, at every weight of the atypical hyperplane the singular vectors form exactly a one-dimensional space (exact symbolic elimination, see section 7 of the exploration report); `scripts/check_osp.py` recomputes 10 cases with the definitions of this repository at random points with \(N+M\le3\). Larger ranks are being computed with SageMath.
   thm-1-primitive:
     title: 'First half of Theorem 1: \(S_{-\beta}v_\lambda^+\) is annihilated by \(\mathfrak n^+\) and has weight \(\lambda-\beta\)'
     summary: 'When \(\lambda\) is \(\beta\)-atypical, \(E_{i,j}\,S_{-\beta}v_\lambda^+=0\) (\(i<j\)); for any \(\lambda\), the weight of \(S_{-\beta}v_\lambda^+\) is \(\lambda-\beta\).'
@@ -150,7 +205,8 @@ items:
 
       By the universal property of the quotient (`vermaLift`), a vector \(v\) of weight \(\mu\) annihilated by \(\mathfrak n^+\) gives a homomorphism \(M(\mu)\to N\), \(v_\mu^+\mapsto v\). Taking \(v=S_{-\beta}v_\lambda^+\) gives a nonzero homomorphism; any homomorphism \(g\) sends \(v_{\lambda-\beta}^+\) to a vector of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\), which by [uniqueness](#/item/thm-1-unique) is a multiple of \(S_{-\beta}v_\lambda^+\), and \(v_{\lambda-\beta}^+\) generates \(M(\lambda-\beta)\).
   plan-later:
-    title: 'Corollary 3, Theorem 5, §2.4'
+    title: 'Corollary 3, Theorem 5, Example 10'
+    paper: 'Corollary 3, Lemma 4, Theorem 5, Example 10'
     summary: 'Not yet written in Lean.'
     notes: |-
       What has been done is computational checking (not proofs). The "unique" of Corollary 3 is false as written; it should be unique modulo the left ideal \(U(\mathfrak b^-)(E_{\bar s,\bar s}+E_{t,t}+s-t)\). The sign of \(e_{\delta_i-\delta_j}\) in §2.4 is misprinted. Two monomials of Example 10 are misprinted, and after correcting them all 15 coefficients are right. For Conjecture 8 and \(\mathfrak{osp}(M|2n)\) (\(M|2n\) from \(2|2\) to \(8|2\), \(6|4\), \(4|6\)), for all isotropic odd positive roots, at every weight of the atypical hyperplane the singular vectors form exactly a one-dimensional space (exact symbolic elimination).
@@ -188,9 +244,15 @@ paperItems:
     title: 'Relation to Serganova''s result'
   "Remark 7":
     title: '\(\lambda-\beta\in P^+\) cannot be dropped'
+  "§2.4 记号":
+    label: '§2.4 Notation'
+    title: 'The root system of \(\mathfrak{osp}(2m|2n)\), \(\rho\), the atypicality condition, the table of root vectors'
+    note: 'The sign of \(e_{\delta_i-\delta_j}\) in the table of root vectors is misprinted (see the errata); the formalization uses the corrected one. The paper does not print the root vectors of \(\mathfrak{osp}(2m+1|2n)\).'
   "Conjecture 8":
     title: 'Basic Lie superalgebras and isotropic odd positive roots: \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)'
+    note: 'What is written in Lean is the case of \(\mathfrak{osp}\) and \(\beta=\delta_s+\epsilon_t\); the exceptional types are not written.'
   "Proposition 9":
     title: '\(\beta=\delta_s-\epsilon_t\) in \(\mathfrak{osp}\): the same formula'
+    note: 'The first half (annihilated by \(\mathfrak n^+\), weight) is proved and certified; non-vanishing and uniqueness are stated only.'
   "Example 10":
     title: '\(\mathfrak{osp}(6|2)\), \(\beta=\delta_1+\epsilon_1\)'
