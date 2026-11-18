@@ -4,11 +4,11 @@ Updated 2026-11-18.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the nine configurations
-(18 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
-(6 statements), and Conjecture 8 for `β = δ_s + ε_t` (3 statements: the uniqueness for
-`osp(2M+1|2N)`, the existence for `osp(2M+1|2N)` and `osp(2M|2N)`, and the conjecture for
-`osp(2M+1|2N)`).
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the ten configurations
+(20 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+(6 statements), and Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
+for the two series, and separately the existence, the uniqueness for each series, and the
+conjecture for `osp(2M+1|2N)`).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -26,13 +26,16 @@ Updated 2026-11-18.
 | `prop_9_unique` | `Challenge/OspUnique.lean` | Proposition 9: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺` |
 | `prop_9_hom` | `Challenge/OspUnique.lean` | Conjecture 8 for `osp` and `β = δ_s - ε_t`: `Hom_g(M(λ - β), M(λ)) = ℂ` |
 | `conjecture_8_plus_unique_odd` | `Challenge/OspPlusUnique.lean` | Conjecture 8, uniqueness half, for `osp(2M+1|2N)` and `β = δ_s + ε_t`: for every `λ`, two homomorphisms `M(λ - β) → M(λ)` are proportional |
+| `conjecture_8_plus_unique_even` | `Challenge/OspPlusUnique.lean` | the same for `osp(2M|2N)` |
 | `conjecture_8_plus_exists` | `Challenge/OspPlus.lean` | Conjecture 8, existence half, for `osp(2M+1|2N)` and `osp(2M|2N)` and `β = δ_s + ε_t`: for a `β`-atypical `λ` there is a non-zero homomorphism `M(λ - β) → M(λ)` |
 | `conjecture_8_plus_odd` | `Challenge/OspPlus.lean` | Conjecture 8 for `osp(2M+1|2N)` and `β = δ_s + ε_t`: for a `β`-atypical `λ`, `Hom_g(M(λ - β), M(λ)) = ℂ` |
+| `conjecture_8_plus` | `Challenge/OspConjecture.lean` | Conjecture 8 for `osp(2M+1|2N)` and `osp(2M|2N)` and `β = δ_s + ε_t`: for a `β`-atypical `λ`, `Hom_g(M(λ - β), M(λ)) = ℂ` |
 
 The challenge statements are over `ℂ`. The proofs work over any field, except those of the
 uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `prop_9_hom`,
-`conjecture_8_plus_unique_odd`) and of the statements for `β = δ_s + ε_t`
-(`conjecture_8_plus_exists`, `conjecture_8_plus_odd`), which need characteristic zero.
+`conjecture_8_plus_unique_odd`, `conjecture_8_plus_unique_even`) and of the other statements
+for `β = δ_s + ε_t` (`conjecture_8_plus_exists`, `conjecture_8_plus_odd`, `conjecture_8_plus`),
+which need characteristic zero.
 
 * `OddSingularVector/Singular.lean`: the vector is annihilated by `n⁺`, for any vector of weight
   `λ` annihilated by `n⁺` in any `U(gl(m|n))`-module. The sum over subsets is replaced by the
@@ -79,6 +82,18 @@ uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `pr
   polynomial involves only the simple root vectors (`Gradient.lean`), hence is a monomial fixed by
   the weight; so two such vectors are proportional (`UniqueB.lean`). No atypicality is used.
 
+* `OddSingularVector/OSP/` (`RowD`, `GradientD`, `UniqueGen`, `UniqueD`): the same for
+  `osp(2M|2N)`. The generic element of `n⁺` of `so(2M)` has no entry between the two middle
+  positions, so two steps change. Rows (`RowD.lean`): the equations `𝒴 a = 0` leave one relation
+  between the two middle entries of a column `a` of the matrix of the symbols; a second relation
+  comes from one more element commuting with the generic element, `e_1 ∧ ζ` with `ζ` in the
+  kernel of `𝒴`, that is, from a combination of the derivations that vanishes identically; its
+  coefficients solve a triangular system. Invariants (`GradientD.lean`): at the fork of the
+  Dynkin diagram the chain of equations is replaced by three equations in three unknowns, whose
+  determinant is twice a product of variables. For `M = 1` there is no root vector of `so(2)`;
+  the symbol at `T N (N-1)` vanishes because of its weight, and the symbol sits at `Q (N-1) N`
+  (`UniqueD.lean`). The last steps, common to the two series, are in `UniqueGen.lean`.
+
 * `OddSingularVector/OSP/` (`Casimir`, `CasScalar`, `HvalShift`, `LemmaA`, `Reduce`, `OddLast`,
   `Chain`, `Exist`, `Limit`, `Line`, `Family`) and `Model/Affine.lean`: the existence half of
   Conjecture 8 for `β = δ_s + ε_t`, for the two series. With the grading above, `g_0 = gl(N) ⊕ so`.
@@ -105,16 +120,8 @@ uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `pr
 
 ## Stated, not proved
 
-`Challenge/OspConjecture.lean` has no solution file. It contains one statement, Conjecture 8 for
-the two series `osp(2M+1|2N)` and `osp(2M|2N)` together. The case of `osp(2M+1|2N)` is
-`conjecture_8_plus_odd` above, and the existence for `osp(2M|2N)` is `conjecture_8_plus_exists`;
-what is not proved here is the uniqueness for `osp(2M|2N)`:
-
-| Statement | Paper |
-| --- | --- |
-| `conjecture_8_plus` | Conjecture 8 for `osp` and `β = δ_s + ε_t`: `Hom_g(M(λ - β), M(λ)) = ℂ` |
-
-Every statement of the other files of `Challenge/` is proved.
+Nothing: every statement of the files of `Challenge/` is proved, and every file of `Challenge/`
+has a solution file.
 
 ## Computed, not proved
 

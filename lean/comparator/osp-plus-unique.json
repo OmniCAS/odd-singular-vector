@@ -2,7 +2,8 @@
     "challenge_module": "Challenge.OspPlusUnique",
     "solution_module": "Solution.OspPlusUnique",
     "theorem_names": [
-        "OddSingularVector.conjecture_8_plus_unique_odd"
+        "OddSingularVector.conjecture_8_plus_unique_odd",
+        "OddSingularVector.conjecture_8_plus_unique_even"
     ],
     "permitted_axioms": [
         "propext",

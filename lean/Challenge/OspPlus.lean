@@ -13,8 +13,7 @@ for the ortho-symplectic Lie superalgebras and the odd roots `β = δ_s + ε_t`:
 * `conjecture_8_plus_odd`: the conjecture for `osp(2M+1|2N)`: for a `β`-atypical weight `λ`,
   `Hom_g(M(λ - β), M(λ)) = ℂ`.
 
-The uniqueness for `osp(2M|2N)` is NOT proved here: the statement for the two series together is
-`Challenge/OspConjecture.lean`, which has no solution file.
+The statement for the two series together is `Challenge/OspConjecture.lean`.
 
 `Solution/OspPlus.lean` must prove the very same statements. Everything they depend on is in
 `OddSingularVector/Defs/OSP.lean`, `OddSingularVector/Defs/GL.lean` and Mathlib.

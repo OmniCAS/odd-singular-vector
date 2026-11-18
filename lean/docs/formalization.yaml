@@ -37,7 +37,7 @@ groups:
   summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。
 - id: osp
   title: §2.4：\(\mathfrak{osp}\) 型
-  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 已证并通过 comparator（存在性、唯一性、合起来的 Hom 一维）；对 \(\mathfrak{osp}(2M|2N)\) 存在性已证并通过 comparator，唯一性没有证，所以两型合在一起的陈述只有陈述。
+  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）；证明没有给出奇异向量的公式。
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -703,7 +703,7 @@ items:
   - prop-9-singular
   summary: 对 \(\mathfrak{osp}(2M+1|2N)\)、\(\beta=\delta_s+\epsilon_t\) 和任意权 \(\lambda\)（不要求 atypical），\(M(\lambda-\beta)\to M(\lambda)\) 的两个同态成比例：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\) 至多一维。
   notes: |
-    已证并通过 comparator（`comparator/osp-plus-unique.json`）。这是 [Conjecture 8](#/item/conj-8-plus) 对这一类根的唯一性一半；存在性一半见[另一条](#/item/conj-8-plus-exists)，两者合起来是 [\(\mathfrak{osp}(2M+1|2N)\) 的 Conjecture 8](#/item/conj-8-plus-b)。\(\mathfrak{osp}(2M|2N)\) 的唯一性没有证。内部定理 `hom_unique_plus_B` 对任意特征零的域成立。
+    已证并通过 comparator（`comparator/osp-plus-unique.json`）。这是 [Conjecture 8](#/item/conj-8-plus) 对这一类根的唯一性一半；存在性一半见[另一条](#/item/conj-8-plus-exists)，两者合起来是 [\(\mathfrak{osp}(2M+1|2N)\) 的 Conjecture 8](#/item/conj-8-plus-b)。\(\mathfrak{osp}(2M|2N)\) 的唯一性见[另一条](#/item/conj-8-plus-unique-d)。内部定理 `hom_unique_plus_B` 对任意特征零的域成立。
 
     **按 \(\delta\)-次数分次。** \(C_\delta=\sum_{a\text{ 是 }\delta}T_{a,a}\) 的伴随作用把 \(\mathfrak g\) 分成 \(\mathfrak g_{-2}\oplus\dots\oplus\mathfrak g_2\)，\(\mathfrak g_0=\mathfrak{gl}(N)\oplus\mathfrak{so}(2M+1)\)。Verma 模由降根向量的字张成，按 \(C_\delta\) 的特征值分离（`verma_mem_iSup_Zs`、`mem_Zs_of_Cd`）：权 \(\lambda-\beta\) 的向量在次数 \(-1\)，形如 \(\sum_cf_c\,u_c\,v\)（`verma_deg_neg_one`），\(f_c\) 取遍奇降根向量，\(u_c\) 是 \(\mathfrak g_0\) 的偶降根向量的有序单项式的组合。
 
@@ -719,7 +719,64 @@ items:
 
     **结论。** 所有非零的这种向量有相同的首项次数、相差标量的首项；两个向量的适当组合次数更低，只能是零（`singFam_unique`）。Hom 的陈述由 Verma 模的生成性得到。
 
-    \(\mathfrak{osp}(2M|2N)\) 的情形：\(\mathfrak{so}(2M)\) 的一般元在 \(\pm\epsilon_M\) 两个位置之间没有主元，行消元与链式归纳都要修改，没有写完。
+    \(\mathfrak{osp}(2M|2N)\) 的情形：\(\mathfrak{so}(2M)\) 的一般元在 \(\pm\epsilon_M\) 两个位置之间没有主元，行消元与链式归纳都要修改，见[那一条](#/item/conj-8-plus-unique-d)。
+- id: conj-8-plus-unique-d
+  title: Conjecture 8 的唯一性一半：\(\mathfrak{osp}(2M|2N)\)，\(\beta=\delta_s+\epsilon_t\)
+  paper: Conjecture 8
+  group: osp
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.conjecture_8_plus_unique_even
+  lean:
+  - name: OddSingularVector.conjecture_8_plus_unique_even
+    file: Challenge/OspPlusUnique.lean
+  - name: OddSingularVector.hom_unique_plus_D
+    file: OddSingularVector/OSP/UniqueD.lean
+  - name: OddSingularVector.topData_D2
+    file: OddSingularVector/OSP/UniqueD.lean
+  - name: OddSingularVector.topData_D1
+    file: OddSingularVector/OSP/UniqueD.lean
+  - name: OddSingularVector.hc_zero_D1
+    file: OddSingularVector/OSP/UniqueD.lean
+  - name: OddSingularVector.simple_exp_uniqueD
+    file: OddSingularVector/OSP/UniqueD.lean
+  - name: OddSingularVector.row_elimD
+    file: OddSingularVector/OSP/RowD.lean
+  - name: OddSingularVector.mid_elimD
+    file: OddSingularVector/OSP/RowD.lean
+  - name: OddSingularVector.EqC
+    file: OddSingularVector/OSP/RowD.lean
+  - name: OddSingularVector.tri_solve
+    file: OddSingularVector/OSP/RowD.lean
+  - name: OddSingularVector.DzD_X
+    file: OddSingularVector/OSP/RowD.lean
+  - name: OddSingularVector.DzD_of_X
+    file: OddSingularVector/OSP/RowD.lean
+  - name: OddSingularVector.pderiv_eq_zero_of_invD
+    file: OddSingularVector/OSP/GradientD.lean
+  - name: OddSingularVector.gradM_eq_zero_soD
+    file: OddSingularVector/OSP/GradientD.lean
+  - name: OddSingularVector.grad_fork
+    file: OddSingularVector/OSP/GradientD.lean
+  - name: OddSingularVector.singFam_unique_gen
+    file: OddSingularVector/OSP/UniqueGen.lean
+  - name: OddSingularVector.hom_unique_of_singFam
+    file: OddSingularVector/OSP/UniqueGen.lean
+  uses:
+  - def-osp
+  - conj-8-plus-unique-b
+  summary: 对 \(\mathfrak{osp}(2M|2N)\)、\(\beta=\delta_s+\epsilon_t\) 和任意权 \(\lambda\)（不要求 atypical），\(M(\lambda-\beta)\to M(\lambda)\) 的两个同态成比例：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\) 至多一维。
+  notes: |
+    已证并通过 comparator（`comparator/osp-plus-unique.json`）。内部定理 `hom_unique_plus_D` 对任意特征零的域成立。框架与 [\(\mathfrak{osp}(2M+1|2N)\) 的情形](#/item/conj-8-plus-unique-b)相同（\(\delta\)-分次、首项符号、符号方程、一般元恒等式、列消元），最后几步（首项是由权决定的单项式 ⟹ 两个族成比例 ⟹ 两个同态成比例）抽成了对两型通用的 `singFam_unique_gen`、`hom_unique_of_singFam`。不同的地方有三处，都来自 \(\mathfrak{so}(2M)\) 的一般元 \(\mathcal Y\) 在中间两个位置 \(\epsilon_M\)、\(-\epsilon_M\) 之间没有元素（\(2\epsilon_M\) 不是根）。
+
+    **行消元（`row_elimD`，\(M\ge2\)）。** 设 \(a\) 是符号矩阵的一列（\(\epsilon\) 块的 \(2M\) 个分量）。\(\mathcal Ya=0\) 从下往上给出 \(a_{\bar k}=0\)（\(k<M\)），但中间两个分量只满足一条方程 \(s\,a_M-t\,a_{\bar M}=0\)，\(s,t\) 是单根 \(\epsilon_{M-1}\mp\epsilon_M\) 的变量。第二条方程来自另一个与 \(\mathcal Y\) 交换的元 \(e_1\wedge\zeta\)，\(\zeta\in\ker\mathcal Y\)：导子的组合 \(\sum_xz_x\,D_{E(\epsilon_1+\epsilon_x)}+w\,D_{E(\epsilon_1-\epsilon_M)}\) 在所有变量上为零（`DzD_X`、`DzD_of_X`），只要 \(z,w\) 满足一个三角方程组；这个方程组有解，最后一个分量是 \(d\,t\)、\(w=-d\,s\)，\(d\ne0\) 是主元的乘积（`tri_solve`）。把它用在首行的符号上得到 \(t\,a_{\bar M}+s\,a_M=0\)（`EqC`）。两条方程相加减，\(2s\,a_M=2t\,a_{\bar M}=0\)（`mid_elimD`）。其余各行照常用主元消去。
+
+    **不变量只含单根变量（`pderiv_eq_zero_of_invD`）。** 单根变量是 \(X_{\epsilon_i-\epsilon_{i+1}}\) 与 \(X_{\epsilon_{M-1}+\epsilon_M}\)。梯度矩阵按根的高度从高到低归纳；在 Dynkin 图的分叉处（根 \(\epsilon_x\mp\epsilon_M\)，高度相同）一条方程含两个未知量，要与另外两条方程联立，三个未知量的系数行列式是 \(2\,s\,t\) 乘一个变量（`grad_fork`、`gradM_eq_zero_soD`）。
+
+    **权。** 单根的权线性无关（`simple_exp_uniqueD`）：分叉处的两个单根由最后两个指标的方程分开。
+
+    **\(M=1\)。** \(\mathfrak{so}(2)\) 没有根向量，行消元不适用：位置 \(T_{N,N-1}\) 上的符号因权不对而为零，首项落在 \(Q_{N-1,N}\) 上（`hc_zero_D1`、`topData_D1`）。
 - id: conj-8-plus-exists
   title: Conjecture 8 的存在性一半：\(\mathfrak{osp}\)，\(\beta=\delta_s+\epsilon_t\)
   paper: Conjecture 8
@@ -816,27 +873,38 @@ items:
   - conj-8-plus-unique-b
   summary: 对 \(\mathfrak{osp}(2M+1|2N)\)、\(\beta=\delta_s+\epsilon_t\) 和 \(\beta\)-atypical 的 \(\lambda\)：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)，即存在非零同态，且任何同态都是它的标量倍。
   notes: |
-    已证并通过 comparator（`comparator/osp-plus.json`）。这是论文 Conjecture 8 对 \(\mathfrak{osp}(2M+1|2N)\) 与根 \(\delta_s+\epsilon_t\) 的情形，由[存在性](#/item/conj-8-plus-exists)与[唯一性](#/item/conj-8-plus-unique-b)合起来得到。加上 [Proposition 9](#/item/prop-9-unique)（根 \(\delta_s-\epsilon_t\)），\(\mathfrak{osp}(2M+1|2N)\) 的全部 isotropic 奇正根都有了。
+    已证并通过 comparator（`comparator/osp-plus.json`）。这是论文 Conjecture 8 对 \(\mathfrak{osp}(2M+1|2N)\) 与根 \(\delta_s+\epsilon_t\) 的情形，由[存在性](#/item/conj-8-plus-exists)与[唯一性](#/item/conj-8-plus-unique-b)合起来得到。加上 [Proposition 9](#/item/prop-9-unique)（根 \(\delta_s-\epsilon_t\)），\(\mathfrak{osp}(2M+1|2N)\) 的全部 isotropic 奇正根都有了。两个系列合在一起的陈述见 [Conjecture 8（\(\mathfrak{osp}\)）](#/item/conj-8-plus)。
 
     认证的是 Lean 里的这条陈述；它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），这些定义与 Proposition 9 用的是同一套。没有得到奇异向量的公式。
 - id: conj-8-plus
   title: Conjecture 8（\(\mathfrak{osp}\)，\(\beta=\delta_s+\epsilon_t\)）
   paper: Conjecture 8
   group: osp
-  kind: conjecture
-  status: stated
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.conjecture_8_plus
   lean:
   - name: OddSingularVector.conjecture_8_plus
     file: Challenge/OspConjecture.lean
+  - name: OddSingularVector.hom_exists_plus
+    file: OddSingularVector/OSP/Family.lean
+  - name: OddSingularVector.hom_unique_plus_B
+    file: OddSingularVector/OSP/UniqueB.lean
+  - name: OddSingularVector.hom_unique_plus_D
+    file: OddSingularVector/OSP/UniqueD.lean
   uses:
   - def-osp
-  summary: \(\lambda\) 对 \(\beta=\delta_s+\epsilon_t\) atypical 时，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。
+  - conj-8-plus-exists
+  - conj-8-plus-unique-b
+  - conj-8-plus-unique-d
+  summary: 对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\)：\(\lambda\) 对 \(\beta=\delta_s+\epsilon_t\) atypical 时，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。
   notes: |
-    猜想，只有陈述。这是论文 Conjecture 8 限制到 \(\mathfrak{osp}\) 与另一半 isotropic 奇正根的情形（\(\beta=\delta_s-\epsilon_t\) 的情形是 Proposition 9，[已证](#/item/prop-9-unique)）。论文说这一类根没有现成的公式，只给了 \(\mathfrak{osp}(6|2)\) 的一个例子（Example 10）。
+    已证并通过 comparator（`comparator/osp-conjecture.json`）。这是论文 Conjecture 8 限制到 \(\mathfrak{osp}\)（标准 Borel）与另一半 isotropic 奇正根的情形（\(\beta=\delta_s-\epsilon_t\) 的情形是 Proposition 9，[已证](#/item/prop-9-unique)）；两个系列写在一条陈述里（`odd` 是参数）。由[存在性](#/item/conj-8-plus-exists)与两个系列的唯一性（[\(\mathfrak{osp}(2M+1|2N)\)](#/item/conj-8-plus-unique-b)、[\(\mathfrak{osp}(2M|2N)\)](#/item/conj-8-plus-unique-d)）合起来得到。
 
-    这条陈述把两型合在一起（`odd` 是参数），所以仍然只有陈述：\(\mathfrak{osp}(2M+1|2N)\) 的情形[已证并认证](#/item/conj-8-plus-b)；\(\mathfrak{osp}(2M|2N)\) 的存在性[已证并认证](#/item/conj-8-plus-exists)，唯一性（至多一维）没有证。同态的存在本来是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）。
+    范围与限制：认证的是 Lean 里的这条陈述，它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），与 Proposition 9 用的是同一套。证明没有给出奇异向量的公式；论文说这一类根没有现成的公式，只给了 \(\mathfrak{osp}(6|2)\) 的一个例子（Example 10）。同态的存在本来是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）。例外型李超代数的 Conjecture 8 没有写成 Lean。
 
-    算出来的（不是证明）：对 \(\mathfrak{osp}(M|2n)\)，\(M|2n\) 从 \(2|2\) 到 \(8|2\)、\(6|4\)、\(4|6\) 的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元，见探索报告第 7 节）；`scripts/check_osp.py` 用本仓库的定义在 \(N+M\le3\) 的随机点上重算了 10 例。更大的秩正在用 SageMath 算。
+    此前算出来的（不是证明，现在只作对照）：对 \(\mathfrak{osp}(M|2n)\)，\(M|2n\) 从 \(2|2\) 到 \(8|2\)、\(6|4\)、\(4|6\) 的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元，见探索报告第 7 节）；`scripts/check_osp.py` 用本仓库的定义在 \(N+M\le3\) 的随机点上重算了 10 例。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10
@@ -954,14 +1022,15 @@ paperItems:
 - label: Conjecture 8
   section: s24
   title: basic 李超代数与 isotropic 奇正根：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)
-  status: stated
+  status: certified
   items:
   - prop-9-unique
+  - conj-8-plus
   - conj-8-plus-b
   - conj-8-plus-exists
   - conj-8-plus-unique-b
-  - conj-8-plus
-  note: \(\mathfrak{osp}\) 与 \(\beta=\delta_s-\epsilon_t\) 的情形已证并认证（`prop_9_hom`）；\(\beta=\delta_s+\epsilon_t\) 的情形：\(\mathfrak{osp}(2M+1|2N)\) 已证并认证（`conjecture_8_plus_odd`），\(\mathfrak{osp}(2M|2N)\) 的存在性已证并认证（`conjecture_8_plus_exists`）、唯一性没有证；\(\mathfrak{gl}\) 的情形是 Theorem 1；例外型没有写。
+  - conj-8-plus-unique-d
+  note: 认证的范围是 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\)（标准 Borel）的两类根：\(\beta=\delta_s-\epsilon_t\)（`prop_9_hom`）与 \(\beta=\delta_s+\epsilon_t\)（`conjecture_8_plus`）；\(\mathfrak{gl}(m|n)\) 的情形是 Theorem 1。例外型李超代数没有写成 Lean，所以论文的 Conjecture 8 并没有全部形式化。
 - label: Proposition 9
   section: s24
   title: \(\mathfrak{osp}\) 的 \(\beta=\delta_s-\epsilon_t\)：同一个公式

@@ -45,3 +45,7 @@ import OddSingularVector.OSP.Limit
 import OddSingularVector.OSP.Exist
 import OddSingularVector.OSP.Line
 import OddSingularVector.OSP.Family
+import OddSingularVector.OSP.RowD
+import OddSingularVector.OSP.GradientD
+import OddSingularVector.OSP.UniqueGen
+import OddSingularVector.OSP.UniqueD

@@ -10,20 +10,19 @@ It formalizes
 Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 
 **Status.** Theorem 1, Example 2 and Proposition 9 of the paper are proved and checked by
-comparator (15 statements, over `ℂ`), and so is Conjecture 8 for `osp(2M+1|2N)` and the roots
-`δ_s + ε_t` (3 statements, one of them also for `osp(2M|2N)`). Theorem 1:
+comparator (15 statements, over `ℂ`), and so is Conjecture 8 for the ortho-symplectic Lie
+superalgebras `osp(2M+1|2N)`, `osp(2M|2N)` and the roots `δ_s + ε_t` (5 statements). Theorem 1:
 the Verma module is not zero; for a `β`-atypical weight the vector given by the formula is a singular
 vector (not zero, annihilated by `n⁺`) of weight `λ - β`; every vector of that weight annihilated by
 `n⁺` is a scalar multiple of it; `Hom_g(M(λ - β), M(λ))` is one-dimensional. Example 2: the
 definition of `S_{-β}` gives the three formulas printed in the paper. Proposition 9 (for `osp`):
 the vector given by the same formula is the unique singular vector of weight `λ - β`, and
-`Hom_g(M(λ - β), M(λ))` is one-dimensional. For the roots `δ_s + ε_t` of `osp`: for a
-`β`-atypical weight `λ` there is a non-zero homomorphism `M(λ - β) → M(λ)`, for `osp(2M+1|2N)` and
-for `osp(2M|2N)`; for `osp(2M+1|2N)` and every weight `λ`, `Hom_g(M(λ - β), M(λ))` has dimension
-at most one; so for `osp(2M+1|2N)` and a `β`-atypical weight, `Hom_g(M(λ - β), M(λ)) = ℂ` (all
-three proved and checked by comparator). The uniqueness for `osp(2M|2N)`, and so the statement of
-Conjecture 8 for the two series together, is stated and not proved. Corollary 3
-and the Kac modules are not written in Lean. See `STATUS.md`.
+`Hom_g(M(λ - β), M(λ))` is one-dimensional. For the roots `δ_s + ε_t` of `osp` (the two series):
+for a `β`-atypical weight `λ`, `Hom_g(M(λ - β), M(λ)) = ℂ`; separately, a non-zero homomorphism
+`M(λ - β) → M(λ)` exists for a `β`-atypical weight, and for every weight `λ` the space
+`Hom_g(M(λ - β), M(λ))` has dimension at most one. The proof gives no formula for the singular
+vector. Conjecture 8 for the exceptional Lie superalgebras, Corollary 3 and the Kac modules are
+not written in Lean. See `STATUS.md`.
 
 ## Main statement
 

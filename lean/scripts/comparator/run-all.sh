@@ -7,11 +7,12 @@
 #   comparator/osp.json        Proposition 9 (osp): S v is annihilated by n^+ and has weight lam - beta
 #   comparator/osp-existence.json  Proposition 9 (osp): the Verma module is not zero; S v is a singular vector
 #   comparator/osp-unique.json     Proposition 9 (osp): uniqueness; Hom(M(lam - beta), M(lam)) = C
-#   comparator/osp-plus-unique.json  Conjecture 8 (osp(2M+1|2N), beta = delta_s + eps_t): uniqueness, dim Hom <= 1
+#   comparator/osp-plus-unique.json  Conjecture 8 (beta = delta_s + eps_t): uniqueness for every weight, dim Hom <= 1, both series
 #   comparator/osp-plus.json         Conjecture 8 (beta = delta_s + eps_t): existence for both series; the conjecture for osp(2M+1|2N)
+#   comparator/osp-conjecture.json   Conjecture 8 (beta = delta_s + eps_t) for osp(2M+1|2N) and osp(2M|2N): Hom(M(lam - beta), M(lam)) = C
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json comparator/osp-unique.json comparator/osp-plus-unique.json comparator/osp-plus.json; do
+for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json comparator/osp-unique.json comparator/osp-plus-unique.json comparator/osp-plus.json comparator/osp-conjecture.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done
