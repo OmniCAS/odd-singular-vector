@@ -101,7 +101,7 @@ concepts:
   example-10:
     summary: "For roots of type δ+ε there is no known closed formula; the paper gives an explicit 15-term singular vector for osp(6|2), β = δ₁+ε₁. All 15 coefficients are correct; the monomials of terms 3 and 6 are misprinted (erratum 9)."
   conjecture-8:
-    summary: "For a basic Lie superalgebra and an isotropic odd positive root β, Hom(M(λ−β), M(λ)) = ℂ when (λ+ρ,β) = 0. That Hom is non-zero follows from Musson's Šapovalov elements; uniqueness is known for gl(m|n), δ−ε in osp, and D(2|1;ζ), and is open in the other cases (the literature search was not exhaustive)."
+    summary: "For a basic Lie superalgebra and an isotropic odd positive root β, Hom(M(λ−β), M(λ)) = ℂ when (λ+ρ,β) = 0. That Hom is non-zero follows from Musson's Šapovalov elements; uniqueness is known for gl(m|n), δ−ε in osp, and D(2|1;ζ). For δ+ε in osp(M|2N) (standard Borel) it is proved in Lean in this repository and certified by comparator (no formula is obtained); the other cases, such as G(3) and F(4), are open (the literature search was not exhaustive)."
   formula-checks:
     summary: "Formula (7) was checked in all 126 tuples (m,n,s,t) with m+n ≤ 7. Solving the equations directly without the paper's formula, the normalized coefficients are all products of linear factors, multiplicative over the missing positions, and the coefficient with one missing position is c_k."
   kac-dominance:
@@ -109,4 +109,4 @@ concepts:
   osp-elimination:
     summary: "For all 80 pairs (algebra, isotropic odd positive root) in 13 algebras osp(M|2n), including 40 of type δ+ε, exact elimination over the coordinate ring of the atypical hyperplane shows that the singular vectors at every weight on the hyperplane form a space of dimension exactly one. Exact computation, not a Lean proof."
   symbol-criterion:
-    summary: "The top-degree part of a singular vector is annihilated by derivations D_e independent of λ; if their common kernel on weight −β is only the monomial of simple root vectors, then for every λ the dimension is at most one. It holds in 99 pairs (algebra, root), and even simple roots alone suffice; the general case reduces to the open Proposition U."
+    summary: "The top-degree part of a singular vector is annihilated by derivations D_e independent of λ; if their common kernel on weight −β is only the monomial of simple root vectors, then for every λ the dimension is at most one. It holds in 99 pairs (algebra, root), and even simple roots alone suffice; the general case reduces to the open Proposition U. Uniqueness for δ+ε in osp was later proved in Lean along these lines."

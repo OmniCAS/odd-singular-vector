@@ -33,7 +33,7 @@ These definitions are checked by computation with `lean/scripts/check_osp.py` in
 
 ## Role in the paper
 
-§2.4 uses it to test Conjecture 8: roots of type \(\delta_s-\epsilon_t\) have the same formula as in \(\mathfrak{gl}\) (Proposition 9); for type \(\delta_s+\epsilon_t\) there is only the single example, Example 10.
+§2.4 uses it to test Conjecture 8: roots of type \(\delta_s-\epsilon_t\) have the same formula as in \(\mathfrak{gl}\) (Proposition 9); for type \(\delta_s+\epsilon_t\) there is only the single example, Example 10. One-dimensionality for these roots was later proved in Lean, with the same definitions ([[conjecture-8]]).
 
 ## Sources
 

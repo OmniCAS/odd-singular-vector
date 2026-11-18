@@ -28,7 +28,7 @@ e_J=e_{\epsilon_t-\epsilon_{j_p}}e_{\epsilon_{j_p}-\epsilon_{j_{p-1}}}\cdots e_{
 
 ## 在论文中的作用
 
-说明 Conjecture 8 对 \(\mathfrak{osp}\) 的一半 isotropic 奇正根（\(\delta_s-\epsilon_t\)）成立；另一半（\(\delta_s+\epsilon_t\)）见 [[example-10]]。
+说明 Conjecture 8 对 \(\mathfrak{osp}\) 的一半 isotropic 奇正根（\(\delta_s-\epsilon_t\)）成立，并且有与 \(\mathfrak{gl}\) 相同的公式。另一半（\(\delta_s+\epsilon_t\)）论文只给了 [[example-10]] 一个例子；它的一维性后来在 Lean 里证明并认证了，但证明没有给出公式（[[conjecture-8]]）。
 
 ## 出处
 

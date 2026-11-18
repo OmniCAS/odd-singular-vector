@@ -33,7 +33,7 @@ a_s-m+s=\pm(b_t+m-t).
 
 ## 在论文中的作用
 
-§2.4 用它检验 Conjecture 8：\(\delta_s-\epsilon_t\) 型有与 \(\mathfrak{gl}\) 相同的公式（Proposition 9）；\(\delta_s+\epsilon_t\) 型只有 Example 10 一个例子。
+§2.4 用它检验 Conjecture 8：\(\delta_s-\epsilon_t\) 型有与 \(\mathfrak{gl}\) 相同的公式（Proposition 9）；\(\delta_s+\epsilon_t\) 型只有 Example 10 一个例子。这一类根的一维性后来在 Lean 里证明了，用的是同一套定义（[[conjecture-8]]）。
 
 ## 出处
 

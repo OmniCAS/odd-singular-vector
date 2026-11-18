@@ -256,7 +256,7 @@ concepts:
     layer: L5
     kind: conjecture
     status: conjecture
-    summary: "对 basic 李超代数与 isotropic 奇正根 β，(λ+ρ,β) = 0 时 Hom(M(λ−β), M(λ)) = ℂ。Hom 非零由 Musson 的 Šapovalov 元给出；唯一性在 gl(m|n)、osp 的 δ−ε、D(2|1;ζ) 已知，其余未解决（检索不完全）。"
+    summary: "对 basic 李超代数与 isotropic 奇正根 β，(λ+ρ,β) = 0 时 Hom(M(λ−β), M(λ)) = ℂ。Hom 非零由 Musson 的 Šapovalov 元给出；唯一性在 gl(m|n)、osp 的 δ−ε、D(2|1;ζ) 已知。osp(M|2N)（标准 Borel）的 δ+ε 由本仓库的 Lean 证明并经 comparator 认证（没有给出公式）；G(3)、F(4) 等其余情形未解决（检索不完全）。"
     deps: [theorem-1, proposition-9, osp]
     sources: ["LLW 2019 Conjecture 8", "Musson 2017", "Musson 2013", "Cheng–Wang 2017"]
 
@@ -297,6 +297,6 @@ concepts:
     layer: L6
     kind: result
     status: computed
-    summary: "奇异向量的最高次部分被与 λ 无关的导子 D_e 零化；若它们在权 −β 上的公共核只有单根向量的单项式，则对任意 λ 至多一维。在 99 个 (代数, 根) 上成立，只用偶单根也够；一般情形归结为待证的“命题 U”。"
+    summary: "奇异向量的最高次部分被与 λ 无关的导子 D_e 零化；若它们在权 −β 上的公共核只有单根向量的单项式，则对任意 λ 至多一维。在 99 个 (代数, 根) 上成立，只用偶单根也够；一般情形归结为待证的“命题 U”。osp 的 δ+ε 的唯一性后来按这个思路在 Lean 里证明了。"
     deps: [super-pbw, singular-vector, conjecture-8]
     sources: ["LeanProver 计算：explore_symbol.py"]

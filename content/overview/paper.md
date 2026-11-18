@@ -38,7 +38,7 @@ Liu–Luo–Wang 的这篇九页的论文（arXiv:1903.04683，Bull. Inst. Math.
 
 ## 其他 basic 型与 Conjecture 8
 
-§2.4 换到一般的 basic 李超代数：Conjecture 8 说，对 isotropic 奇正根 \(\beta\) 与 \((\lambda+\rho,\beta)=0\)，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。论文指出，Hom 非零已由 Musson 的 Šapovalov 元给出；猜想对 \(\mathfrak{gl}(m|n)\)（Theorem 1）与 \(D(2|1;\zeta)\)（Cheng–Wang 2017）成立。然后对 [[osp|\(\mathfrak{osp}(M|2n)\)]] 写出根向量表，证明 \(\delta_s-\epsilon_t\) 型有同样的公式（[[proposition-9|Proposition 9]]），并用 [[example-10|Example 10]] 说明 \(\delta_s+\epsilon_t\) 型的系数复杂得多。LeanProver 在小秩的 \(\mathfrak{osp}\) 上做的精确计算见[计算](#/computations)。
+§2.4 换到一般的 basic 李超代数：Conjecture 8 说，对 isotropic 奇正根 \(\beta\) 与 \((\lambda+\rho,\beta)=0\)，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。论文指出，Hom 非零已由 Musson 的 Šapovalov 元给出；猜想对 \(\mathfrak{gl}(m|n)\)（Theorem 1）与 \(D(2|1;\zeta)\)（Cheng–Wang 2017）成立。然后对 [[osp|\(\mathfrak{osp}(M|2n)\)]] 写出根向量表，证明 \(\delta_s-\epsilon_t\) 型有同样的公式（[[proposition-9|Proposition 9]]），并用 [[example-10|Example 10]] 说明 \(\delta_s+\epsilon_t\) 型的系数复杂得多。LeanProver 在小秩的 \(\mathfrak{osp}\) 上做的精确计算见[计算](#/computations)；\(\mathfrak{osp}\) 的 \(\delta_s+\epsilon_t\) 型的一维性后来在 Lean 里证明了，没有给出公式（[[conjecture-8]]）。
 
 ## 用到的外部结果
 
@@ -78,4 +78,4 @@ Liu–Luo–Wang 的这篇九页的论文（arXiv:1903.04683，Bull. Inst. Math.
 2. 读 §2.2 的公式 (3)–(7) 与 Example 2，对照 [[formula-checks]] 里 \(\mathfrak{gl}(3|2)\) 的系数表，看出“对缺的位置可乘”的形状。
 3. 读 Theorem 1 的证明：奇异性的三段计算可以逐项手算核对；唯一性一段留意它默认的 PBW 基。
 4. §2.3 的 Kac 模可以单独读；先看 Remark 7 的例子。
-5. §2.4 读 Conjecture 8 时，对照 [[osp-elimination]] 与 [[symbol-criterion]]，了解小秩情形算到了哪里。
+5. §2.4 读 Conjecture 8 时，对照 [[conjecture-8]] 一页：\(\mathfrak{osp}\) 的两类根在 Lean 里都已证，例外型没有写；[[osp-elimination]] 与 [[symbol-criterion]] 是之前的计算与唯一性证明的思路。

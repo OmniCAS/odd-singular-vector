@@ -28,7 +28,7 @@ The statements are over \(\mathbb C\). Among the internal theorems, non-vanishin
 
 ## Role in the paper
 
-It shows that Conjecture 8 holds for half of the isotropic odd positive roots of \(\mathfrak{osp}\) (\(\delta_s-\epsilon_t\)); for the other half (\(\delta_s+\epsilon_t\)) see [[example-10]].
+It shows that Conjecture 8 holds for half of the isotropic odd positive roots of \(\mathfrak{osp}\) (\(\delta_s-\epsilon_t\)), with the same formula as for \(\mathfrak{gl}\). For the other half (\(\delta_s+\epsilon_t\)) the paper gives only one example, [[example-10]]; one-dimensionality for these roots was later proved in Lean and certified, but the proof gives no formula ([[conjecture-8]]).
 
 ## Sources
 

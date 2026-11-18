@@ -14,7 +14,7 @@ D_e:S(\mathfrak n^-)\to S(\mathfrak n^-),\qquad D_e(f)=[e,f]\ \text{在}\ \mathf
 
 零化，这里 \(S(\mathfrak n^-)=\operatorname{gr}U(\mathfrak n^-)\) 是超对称代数。
 
-**判据。** 若在权 \(-\beta\) 上，各 \(D_e\)（\(e\) 取单根向量）的公共核是一维的，并且就是单根向量的那个单项式 \(\prod f_{\alpha_i}^{k_i}\)（\(\beta=\sum k_i\alpha_i\)，它是唯一的最高次单项式），那么对**任意** \(\lambda\)，权 \(\lambda-\beta\) 的奇异向量至多一维，并且非零的奇异向量在这个单项式上的系数非零。理由：两个奇异向量按这个系数相减，差的最高次部分落在公共核里而次数更低，只能是零。这一推导是数学论证，没有形式化。
+**判据。** 若在权 \(-\beta\) 上，各 \(D_e\)（\(e\) 取单根向量）的公共核是一维的，并且就是单根向量的那个单项式 \(\prod f_{\alpha_i}^{k_i}\)（\(\beta=\sum k_i\alpha_i\)，它是唯一的最高次单项式），那么对**任意** \(\lambda\)，权 \(\lambda-\beta\) 的奇异向量至多一维，并且非零的奇异向量在这个单项式上的系数非零。理由：两个奇异向量按这个系数相减，差的最高次部分落在公共核里而次数更低，只能是零。这一推导是数学论证，作为一般的判据没有形式化；\(\mathfrak{osp}\) 的 \(\delta_s+\epsilon_t\) 的 Lean 唯一性证明用的是同一个论证（见下）。
 
 ## 证据与范围
 
@@ -28,9 +28,11 @@ D_e:S(\mathfrak n^-)\to S(\mathfrak n^-),\qquad D_e(f)=[e,f]\ \text{在}\ \mathf
 
 这是 LeanProver 提出、尚未证明的命题，也还没有查过文献。
 
+对 \(\mathfrak{osp}(2M+1|2N)\)、\(\mathfrak{osp}(2M|2N)\) 与 \(\beta=\delta_s+\epsilon_t\)，Lean 的唯一性证明（[\(\mathfrak{osp}(2M+1|2N)\)](#/lean/item/conj-8-plus-unique-b)、[\(\mathfrak{osp}(2M|2N)\)](#/lean/item/conj-8-plus-unique-d)）走的就是这条路线：在 \(\delta\)-分次的次数 \(-1\) 里取首项符号，只用 \(\mathfrak g_0=\mathfrak{gl}(N)\oplus\mathfrak{so}\) 的正根向量列出符号方程，借 \(\mathfrak n_0^+\) 的一般元消元，证明首项是由权决定的单项式。命题 U 本身没有作为单独的陈述写进 Lean；对一般的 basic 李超代数它仍然待证。
+
 ## 在论文中的作用
 
-给出证明 Conjecture 8 中“唯一”一半的一条路线：判据本身是 PBW 的推论，可以形式化；对具体的小秩情形，判据是有限的有理数线性代数，可以在 Lean 里直接验证。
+给出证明 Conjecture 8 中“唯一”一半的一条路线。对 \(\mathfrak{osp}\) 与 \(\beta=\delta_s+\epsilon_t\)，这条路线在 Lean 里对所有的 \(M,N\) 走通了，不是逐个小秩情形验证（[[conjecture-8]]）。对其他 basic 李超代数，它仍然只是一条路线。
 
 ## 出处
 

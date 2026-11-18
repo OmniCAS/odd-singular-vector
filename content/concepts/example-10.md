@@ -21,7 +21,7 @@
 
 ## 在论文中的作用
 
-支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。Example 10 本身没有写成 Lean；这一类根的一维性写成了猜想陈述 `conjecture_8_plus` {{lean:conjecture_8_plus}}。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性；SageMath 实验推到 50 个代数、401 个情形，并且对每个权给出完整的结论（[实验](#/exp/conjecture-8)；都是算出来的）。末项 \(f_\beta\) 的系数是一次因子之积，[猜测 C1](#/exp/fbeta-coefficient) 把它推广成一般的乘积公式（猜测）。
+支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。Example 10 本身没有写成 Lean。这一类根的一维性 `conjecture_8_plus` {{lean:conjecture_8_plus}} 已证并经 comparator 认证，\(\mathfrak{osp}(6|2)\) 的 \(\delta_1+\epsilon_1\) 在其中，所以论文“唯一”的那句话对超平面上的每个权成立；但这个证明不给出公式，15 个系数仍然只能靠计算核对。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性；SageMath 实验推到 50 个代数、401 个情形，并且对每个权给出完整的结论（[实验](#/exp/conjecture-8)；都是算出来的）。末项 \(f_\beta\) 的系数是一次因子之积，[猜测 C1](#/exp/fbeta-coefficient) 把它推广成一般的乘积公式（猜测）。
 
 ## 出处
 

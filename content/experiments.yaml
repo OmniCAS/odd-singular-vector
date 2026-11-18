@@ -19,7 +19,7 @@ experiments:
     method: "三步，全是 \\(\\mathbb Q\\) 或 \\(\\mathbb Q[\\lambda]\\) 上的精确运算（见上面的“方法”）：符号判据给出对每个 \\(\\lambda\\) 至多一维；在超平面 \\((\\lambda+\\rho,\\beta)=0\\) 的多项式环上从顶次往下解出处处非零的多项式解；只用偶单根重做这两步，再检查奇单根向量的作用被 \\((\\lambda+\\rho,\\beta)\\) 整除。另在超平面上、超平面外各取随机有理点直接核对。"
     scale: "50 个代数：\\(\\mathfrak{osp}(2|2)\\)–\\(\\mathfrak{osp}(14|2)\\)、\\(\\mathfrak{osp}(2|4)\\)–\\(\\mathfrak{osp}(12|4)\\)、\\(\\mathfrak{osp}(2|6)\\)–\\(\\mathfrak{osp}(10|6)\\)、\\(\\mathfrak{osp}(2|8)\\)–\\(\\mathfrak{osp}(10|8)\\)、\\(\\mathfrak{osp}(2|10)\\)–\\(\\mathfrak{osp}(8|10)\\)（缺 \\(\\mathfrak{osp}(3|10)\\)）、\\(\\mathfrak{osp}(4|12)\\)、\\(\\mathfrak{osp}(6|12)\\)；每个代数的全部 \\(\\delta_s+\\epsilon_t\\)，共 401 个 (代数, 根)；最大的权空间 2625 维（\\(\\mathfrak{osp}(14|2)\\)，\\(\\delta_1+\\epsilon_1\\)）"
     result: "401 个全部成立，而且得到的比猜想更强：对**每个** \\(\\lambda\\)，权 \\(\\lambda-\\beta\\) 的奇异向量空间在 \\((\\lambda+\\rho,\\beta)=0\\) 时是一维，否则是零。只用偶单根的符号判据也在 401 个上全部成立。"
-    note: "对表中每个情形，结论对无穷多个 \\(\\lambda\\) 成立（多项式环上的计算），但程序没有经过验证，也不是 Lean 证明；Lean 里这一类根仍是只有陈述的猜想 `conjecture_8_plus` {{lean:conjecture_8_plus}}。更大的 \\(\\mathfrak{osp}(15|2)\\)（6875 维）起没有算：按内存外推要 12 GB 以上。"
+    note: "对表中每个情形，结论对无穷多个 \\(\\lambda\\) 成立（多项式环上的计算），但程序没有经过验证，也不是 Lean 证明。这一类根的 Conjecture 8 后来在 Lean 里对所有的 \\(\\mathfrak{osp}(M|2N)\\) 证明并认证了（`conjecture_8_plus` {{lean:conjecture_8_plus}}，见 [[conjecture-8]]）；这里的计算在那之前，现在是另一套实现给出的对照。更大的 \\(\\mathfrak{osp}(15|2)\\)（6875 维）起没有算：按内存外推要 12 GB 以上。"
     concepts: [conjecture-8, osp-elimination, symbol-criterion]
     items: [conj-8-plus]
     computations: [osp-elimination, symbol-criterion, osp-definitions]

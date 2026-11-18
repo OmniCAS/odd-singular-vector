@@ -102,12 +102,12 @@ concepts:
   proposition-9:
     items: [prop-9-primitive, prop-9-singular, prop-9-unique]
   example-10:
-    items: [plan-later]
+    items: [plan-later, conj-8-plus]
   conjecture-8:
-    items: [prop-9-unique, conj-8-plus]
+    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d]
   formula-checks:
     items: [thm-1-singular, thm-1-unique]
   osp-elimination:
     items: [prop-9-unique, conj-8-plus]
   symbol-criterion:
-    items: [conj-8-plus]
+    items: [conj-8-plus-unique-b, conj-8-plus-unique-d]

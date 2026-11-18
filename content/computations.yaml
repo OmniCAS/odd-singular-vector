@@ -164,9 +164,9 @@ computations:
     claim: "单根向量的符号导子 \\(D_e\\) 在权 \\(-\\beta\\) 上的公共核恰是单根向量的那个单项式（由此对任意 \\(\\lambda\\)，权 \\(\\lambda-\\beta\\) 的奇异向量至多一维）。"
     scale: "\\(\\mathfrak{gl}(2|2)\\)、\\(\\mathfrak{gl}(3|3)\\)、\\(\\mathfrak{gl}(4|4)\\)，\\(\\mathfrak{osp}(3|2)\\) 到 \\(\\mathfrak{osp}(9|2)\\)，\\(\\mathfrak{osp}(3|4)\\) 到 \\(\\mathfrak{osp}(6|4)\\) 的全部 isotropic 奇正根，共 99 个 (代数, 根)；最大的权空间 145 维"
     result: "99 个全部成立。只用偶单根的导子，在其中 75 个上复核（\\(\\mathfrak{gl}(4|4)\\)、\\(\\mathfrak{osp}(9|2)\\) 没有重算），也全部成立。"
-    note: "这个脚本没有算完 \\(\\mathfrak{osp}(10|2)\\) 及更大的情形；SageMath 实验在 401 个 \\(\\delta_s+\\epsilon_t\\) 上算了判据（见“后续”）。从“公共核一维”推出“至多一维”的论证见概念页，没有形式化。"
+    note: "这个脚本没有算完 \\(\\mathfrak{osp}(10|2)\\) 及更大的情形；SageMath 实验在 401 个 \\(\\delta_s+\\epsilon_t\\) 上算了判据（见“后续”）。从“公共核一维”推出“至多一维”的论证见概念页；作为一般的判据没有形式化，\\(\\mathfrak{osp}\\) 的 \\(\\delta_s+\\epsilon_t\\) 的 Lean 唯一性证明用的是同一个论证。"
     script: "explore_symbol.py"
     location: research
     concepts: [symbol-criterion, conjecture-8]
-    items: [conj-8-plus]
+    items: [conj-8-plus-unique-b, conj-8-plus-unique-d]
     paper: ["Conjecture 8"]

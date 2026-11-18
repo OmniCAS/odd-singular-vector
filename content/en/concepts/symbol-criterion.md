@@ -14,7 +14,7 @@ D_e:S(\mathfrak n^-)\to S(\mathfrak n^-),\qquad D_e(f)=[e,f]\ \text{component in
 
 where \(S(\mathfrak n^-)=\operatorname{gr}U(\mathfrak n^-)\) is the supersymmetric algebra.
 
-**Criterion.** Suppose that on weight \(-\beta\) the common kernel of the \(D_e\) (\(e\) a simple root vector) is one-dimensional and is spanned by the monomial of simple root vectors \(\prod f_{\alpha_i}^{k_i}\) (\(\beta=\sum k_i\alpha_i\); it is the unique top-degree monomial). Then for **every** \(\lambda\), the singular vectors of weight \(\lambda-\beta\) form a space of dimension at most one, and a non-zero singular vector has non-zero coefficient on this monomial. Reason: subtract two singular vectors according to this coefficient; the top-degree part of the difference lies in the common kernel but has lower degree, so it can only be zero. This derivation is a mathematical argument; it is not formalized.
+**Criterion.** Suppose that on weight \(-\beta\) the common kernel of the \(D_e\) (\(e\) a simple root vector) is one-dimensional and is spanned by the monomial of simple root vectors \(\prod f_{\alpha_i}^{k_i}\) (\(\beta=\sum k_i\alpha_i\); it is the unique top-degree monomial). Then for **every** \(\lambda\), the singular vectors of weight \(\lambda-\beta\) form a space of dimension at most one, and a non-zero singular vector has non-zero coefficient on this monomial. Reason: subtract two singular vectors according to this coefficient; the top-degree part of the difference lies in the common kernel but has lower degree, so it can only be zero. This derivation is a mathematical argument; as a general criterion it is not formalized, but the Lean proof of uniqueness for \(\delta_s+\epsilon_t\) in \(\mathfrak{osp}\) uses the same argument (see below).
 
 ## Evidence and scope
 
@@ -28,9 +28,11 @@ Let \(\mathfrak g=\mathfrak g_{-2}\oplus\mathfrak g_{-1}\oplus\mathfrak g_0\oplu
 
 This is a statement proposed by LeanProver. It has not been proved, and the literature has not been checked.
 
+For \(\mathfrak{osp}(2M+1|2N)\), \(\mathfrak{osp}(2M|2N)\) and \(\beta=\delta_s+\epsilon_t\), the Lean proof of uniqueness ([\(\mathfrak{osp}(2M+1|2N)\)](#/lean/item/conj-8-plus-unique-b), [\(\mathfrak{osp}(2M|2N)\)](#/lean/item/conj-8-plus-unique-d)) follows exactly this route: it takes leading symbols in degree \(-1\) of the \(\delta\)-grading, writes the symbol equations for the positive root vectors of \(\mathfrak g_0=\mathfrak{gl}(N)\oplus\mathfrak{so}\) only, and eliminates with the generic element of \(\mathfrak n_0^+\) to show that the leading term is a monomial determined by the weight. Proposition U itself is not written in Lean as a statement of its own; for basic Lie superalgebras in general it is still open.
+
 ## Role in the paper
 
-It gives a route to proving the "uniqueness" half of Conjecture 8. The criterion itself is a consequence of PBW and can be formalized. For concrete small-rank cases, the criterion is finite rational linear algebra and can be verified directly in Lean.
+It gives a route to proving the "uniqueness" half of Conjecture 8. For \(\mathfrak{osp}\) and \(\beta=\delta_s+\epsilon_t\) this route was carried through in Lean for all \(M,N\), not case by case in small rank ([[conjecture-8]]). For the other basic Lie superalgebras it is still only a route.
 
 ## Sources
 

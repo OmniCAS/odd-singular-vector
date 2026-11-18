@@ -12,12 +12,17 @@ Equivalently: the vectors in \(M(\lambda)\) of weight \(\lambda-\beta\) that are
 
 - **Hom is non-zero**: the paper points out that Musson has already proved this using Šapovalov elements (Musson 2017). The main theorem of Musson 2013 gives the existence of a Šapovalov element \(\theta_\gamma=\sum_\pi e_{-\pi}H_\pi\), whose definition requires \(H_{\pi^0}=1\) (\(\pi^0\) is the partition that writes \(\gamma\) as a sum of simple roots), so \(\theta_\gamma v_\lambda^+\) is non-zero at every weight on the hyperplane. The hypothesis of the theorem is that the Borel subalgebra is distinguished or anti-distinguished, and that \(\gamma\) is obtained from a simple root by an element of the even Weyl group. The same theorem also says that \(\theta_\gamma\) is unique modulo a left ideal.
 - **Uniqueness** (for every \(\lambda\) on the hyperplane, including degenerate ones): \(\mathfrak{gl}(m|n)\) (Theorem 1; in Lean `theorem_1_unique` {{lean:theorem_1_unique}}), \(\mathfrak{osp}\) with \(\delta_s-\epsilon_t\) (Proposition 9; in Lean `prop_9_hom` {{lean:prop_9_hom}}), \(D(2|1;\zeta)\) (Cheng–Wang 2017 Lemma 2.3). In the remaining cases it was posed as a conjecture by LLW in 2019. LeanProver ran two literature searches and found no later paper solving it; the searches were not exhaustive, so one cannot conclude from them that it is still open.
+- **The Lean proof in this repository**: for \(\delta_s+\epsilon_t\) in \(\mathfrak{osp}(2M+1|2N)\) and \(\mathfrak{osp}(2M|2N)\) (standard Borel subalgebra), existence and uniqueness are both proved and certified by comparator (`conjecture_8_plus` {{lean:conjecture_8_plus}}, see “State in Lean” below). The proof gives no formula for the singular vector.
 
 ## Common pitfalls
 
 For semisimple Lie algebras, \(\dim\mathrm{Hom}(M(\mu),M(\lambda))\le1\) holds for all \(\mu,\lambda\) (Dixmier's book 7.6.6), and the proof uses that \(U(\mathfrak n^-)\) has no zero divisors. In the super case \(U(\mathfrak n^-)\) has zero divisors (for example \(E_{1\bar1}^2=0\)), so this proof does not carry over, and Conjecture 8 is not a direct consequence of the classical result.
 
+Both kinds of roots of \(\mathfrak{osp}\) are proved in Lean, but this is not all of the paper's Conjecture 8: the paper speaks of basic Lie superalgebras in general, and the exceptional types are not written in Lean.
+
 ## Computational evidence
+
+All the computations below were done before the Lean proof. For \(\delta_s+\epsilon_t\) in \(\mathfrak{osp}\) they are now a cross-check by another implementation, no longer the only evidence.
 
 - SageMath experiments: every \(\delta_s+\epsilon_t\) of 50 algebras (up to \(\mathfrak{osp}(14|2)\), \(\mathfrak{osp}(10|8)\), \(\mathfrak{osp}(6|12)\)), 401 pairs (algebra, root), the largest weight space of dimension 2625: for **every** \(\lambda\), the singular vectors of weight \(\lambda-\beta\) form a one-dimensional space if \((\lambda+\rho,\beta)=0\) and zero otherwise ([experiment](#/exp/conjecture-8), computed). The singular vectors of 28 cases are written out term by term among the [cases](#/cases).
 - 13 algebras \(\mathfrak{osp}(M|2n)\), 80 pairs (algebra, root): each weight on the hyperplane has exactly a one-dimensional space of singular vectors ([[osp-elimination]], computed).
@@ -26,12 +31,22 @@ For semisimple Lie algebras, \(\dim\mathrm{Hom}(M(\mu),M(\lambda))\le1\) holds f
 
 ## State in Lean
 
-For \(\mathfrak{osp}\) the two kinds of isotropic odd positive roots are in different states:
+For \(\mathfrak{osp}\) (standard Borel subalgebra), both kinds of isotropic odd positive roots are proved and certified:
 
-- \(\beta=\delta_s-\epsilon_t\): `prop_9_hom` {{lean:prop_9_hom}} says that \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\); it is proved and certified, and follows from the uniqueness in [[proposition-9]].
-- \(\beta=\delta_s+\epsilon_t\): `conjecture_8_plus` {{lean:conjecture_8_plus}} is the same statement. It is a conjecture, stated only; there is no known formula for these roots ([[example-10]]).
+- \(\beta=\delta_s-\epsilon_t\): `prop_9_hom` {{lean:prop_9_hom}} says that \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\); it follows from the uniqueness in [[proposition-9]].
+- \(\beta=\delta_s+\epsilon_t\): `conjecture_8_plus` {{lean:conjecture_8_plus}} is the same statement, with \(\mathfrak{osp}(2M+1|2N)\) and \(\mathfrak{osp}(2M|2N)\) in one statement. It is obtained by combining [existence](#/lean/item/conj-8-plus-exists) with uniqueness for the two series ([\(\mathfrak{osp}(2M+1|2N)\)](#/lean/item/conj-8-plus-unique-b), [\(\mathfrak{osp}(2M|2N)\)](#/lean/item/conj-8-plus-unique-d)); uniqueness holds at every weight, atypical or not.
 
-For \(\delta_s+\epsilon_t\), one-dimensionality has computational evidence only (previous section: 50 algebras, 401 cases; computed, not a proof). The exceptional types (\(D(2|1;\zeta)\), \(G(3)\), \(F(4)\)) are not written in Lean and have not been computed on this site; for \(D(2|1;\zeta)\) uniqueness is a known result of Cheng–Wang.
+The ideas of the two halves:
+
+- **Uniqueness**: grade by \(\delta\)-degree, so that the vectors of weight \(\lambda-\beta\) lie in degree \(-1\); take leading symbols and write the symbol equations for the positive root vectors of \(\mathfrak g_0=\mathfrak{gl}(N)\oplus\mathfrak{so}\) only; eliminate with the generic element of \(\mathfrak n_0^+\), which shows that the leading term is a monomial determined by the weight, so two singular vectors are proportional. This is the idea of the [[symbol-criterion]], carried out for this kind of root for all \(M,N\). For \(\mathfrak{osp}(2M|2N)\) the fork of the Dynkin diagram needs one more equation.
+- **Existence**: the Casimir operator of \(\mathfrak{osp}\) shows that it suffices to be annihilated by the positive part of \(\mathfrak g_0\); such a vector is built as a product of Casimir operators of \(\mathfrak{gl}(N)\) and of \(\mathfrak{so}\); where the construction degenerates to zero, a limit is taken along the line \(\lambda+\tau\beta\).
+
+Scope and limits:
+
+- What is certified is the Lean statement; its correspondence with the paper rests on the definitions of [[osp]] (the root vector matrices, the Verma modules, the atypicality condition), the same as for Proposition 9.
+- The existence of the homomorphism was already known (Musson's Šapovalov elements, see “What is known”); the Lean proof of existence does not go that way.
+- The proof gives no formula for the singular vector. For \(\delta_s+\epsilon_t\) the coefficients are still known only from the paper's [[example-10]] and the [cases](#/cases) written out with SageMath; for the term \(f_\beta\) there is a [guess](#/exp/fbeta-coefficient).
+- The case \(\mathfrak{gl}(m|n)\) is Theorem 1. The exceptional types (\(D(2|1;\zeta)\), \(G(3)\), \(F(4)\)) are not written in Lean and have not been computed on this site; for \(D(2|1;\zeta)\) uniqueness is a known result of Cheng–Wang. So the paper's Conjecture 8 is not formalized in full.
 
 ## Role in the paper
 
