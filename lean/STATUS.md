@@ -4,8 +4,9 @@ Updated 2026-11-17.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the four configurations
-(9 targets): Theorem 1 of the paper (6 statements) and Example 2 (3 statements).
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the five configurations
+(11 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements) and the first part of
+Proposition 9 (2 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -16,6 +17,8 @@ Updated 2026-11-17.
 | `theorem_1_unique` | `Challenge/Main.lean` | Theorem 1: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺` |
 | `theorem_1_hom` | `Challenge/Main.lean` | (1): `Hom_g(M(λ - β), M(λ)) = ℂ` |
 | `example_2_1`, `example_2_2`, `example_2_3` | `Challenge/Examples.lean` | Example 2: the explicit formulas for `S_{-β}`, `β = δ_2 - ε_1`, `δ_3 - ε_1`, `δ_2 - ε_2` (identities in `U(gl(m|n))`, for every `λ`) |
+| `prop_9_primitive` | `Challenge/Osp.lean` | Proposition 9: for `osp(2M|2N)` and `osp(2M+1|2N)`, `β = δ_s - ε_t` and a `β`-atypical `λ`, `S_{-β} v_λ⁺` is annihilated by `n⁺` |
+| `prop_9_weight` | `Challenge/Osp.lean` | Proposition 9: `S_{-β} v_λ⁺` has weight `λ - β` (for every `λ`) |
 
 The challenge statements are over `ℂ`. The proofs work over any field, except those of
 `theorem_1_unique` and `theorem_1_hom`, which need characteristic zero.
@@ -36,9 +39,24 @@ The challenge statements are over `ℂ`. The proofs work over any field, except 
   creation operators and the annihilation operators read off coefficients; a combination of chains
   annihilated by the `E_{a,a+1}` is determined by the coefficient of its longest chain.
 
+* `OddSingularVector/OSP/`: Proposition 9, first part. The generators `T a b` of `U(osp)` satisfy
+  the relations of `gl(N|M)`, so the first half of Theorem 1 (proved for every module) applies; the
+  remaining positive root vectors span a subspace stable under the bracket with `gl(N|M)`, so they
+  annihilate `S v` as well. Each relation of `U(osp)` comes from an identity between matrices.
+
 ## Stated, not proved
 
-Nothing: every statement written in `Challenge/` is proved.
+`Challenge/OspMain.lean` has no solution file.
+
+| Statement | Paper | Kind |
+| --- | --- | --- |
+| `hwvO_ne_zero` | the Verma module of `osp` is not zero | theorem (PBW), not proved here |
+| `prop_9_singular` | Proposition 9: `S_{-β} v_λ⁺` is a singular vector (not zero) | theorem of the paper, not proved here |
+| `prop_9_unique` | Proposition 9: uniqueness up to a scalar | theorem of the paper, not proved here |
+| `conjecture_8_plus` | Conjecture 8 for `osp` and `β = δ_s + ε_t`: `Hom_g(M(λ - β), M(λ)) = ℂ` | open conjecture |
+
+The first three need a model of the Verma module of `osp`, as `OddSingularVector/Model/` is for
+`gl(m|n)`. Every statement of the other files of `Challenge/` is proved.
 
 ## Computed, not proved
 
@@ -47,10 +65,17 @@ evaluates the statements above by exact computation in Verma modules for all `(m
 `m + n ≤ 6`, on random rational weights; it also checks that deliberately wrong variants of the
 definitions make the statements fail. This is a test of the statements, not a proof.
 
+`scripts/check_osp.py` does the same for `OddSingularVector/Defs/OSP.lean`, on the 12 algebras
+`osp(2M|2N)`, `osp(2M+1|2N)` with `N + M ≤ 4`. It tests the definitions (the matrices of the
+generators span a space of the dimension of `osp`, closed under the super bracket; they preserve one
+even supersymmetric bilinear form; for `osp(2M|2N)` they are the root vectors printed in the paper,
+with one sign corrected) and the statements (Proposition 9 including non-vanishing and uniqueness,
+30 cases; Conjecture 8 for `δ_s + ε_t` at 10 random points).
+
 ## Not written in Lean
 
-Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), §2.4 (`osp`: Conjecture 8,
-Proposition 9, Example 10).
+Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
+the exceptional Lie superalgebras.
 
 ## Differences from the paper
 
@@ -67,3 +92,9 @@ Proposition 9, Example 10).
   shows slightly more: the vectors of weight `λ - β` annihilated by `E_{a,a+1}` for `a ≤ q - 2`
   already form a space of dimension at most one, for every `λ`.
 * Indices are positions `0, …, m + n - 1`; the dictionary is in `OddSingularVector/Defs/GL.lean`.
+* `osp`: the paper gives the root vectors of `osp(2m|2n)` as matrices. The definition here uses
+  these matrices, with the sign of `e_{δ_i - δ_j}` corrected (with the printed sign they do not span
+  a Lie superalgebra), and takes the enveloping algebra of their span; no structure constant is typed
+  in. The root vectors of `osp(2m+1|2n)`, which the paper does not print, are the ones that preserve
+  the same bilinear form. The paper's proof of Proposition 9 is one sentence ("the same proof as for
+  Theorem 1"); the part proved here reduces to Theorem 1 through the subalgebra `gl(N|M)`.

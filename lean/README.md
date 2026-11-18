@@ -9,13 +9,15 @@ It formalizes
 
 Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 
-**Status.** Theorem 1 and Example 2 of the paper are proved and checked by comparator (9 statements,
-over `ℂ`). Theorem 1:
+**Status.** Theorem 1, Example 2 and the first part of Proposition 9 of the paper are proved and
+checked by comparator (11 statements, over `ℂ`). Theorem 1:
 the Verma module is not zero; for a `β`-atypical weight the vector given by the formula is a singular
 vector (not zero, annihilated by `n⁺`) of weight `λ - β`; every vector of that weight annihilated by
 `n⁺` is a scalar multiple of it; `Hom_g(M(λ - β), M(λ))` is one-dimensional. Example 2: the
-definition of `S_{-β}` gives the three formulas printed in the paper. The rest of the paper
-(Corollary 3, Kac modules, `osp`) is not written in Lean. See `STATUS.md`.
+definition of `S_{-β}` gives the three formulas printed in the paper. Proposition 9 (for `osp`):
+the vector given by the same formula is annihilated by `n⁺` and has weight `λ - β`; that it is not
+zero and unique, and Conjecture 8 for the roots `δ_s + ε_t`, are stated and not proved. Corollary 3
+and the Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement
 
@@ -62,6 +64,17 @@ theorem OddSingularVector.theorem_1_hom {m n : ℕ} (p q : Idx m n) (hp : (p : �
 `Challenge/Examples.lean` states Example 2 (`example_2_1`, `example_2_2`, `example_2_3`): for
 `β = δ_2 - ε_1`, `δ_3 - ε_1`, `δ_2 - ε_2` the definition `S` is the expression printed in the paper.
 
+`Challenge/Osp.lean` states the first part of Proposition 9 for `osp(2M|2N)` and `osp(2M+1|2N)`:
+
+```lean
+theorem OddSingularVector.prop_9_primitive {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)
+    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : Atypical lam p q) :
+    IsPrimitiveO ℂ odd N M (SO odd lam p q • hwvO odd lam)
+```
+
+and `prop_9_weight`. `Challenge/OspMain.lean` states what is not proved: `hwvO_ne_zero`,
+`prop_9_singular`, `prop_9_unique`, and the open `conjecture_8_plus`.
+
 ## What the definitions say
 
 Everything the statements depend on is in `OddSingularVector/Defs/GL.lean` (about 170 lines).
@@ -80,17 +93,23 @@ Everything the statements depend on is in `OddSingularVector/Defs/GL.lean` (abou
   `Atypical lam p q` is formula (2), `a_s + b_t + s - t = 0`; `shift lam p q` is `λ - β`;
   `cCoeff` is (3)–(4); `EJ`, `dJ`, `S` are (5)–(7).
 
+For `osp` everything is in `OddSingularVector/Defs/OSP.lean` (about 260 lines, with a dictionary to
+the paper at the top): the root vectors of Section 2.4 as matrices (`Gen`, `mat`), the enveloping
+algebra `UO K odd N M` of their span (`odd = false` is `osp(2M|2N)`, `odd = true` is
+`osp(2M+1|2N)`), its Verma modules, and the formula `SO`.
+
 ## Layout
 
 | Path | Content |
 | --- | --- |
 | `Challenge/` | the statements, with `sorry` (trusted) |
-| `Solution/` | the same statements, proved (`Singular.lean`, `Existence.lean`, `Main.lean`, `Examples.lean`) |
+| `Solution/` | the same statements, proved (`Singular.lean`, `Existence.lean`, `Main.lean`, `Examples.lean`, `Osp.lean`; there is no solution for `Challenge/OspMain.lean`) |
 | `comparator/` | one comparator configuration for each pair `Challenge/X.lean`, `Solution/X.lean` |
 | `OddSingularVector/Defs/` | the trusted definitions |
 | `OddSingularVector/` | the development: `Basic.lean` (the relations, weights), `Recursion.lean` (formula (7) as a recursion), `Singular.lean` (the vector is annihilated by `n⁺`), `Examples.lean` (formula (7) for short intervals), `Span.lean` (the ordered monomials span), `Weight.lean` (weights of the monomials; the vectors of weight `λ - β` are combinations of chains) |
 | `OddSingularVector/Model/` | a model of the Verma module: `Fock.lean` (the super Fock space), `Super.lean` (formal super brackets), `Step.lean`, `Closure.lean`, `Induct.lean` (one row of the construction and the proof of the relations), `Rep.lean` (the module, the map from `M(λ)`, non-vanishing), `Unique.lean` (uniqueness, homomorphisms) |
-| `scripts/check_statements.py`, `scripts/superpbw.py` | a numerical test of the statements on small `gl(m|n)` (not a proof) |
+| `OddSingularVector/OSP/` | `osp`: `Basic.lean` (relations of the enveloping algebra from identities between matrices), `Prop9.lean` (the first part of Proposition 9) |
+| `scripts/check_statements.py`, `scripts/check_osp.py`, `scripts/superpbw.py` | numerical tests of the definitions and of the statements on small `gl(m|n)` and `osp` (not a proof) |
 | `scripts/comparator/` | acceptance check with `comparator` |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the items |
 
@@ -102,6 +121,7 @@ The files in `Challenge/` and `OddSingularVector/Defs/` import nothing of this r
 ```bash
 lake build                                   # definitions, statements, development
 python3 scripts/check_statements.py          # the statements on small cases; controls must fail
+python3 scripts/check_osp.py 4               # the definitions and statements for osp
 python3 scripts/export_formalization.py      # writes docs/formalization.json
 python3 scripts/export_formalization.py --check
 scripts/comparator/run-all.sh                # prints "Your solution is okay!" for each configuration

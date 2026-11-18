@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge.Osp",
+    "solution_module": "Solution.Osp",
+    "theorem_names": [
+        "OddSingularVector.prop_9_primitive",
+        "OddSingularVector.prop_9_weight"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

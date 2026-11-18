@@ -26,9 +26,14 @@
       "summary": "\\(M(\\lambda)\\) 被有序单项式张成（PBW 的另一半），权 \\(\\lambda-\\beta\\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。"
     },
     {
+      "id": "osp",
+      "title": "§2.4：\\(\\mathfrak{osp}\\) 型",
+      "summary": "\\(U(\\mathfrak{osp})\\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 的前半（被 \\(\\mathfrak n^+\\) 零化、权）已证并通过 comparator；非零、唯一，以及 \\(\\beta=\\delta_s+\\epsilon_t\\) 的 Conjecture 8 只有陈述。"
+    },
+    {
       "id": "later",
       "title": "之后的内容",
-      "summary": "Corollary 3、Kac 模（Theorem 5）、§2.4 的 \\(\\mathfrak{osp}\\) 与 Conjecture 8。尚未写成 Lean。"
+      "summary": "Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。"
     }
   ],
   "items": [
@@ -87,7 +92,8 @@
         "def-verma",
         "def-formula",
         "model",
-        "span"
+        "span",
+        "def-osp"
       ]
     },
     {
@@ -230,7 +236,8 @@
       "notes": "\\(\\beta=\\delta_s-\\epsilon_t\\) 用一对位置 \\((p,q)\\) 给出，\\(p=m-s<m\\le q=m+t-1\\)。\n\n- (2) `Atypical`：\\(\\lambda_p+\\lambda_q+s-t=0\\)，即 \\(a_s+b_t+s-t=0\\)。\n- `shift`：\\(\\lambda-\\beta\\)，在 \\(p\\) 处减 1、在 \\(q\\) 处加 1。\n- (3)(4) `cCoeff`：位置 \\(r<m\\) 时 \\(\\lambda_p-\\lambda_r+(r-p-1)\\)；\\(r\\ge m\\) 时 \\(\\lambda_q-\\lambda_r-(q-r)\\)。\n- `EJ`：沿降序表 \\(q,j_p,\\dots,j_1,p\\) 的相邻两项相乘。\n\n位置记号与论文记号之间的换算由 `scripts/check_statements.py` 核对：脚本里用论文的记号另写了一遍 (3)(4)(6)，与照搬 Lean 定义得到的系数逐个相等。\n",
       "usedBy": [
         "ex-2",
-        "thm-1-primitive"
+        "thm-1-primitive",
+        "def-osp"
       ]
     },
     {
@@ -426,7 +433,8 @@
       "summary": "\\(\\lambda\\) 是 \\(\\beta\\)-atypical 时，\\(E_{i,j}\\,S_{-\\beta}v_\\lambda^+=0\\)（\\(i<j\\)）；对任意 \\(\\lambda\\)，\\(S_{-\\beta}v_\\lambda^+\\) 的权是 \\(\\lambda-\\beta\\)。",
       "notes": "已证并通过 comparator。证明对任意域、任意 \\(U\\)-模里权为 \\(\\lambda\\) 且被 \\(\\mathfrak n^+\\) 零化的向量 \\(v\\) 成立（`isPrimitive_S_smul`、`hasWeight_S_smul`），不需要 PBW 定理。这一条只说“被零化”，不说“非零”；非零见 [后半](#/item/thm-1-singular)。\n\n**与论文证明的差别。** 论文把对子集 \\(J\\) 的求和按“两个相邻位置是否在 \\(J\\) 里”四个一组重排。这里换成一个递推：记 \\(c\\) 为 (3)(4) 的标量，\n\\[h_p^x=E_{x,p}v,\\qquad h_{r+1}^x=c_{r+1}h_r^x+E_{x,r+1}h_r^{r+1}\\quad(x>r+1).\\]\n\n1. `sum_powerset_chainProd`、`S_eq_HH`：对子集的求和等于沿降序表的递推，所以 \\(S_{-\\beta}v=h_{q-1}^q\\)。这一步对任何有限集与任何系数成立，用“添上最大元”的归纳。\n2. `Stage`、`stage_succ`：对 \\(r\\) 归纳三条不变量。`low`：\\(E_{j,j+1}h_r^x=0\\)（\\(j<r\\)）。`mid`：\\(E_{r,r+1}h_r^{r+1}=\\kappa_rh_{r-1}^r\\)，以及 \\(x>r+1\\) 时 \\(E_{r,r+1}h_r^x=\\mp E_{x,r+1}h_{r-1}^r\\)。`high`：\\(E_{j,j+1}h_r^x=[x=j+1]\\,h_r^j\\)（\\(j>r\\)）。每一步只用一两次交换关系 `E_smul_E_smul`。\n3. 标量只在两处进入：`kappa_step`（\\(\\kappa_r=\\pm c_{r+1}\\)，用在 `low`）与 `kappa_last`（\\(\\kappa_{q-1}=0\\)）。其中 \\(\\kappa_r=c_r+\\lambda_r+1\\mp\\lambda_{r+1}\\)。偶单根时它们是 \\(c\\) 之间的线性恒等式；奇单根（\\(r=m-1\\)）时恰好是 atypical 条件。\n4. `isPrimitive_of_simple`：被单根向量 \\(E_{j,j+1}\\) 零化就被全部 \\(E_{i,j}\\)（\\(i<j\\)）零化。\n\n数值检验：`scripts/check_statements.py`，\\(m+n\\le6\\) 的全部 \\((m,n,p,q)\\)，随机有理权。\n",
       "usedBy": [
-        "thm-1-singular"
+        "thm-1-singular",
+        "prop-9-primitive"
       ]
     },
     {
@@ -904,9 +912,332 @@
       "usedBy": []
     },
     {
+      "id": "def-osp",
+      "title": "\\(U(\\mathfrak{osp}(2M|2N))\\)、\\(U(\\mathfrak{osp}(2M+1|2N))\\) 与 Verma 模",
+      "paper": "§2.4",
+      "group": "osp",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "OddSingularVector.UO",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 162,
+          "keyword": "def",
+          "doc": "The universal enveloping algebra of `osp(2M|2N)` (`odd = false`) or `osp(2M+1|2N)`\n(`odd = true`).",
+          "code": "def UO (odd : Bool) (N M : ℕ) : Type u"
+        },
+        {
+          "name": "OddSingularVector.Gen",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 94,
+          "keyword": "inductive",
+          "doc": "The generators of `osp`: the symbols for the matrices `mat`.",
+          "code": "inductive Gen (N M : ℕ) : Type\n  | T (a b : Idx N M)\n  | P (a b : Idx N M)\n  | Q (a b : Idx N M)\n  | Rp (a : Idx N M)\n  | Rm (a : Idx N M)\n  deriving DecidableEq"
+        },
+        {
+          "name": "OddSingularVector.mat",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 121,
+          "keyword": "def",
+          "doc": "The matrix of a generator.",
+          "code": "def mat (odd : Bool) : Gen N M → Matrix (IdxO N M) (IdxO N M) K\n  | .T a b => Matrix.single (some (false, a)) (some (false, b)) 1\n      + sigT K a b • Matrix.single (some (true, b)) (some (true, a)) 1\n  | .P a b => Matrix.single (some (false, a)) (some (true, b)) 1\n      + tauP K a b • Matrix.single (some (false, b)) (some (true, a)) 1\n  | .Q a b => Matrix.single (some (true, a)) (some (false, b)) 1\n      + tauQ K a b • Matrix.single (some (true, b)) (some (false, a)) 1\n  | .Rp a => if odd then Matrix.single (some (false, a)) none 1\n      + rhoP K a • Matrix.single none (some (true, a)) 1 else 0\n  | .Rm a => if odd then Matrix.single (some (true, a)) none 1\n      - Matrix.single none (some (false, a)) 1 else 0"
+        },
+        {
+          "name": "OddSingularVector.gpar",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 134,
+          "keyword": "def",
+          "doc": "The parity of a generator (`true` is odd).",
+          "code": "def gpar : Gen N M → Bool\n  | .T a b => decide ((a : ℕ) < N) != decide ((b : ℕ) < N)\n  | .P a b => decide ((a : ℕ) < N) != decide ((b : ℕ) < N)\n  | .Q a b => decide ((a : ℕ) < N) != decide ((b : ℕ) < N)\n  | .Rp a => decide ((a : ℕ) < N)\n  | .Rm a => decide ((a : ℕ) < N)"
+        },
+        {
+          "name": "OddSingularVector.RelO",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 147,
+          "keyword": "inductive",
+          "doc": "The defining relations of the enveloping algebra on the free algebra on the generators:\nthe linear relations among the matrices, and `x y - (-1)^{|x||y|} y x = [x, y]` with the super\nbracket of the matrices.",
+          "code": "inductive RelO (odd : Bool) (N M : ℕ) :\n    FreeAlgebra K (Gen N M) → FreeAlgebra K (Gen N M) → Prop\n  | lin (c : Gen N M →₀ K) :\n      Finsupp.linearCombination K (mat K odd) c = 0 →\n      RelO odd N M (Finsupp.linearCombination K (FreeAlgebra.ι K) c) 0\n  | bracket (x y : Gen N M) (c : Gen N M →₀ K) :\n      mat K odd x * mat K odd y - sgO K x y • (mat K odd y * mat K odd x)\n        = Finsupp.linearCombination K (mat K odd) c →\n      RelO odd N M\n        (FreeAlgebra.ι K x * FreeAlgebra.ι K y\n          - sgO K x y • (FreeAlgebra.ι K y * FreeAlgebra.ι K x))\n        (Finsupp.linearCombination K (FreeAlgebra.ι K) c)"
+        },
+        {
+          "name": "OddSingularVector.gen",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 171,
+          "keyword": "def",
+          "doc": "A generator, as an element of the enveloping algebra.",
+          "code": "def gen (odd : Bool) (x : Gen N M) : UO K odd N M"
+        },
+        {
+          "name": "OddSingularVector.IsPos",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 183,
+          "keyword": "def",
+          "doc": "The positive generators: the root vectors of the positive roots.",
+          "code": "def IsPos : Gen N M → Prop\n  | .T a b => a < b\n  | .P _ _ => True\n  | .Q _ _ => False\n  | .Rp _ => True\n  | .Rm _ => False"
+        },
+        {
+          "name": "OddSingularVector.vermaIdealO",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 191,
+          "keyword": "def",
+          "doc": "The left ideal generated by the positive root vectors and by the `T a a - λ(T a a)`.",
+          "code": "def vermaIdealO (odd : Bool) (lam : Idx N M → K) :\n    Submodule (UO K odd N M) (UO K odd N M)"
+        },
+        {
+          "name": "OddSingularVector.VermaO",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 198,
+          "keyword": "abbrev",
+          "doc": "The Verma module `M(λ)` of `osp`.",
+          "code": "abbrev VermaO (odd : Bool) (lam : Idx N M → K) : Type u"
+        },
+        {
+          "name": "OddSingularVector.hwvO",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 201,
+          "keyword": "def",
+          "doc": "The highest weight vector of `M(λ)`.",
+          "code": "def hwvO (odd : Bool) (lam : Idx N M → K) : VermaO odd lam"
+        },
+        {
+          "name": "OddSingularVector.IsPrimitiveO",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 211,
+          "keyword": "def",
+          "doc": "`v` is annihilated by `n⁺`: by all the positive root vectors.",
+          "code": "def IsPrimitiveO (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.IsSingularO",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 214,
+          "keyword": "def",
+          "doc": "A singular vector: a non-zero vector annihilated by `n⁺`.",
+          "code": "def IsSingularO (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.HasWeightO",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 219,
+          "keyword": "def",
+          "doc": "`v` has weight `μ`: `T a a` acts on `v` by `μ(T a a)`.",
+          "code": "def HasWeightO (mu : Idx N M → K) (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.SO",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 244,
+          "keyword": "def",
+          "doc": "The element `S_{-β} = ∑_J d_J e_J` of Proposition 9, `β = δ_s - ε_t`, with the scalars `d_J` of\nformula (6).",
+          "code": "def SO (odd : Bool) (lam : Idx N M → K) (p q : Idx N M) : UO K odd N M"
+        },
+        {
+          "name": "OddSingularVector.AtypicalPlus",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 249,
+          "keyword": "def",
+          "doc": "`λ` is `β`-atypical for `β = δ_s + ε_t` (positions `p < N ≤ q`, `s = N - p`, `t = q - N + 1`):\n`a_s - b_t + s + t - dim V_0 = 0`, where `dim V_0` is `2M` or `2M + 1`.",
+          "code": "def AtypicalPlus (odd : Bool) (lam : Idx N M → K) (p q : Idx N M) : Prop"
+        },
+        {
+          "name": "OddSingularVector.shiftPlus",
+          "file": "OddSingularVector/Defs/OSP.lean",
+          "line": 254,
+          "keyword": "def",
+          "doc": "The weight `λ - β` for `β = δ_s + ε_t`: subtract `1` at `p` and at `q`.",
+          "code": "def shiftPlus (lam : Idx N M → K) (p q : Idx N M) : Idx N M → K"
+        }
+      ],
+      "uses": [
+        "def-uea",
+        "def-formula"
+      ],
+      "summary": "生成元是论文 §2.4 的根向量与 Cartan 元（写成矩阵）；\\(U\\) 是这些符号上的自由代数，模去矩阵之间的线性关系和“超交换子等于矩阵的超括号”。",
+      "notes": "这是 \\(\\mathfrak{osp}\\) 这一组的可信定义，全部在 `OddSingularVector/Defs/OSP.lean`（约 260 行，文件头有与论文记号的对照）。\n\n**位置。** 与 \\(\\mathfrak{gl}(N|M)\\) 一样，位置 \\(a\\) 表示 \\(\\delta_N,\\dots,\\delta_1,\\epsilon_1,\\dots,\\epsilon_M\\) 之一（论文的 \\(n=N\\)、\\(m=M\\)）；记它为 \\(\\epsilon_a\\)。\n\n**生成元**（`Gen`、`mat`）。矩阵作用的空间以 \\((0,a)\\)（权 \\(\\epsilon_a\\)）、\\((1,a)\\)（权 \\(-\\epsilon_a\\)）和一个权为 0 的向量（只在 \\(2M+1\\) 时用）为基：\n\\[T_{a,b}=E_{(0,a),(0,b)}+\\sigma E_{(1,b),(1,a)},\\quad P_{a,b}=E_{(0,a),(1,b)}+\\tau E_{(0,b),(1,a)},\\quad Q_{a,b}=E_{(1,a),(0,b)}+\\tau' E_{(1,b),(0,a)},\\]\n权分别是 \\(\\epsilon_a-\\epsilon_b\\)、\\(\\epsilon_a+\\epsilon_b\\)、\\(-\\epsilon_a-\\epsilon_b\\)；奇数情形再加 \\(R^\\pm_a\\)（权 \\(\\pm\\epsilon_a\\)）。\\(T_{a,b}\\) 张成一份 \\(\\mathfrak{gl}(N|M)\\)，\\(T_{a,a}\\) 是 Cartan 元。对 \\(\\mathfrak{osp}(2m|2n)\\) 这些正是论文印出的根向量（\\(e_{\\pm2\\delta_i}\\) 是 \\(P_{a,a}\\)、\\(Q_{a,a}\\) 的一半），其中 \\(e_{\\delta_i-\\delta_j}\\) 的符号按[勘误](#/item/plan-later)改成了减号。\\(\\mathfrak{osp}(2m+1|2n)\\) 的根向量论文没有印，这里取与其余生成元保持同一个双线性型的那一组。\n\n**包络代数**（`RelO`、`UO`）。不手写结构常数：关系 `bracket` 说的是“\\(xy-(-1)^{|x||y|}yx\\) 等于矩阵的超括号按生成元矩阵展开的那个组合”，关系 `lin` 把矩阵之间的线性关系（如 \\(P_{b,a}=\\tau P_{a,b}\\)）带到符号上。所以 \\(U\\) 就是这些矩阵张成的李超代数的泛包络代数。\n\n**Verma 模。** 正根向量是 \\(T_{a,b}\\)（\\(a<b\\)）、全部 \\(P_{a,b}\\)、全部 \\(R^+_a\\)（`IsPos`），对应论文的正根系；`VermaO`、`IsPrimitiveO`、`HasWeightO` 与 \\(\\mathfrak{gl}\\) 的定义同构造。权 \\(\\lambda=\\sum a_i\\delta_i+\\sum b_k\\epsilon_k\\) 是位置上的函数 \\(\\lambda(T_{a,a})\\)。\n\n**公式与 atypical 条件。** \\(\\beta=\\delta_s-\\epsilon_t\\)：`SO` 是 (7) 把 \\(E_{a,b}\\) 换成 \\(T_{a,b}\\)，条件 \\((\\lambda+\\rho,\\beta)=0\\) 与 \\(\\mathfrak{gl}(N|M)\\) 的 `Atypical` 是同一个式子。\\(\\beta=\\delta_s+\\epsilon_t\\)：条件是 \\(a_s-b_t+s+t-\\dim V_0=0\\)（`AtypicalPlus`）。\n\n**这些定义怎么核对的**（程序，不是证明）。`scripts/check_osp.py` 逐条转写上面的定义，对 \\(N+M\\le4\\) 的 12 个代数检查：矩阵张成的空间维数等于 \\(\\dim\\mathfrak{osp}\\)；23684 个括号全部落回张成；每个矩阵保持同一个偶的超对称双线性型；与论文印出的 130 个根向量逐个相等；正生成元恰是权为正的那些；两种 atypical 条件与用 \\(\\rho\\) 算出的 \\((\\lambda+\\rho,\\beta)=0\\) 一致。把任何一个符号函数改错，检查都会失败；按论文原样的 \\(e_{\\delta_i-\\delta_j}\\)（加号）括号不封闭。\n\n在 Lean 里没有证明的：这些矩阵的张成对括号封闭（证明只用到 \\(T\\)–\\(T\\)、\\(P\\)–\\(T\\)、\\(R^+\\)–\\(T\\) 三类括号）。\n",
+      "usedBy": [
+        "prop-9-primitive",
+        "conj-8-plus"
+      ]
+    },
+    {
+      "id": "prop-9-primitive",
+      "title": "Proposition 9 前半：\\(S_{-\\beta}v_\\lambda^+\\) 被 \\(\\mathfrak n^+\\) 零化，权为 \\(\\lambda-\\beta\\)",
+      "paper": "Proposition 9",
+      "group": "osp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.prop_9_primitive",
+        "OddSingularVector.prop_9_weight"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.prop_9_primitive",
+          "file": "Challenge/Osp.lean",
+          "line": 26,
+          "keyword": "theorem",
+          "doc": "**Proposition 9, the vector is annihilated by `n⁺`.**\nLet `β = δ_s - ε_t` be given by the positions `p < N ≤ q` (`s = N - p`, `t = q - N + 1`), and let\n`λ` be `β`-atypical. Then every positive root vector of `osp` annihilates `S_{-β} v_λ⁺`.",
+          "code": "theorem prop_9_primitive {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : Atypical lam p q) :\n    IsPrimitiveO ℂ odd N M (SO odd lam p q • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.prop_9_weight",
+          "file": "Challenge/Osp.lean",
+          "line": 32,
+          "keyword": "theorem",
+          "doc": "**Proposition 9, the weight.** `S_{-β} v_λ⁺` has weight `λ - β` (for every weight `λ`).",
+          "code": "theorem prop_9_weight {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) :\n    HasWeightO ℂ odd (shift lam p q) (SO odd lam p q • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.isPrimitiveO_SO_smul",
+          "file": "OddSingularVector/OSP/Prop9.lean",
+          "line": 170,
+          "keyword": "theorem",
+          "doc": "**Proposition 9, the vector is annihilated by `n⁺`**, for a vector `v` of weight `λ` annihilated\nby `n⁺` in any module over `U(osp)`.",
+          "code": "theorem isPrimitiveO_SO_smul (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) (hat : Atypical lam p q)\n    {v : V} (hv : IsPrimitiveO K odd N M v) (hw : HasWeightO K odd lam v) :\n    IsPrimitiveO K odd N M (SO odd lam p q • v)"
+        },
+        {
+          "name": "OddSingularVector.hasWeightO_SO_smul",
+          "file": "OddSingularVector/OSP/Prop9.lean",
+          "line": 190,
+          "keyword": "theorem",
+          "doc": "**Proposition 9, the weight.**",
+          "code": "theorem hasWeightO_SO_smul (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) {v : V}\n    (hw : HasWeightO K odd lam v) : HasWeightO K odd (shift lam p q) (SO odd lam p q • v)"
+        },
+        {
+          "name": "OddSingularVector.glToOsp",
+          "file": "OddSingularVector/OSP/Prop9.lean",
+          "line": 43,
+          "keyword": "def",
+          "doc": "The homomorphism `U(gl(N|M)) → U(osp)`, `E_{a,b} ↦ T a b`.",
+          "code": "noncomputable def glToOsp (odd : Bool) : U K N M →ₐ[K] UO K odd N M"
+        },
+        {
+          "name": "OddSingularVector.glToOsp_S",
+          "file": "OddSingularVector/OSP/Prop9.lean",
+          "line": 61,
+          "keyword": "theorem",
+          "doc": "The formula of Proposition 9 is the image of formula (7).",
+          "code": "theorem glToOsp_S (odd : Bool) (lam : Idx N M → K) (p q : Idx N M) :\n    glToOsp odd (S lam p q) = SO odd lam p q"
+        },
+        {
+          "name": "OddSingularVector.pos_kill",
+          "file": "OddSingularVector/OSP/Prop9.lean",
+          "line": 126,
+          "keyword": "theorem",
+          "doc": "If the `P c d` and the `Rp c` annihilate `w`, they annihilate `x w` for every `x` in the image of\n`U(gl(N|M))`.",
+          "code": "theorem pos_kill (x : U K N M) :\n    ∀ w : V, (∀ c d : Idx N M, gen K odd (.P c d) • w = 0) →\n      (∀ c : Idx N M, gen K odd (.Rp c) • w = 0) →\n      (∀ c d : Idx N M, gen K odd (.P c d) • glToOsp odd x • w = 0) ∧\n        (∀ c : Idx N M, gen K odd (.Rp c) • glToOsp odd x • w = 0)"
+        },
+        {
+          "name": "OddSingularVector.gen_bracket",
+          "file": "OddSingularVector/OSP/Basic.lean",
+          "line": 29,
+          "keyword": "theorem",
+          "doc": "An identity between matrices gives a relation in the enveloping algebra.",
+          "code": "theorem gen_bracket (odd : Bool) (x y : Gen N M) (c : Gen N M →₀ K)\n    (h : mat K odd x * mat K odd y - sgO K x y • (mat K odd y * mat K odd x)\n      = Finsupp.linearCombination K (mat K odd) c) :\n    gen K odd x * gen K odd y - sgO K x y • (gen K odd y * gen K odd x)\n      = Finsupp.linearCombination K (gen K odd) c"
+        },
+        {
+          "name": "OddSingularVector.gen_T_T",
+          "file": "OddSingularVector/OSP/Basic.lean",
+          "line": 90,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem gen_T_T (odd : Bool) (a b c d : Idx N M) :\n    gen K odd (.T a b) * gen K odd (.T c d)\n        - sgn K a b c d • (gen K odd (.T c d) * gen K odd (.T a b))\n      = (if b = c then gen K odd (.T a d) else 0)\n        - sgn K a b c d • (if d = a then gen K odd (.T c b) else 0)"
+        },
+        {
+          "name": "OddSingularVector.gen_P_T",
+          "file": "OddSingularVector/OSP/Basic.lean",
+          "line": 134,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem gen_P_T (odd : Bool) (a b c d : Idx N M) :\n    gen K odd (.P c d) * gen K odd (.T a b)\n        - sgO K (.P c d) (.T a b) • (gen K odd (.T a b) * gen K odd (.P c d))\n      = (if b = d then sigT K a b • gen K odd (.P c a) else 0)\n        + (if b = c then (sigT K a b * tauP K c d) • gen K odd (.P d a) else 0)"
+        },
+        {
+          "name": "OddSingularVector.gen_Rp_T",
+          "file": "OddSingularVector/OSP/Basic.lean",
+          "line": 166,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem gen_Rp_T (odd : Bool) (a b c : Idx N M) :\n    gen K odd (.Rp c) * gen K odd (.T a b)\n        - sgO K (.Rp c) (.T a b) • (gen K odd (.T a b) * gen K odd (.Rp c))\n      = if b = c then (-sgO K (.Rp c) (.T a b)) • gen K odd (.Rp a) else 0"
+        }
+      ],
+      "uses": [
+        "def-osp",
+        "thm-1-primitive"
+      ],
+      "summary": "对 \\(\\mathfrak{osp}(2M|2N)\\) 与 \\(\\mathfrak{osp}(2M+1|2N)\\)、\\(\\beta=\\delta_s-\\epsilon_t\\)、\\(\\beta\\)-atypical 的 \\(\\lambda\\)：每个正根向量零化 \\(S_{-\\beta}v_\\lambda^+\\)，它的权是 \\(\\lambda-\\beta\\)。",
+      "notes": "已证并通过 comparator（`comparator/osp.json`）。证明对任意域、任意 \\(U(\\mathfrak{osp})\\)-模里权为 \\(\\lambda\\) 且被 \\(\\mathfrak n^+\\) 零化的向量成立。这一条不说“非零”，非零与唯一见[后半](#/item/prop-9-singular)。\n\n论文的证明只有一句：“与 Theorem 1 的证明相同”。这里把这句话落实为两步。\n\n**\\(\\mathfrak{gl}(N|M)\\) 的部分。** \\(T_{a,b}\\) 满足 \\(\\mathfrak{gl}(N|M)\\) 的关系（`gen_T_T`），所以有同态 \\(U(\\mathfrak{gl}(N|M))\\to U(\\mathfrak{osp})\\)，\\(E_{a,b}\\mapsto T_{a,b}\\)（`glToOsp`），它把 (7) 的 \\(S\\) 送到 `SO`。\\(U(\\mathfrak{osp})\\)-模于是成为 \\(U(\\mathfrak{gl}(N|M))\\)-模，而 [Theorem 1 的前半](#/item/thm-1-primitive)本来就是对任意模证的，直接给出：\\(T_{a,b}\\)（\\(a<b\\)）零化 \\(S v\\)，权为 \\(\\lambda-\\beta\\)。\n\n**其余的正根向量。** \\(P_{c,d}\\) 与 \\(R^+_c\\) 张成的空间 \\(\\mathfrak u\\) 满足 \\([\\mathfrak u,\\mathfrak{gl}]\\subseteq\\mathfrak u\\)：\n\\[[P_{c,d},T_{a,b}]=\\delta_{b,d}\\,\\sigma P_{c,a}+\\delta_{b,c}\\,\\sigma\\tau P_{d,a},\\qquad [R^+_c,T_{a,b}]=\\mp\\delta_{b,c}R^+_a\\]\n（`gen_P_T`、`gen_Rp_T`）。所以它们若零化 \\(v\\)，就零化 \\(xv\\)，\\(x\\) 取遍 \\(U(\\mathfrak{gl}(N|M))\\) 的像（`pos_kill`，对 \\(x\\) 归纳），特别地零化 \\(Sv\\)。\n\n\\(U(\\mathfrak{osp})\\) 里的每条关系都来自一个矩阵恒等式（`gen_bracket`）；矩阵恒等式按指标是否相等、是 \\(\\delta\\) 还是 \\(\\epsilon\\) 分情形验证。\n",
+      "usedBy": [
+        "prop-9-singular"
+      ]
+    },
+    {
+      "id": "prop-9-singular",
+      "title": "Proposition 9 后半：非零与唯一",
+      "paper": "Proposition 9",
+      "group": "osp",
+      "kind": "theorem",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.prop_9_unique",
+          "file": "Challenge/OspMain.lean",
+          "line": 36,
+          "keyword": "theorem",
+          "doc": "**Proposition 9, uniqueness.** Every vector of `M(λ)` of weight `λ - β` annihilated by `n⁺`\nis a scalar multiple of `S_{-β} v_λ⁺`.",
+          "code": "theorem prop_9_unique {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : Atypical lam p q) (w : VermaO odd lam)\n    (hw : IsPrimitiveO ℂ odd N M w) (hwt : HasWeightO ℂ odd (shift lam p q) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (UO ℂ odd N M) c • (SO odd lam p q • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.prop_9_singular",
+          "file": "Challenge/OspMain.lean",
+          "line": 28,
+          "keyword": "theorem",
+          "doc": "**Proposition 9, existence.** For `β = δ_s - ε_t` and a `β`-atypical weight `λ`, the vector\n`S_{-β} v_λ⁺` is a singular vector of `M(λ)` of weight `λ - β`.",
+          "code": "theorem prop_9_singular {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : Atypical lam p q) :\n    IsSingularO ℂ odd N M (SO odd lam p q • hwvO odd lam) ∧\n      HasWeightO ℂ odd (shift lam p q) (SO odd lam p q • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.hwvO_ne_zero",
+          "file": "Challenge/OspMain.lean",
+          "line": 23,
+          "keyword": "theorem",
+          "doc": "The Verma module of `osp` is not zero.",
+          "code": "theorem hwvO_ne_zero {N M : ℕ} (odd : Bool) (lam : Idx N M → ℂ) : hwvO odd lam ≠ 0"
+        }
+      ],
+      "uses": [
+        "prop-9-primitive"
+      ],
+      "summary": "\\(M(\\lambda)\\ne0\\)；\\(S_{-\\beta}v_\\lambda^+\\ne0\\)；权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量都是它的倍数。",
+      "notes": "只有陈述。需要 \\(\\mathfrak{osp}\\) 的 Verma 模的一个模型（\\(\\mathfrak{gl}\\) 情形见[模型](#/item/model)）。可行的路线：\\(\\mathfrak{osp}(2M|2N)=\\mathfrak g_{-2}\\oplus\\mathfrak{gl}(N|M)\\oplus\\mathfrak g_2\\)，\\(\\mathfrak g_{\\pm2}\\)（\\(Q\\)、\\(P\\) 张成）超交换，于是从 \\(\\mathfrak{gl}(N|M)\\) 的模型再做一步“幂零根基交换”的抛物诱导；奇数情形 \\(\\mathfrak g_{-1}\\oplus\\mathfrak g_{-2}\\) 是二步幂零的，要多做一层。\n\n算出来的（`scripts/check_osp.py`，\\(N+M\\le4\\)，30 例随机 atypical 权）：\\(Sv\\ne0\\)，且该权的奇异向量恰好一维、由 \\(Sv\\) 张成。\n",
+      "usedBy": []
+    },
+    {
+      "id": "conj-8-plus",
+      "title": "Conjecture 8（\\(\\mathfrak{osp}\\)，\\(\\beta=\\delta_s+\\epsilon_t\\)）",
+      "paper": "Conjecture 8",
+      "group": "osp",
+      "kind": "conjecture",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.conjecture_8_plus",
+          "file": "Challenge/OspMain.lean",
+          "line": 45,
+          "keyword": "theorem",
+          "doc": "**Conjecture 8 for `osp` and `β = δ_s + ε_t`** (open). For a `β`-atypical weight `λ`,\n`Hom_g(M(λ - β), M(λ)) = ℂ`: there is a non-zero homomorphism `M(λ - β) → M(λ)`, and every\nhomomorphism is a scalar multiple of it. No formula for the singular vector is known in general.",
+          "code": "theorem conjecture_8_plus {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : AtypicalPlus odd lam p q) :\n    ∃ f : VermaO odd (shiftPlus lam p q) →ₗ[UO ℂ odd N M] VermaO odd lam, f ≠ 0 ∧\n      ∀ g : VermaO odd (shiftPlus lam p q) →ₗ[UO ℂ odd N M] VermaO odd lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (UO ℂ odd N M) c • f x"
+        }
+      ],
+      "uses": [
+        "def-osp"
+      ],
+      "summary": "\\(\\lambda\\) 对 \\(\\beta=\\delta_s+\\epsilon_t\\) atypical 时，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)。",
+      "notes": "猜想，只有陈述。这是论文 Conjecture 8 限制到 \\(\\mathfrak{osp}\\) 与另一半 isotropic 奇正根的情形（\\(\\beta=\\delta_s-\\epsilon_t\\) 的情形是 Proposition 9）。论文说这一类根没有现成的公式，只给了 \\(\\mathfrak{osp}(6|2)\\) 的一个例子（Example 10）。\n\n已知的：同态存在（Musson 的 Šapovalov 元，arXiv:1311.0570）。未知的：一维。\n\n算出来的（不是证明）：对 \\(\\mathfrak{osp}(M|2n)\\)，\\(M|2n\\) 从 \\(2|2\\) 到 \\(8|2\\)、\\(6|4\\)、\\(4|6\\) 的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元，见探索报告第 7 节）；`scripts/check_osp.py` 用本仓库的定义在 \\(N+M\\le3\\) 的随机点上重算了 10 例。更大的秩正在用 SageMath 算。\n",
+      "usedBy": []
+    },
+    {
       "id": "plan-later",
-      "title": "Corollary 3、Theorem 5、§2.4",
-      "paper": "Corollary 3，Lemma 4，Theorem 5，Conjecture 8，Proposition 9，Example 10",
+      "title": "Corollary 3、Theorem 5、Example 10",
+      "paper": "Corollary 3，Lemma 4，Theorem 5，Example 10",
       "group": "later",
       "kind": "theorem",
       "status": "planned",
@@ -1065,22 +1396,35 @@
       ]
     },
     {
+      "label": "§2.4 记号",
+      "section": "s24",
+      "title": "\\(\\mathfrak{osp}(2m|2n)\\) 的根系、\\(\\rho\\)、atypical 条件、根向量表",
+      "status": "definition",
+      "items": [
+        "def-osp"
+      ],
+      "note": "根向量表里 \\(e_{\\delta_i-\\delta_j}\\) 的符号印错（见勘误），形式化用改正后的；\\(\\mathfrak{osp}(2m+1|2n)\\) 的根向量论文没有印。"
+    },
+    {
       "label": "Conjecture 8",
       "section": "s24",
       "title": "basic 李超代数与 isotropic 奇正根：\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)",
-      "status": "not-formalized",
+      "status": "stated",
       "items": [
-        "plan-later"
-      ]
+        "conj-8-plus"
+      ],
+      "note": "写成 Lean 的是 \\(\\mathfrak{osp}\\) 与 \\(\\beta=\\delta_s+\\epsilon_t\\) 的情形；例外型没有写。"
     },
     {
       "label": "Proposition 9",
       "section": "s24",
       "title": "\\(\\mathfrak{osp}\\) 的 \\(\\beta=\\delta_s-\\epsilon_t\\)：同一个公式",
-      "status": "not-formalized",
+      "status": "stated",
       "items": [
-        "plan-later"
-      ]
+        "prop-9-primitive",
+        "prop-9-singular"
+      ],
+      "note": "前半（被 \\(\\mathfrak n^+\\) 零化、权）已证并认证；非零与唯一只有陈述。"
     },
     {
       "label": "Example 10",
@@ -1093,9 +1437,9 @@
     }
   ],
   "source": {
-    "commit": "d9bd9e6b29aa47155b6e7d8b74ef9b31b2554ea1",
+    "commit": "88bed1af69ce7a926b411156f9ea3d56c17fb802",
     "date": "2026-11-17",
-    "certifiedTargets": 9,
-    "leanLines": 3585
+    "certifiedTargets": 11,
+    "leanLines": 4248
   }
 }

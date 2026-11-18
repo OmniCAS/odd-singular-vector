@@ -1,4 +1,5 @@
 import OddSingularVector.Defs.GL
+import OddSingularVector.Defs.OSP
 import OddSingularVector.Util
 import OddSingularVector.Basic
 import OddSingularVector.Recursion
@@ -13,3 +14,5 @@ import OddSingularVector.Model.Closure
 import OddSingularVector.Model.Induct
 import OddSingularVector.Model.Rep
 import OddSingularVector.Model.Unique
+import OddSingularVector.OSP.Basic
+import OddSingularVector.OSP.Prop9
