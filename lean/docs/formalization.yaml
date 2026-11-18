@@ -37,7 +37,7 @@ groups:
   summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。
 - id: osp
   title: §2.4：\(\mathfrak{osp}\) 型
-  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 的前半（被 \(\mathfrak n^+\) 零化、权）已证并通过 comparator；非零、唯一，以及 \(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8 只有陈述。
+  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 的“是奇异向量”（被 \(\mathfrak n^+\) 零化、权、非零）已证并通过 comparator；唯一性，以及 \(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8 只有陈述。
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -258,7 +258,7 @@ items:
   - name: OddSingularVector.vermaToModel
     file: OddSingularVector/Model/Rep.lean
   - name: OddSingularVector.Rst
-    file: OddSingularVector/Model/Rep.lean
+    file: OddSingularVector/Model/Stages.lean
   - name: OddSingularVector.step
     file: OddSingularVector/Model/Step.lean
   - name: OddSingularVector.step_bracket_row
@@ -304,6 +304,8 @@ items:
     超符号不用分次结构处理：`sbr ε x y = x*y − ε•(y*x)` 的符号由使用者声明，Leibniz 与 Jacobi 对任意声明的符号形式地成立。
 
     PBW 的“张成”那一半见[有序单项式张成](#/item/span)。
+
+    **任意奇偶序列。** 位置的奇偶性是参数（类 `Parity`）：整个构造只用到“两个位置奇偶性是否相同”，对任意奇偶序列成立（`rho_rel'`）。\(\mathfrak{gl}(m|n)\) 用标准的序列（`stdParity`，位置 \(\ge m\) 为奇）；[\(\mathfrak{osp}\)](#/item/prop-9-singular) 用的是另一个序列。
 - id: span
   title: 有序单项式张成 \(M(\lambda)\)；权 \(\lambda-\beta\) 的向量是链的组合
   paper: 论文默认使用（超 PBW 定理）
@@ -524,7 +526,7 @@ items:
   - thm-1-primitive
   summary: 对 \(\mathfrak{osp}(2M|2N)\) 与 \(\mathfrak{osp}(2M+1|2N)\)、\(\beta=\delta_s-\epsilon_t\)、\(\beta\)-atypical 的 \(\lambda\)：每个正根向量零化 \(S_{-\beta}v_\lambda^+\)，它的权是 \(\lambda-\beta\)。
   notes: |
-    已证并通过 comparator（`comparator/osp.json`）。证明对任意域、任意 \(U(\mathfrak{osp})\)-模里权为 \(\lambda\) 且被 \(\mathfrak n^+\) 零化的向量成立。这一条不说“非零”，非零与唯一见[后半](#/item/prop-9-singular)。
+    已证并通过 comparator（`comparator/osp.json`）。证明对任意域、任意 \(U(\mathfrak{osp})\)-模里权为 \(\lambda\) 且被 \(\mathfrak n^+\) 零化的向量成立。这一条不说“非零”，非零见[存在性](#/item/prop-9-singular)，唯一见[唯一性](#/item/prop-9-unique)。
 
     论文的证明只有一句：“与 Theorem 1 的证明相同”。这里把这句话落实为两步。
 
@@ -536,7 +538,69 @@ items:
 
     \(U(\mathfrak{osp})\) 里的每条关系都来自一个矩阵恒等式（`gen_bracket`）；矩阵恒等式按指标是否相等、是 \(\delta\) 还是 \(\epsilon\) 分情形验证。
 - id: prop-9-singular
-  title: Proposition 9 后半：非零与唯一
+  title: Proposition 9：\(S_{-\beta}v_\lambda^+\) 是奇异向量（非零）
+  paper: Proposition 9
+  group: osp
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.prop_9_singular
+  - OddSingularVector.hwvO_ne_zero
+  lean:
+  - name: OddSingularVector.prop_9_singular
+    file: Challenge/OspExistence.lean
+  - name: OddSingularVector.hwvO_ne_zero
+    file: Challenge/OspExistence.lean
+  - name: OddSingularVector.SO_smul_hwvO_ne_zero'
+    file: OddSingularVector/OSP/Existence.lean
+  - name: OddSingularVector.PhiL
+    file: OddSingularVector/OSP/Existence.lean
+  - name: OddSingularVector.hwvO_ne_zero'
+    file: OddSingularVector/OSP/Model.lean
+  - name: OddSingularVector.posV
+    file: OddSingularVector/OSP/Model.lean
+  - name: OddSingularVector.LamV
+    file: OddSingularVector/OSP/Model.lean
+  - name: OddSingularVector.Theta_bracket
+    file: OddSingularVector/OSP/Model.lean
+  - name: OddSingularVector.repO
+    file: OddSingularVector/OSP/Model.lean
+  - name: OddSingularVector.vermaOToModel
+    file: OddSingularVector/OSP/Model.lean
+  - name: OddSingularVector.Phi
+    file: OddSingularVector/OSP/Restrict.lean
+  - name: OddSingularVector.Phi_y
+    file: OddSingularVector/OSP/Restrict.lean
+  - name: OddSingularVector.Phi_d
+    file: OddSingularVector/OSP/Restrict.lean
+  - name: OddSingularVector.Phi_Rst_block
+    file: OddSingularVector/OSP/Intertwine.lean
+  - name: OddSingularVector.Phi_Rst_out
+    file: OddSingularVector/OSP/Intertwine.lean
+  - name: OddSingularVector.Phi_T
+    file: OddSingularVector/OSP/Intertwine.lean
+  - name: OddSingularVector.rho_rel'
+    file: OddSingularVector/Model/Stages.lean
+  uses:
+  - prop-9-primitive
+  - model
+  summary: \(\mathfrak{osp}\) 的 Verma 模非零；\(\lambda\) 是 \(\beta\)-atypical 时 \(S_{-\beta}v_\lambda^+\ne0\)，被 \(\mathfrak n^+\) 零化，权为 \(\lambda-\beta\)。
+  notes: |
+    已证并通过 comparator（`comparator/osp-existence.json`）。非零性对任意域、任意权成立。
+
+    没有另造 \(\mathfrak{osp}\) 的模型，而是把 \(\mathfrak{osp}\) 放进一个一般线性李超代数、借用[已有的模型](#/item/model)。
+
+    **嵌入。** 生成元的矩阵作用在空间 \(V\) 上。把 \(V\) 的基排成
+    \[(0,0)<(0,1)<\dots<(0,r-1)<z<(1,r-1)<\dots<(1,0),\qquad r=N+M\]
+    （`posV`），\(\mathfrak{osp}\) 的正根向量就都是严格上三角的，所以 \(\mathfrak{osp}\) 的 Borel 子代数落在 \(\mathfrak{gl}(V)\) 这个次序的 Borel 子代数里。代价是 \(V\) 的奇偶序列不是标准的（奇向量在两端），所以[模型](#/item/model)要对任意奇偶序列成立——它本来就只在一处用到具体的奇偶性，现在奇偶序列是参数（`Parity`）。
+
+    **表示。** 把矩阵 \(X\) 送到 \(\sum X_{ij}\,\rho(E_{ij})\)（`Theta`），齐次矩阵的超括号变成算子的超括号（`Theta_bracket`）。而 \(U(\mathfrak{osp})\) 的定义关系正好就是“矩阵的线性关系”和“矩阵的超括号”，所以立刻得到 \(U(\mathfrak{osp})\) 在 Fock 空间上的表示（`repO`），一个 \(\mathfrak{osp}\) 的括号都不用算。真空被正根向量零化、权为 \(\lambda\)（取 \(\mathfrak{gl}(V)\) 的最高权在 \((0,a)\) 上为 \(\lambda\)、其余为 0），于是 Verma 模映到它，非零。
+
+    **\(Sv\ne0\)。** 位置 \((0,a)\) 构成一个 \(\mathfrak{gl}(N|M)\) 的块。把块外的变量设为零，得到到 \(\mathfrak{gl}(N|M)\) 的模型的映射 `Phi`；它与块内的产生、湮灭算子交换，并消掉块外的产生算子。逐阶段比较两个模型（`Phi_Rst_block`、`Phi_Rst_out`）得到
+    \[\Phi(T_{a,b}\,u)=\rho^{\mathfrak{gl}}(E_{a,b})\,\Phi(u)\]
+    （`Phi_T`）：\(T_{a,b}\) 的矩阵是 \(E_{(0,a),(0,b)}\) 加上一个行在块外的矩阵单位，后者被 \(\Phi\) 消掉（这里用到块外的最高权为 0）。所以 \(\Phi\) 是 \(U(\mathfrak{gl}(N|M))\)-模同态（`PhiL`），\(\Phi(S v)=S\,\mathrm{vac}\ne0\)（\(\mathfrak{gl}\) 情形[已证](#/item/thm-1-singular)）。
+- id: prop-9-unique
+  title: Proposition 9：唯一性
   paper: Proposition 9
   group: osp
   kind: theorem
@@ -544,17 +608,14 @@ items:
   lean:
   - name: OddSingularVector.prop_9_unique
     file: Challenge/OspMain.lean
-  - name: OddSingularVector.prop_9_singular
-    file: Challenge/OspMain.lean
-  - name: OddSingularVector.hwvO_ne_zero
-    file: Challenge/OspMain.lean
   uses:
-  - prop-9-primitive
-  summary: \(M(\lambda)\ne0\)；\(S_{-\beta}v_\lambda^+\ne0\)；权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量都是它的倍数。
+  - prop-9-singular
+  - thm-1-unique
+  summary: 权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量都是 \(S_{-\beta}v_\lambda^+\) 的倍数。
   notes: |
-    只有陈述。需要 \(\mathfrak{osp}\) 的 Verma 模的一个模型（\(\mathfrak{gl}\) 情形见[模型](#/item/model)）。可行的路线：\(\mathfrak{osp}(2M|2N)=\mathfrak g_{-2}\oplus\mathfrak{gl}(N|M)\oplus\mathfrak g_2\)，\(\mathfrak g_{\pm2}\)（\(Q\)、\(P\) 张成）超交换，于是从 \(\mathfrak{gl}(N|M)\) 的模型再做一步“幂零根基交换”的抛物诱导；奇数情形 \(\mathfrak g_{-1}\oplus\mathfrak g_{-2}\) 是二步幂零的，要多做一层。
+    只有陈述。路线：先证 \(\mathfrak{osp}\) 的 Verma 模里权为 \(\lambda-\beta\) 的向量落在 \(U(\mathfrak{gl}(N|M))v_\lambda^+\) 里（需要 \(\mathfrak{osp}\) 的“张成”，以及用 \(\sum_aT_{a,a}\) 的特征值把含 \(Q\)、\(R^-\) 的部分分开），再用 `Phi` 把问题送到 \(\mathfrak{gl}(N|M)\) 的模型里，套用 [Theorem 1 的唯一性](#/item/thm-1-unique)的论证。
 
-    算出来的（`scripts/check_osp.py`，\(N+M\le4\)，30 例随机 atypical 权）：\(Sv\ne0\)，且该权的奇异向量恰好一维、由 \(Sv\) 张成。
+    算出来的（`scripts/check_osp.py`，\(N+M\le4\)，30 例随机 atypical 权）：该权的奇异向量恰好一维、由 \(Sv\) 张成。
 - id: conj-8-plus
   title: Conjecture 8（\(\mathfrak{osp}\)，\(\beta=\delta_s+\epsilon_t\)）
   paper: Conjecture 8
@@ -701,7 +762,8 @@ paperItems:
   items:
   - prop-9-primitive
   - prop-9-singular
-  note: 前半（被 \(\mathfrak n^+\) 零化、权）已证并认证；非零与唯一只有陈述。
+  - prop-9-unique
+  note: “是奇异向量”（被 \(\mathfrak n^+\) 零化、权、非零）已证并认证；唯一性只有陈述。
 - label: Example 10
   section: s24
   title: \(\mathfrak{osp}(6|2)\)，\(\beta=\delta_1+\epsilon_1\)

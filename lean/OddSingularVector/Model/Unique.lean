@@ -30,6 +30,8 @@ universe u
 
 variable {K : Type u} [Field K] {m n : ℕ}
 
+attribute [local instance] stdParity
+
 /-! ### Chains in the Fock space -/
 
 /-- `Chn p x f`: `f` is a combination of the monomials `y_{x,r₁} y_{r₁,r₂} ⋯ y_{r_k,p} vac` with

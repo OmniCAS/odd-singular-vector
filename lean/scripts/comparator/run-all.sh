@@ -5,9 +5,10 @@
 #   comparator/main.json       Theorem 1: uniqueness of the singular vector; Hom(M(lam - beta), M(lam)) = C
 #   comparator/examples.json   Example 2: the three explicit formulas for S
 #   comparator/osp.json        Proposition 9 (osp): S v is annihilated by n^+ and has weight lam - beta
+#   comparator/osp-existence.json  Proposition 9 (osp): the Verma module is not zero; S v is a singular vector
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json; do
+for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done

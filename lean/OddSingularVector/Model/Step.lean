@@ -23,7 +23,7 @@ open Finset
 
 universe u
 
-variable {K : Type u} [Field K] {m n : ℕ}
+variable {K : Type u} [Field K] {m n : ℕ} [Parity m n]
 
 variable (K m n) in
 /-- Operators on the Fock space. -/

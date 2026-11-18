@@ -21,13 +21,14 @@ open Finset
 
 universe u
 
-variable {K : Type u} [Field K] {m n : ℕ}
+variable {K : Type u} [Field K] {m n : ℕ} [Parity m n]
 
 /-! ### Matrix units and the linear extension of a family of operators -/
 
 /-- The matrix unit `E_{i,j}`. -/
 abbrev Mu (i j : Idx m n) : Matrix (Idx m n) (Idx m n) K := Matrix.single i j 1
 
+omit [Parity m n] in
 theorem sbr_Mu (ε : K) (i j k l : Idx m n) :
     sbr ε (Mu i j : Matrix (Idx m n) (Idx m n) K) (Mu k l)
       = (if j = k then Mu i l else 0) - ε • (if l = i then Mu k j else 0) := by
@@ -146,6 +147,7 @@ section Step
 
 variable {lam : Idx m n → K} {k : ℕ} {κ : Idx m n} {r : Idx m n → Idx m n → Op K m n}
 
+omit [Parity m n] in
 theorem lt_of_val_lt (hκ : (κ : ℕ) = k) {a : Idx m n} (h : a < κ) : (a : ℕ) < k := by
   rw [Fin.lt_def] at h; omega
 

@@ -9,14 +9,15 @@ It formalizes
 
 Toolchain: Lean `v4.35.0`, Mathlib `v4.35.0`.
 
-**Status.** Theorem 1, Example 2 and the first part of Proposition 9 of the paper are proved and
-checked by comparator (11 statements, over `ℂ`). Theorem 1:
+**Status.** Theorem 1, Example 2 and the existence part of Proposition 9 of the paper are proved
+and checked by comparator (13 statements, over `ℂ`). Theorem 1:
 the Verma module is not zero; for a `β`-atypical weight the vector given by the formula is a singular
 vector (not zero, annihilated by `n⁺`) of weight `λ - β`; every vector of that weight annihilated by
 `n⁺` is a scalar multiple of it; `Hom_g(M(λ - β), M(λ))` is one-dimensional. Example 2: the
 definition of `S_{-β}` gives the three formulas printed in the paper. Proposition 9 (for `osp`):
-the vector given by the same formula is annihilated by `n⁺` and has weight `λ - β`; that it is not
-zero and unique, and Conjecture 8 for the roots `δ_s + ε_t`, are stated and not proved. Corollary 3
+the Verma module is not zero and the vector given by the same formula is a singular vector of weight
+`λ - β`; its uniqueness, and Conjecture 8 for the roots `δ_s + ε_t`, are stated and not proved.
+Corollary 3
 and the Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement
@@ -72,8 +73,9 @@ theorem OddSingularVector.prop_9_primitive {N M : ℕ} (odd : Bool) (p q : Idx N
     IsPrimitiveO ℂ odd N M (SO odd lam p q • hwvO odd lam)
 ```
 
-and `prop_9_weight`. `Challenge/OspMain.lean` states what is not proved: `hwvO_ne_zero`,
-`prop_9_singular`, `prop_9_unique`, and the open `conjecture_8_plus`.
+and `prop_9_weight`; `Challenge/OspExistence.lean` states `hwvO_ne_zero` and `prop_9_singular`.
+`Challenge/OspMain.lean` states what is not proved: `prop_9_unique` and the open
+`conjecture_8_plus`.
 
 ## What the definitions say
 
@@ -103,12 +105,12 @@ algebra `UO K odd N M` of their span (`odd = false` is `osp(2M|2N)`, `odd = true
 | Path | Content |
 | --- | --- |
 | `Challenge/` | the statements, with `sorry` (trusted) |
-| `Solution/` | the same statements, proved (`Singular.lean`, `Existence.lean`, `Main.lean`, `Examples.lean`, `Osp.lean`; there is no solution for `Challenge/OspMain.lean`) |
+| `Solution/` | the same statements, proved (`Singular.lean`, `Existence.lean`, `Main.lean`, `Examples.lean`, `Osp.lean`, `OspExistence.lean`; there is no solution for `Challenge/OspMain.lean`) |
 | `comparator/` | one comparator configuration for each pair `Challenge/X.lean`, `Solution/X.lean` |
 | `OddSingularVector/Defs/` | the trusted definitions |
 | `OddSingularVector/` | the development: `Basic.lean` (the relations, weights), `Recursion.lean` (formula (7) as a recursion), `Singular.lean` (the vector is annihilated by `n⁺`), `Examples.lean` (formula (7) for short intervals), `Span.lean` (the ordered monomials span), `Weight.lean` (weights of the monomials; the vectors of weight `λ - β` are combinations of chains) |
-| `OddSingularVector/Model/` | a model of the Verma module: `Fock.lean` (the super Fock space), `Super.lean` (formal super brackets), `Step.lean`, `Closure.lean`, `Induct.lean` (one row of the construction and the proof of the relations), `Rep.lean` (the module, the map from `M(λ)`, non-vanishing), `Unique.lean` (uniqueness, homomorphisms) |
-| `OddSingularVector/OSP/` | `osp`: `Basic.lean` (relations of the enveloping algebra from identities between matrices), `Prop9.lean` (the first part of Proposition 9) |
+| `OddSingularVector/Model/` | a model of the Verma module: `Fock.lean` (the super Fock space, for any parity sequence), `Super.lean` (formal super brackets), `Step.lean`, `Closure.lean`, `Induct.lean` (one row of the construction and the proof of the relations), `Stages.lean` (all rows), `Rep.lean` (the module, the map from `M(λ)`, non-vanishing), `Unique.lean` (uniqueness, homomorphisms) |
+| `OddSingularVector/OSP/` | `osp`: `Basic.lean` (relations of the enveloping algebra from identities between matrices), `Prop9.lean` (annihilated by `n⁺`, weight), `Model.lean` (a module with a highest weight vector, inside the model of `gl(V)`), `Restrict.lean`, `Intertwine.lean` (restriction to the model of `gl(N|M)`), `Existence.lean` (non-vanishing) |
 | `scripts/check_statements.py`, `scripts/check_osp.py`, `scripts/superpbw.py` | numerical tests of the definitions and of the statements on small `gl(m|n)` and `osp` (not a proof) |
 | `scripts/comparator/` | acceptance check with `comparator` |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the items |

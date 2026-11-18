@@ -1,7 +1,10 @@
 /-
 The super Fock space used to build a model of the Verma module of `gl(m|n)`.
 
-Variables are pairs `v = (r, c)` of positions; `v` is odd when exactly one of `r`, `c` is `< m`.
+Variables are pairs `v = (r, c)` of positions; `v` is odd when `r` and `c` have different parities.
+The parity of the positions is a parameter (the class `Parity`): for `gl(m|n)` with its standard
+Borel subalgebra the positions `≥ m` are odd (`stdParity`), and other parity sequences are used for
+the Lie superalgebras that are embedded in a general linear one (see `OSP/`).
 The space is `K[even variables] ⊗ Λ(odd variables)`. For every variable there is a creation operator
 `y v` (multiplication by the variable) and an annihilation operator `d v` (the left derivative).
 They satisfy the canonical (anti)commutation relations
@@ -28,12 +31,22 @@ open TensorProduct
 
 universe u
 
-variable {K : Type u} [Field K] {m n : ℕ}
-
 /-! ### Parities and signs -/
 
-/-- The parity of a position: `true` for the positions `≥ m`. -/
-def pr (i : Idx m n) : Bool := decide (m ≤ (i : ℕ))
+/-- A parity sequence on the positions `0, …, m + n - 1`: `par i = true` when the position `i` is
+odd. -/
+class Parity (m n : ℕ) where
+  /-- the parity of a position -/
+  par : Idx m n → Bool
+
+/-- The parity sequence of `gl(m|n)` with its standard Borel subalgebra: the positions `≥ m` are
+odd. It is not a global instance; the files about `gl(m|n)` make it a local one. -/
+@[reducible] def stdParity (m n : ℕ) : Parity m n := ⟨fun i => decide (m ≤ (i : ℕ))⟩
+
+variable {K : Type u} [Field K] {m n : ℕ} [Parity m n]
+
+/-- The parity of a position. -/
+def pr (i : Idx m n) : Bool := Parity.par i
 
 /-- A variable: a pair of positions. -/
 abbrev Var (m n : ℕ) : Type := Idx m n × Idx m n
@@ -61,9 +74,17 @@ theorem sg_xor_left (p p' q : Bool) : sg K (xor p p') q = sg K p q * sg K p' q :
 theorem sg_xor_right (p q q' : Bool) : sg K p (xor q q') = sg K p q * sg K p q' := by
   cases p <;> cases q <;> cases q' <;> simp [sg]
 
-/-- The sign of `Defs/GL.lean` in terms of parities. -/
-theorem sgn_eq_sg (i j k l : Idx m n) : sgn K i j k l = sg K (pv (i, j)) (pv (k, l)) := by
+omit [Parity m n] in
+theorem stdParity_par (i : Idx m n) :
+    @Parity.par m n (stdParity m n) i = decide (m ≤ (i : ℕ)) := rfl
+
+omit [Parity m n] in
+/-- The sign of `Defs/GL.lean` in terms of parities, for the standard parity sequence. -/
+theorem sgn_eq_sg (i j k l : Idx m n) :
+    sgn K i j k l
+      = sg K (@pv m n (stdParity m n) (i, j)) (@pv m n (stdParity m n) (k, l)) := by
   unfold sgn sg pv pr
+  simp only [stdParity_par]
   by_cases a : (i : ℕ) < m <;> by_cases b : (j : ℕ) < m <;> by_cases c : (k : ℕ) < m <;>
     by_cases e : (l : ℕ) < m <;> simp [a, b, c, e, Nat.not_le.mpr, Nat.not_lt.mp]
 

@@ -4,9 +4,9 @@ Updated 2026-11-17.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the five configurations
-(11 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements) and the first part of
-Proposition 9 (2 statements).
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the six configurations
+(13 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements) and the existence part
+of Proposition 9 (4 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -19,6 +19,8 @@ Proposition 9 (2 statements).
 | `example_2_1`, `example_2_2`, `example_2_3` | `Challenge/Examples.lean` | Example 2: the explicit formulas for `S_{-β}`, `β = δ_2 - ε_1`, `δ_3 - ε_1`, `δ_2 - ε_2` (identities in `U(gl(m|n))`, for every `λ`) |
 | `prop_9_primitive` | `Challenge/Osp.lean` | Proposition 9: for `osp(2M|2N)` and `osp(2M+1|2N)`, `β = δ_s - ε_t` and a `β`-atypical `λ`, `S_{-β} v_λ⁺` is annihilated by `n⁺` |
 | `prop_9_weight` | `Challenge/Osp.lean` | Proposition 9: `S_{-β} v_λ⁺` has weight `λ - β` (for every `λ`) |
+| `hwvO_ne_zero` | `Challenge/OspExistence.lean` | the Verma module of `osp` is not zero |
+| `prop_9_singular` | `Challenge/OspExistence.lean` | Proposition 9: `S_{-β} v_λ⁺` is a singular vector (not zero, annihilated by `n⁺`) of weight `λ - β` |
 
 The challenge statements are over `ℂ`. The proofs work over any field, except those of
 `theorem_1_unique` and `theorem_1_hom`, which need characteristic zero.
@@ -43,6 +45,12 @@ The challenge statements are over `ℂ`. The proofs work over any field, except 
   the relations of `gl(N|M)`, so the first half of Theorem 1 (proved for every module) applies; the
   remaining positive root vectors span a subspace stable under the bracket with `gl(N|M)`, so they
   annihilate `S v` as well. Each relation of `U(osp)` comes from an identity between matrices.
+  Non-vanishing (`OSP/Model.lean`, `Restrict.lean`, `Intertwine.lean`, `Existence.lean`): `osp` is put
+  inside `gl(V)`, with the basis of `V` ordered so that the positive root vectors of `osp` are upper
+  triangular, and the model of `Model/` (which works for every parity sequence) is restricted to
+  `osp`; no bracket of `osp` has to be computed, because the relations of `U(osp)` are the brackets of
+  the matrices. Setting the variables outside a block to zero maps this module to the model of
+  `gl(N|M)`, compatibly with the generators `T a b`, and sends `S v` to the vector of `gl(N|M)`.
 
 ## Stated, not proved
 
@@ -50,13 +58,10 @@ The challenge statements are over `ℂ`. The proofs work over any field, except 
 
 | Statement | Paper | Kind |
 | --- | --- | --- |
-| `hwvO_ne_zero` | the Verma module of `osp` is not zero | theorem (PBW), not proved here |
-| `prop_9_singular` | Proposition 9: `S_{-β} v_λ⁺` is a singular vector (not zero) | theorem of the paper, not proved here |
 | `prop_9_unique` | Proposition 9: uniqueness up to a scalar | theorem of the paper, not proved here |
 | `conjecture_8_plus` | Conjecture 8 for `osp` and `β = δ_s + ε_t`: `Hom_g(M(λ - β), M(λ)) = ℂ` | open conjecture |
 
-The first three need a model of the Verma module of `osp`, as `OddSingularVector/Model/` is for
-`gl(m|n)`. Every statement of the other files of `Challenge/` is proved.
+Every statement of the other files of `Challenge/` is proved.
 
 ## Computed, not proved
 

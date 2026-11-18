@@ -1,35 +1,25 @@
 /-
 Statements about `osp` that are NOT proved in this repository: there is no solution file for them.
 
-They complete Proposition 9 of
+They are the uniqueness part of Proposition 9 of
 
   Jie Liu, Li Luo, Weiqiang Wang,
   *Odd singular vector formula for general linear Lie superalgebras*, arXiv:1903.04683,
 
-and state its Conjecture 8 for the ortho-symplectic Lie superalgebras and the odd roots
-`δ_s + ε_t`. Everything they depend on is in `OddSingularVector/Defs/OSP.lean`,
+and its Conjecture 8 for the ortho-symplectic Lie superalgebras and the odd roots `δ_s + ε_t`.
+Everything they depend on is in `OddSingularVector/Defs/OSP.lean`,
 `OddSingularVector/Defs/GL.lean` and Mathlib.
 
-* `hwvO_ne_zero`, `prop_9_singular`, `prop_9_unique` are theorems of the paper (Proposition 9; the
-  first is the PBW theorem). They need a model of the Verma module of `osp`.
+* `prop_9_unique` is a theorem of the paper (Proposition 9).
 * `conjecture_8_plus` is an open conjecture.
+
+That the vector of Proposition 9 is a singular vector is stated in `Challenge/Osp.lean` and
+`Challenge/OspExistence.lean` (and proved).
 -/
 import OddSingularVector.Defs.OSP
 import Mathlib.Basic.Complex.Basic
 
 namespace OddSingularVector
-
-/-- The Verma module of `osp` is not zero. -/
-theorem hwvO_ne_zero {N M : ℕ} (odd : Bool) (lam : Idx N M → ℂ) : hwvO odd lam ≠ 0 := by
-  sorry
-
-/-- **Proposition 9, existence.** For `β = δ_s - ε_t` and a `β`-atypical weight `λ`, the vector
-`S_{-β} v_λ⁺` is a singular vector of `M(λ)` of weight `λ - β`. -/
-theorem prop_9_singular {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)
-    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : Atypical lam p q) :
-    IsSingularO ℂ odd N M (SO odd lam p q • hwvO odd lam) ∧
-      HasWeightO ℂ odd (shift lam p q) (SO odd lam p q • hwvO odd lam) := by
-  sorry
 
 /-- **Proposition 9, uniqueness.** Every vector of `M(λ)` of weight `λ - β` annihilated by `n⁺`
 is a scalar multiple of `S_{-β} v_λ⁺`. -/
