@@ -8,7 +8,8 @@ Notation: `p < q` are the positions of `β`, a *chain* from `x` down to `p` is a
   from `q` down to `p` applied to `v_λ⁺` (`ChnV`).
 * In the model a chain becomes a monomial `y_{x,r₁} y_{r₁,r₂} ⋯ y_{r_k,p} vac` (`Chn`,
   `ChnV.image`), and the annihilation operators read off coefficients. Hence the chains are
-  linearly independent in the Verma module (`ChnV.eq_zero`).
+  linearly independent in the Verma module (`ChnV.eq_zero`). These statements are proved for any
+  module with a homomorphism to the model, because they are used again for `osp`.
 * For a combination `f` of chain monomials from `x` write `f = ∑_r y_{x,r} f_r`, `f_r = d_{x,r} f`.
   If `E_{a,a+1} f = 0` for `p ≤ a`, `a + 1 < x`, then `E_{a,a+1} f_r = 0` for `r ≠ a + 1` and
   `f_a = ± E_{a,a+1} f_{a+1}` (`d_rho`). So `f` is determined by `f_{x-1}`, which is a vector of the
@@ -314,19 +315,29 @@ theorem Chn.extr_eq (p : Idx m n) :
     simp only [extr, er, Module.End.mul_apply]
     exact hc
 
-/-! ### Chains in the Verma module -/
+/-! ### Chains in a module that maps to the model
 
-/-- Scalars of `K` through `vermaToModel`. -/
-theorem vermaToModel_smul (lam : Idx m n → K) (c : K) (z : Verma lam) :
-    vermaToModel lam (c • z) = c • vermaToModel lam z := by
+The statements of this section are about a `U(gl(m|n))`-module `V₀` with a vector `v₀` and a
+homomorphism `φ : V₀ → Model lam` sending `v₀` to the vacuum. For the Verma module this is
+`vermaToModel`; the same statements are used for the Verma module of `osp`, regarded as a module
+over `U(gl(N|M))`. -/
+
+section General
+
+variable {V₀ : Type*} [AddCommGroup V₀] [Module (U K m n) V₀] [Module K V₀]
+  [IsScalarTower K (U K m n) V₀] {lam : Idx m n → K}
+
+/-- Scalars of `K` through a homomorphism to the model. -/
+theorem map_smul_field (φ : V₀ →ₗ[U K m n] Model lam) (c : K) (z : V₀) :
+    φ (c • z) = c • φ z := by
   rw [← algebraMap_smul (U K m n) c z, map_smul, algebraMap_smul]
 
 /-- The image in the model of a combination of chains. -/
-theorem ChnV.image {lam : Idx m n → K} {p x : Idx m n} {z : Verma lam}
-    (h : ChnV K (hwv lam) p x z) :
-    ∃ f : Fock K m n, Chn p x f ∧ vermaToModel lam z = toModel lam f := by
+theorem ChnV.image (φ : V₀ →ₗ[U K m n] Model lam) {v₀ : V₀} (hφ : φ v₀ = toModel lam vac)
+    {p x : Idx m n} {z : V₀} (h : ChnV K v₀ p x z) :
+    ∃ f : Fock K m n, Chn p x f ∧ φ z = toModel lam f := by
   induction h with
-  | base => exact ⟨vac, Chn.base, vermaToModel_hwv lam⟩
+  | base => exact ⟨vac, Chn.base, hφ⟩
   | zero x => exact ⟨0, Chn.zero x, by rw [map_zero, map_zero]⟩
   | add _ _ ih1 ih2 =>
     obtain ⟨f1, h1, e1⟩ := ih1
@@ -334,18 +345,19 @@ theorem ChnV.image {lam : Idx m n → K} {p x : Idx m n} {z : Verma lam}
     exact ⟨f1 + f2, Chn.add h1 h2, by rw [map_add, map_add, e1, e2]⟩
   | smul c _ ih =>
     obtain ⟨f, h, e⟩ := ih
-    exact ⟨c • f, Chn.smul c h, by rw [vermaToModel_smul, e, map_smul]⟩
+    exact ⟨c • f, Chn.smul c h, by rw [map_smul_field, e, map_smul]⟩
   | @cons x r z hr hx _ ih =>
     obtain ⟨f, h, e⟩ := ih
     refine ⟨y (x, r) f, Chn.cons hr hx h, ?_⟩
     rw [map_smul, e]
     exact E_smul_toModel_low lam hx (fun x' hx' => h.row x' _ (lt_trans hx hx'))
 
-/-- **The chains are linearly independent in the Verma module**: a combination of chains whose
-image in the model vanishes is zero. -/
-theorem ChnV.eq_zero (lam : Idx m n → K) (p : Idx m n) :
-    ∀ (d' : ℕ) (x : Idx m n), (x : ℕ) = p + d' → ∀ z : Verma lam,
-      ChnV K (hwv lam) p x z → vermaToModel lam z = 0 → z = 0 := by
+/-- **The chains are linearly independent**: a combination of chains whose image in the model
+vanishes is zero. -/
+theorem ChnV.eq_zero (φ : V₀ →ₗ[U K m n] Model lam) {v₀ : V₀} (hφ : φ v₀ = toModel lam vac)
+    (p : Idx m n) :
+    ∀ (d' : ℕ) (x : Idx m n), (x : ℕ) = p + d' → ∀ z : V₀,
+      ChnV K v₀ p x z → φ z = 0 → z = 0 := by
   intro d'
   induction d' using Nat.strong_induction_on with
   | _ d' ih =>
@@ -353,7 +365,7 @@ theorem ChnV.eq_zero (lam : Idx m n → K) (p : Idx m n) :
     rcases Nat.eq_zero_or_pos d' with hd | hd
     · have hxp : x = p := Fin.ext (by omega)
       obtain ⟨c, hc⟩ := h.bottom hxp
-      rw [hc, vermaToModel_smul, vermaToModel_hwv, ← map_smul] at hz
+      rw [hc, map_smul_field, hφ, ← map_smul] at hz
       have hc0 : c • (vac : Fock K m n) = 0 :=
         (toModel lam).injective (hz.trans (map_zero _).symm)
       have hc' : c = 0 := by
@@ -363,16 +375,16 @@ theorem ChnV.eq_zero (lam : Idx m n → K) (p : Idx m n) :
     · have hpx : p < x := by rw [Fin.lt_def]; omega
       obtain ⟨zr, hzr, e⟩ := h.decomp hpx
       obtain ⟨fr, e1⟩ : ∃ fr : Idx m n → Fock K m n,
-          ∀ r, vermaToModel lam (zr r) = toModel lam (fr r) :=
-        ⟨fun r => (toModel lam).symm (vermaToModel lam (zr r)),
+          ∀ r, φ (zr r) = toModel lam (fr r) :=
+        ⟨fun r => (toModel lam).symm (φ (zr r)),
           fun r => ((toModel lam).apply_symm_apply _).symm⟩
       have c1 : ∀ r, p ≤ r → r < x → Chn p r (fr r) := by
         intro r hr hrx
-        obtain ⟨f, hf, ef⟩ := (hzr r hr hrx).image
+        obtain ⟨f, hf, ef⟩ := (hzr r hr hrx).image φ hφ
         have e' : fr r = f := (toModel lam).injective ((e1 r).symm.trans ef)
         rw [e']
         exact hf
-      have hz' : vermaToModel lam z = toModel lam (∑ r ∈ Finset.Ico p x, y (x, r) (fr r)) := by
+      have hz' : φ z = toModel lam (∑ r ∈ Finset.Ico p x, y (x, r) (fr r)) := by
         rw [e, map_sum, map_sum]
         refine Finset.sum_congr rfl (fun r hr => ?_)
         obtain ⟨hr1, hr2⟩ := Finset.mem_Ico.mp hr
@@ -401,37 +413,30 @@ theorem ChnV.eq_zero (lam : Idx m n → K) (p : Idx m n) :
       obtain ⟨hr1, hr2⟩ := Finset.mem_Ico.mp hr
       rw [hzero r hr1 hr2, smul_zero]
 
-/-! ### Uniqueness -/
-
-/-- **Theorem 1, uniqueness** (characteristic zero). For a `β`-atypical weight `λ`, every vector
-of `M(λ)` of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺`. -/
-theorem unique_of_primitive [CharZero K] (lam : Idx m n → K) {p q : Idx m n} (hp : (p : ℕ) < m)
-    (hq : m ≤ (q : ℕ)) (hat : Atypical lam p q) {u : Verma lam} (hu : IsPrimitive K m n u)
-    (hw : HasWeight K (shift lam p q) u) : ∃ c : K, u = c • (S lam p q • hwv lam) := by
+/-- **Uniqueness among the combinations of chains.** Let `v₀` have weight `λ` and be annihilated by
+`n⁺`, and let `λ` be `β`-atypical. A combination of chains from `q` down to `p` that is annihilated
+by `n⁺` is a scalar multiple of `S_{-β} v₀`. -/
+theorem unique_of_chain (φ : V₀ →ₗ[U K m n] Model lam) {v₀ : V₀} (hφ : φ v₀ = toModel lam vac)
+    {p q : Idx m n} (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ)) (hat : Atypical lam p q)
+    (hv : IsPrimitive K m n v₀) (hw : HasWeight K lam v₀) {u : V₀} (hu : IsPrimitive K m n u)
+    (cu : ChnV K v₀ p q u) (cs : ChnV K v₀ p q (S lam p q • v₀)) :
+    ∃ c : K, u = c • (S lam p q • v₀) := by
   have hpq : (p : ℕ) < q := by omega
   obtain ⟨k, hqk⟩ : ∃ k : ℕ, (q : ℕ) = p + k + 1 := ⟨(q : ℕ) - p - 1, by omega⟩
   have hk' : (q : ℕ) - p - 1 = k := by omega
-  have hsP : IsPrimitive K m n (S lam p q • hwv lam) :=
-    isPrimitive_S_smul hp hq hat (isPrimitive_hwv lam) (hasWeight_hwv lam)
-  have hsW : HasWeight K (shift lam p q) (S lam p q • hwv lam) :=
-    hasWeight_S_smul hp hq (hasWeight_hwv lam)
-  have cu : ChnV K (hwv lam) p q u :=
-    chnV_of_hasWeight (hasWeight_hwv lam) (verma_mem_Lsp lam u) hw
-  have cs : ChnV K (hwv lam) p q (S lam p q • hwv lam) :=
-    chnV_of_hasWeight (hasWeight_hwv lam) (verma_mem_Lsp lam _) hsW
-  obtain ⟨fu, hfu, eu⟩ := cu.image
-  obtain ⟨fs, hfs, es⟩ := cs.image
-  -- the image of `S v` is the vector of `Rep.lean`, whose longest chain has coefficient `1`
+  have hsP : IsPrimitive K m n (S lam p q • v₀) := isPrimitive_S_smul hp hq hat hv hw
+  obtain ⟨fu, hfu, eu⟩ := cu.image φ hφ
+  obtain ⟨fs, hfs, es⟩ := cs.image φ hφ
+  -- the image of `S v₀` is the vector of `Rep.lean`, whose longest chain has coefficient `1`
   have es' : fs = fvec lam p q k q := by
     apply (toModel lam).injective
-    rw [← es, map_smul, vermaToModel_hwv, S_smul_eq_hvec hpq, hk',
-      hvec_eq_fvec lam p q k q (by omega)]
+    rw [← es, map_smul, hφ, S_smul_eq_hvec hpq, hk', hvec_eq_fvec lam p q k q (by omega)]
   have hex : extr p k q fs = vac := by
     rw [es']
     exact extr_fvec lam p q k q (by omega)
   obtain ⟨c, hc⟩ := Chn.extr_eq p k q fu hqk hfu
-  have kill : ∀ {z : Verma lam} {f : Fock K m n}, IsPrimitive K m n z →
-      vermaToModel lam z = toModel lam f → ∀ a b : Idx m n, a < b → rho lam a b f = 0 := by
+  have kill : ∀ {z : V₀} {f : Fock K m n}, IsPrimitive K m n z →
+      φ z = toModel lam f → ∀ a b : Idx m n, a < b → rho lam a b f = 0 := by
     intro z f hz e a b hab
     apply (toModel lam).injective
     rw [map_zero, ← E_smul_toModel, ← e, ← map_smul, hz a b hab, map_zero]
@@ -444,12 +449,27 @@ theorem unique_of_primitive [CharZero K] (lam : Idx m n → K) {p q : Idx m n} (
       rw [map_sub, map_smul, kill hu eu a b hab, kill hsP es a b hab, smul_zero, sub_zero]
     · rw [map_sub, map_smul, hc, hex, sub_self]
   refine ⟨c, ?_⟩
-  have hz : vermaToModel lam (u - c • (S lam p q • hwv lam)) = 0 := by
-    rw [map_sub, vermaToModel_smul, eu, es, ← map_smul, ← map_sub, h0, map_zero]
-  have cz : ChnV K (hwv lam) p q (u - c • (S lam p q • hwv lam)) := by
+  have hz : φ (u - c • (S lam p q • v₀)) = 0 := by
+    rw [map_sub, map_smul_field, eu, es, ← map_smul, ← map_sub, h0, map_zero]
+  have cz : ChnV K v₀ p q (u - c • (S lam p q • v₀)) := by
     have h := ChnV.add cu (ChnV.smul (-c) cs)
     rwa [neg_smul, ← sub_eq_add_neg] at h
-  exact sub_eq_zero.mp (ChnV.eq_zero lam p ((q : ℕ) - p) q (by omega) _ cz hz)
+  exact sub_eq_zero.mp (ChnV.eq_zero φ hφ p ((q : ℕ) - p) q (by omega) _ cz hz)
+
+end General
+
+/-! ### Uniqueness in the Verma module -/
+
+/-- **Theorem 1, uniqueness** (characteristic zero). For a `β`-atypical weight `λ`, every vector
+of `M(λ)` of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺`. -/
+theorem unique_of_primitive [CharZero K] (lam : Idx m n → K) {p q : Idx m n} (hp : (p : ℕ) < m)
+    (hq : m ≤ (q : ℕ)) (hat : Atypical lam p q) {u : Verma lam} (hu : IsPrimitive K m n u)
+    (hw : HasWeight K (shift lam p q) u) : ∃ c : K, u = c • (S lam p q • hwv lam) :=
+  unique_of_chain (vermaToModel lam) (vermaToModel_hwv lam) hp hq hat (isPrimitive_hwv lam)
+    (hasWeight_hwv lam) hu
+    (chnV_of_hasWeight (hasWeight_hwv lam) (verma_mem_Lsp lam u) hw)
+    (chnV_of_hasWeight (hasWeight_hwv lam) (verma_mem_Lsp lam _)
+      (hasWeight_S_smul hp hq (hasWeight_hwv lam)))
 
 /-! ### Homomorphisms of Verma modules -/
 

@@ -21,3 +21,4 @@ import OddSingularVector.OSP.Model
 import OddSingularVector.OSP.Restrict
 import OddSingularVector.OSP.Intertwine
 import OddSingularVector.OSP.Existence
+import OddSingularVector.OSP.Unique

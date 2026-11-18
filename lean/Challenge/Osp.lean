@@ -13,7 +13,8 @@ the paper for `gl`, with the matrix units replaced by the root vectors of `osp`.
 
 `Solution/Osp.lean` must prove the very same statements. Everything they depend on is in
 `OddSingularVector/Defs/OSP.lean`, `OddSingularVector/Defs/GL.lean` and Mathlib. That the vector is
-not zero and that it is unique up to a scalar is stated in `Challenge/OspMain.lean`.
+not zero is stated in `Challenge/OspExistence.lean`, and that it is unique up to a scalar in
+`Challenge/OspUnique.lean`.
 -/
 import OddSingularVector.Defs.OSP
 import Mathlib.Basic.Complex.Basic

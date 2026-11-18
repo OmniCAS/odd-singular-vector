@@ -37,7 +37,7 @@ groups:
   summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。
 - id: osp
   title: §2.4：\(\mathfrak{osp}\) 型
-  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 的“是奇异向量”（被 \(\mathfrak n^+\) 零化、权、非零）已证并通过 comparator；唯一性，以及 \(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8 只有陈述。
+  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator；\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8 是公开的猜想，只有陈述。
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -488,7 +488,7 @@ items:
 
     **这些定义怎么核对的**（程序，不是证明）。`scripts/check_osp.py` 逐条转写上面的定义，对 \(N+M\le4\) 的 12 个代数检查：矩阵张成的空间维数等于 \(\dim\mathfrak{osp}\)；23684 个括号全部落回张成；每个矩阵保持同一个偶的超对称双线性型；与论文印出的 130 个根向量逐个相等；正生成元恰是权为正的那些；两种 atypical 条件与用 \(\rho\) 算出的 \((\lambda+\rho,\beta)=0\) 一致。把任何一个符号函数改错，检查都会失败；按论文原样的 \(e_{\delta_i-\delta_j}\)（加号）括号不封闭。
 
-    在 Lean 里没有证明的：这些矩阵的张成对括号封闭（证明只用到 \(T\)–\(T\)、\(P\)–\(T\)、\(R^+\)–\(T\) 三类括号）。
+    在 Lean 里没有作为一条定理证明的：这些矩阵的张成对括号封闭。证明里实际用到并证了九类括号（\(T\)–\(T\)、\(P\)–\(T\)、\(R^+\)–\(T\)、\(T\)–\(Q\)、\(T\)–\(R^-\)、\(P\)–\(Q\)、\(P\)–\(R^-\)、\(R^+\)–\(Q\)、\(R^+\)–\(R^-\)），都与脚本算的一致；另外，这些矩阵通过 \(\mathfrak{gl}(V)\) 的模型给出了 \(U\) 的一个表示（见[存在性](#/item/prop-9-singular)）。
 - id: prop-9-primitive
   title: Proposition 9 前半：\(S_{-\beta}v_\lambda^+\) 被 \(\mathfrak n^+\) 零化，权为 \(\lambda-\beta\)
   paper: Proposition 9
@@ -600,22 +600,59 @@ items:
     \[\Phi(T_{a,b}\,u)=\rho^{\mathfrak{gl}}(E_{a,b})\,\Phi(u)\]
     （`Phi_T`）：\(T_{a,b}\) 的矩阵是 \(E_{(0,a),(0,b)}\) 加上一个行在块外的矩阵单位，后者被 \(\Phi\) 消掉（这里用到块外的最高权为 0）。所以 \(\Phi\) 是 \(U(\mathfrak{gl}(N|M))\)-模同态（`PhiL`），\(\Phi(S v)=S\,\mathrm{vac}\ne0\)（\(\mathfrak{gl}\) 情形[已证](#/item/thm-1-singular)）。
 - id: prop-9-unique
-  title: Proposition 9：唯一性
+  title: Proposition 9：唯一性；\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)
   paper: Proposition 9
   group: osp
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - OddSingularVector.prop_9_unique
+  - OddSingularVector.prop_9_hom
   lean:
   - name: OddSingularVector.prop_9_unique
-    file: Challenge/OspMain.lean
+    file: Challenge/OspUnique.lean
+  - name: OddSingularVector.prop_9_hom
+    file: Challenge/OspUnique.lean
+  - name: OddSingularVector.unique_of_primitiveO
+    file: OddSingularVector/OSP/Unique.lean
+  - name: OddSingularVector.hom_uniqueO
+    file: OddSingularVector/OSP/Unique.lean
+  - name: OddSingularVector.Lev
+    file: OddSingularVector/OSP/Unique.lean
+  - name: OddSingularVector.smul_mem_Wsp
+    file: OddSingularVector/OSP/Unique.lean
+  - name: OddSingularVector.Cgl_comm
+    file: OddSingularVector/OSP/Unique.lean
+  - name: OddSingularVector.Lev.eig
+    file: OddSingularVector/OSP/Unique.lean
+  - name: OddSingularVector.mem_gl_of_Cel
+    file: OddSingularVector/OSP/Unique.lean
+  - name: OddSingularVector.resMap
+    file: OddSingularVector/OSP/Unique.lean
+  - name: OddSingularVector.gen_P_Q
+    file: OddSingularVector/OSP/Basic.lean
+  - name: OddSingularVector.gen_T_Q
+    file: OddSingularVector/OSP/Basic.lean
+  - name: OddSingularVector.gen_Rp_Rm
+    file: OddSingularVector/OSP/Basic.lean
+  - name: OddSingularVector.unique_of_chain
+    file: OddSingularVector/Model/Unique.lean
   uses:
   - prop-9-singular
   - thm-1-unique
-  summary: 权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量都是 \(S_{-\beta}v_\lambda^+\) 的倍数。
+  summary: 权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量都是 \(S_{-\beta}v_\lambda^+\) 的倍数；于是 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\) 一维，即 Conjecture 8 对 \(\mathfrak{osp}\) 的根 \(\delta_s-\epsilon_t\) 成立。
   notes: |
-    只有陈述。路线：先证 \(\mathfrak{osp}\) 的 Verma 模里权为 \(\lambda-\beta\) 的向量落在 \(U(\mathfrak{gl}(N|M))v_\lambda^+\) 里（需要 \(\mathfrak{osp}\) 的“张成”，以及用 \(\sum_aT_{a,a}\) 的特征值把含 \(Q\)、\(R^-\) 的部分分开），再用 `Phi` 把问题送到 \(\mathfrak{gl}(N|M)\) 的模型里，套用 [Theorem 1 的唯一性](#/item/thm-1-unique)的论证。
+    已证并通过 comparator（`comparator/osp-unique.json`）。内部定理 `unique_of_primitiveO`、`hom_uniqueO` 对任意特征零的域成立。
 
-    算出来的（`scripts/check_osp.py`，\(N+M\le4\)，30 例随机 atypical 权）：该权的奇异向量恰好一维、由 \(Sv\) 张成。
+    思路是把问题化到 \(\mathfrak{gl}(N|M)\)，三步。
+
+    **张成**（`smul_mem_Wsp`）。\(U(\mathfrak{osp})v\) 由 \(x_1\cdots x_k\,u\,v\) 张成，其中 \(u\in U(\mathfrak{gl}(N|M))\)，\(x_i\) 是 \(\mathfrak{gl}(N|M)\) 之外的负根向量 \(Q_{a,b}\)、\(R^-_a\)。这是整理次序的论证，用到六类括号：\([T,Q]\)、\([T,R^-]\) 落在 \(Q\)、\(R^-\) 里，\([P,Q]\) 落在 \(\mathfrak{gl}\) 里，\([P,R^-]\) 落在 \(R^+\) 里，\([R^+,Q]\) 落在 \(R^-\) 里，\([R^+,R^-]\) 落在 \(\mathfrak{gl}\) 里（`OSP/Basic.lean`，每条都来自一个矩阵恒等式）。
+
+    **用 \(C=\sum_aT_{a,a}\) 分离**（`Lev.eig`、`mem_gl_of_Cel`）。\(C\) 是 \(U(\mathfrak{gl}(N|M))\) 的中心元 \(\sum_aE_{a,a}\) 的像，在 \(uv\) 上是标量 \(\sum_a\lambda_a\)；每个因子 \(Q_{a,b}\) 把特征值降 2，每个 \(R^-_a\) 降 1。权为 \(\lambda-\beta\) 的向量特征值正是 \(\sum_a\lambda_a\)（\(\beta=\delta_s-\epsilon_t\) 的坐标和为 0），所以在特征零下它落在 \(U(\mathfrak{gl}(N|M))v\) 里。
+
+    **化到 \(\mathfrak{gl}(N|M)\)**。\(\mathfrak{osp}\) 的 Verma 模作为 \(U(\mathfrak{gl}(N|M))\)-模，经[存在性](#/item/prop-9-singular)里的 `Phi` 映到 \(\mathfrak{gl}(N|M)\) 的模型，最高权向量映到真空。[Theorem 1 的唯一性](#/item/thm-1-unique)的论证本来只用到“一个 \(U(\mathfrak{gl})\)-模、一个到模型的同态”（`unique_of_chain`），于是原样适用：这样的向量是链的组合，由最长链的系数决定。
+
+    Hom 的陈述由 Verma 模的泛性质得到，与 \(\mathfrak{gl}\) 的[情形](#/item/thm-1-hom)相同。
 - id: conj-8-plus
   title: Conjecture 8（\(\mathfrak{osp}\)，\(\beta=\delta_s+\epsilon_t\)）
   paper: Conjecture 8
@@ -624,12 +661,12 @@ items:
   status: stated
   lean:
   - name: OddSingularVector.conjecture_8_plus
-    file: Challenge/OspMain.lean
+    file: Challenge/OspConjecture.lean
   uses:
   - def-osp
   summary: \(\lambda\) 对 \(\beta=\delta_s+\epsilon_t\) atypical 时，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。
   notes: |
-    猜想，只有陈述。这是论文 Conjecture 8 限制到 \(\mathfrak{osp}\) 与另一半 isotropic 奇正根的情形（\(\beta=\delta_s-\epsilon_t\) 的情形是 Proposition 9）。论文说这一类根没有现成的公式，只给了 \(\mathfrak{osp}(6|2)\) 的一个例子（Example 10）。
+    猜想，只有陈述。这是论文 Conjecture 8 限制到 \(\mathfrak{osp}\) 与另一半 isotropic 奇正根的情形（\(\beta=\delta_s-\epsilon_t\) 的情形是 Proposition 9，[已证](#/item/prop-9-unique)）。论文说这一类根没有现成的公式，只给了 \(\mathfrak{osp}(6|2)\) 的一个例子（Example 10）。
 
     已知的：同态存在（Musson 的 Šapovalov 元，arXiv:1311.0570）。未知的：一维。
 
@@ -753,17 +790,17 @@ paperItems:
   title: basic 李超代数与 isotropic 奇正根：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)
   status: stated
   items:
+  - prop-9-unique
   - conj-8-plus
-  note: 写成 Lean 的是 \(\mathfrak{osp}\) 与 \(\beta=\delta_s+\epsilon_t\) 的情形；例外型没有写。
+  note: \(\mathfrak{osp}\) 与 \(\beta=\delta_s-\epsilon_t\) 的情形已证并认证（`prop_9_hom`）；\(\beta=\delta_s+\epsilon_t\) 的情形只有陈述（猜想）；例外型没有写。
 - label: Proposition 9
   section: s24
   title: \(\mathfrak{osp}\) 的 \(\beta=\delta_s-\epsilon_t\)：同一个公式
-  status: stated
+  status: certified
   items:
   - prop-9-primitive
   - prop-9-singular
   - prop-9-unique
-  note: “是奇异向量”（被 \(\mathfrak n^+\) 零化、权、非零）已证并认证；唯一性只有陈述。
 - label: Example 10
   section: s24
   title: \(\mathfrak{osp}(6|2)\)，\(\beta=\delta_1+\epsilon_1\)

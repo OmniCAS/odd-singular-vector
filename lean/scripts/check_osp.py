@@ -13,7 +13,8 @@ closed under the super bracket, every matrix preserves one even supersymmetric b
 span is osp of that form), and for osp(2M|2N) the matrices are the root vectors printed in
 Section 2.4 of the paper (with the sign of e_{delta_i - delta_j} corrected).
 
-Part B evaluates the statements by exact computation in Verma modules (`superpbw.py`).
+Part B evaluates the statements of `Challenge/Osp.lean`, `OspExistence.lean`, `OspUnique.lean` and
+`OspConjecture.lean` by exact computation in Verma modules (`superpbw.py`).
 
     python3 scripts/check_osp.py [max N+M]
 
@@ -388,7 +389,7 @@ def check_statements(odd, N, M, stats, plus_limit):
             assert V.hwv() and Sv                                 # hwvO_ne_zero, prop_9_singular
             words, rows = V.singular_system(tuple(beta))
             rk, ker = rank_and_kernel(rows, len(words))
-            assert len(ker) == 1                                  # prop_9_unique
+            assert len(ker) == 1                                  # prop_9_unique, prop_9_hom
             vec = [Sv.get(w, 0) for w in words]
             piv = next(i for i, x in enumerate(vec) if x != 0)
             assert all(ker[0][i] * vec[piv] == vec[i] * ker[0][piv] for i in range(len(words)))

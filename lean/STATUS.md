@@ -4,9 +4,9 @@ Updated 2026-11-17.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the six configurations
-(13 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements) and the existence part
-of Proposition 9 (4 statements).
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the seven configurations
+(15 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements) and Proposition 9
+(6 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -21,9 +21,12 @@ of Proposition 9 (4 statements).
 | `prop_9_weight` | `Challenge/Osp.lean` | Proposition 9: `S_{-β} v_λ⁺` has weight `λ - β` (for every `λ`) |
 | `hwvO_ne_zero` | `Challenge/OspExistence.lean` | the Verma module of `osp` is not zero |
 | `prop_9_singular` | `Challenge/OspExistence.lean` | Proposition 9: `S_{-β} v_λ⁺` is a singular vector (not zero, annihilated by `n⁺`) of weight `λ - β` |
+| `prop_9_unique` | `Challenge/OspUnique.lean` | Proposition 9: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺` |
+| `prop_9_hom` | `Challenge/OspUnique.lean` | Conjecture 8 for `osp` and `β = δ_s - ε_t`: `Hom_g(M(λ - β), M(λ)) = ℂ` |
 
-The challenge statements are over `ℂ`. The proofs work over any field, except those of
-`theorem_1_unique` and `theorem_1_hom`, which need characteristic zero.
+The challenge statements are over `ℂ`. The proofs work over any field, except those of the
+uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `prop_9_hom`), which
+need characteristic zero.
 
 * `OddSingularVector/Singular.lean`: the vector is annihilated by `n⁺`, for any vector of weight
   `λ` annihilated by `n⁺` in any `U(gl(m|n))`-module. The sum over subsets is replaced by the
@@ -51,15 +54,18 @@ The challenge statements are over `ℂ`. The proofs work over any field, except 
   `osp`; no bracket of `osp` has to be computed, because the relations of `U(osp)` are the brackets of
   the matrices. Setting the variables outside a block to zero maps this module to the model of
   `gl(N|M)`, compatibly with the generators `T a b`, and sends `S v` to the vector of `gl(N|M)`.
+  Uniqueness (`OSP/Unique.lean`): `U(osp) v` is spanned by the vectors `x₁ ⋯ x_k u v` with
+  `u ∈ U(gl(N|M))` and the `x_i` negative root vectors outside `gl(N|M)`; the sum of the Cartan
+  generators separates the part with `k = 0`, which contains the vectors of weight `λ - β`; and the
+  uniqueness argument of `gl(N|M)`, proved for any module that maps to the model, applies.
 
 ## Stated, not proved
 
-`Challenge/OspMain.lean` has no solution file.
+`Challenge/OspConjecture.lean` has no solution file. It contains one statement, an open conjecture:
 
-| Statement | Paper | Kind |
-| --- | --- | --- |
-| `prop_9_unique` | Proposition 9: uniqueness up to a scalar | theorem of the paper, not proved here |
-| `conjecture_8_plus` | Conjecture 8 for `osp` and `β = δ_s + ε_t`: `Hom_g(M(λ - β), M(λ)) = ℂ` | open conjecture |
+| Statement | Paper |
+| --- | --- |
+| `conjecture_8_plus` | Conjecture 8 for `osp` and `β = δ_s + ε_t`: `Hom_g(M(λ - β), M(λ)) = ℂ` |
 
 Every statement of the other files of `Challenge/` is proved.
 
@@ -102,4 +108,5 @@ the exceptional Lie superalgebras.
   a Lie superalgebra), and takes the enveloping algebra of their span; no structure constant is typed
   in. The root vectors of `osp(2m+1|2n)`, which the paper does not print, are the ones that preserve
   the same bilinear form. The paper's proof of Proposition 9 is one sentence ("the same proof as for
-  Theorem 1"); the part proved here reduces to Theorem 1 through the subalgebra `gl(N|M)`.
+  Theorem 1"); here it is reduced to Theorem 1 through the subalgebra `gl(N|M)`, which needs the
+  embedding of `osp` in `gl(V)` for non-vanishing and a spanning statement for uniqueness.
