@@ -12,7 +12,7 @@
 
 - **Hom 非零**：论文指出 Musson 已经用 Šapovalov 元证明了这一点（Musson 2017）。Musson 2013 的主定理给出 Šapovalov 元 \(\theta_\gamma=\sum_\pi e_{-\pi}H_\pi\) 的存在，它的定义要求 \(H_{\pi^0}=1\)（\(\pi^0\) 是把 \(\gamma\) 写成单根之和的那个划分），所以 \(\theta_\gamma v_\lambda^+\) 在超平面的每个权上都不为零。定理的条件是 Borel 为 distinguished 或 anti-distinguished，且 \(\gamma\) 由偶 Weyl 群的元素从一个单根变来；同一定理也说 \(\theta_\gamma\) 模去一个左理想唯一。
 - **唯一**（对超平面上的每个 \(\lambda\)，包括退化的）：\(\mathfrak{gl}(m|n)\)（Theorem 1；Lean 里是 `theorem_1_unique` {{lean:theorem_1_unique}}）、\(\mathfrak{osp}\) 的 \(\delta_s-\epsilon_t\)（Proposition 9；Lean 里是 `prop_9_hom` {{lean:prop_9_hom}}）、\(D(2|1;\zeta)\)（Cheng–Wang 2017 Lemma 2.3）。其余情形由 LLW 在 2019 年作为猜想提出。LeanProver 做过两次检索，没有找到之后解决它的文章；检索不完全，不能据此断言它仍然未解决。
-- **本仓库的 Lean 证明**：\(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\)（标准 Borel）的 \(\delta_s+\epsilon_t\)，存在与唯一都已证并经 comparator 认证（`conjecture_8_plus` {{lean:conjecture_8_plus}}，见下面“Lean 里的状态”）。证明没有给出奇异向量的公式。
+- **本仓库的 Lean 证明**：\(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\)（标准 Borel）的 \(\delta_s+\epsilon_t\)，存在与唯一都已证并经 comparator 认证（`conjecture_8_plus` {{lean:conjecture_8_plus}}，见下面“Lean 里的状态”）。这个证明不给出奇异向量的公式；公式另由 [[chain-formula]] 给出。
 
 ## 常见误区
 
@@ -39,13 +39,13 @@
 两半的证明思路：
 
 - **唯一**：按 \(\delta\)-次数分次，权 \(\lambda-\beta\) 的向量落在次数 \(-1\)；取首项符号，只用 \(\mathfrak g_0=\mathfrak{gl}(N)\oplus\mathfrak{so}\) 的正根向量列出符号方程，借 \(\mathfrak n_0^+\) 的一般元消元，得到首项是由权决定的单项式，于是两个奇异向量成比例。这与 [[symbol-criterion]] 的思路相同，在这一类根上对所有的 \(M,N\) 做完了。\(\mathfrak{osp}(2M|2N)\) 在 Dynkin 图的分叉处要多一条方程。
-- **存在**：先用 \(\mathfrak{osp}\) 的 Casimir 算子说明只需被 \(\mathfrak g_0\) 的正部分零化；再用 \(\mathfrak{gl}(N)\) 与 \(\mathfrak{so}\) 的 Casimir 算子的乘积构造这样的向量；构造可能退化为零，就沿直线 \(\lambda+\tau\beta\) 取极限。
+- **存在**：先用 \(\mathfrak{osp}\) 的 Casimir 算子说明只需被 \(\mathfrak g_0\) 的正部分零化；再用 \(\mathfrak{gl}(N)\) 与 \(\mathfrak{so}\) 的 Casimir 算子的乘积构造这样的向量；构造可能退化为零，就沿直线 \(\lambda+\tau\beta\) 取极限。这个乘积展开就是 [[chain-formula]]。
 
 范围与限制：
 
 - 认证的是 Lean 里的陈述；它与论文的对应依赖于 [[osp]] 的定义（根向量矩阵、Verma 模、atypical 条件），与 Proposition 9 用的是同一套。
 - 同态的存在本来是已知的（Musson 的 Šapovalov 元，见“已知的部分”）；Lean 的存在性证明不走那条路。
-- 证明没有给出奇异向量的公式。\(\delta_s+\epsilon_t\) 型的系数仍然只有论文的 [[example-10]] 与 SageMath 写出的[案例](#/cases)，\(f_\beta\) 那一项的系数有一个[猜测](#/exp/fbeta-coefficient)。
+- `conjecture_8_plus` 的证明不给出奇异向量的公式。公式是另外得到的：[[chain-formula]] 对 \(\delta_s\pm\epsilon_t\) 是同一个链和，Lean 证明并认证了它在一次式都不为零处是奇异向量；它恰好在哪里为零没有写成 Lean。链和不是按 PBW 单项式写的；按 PBW 单项式逐项写出的系数，仍然只有论文的 [[example-10]] 与 SageMath 写出的[案例](#/cases)。[猜测 C1](#/exp/fbeta-coefficient) 说的 \(f_\beta\) 那一项，由链和公式有纸面推导，没有写成 Lean。
 - \(\mathfrak{gl}(m|n)\) 的情形是 Theorem 1。例外型（\(D(2|1;\zeta)\)、\(G(3)\)、\(F(4)\)）没有写成 Lean，本站也还没有算；其中 \(D(2|1;\zeta)\) 的唯一性是 Cheng–Wang 的已知结果。所以论文的 Conjecture 8 没有全部形式化。
 
 ## 在论文中的作用

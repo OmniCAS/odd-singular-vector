@@ -87,9 +87,9 @@ experiments:
     method: "把算出的系数与猜测的乘积公式逐例比较。公式是看了一部分数据之后写下的（下表“猜之前看过的”）；之后新算的情形才是检验。"
     scale: "35 个 \\(\\delta_s+\\epsilon_t\\)，其中 20 个是猜出之后才算的；另有 6 个 \\(\\delta_s-\\epsilon_t\\)"
     result: "35 个 \\(\\delta_s+\\epsilon_t\\) 全部相符，常数也相符。对 \\(\\delta_s-\\epsilon_t\\)，同一个乘积给出系数，常数是 \\((-1)^{t-1}\\)：这正是公式 (7) 里 \\(J=\\varnothing\\) 的 \\(d_\\varnothing\\)。"
-    note: "**这是猜测**，不是论文的结果，也没有证明；它只管 \\(f_\\beta\\) 这一项，其余各项的系数没有公式。常数 \\(c\\) 依赖根向量的归一（这里是 `Defs/OSP.lean` 的生成元）。与文献的对照没有做。"
-    concepts: [conjecture-8, example-10]
-    items: []
+    note: "**这是猜测**，不是论文的结果，Lean 里没有证明。它只管按 PBW 单项式（奇字母排在最右）写出的 \\(f_\\beta\\) 这一项。后来 [[chain-formula]] 给出了它的纸面推导：在这个次序下 \\(f_\\beta\\) 只来自链和的空链，系数是一次式之积 \\(\\prod_RA\\prod_CB\\)，再除以单根向量单项式的系数 \\(c_0\\)；这是 LeanProver 的证明稿，经模型审稿，没有经过人审查。其余各项按 PBW 单项式写的系数没有闭式。常数 \\(c\\) 依赖根向量的归一（这里是 `Defs/OSP.lean` 的生成元）。与文献的对照没有做。"
+    concepts: [conjecture-8, example-10, chain-formula]
+    items: [chain-formula]
     computations: []
     paper: ["Conjecture 8", "Example 10", "(3)–(7)"]
 

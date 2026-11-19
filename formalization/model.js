@@ -300,7 +300,7 @@ export function plainTitle(text) {
     [/\\mathfrak\s*\{?h\}?/g, "𝔥"], [/\\mathfrak\s*\{?b\}?/g, "𝔟"], [/\\mathbb\s*\{?C\}?/g, "ℂ"], [/\\mathcal\s*\{?A\}?/g, "𝒜"],
     [/\\(?:mathrm|operatorname|text)\{([^}]*)\}/g, "$1"], [/\\lambda/g, "λ"], [/\\beta/g, "β"], [/\\alpha/g, "α"],
     [/\\delta/g, "δ"], [/\\epsilon/g, "ε"], [/\\rho/g, "ρ"], [/\\theta/g, "θ"], [/\\kappa/g, "κ"], [/\\ne(?![a-z])/g, "≠"],
-    [/\\le(?![a-z])/g, "≤"], [/\\to(?![a-z])/g, "→"], [/\\otimes/g, "⊗"], [/\\oplus/g, "⊕"], [/\\in(?![a-z])/g, "∈"],
+    [/\\le(?![a-z])/g, "≤"], [/\\pm(?![a-z])/g, "±"], [/\\mp(?![a-z])/g, "∓"], [/\\to(?![a-z])/g, "→"], [/\\otimes/g, "⊗"], [/\\oplus/g, "⊕"], [/\\in(?![a-z])/g, "∈"],
     [/\\(?:cdots|dots|ldots)/g, "…"], [/\\(?:,|;|quad|qquad)/g, " "], [/\^\{?\+\}?/g, "⁺"], [/\^\{?-\}?/g, "⁻"],
     [/_\{-([^}]*)\}/g, "₋$1"], [/\\[a-zA-Z]+/g, ""], [/[{}]/g, ""], [/\\\(|\\\)/g, ""],
   ];

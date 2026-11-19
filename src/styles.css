@@ -3592,7 +3592,8 @@ h1 .book-num {
 
 /* Narrow screens: one column; the contents open as a drawer from a button. */
 @media (max-width: 1000px) {
-  .page.book-layout,
+  /* `:not(.with-paper)` keeps these at least as specific as the rules of the 1280px query. */
+  .page.book-layout:not(.with-paper),
   .page.book-layout.with-paper {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3605,7 +3606,8 @@ h1 .book-num {
     display: inline-flex;
   }
 
-  .book-layout .book-right {
+  .book-layout:not(.with-paper) .book-right,
+  .book-layout.with-paper .book-right {
     grid-column: 1;
     position: static;
     max-height: none;

@@ -1191,7 +1191,7 @@ function leanCard(item) {
   return `
     <a class="card concept-card" href="#/lean/item/${item.id}" style="--c:#2563eb">
       <div class="card-head"><strong>${renderMathText(item.title)}</strong></div>
-      <div class="card-en">${escapeHTML(item.paper ?? "")}</div>
+      <div class="card-en">${renderMathText(item.paper ?? "")}</div>
       <p>${summary}</p>
       <div class="badges"><span class="badge kind">Lean</span><span class="badge muted">${state}</span></div>
     </a>`;

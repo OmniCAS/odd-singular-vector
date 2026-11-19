@@ -33,6 +33,6 @@ uv pip install --python .venv/bin/python -r requirements.txt
 每个实验标一种结果：
 
 - **算出来的**（数据里的 `confirmed`）：在“规模”所写的范围内由精确计算得到。范围外的情形不能据此下结论；程序没有经过验证，所以这不是证明。
-- **猜测**（`evidence`）：由数据猜出的公式，在所列情形上算出来成立。目前只有 [C1](#/exp/fbeta-coefficient)。
+- **猜测**（`evidence`）：由数据猜出的公式，在所列情形上算出来成立。目前只有 [C1](#/exp/fbeta-coefficient)；它后来由 [[chain-formula]] 得到纸面推导，没有写成 Lean。
 
 “对每个 \(\lambda\)”与“超平面上每个 \(\lambda\)”的结论来自多项式环上的计算，对无穷多个权成立；标“随机点”的只对所取的点成立。每个实验页写明是哪一种。

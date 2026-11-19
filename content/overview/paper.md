@@ -38,7 +38,7 @@ Liu–Luo–Wang 的这篇九页的论文（arXiv:1903.04683，Bull. Inst. Math.
 
 ## 其他 basic 型与 Conjecture 8
 
-§2.4 换到一般的 basic 李超代数：Conjecture 8 说，对 isotropic 奇正根 \(\beta\) 与 \((\lambda+\rho,\beta)=0\)，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。论文指出，Hom 非零已由 Musson 的 Šapovalov 元给出；猜想对 \(\mathfrak{gl}(m|n)\)（Theorem 1）与 \(D(2|1;\zeta)\)（Cheng–Wang 2017）成立。然后对 [[osp|\(\mathfrak{osp}(M|2n)\)]] 写出根向量表，证明 \(\delta_s-\epsilon_t\) 型有同样的公式（[[proposition-9|Proposition 9]]），并用 [[example-10|Example 10]] 说明 \(\delta_s+\epsilon_t\) 型的系数复杂得多。LeanProver 在小秩的 \(\mathfrak{osp}\) 上做的精确计算见[计算](#/computations)；\(\mathfrak{osp}\) 的 \(\delta_s+\epsilon_t\) 型的一维性后来在 Lean 里证明了，没有给出公式（[[conjecture-8]]）。
+§2.4 换到一般的 basic 李超代数：Conjecture 8 说，对 isotropic 奇正根 \(\beta\) 与 \((\lambda+\rho,\beta)=0\)，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。论文指出，Hom 非零已由 Musson 的 Šapovalov 元给出；猜想对 \(\mathfrak{gl}(m|n)\)（Theorem 1）与 \(D(2|1;\zeta)\)（Cheng–Wang 2017）成立。然后对 [[osp|\(\mathfrak{osp}(M|2n)\)]] 写出根向量表，证明 \(\delta_s-\epsilon_t\) 型有同样的公式（[[proposition-9|Proposition 9]]），并用 [[example-10|Example 10]] 说明 \(\delta_s+\epsilon_t\) 型的系数复杂得多。LeanProver 在小秩的 \(\mathfrak{osp}\) 上做的精确计算见[计算](#/computations)；\(\mathfrak{osp}\) 的 \(\delta_s+\epsilon_t\) 型的一维性后来在 Lean 里证明了，那个证明不给出公式（[[conjecture-8]]）；论文之外的公式见 [[chain-formula]]。
 
 ## 用到的外部结果
 

@@ -21,7 +21,7 @@ layers:
     summary: "The Kac module K(λ), the submodules I_λ and J_λ, Lemma 4, Theorem 5."
   L5:
     title: "Other basic types"
-    summary: "Roots and generators of osp(M|2n), Proposition 9, Example 10, Conjecture 8."
+    summary: "Roots and generators of osp(M|2n), Proposition 9, Example 10, Conjecture 8, and the chain-sum formula, which is not in the paper."
   L6:
     title: "LeanProver: computations and new routes"
     summary: "Computed checks of the formula, the dominance condition for Kac modules, exact elimination for osp in small rank, the symbol criterion for uniqueness. All computed, none proved."
@@ -52,6 +52,7 @@ targets:
   symbol-criterion: "The symbol criterion for uniqueness (computed)"
 
 sources:
+  "LeanProver 形式化：Defs/OSPChain.lean": "LeanProver formalization: Defs/OSPChain.lean"
   "LeanProver 计算：check_gl.py、guess_gl.py": "LeanProver computation: check_gl.py, guess_gl.py"
   "LeanProver 计算：check_paper_details.py": "LeanProver computation: check_paper_details.py"
   "LeanProver 计算：explore_conjecture.py": "LeanProver computation: explore_conjecture.py"
@@ -99,9 +100,11 @@ concepts:
   proposition-9:
     summary: "For β = δ_s − ε_t in osp(2m|2n) and osp(2m+1|2n), replacing the E in formula (7) by Chevalley generators e, the same formula gives the unique singular vector. The paper only writes that the proof is the same as for Theorem 1; in Lean all of it is proved and certified by comparator."
   example-10:
-    summary: "For roots of type δ+ε there is no known closed formula; the paper gives an explicit 15-term singular vector for osp(6|2), β = δ₁+ε₁. All 15 coefficients are correct; the monomials of terms 3 and 6 are misprinted (erratum 9)."
+    summary: "The paper gives no formula for roots of type δ+ε, only an explicit 15-term singular vector for osp(6|2), β = δ₁+ε₁. All 15 coefficients are correct; the monomials of terms 3 and 6 are misprinted (erratum 9). The chain-sum formula, which is not in the paper, has its own section."
   conjecture-8:
-    summary: "For a basic Lie superalgebra and an isotropic odd positive root β, Hom(M(λ−β), M(λ)) = ℂ when (λ+ρ,β) = 0. That Hom is non-zero follows from Musson's Šapovalov elements; uniqueness is known for gl(m|n), δ−ε in osp, and D(2|1;ζ). For δ+ε in osp(M|2N) (standard Borel) it is proved in Lean in this repository and certified by comparator (no formula is obtained); the other cases, such as G(3) and F(4), are open (the literature search was not exhaustive)."
+    summary: "For a basic Lie superalgebra and an isotropic odd positive root β, Hom(M(λ−β), M(λ)) = ℂ when (λ+ρ,β) = 0. That Hom is non-zero follows from Musson's Šapovalov elements; uniqueness is known for gl(m|n), δ−ε in osp, and D(2|1;ζ). For δ+ε in osp(M|2N) (standard Borel) it is proved in Lean in this repository and certified by comparator (this proof gives no formula; for a formula see the chain-sum formula); the other cases, such as G(3) and F(4), are open (the literature search was not exhaustive)."
+  chain-formula:
+    summary: "For the three kinds of odd positive roots δ_s+ε_t, δ_s−ε_t, δ_s of osp(2m+1|2n) and osp(2m|2n), one chain sum W gives the singular vector: each term is a product of root vectors along two chains, with a product of linear forms as coefficient. Proved in Lean and certified by comparator: weight λ−β, annihilated by n⁺ on the hyperplane, non-zero when no linear form vanishes. Exactly where the vector vanishes is not written in Lean."
   formula-checks:
     summary: "Formula (7) was checked in all 126 tuples (m,n,s,t) with m+n ≤ 7. Solving the equations directly without the paper's formula, the normalized coefficients are all products of linear factors, multiplicative over the missing positions, and the coefficient with one missing position is c_k."
   kac-dominance:

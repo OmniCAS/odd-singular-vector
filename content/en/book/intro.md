@@ -12,7 +12,7 @@ Let \(\mathfrak g=\mathfrak{gl}(m|n)\), let \(\beta=\delta_s-\epsilon_t\) be an 
 
 The site keeps three states apart.
 
-- **Proved in Lean and certified by comparator** ({{certified}} statements in all): all of Theorem 1, Example 2, all of Proposition 9, and Conjecture 8 for \(\beta=\delta_s+\epsilon_t\) in \(\mathfrak{osp}(2M+1|2N)\) and \(\mathfrak{osp}(2M|2N)\) (standard Borel subalgebra): \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\). The proof of this theorem gives no formula for the singular vector; the existence of the homomorphism was already known (Musson's Šapovalov elements). Besides, there is a [chain-sum formula](#/lean/item/chain-formula), not in the paper, for the three kinds of roots \(\delta_s\pm\epsilon_t\) and \(\delta_s\): the chain sum gives a vector of weight \(\lambda-\beta\), annihilated by \(\mathfrak n^+\) when \(2(\lambda+\rho,\beta)=(\beta,\beta)\), and nonzero when none of the linear forms of the formula vanishes; exactly where the vector vanishes is not written in Lean.
+- **Proved in Lean and certified by comparator** ({{certified}} statements in all): all of Theorem 1, Example 2, all of Proposition 9, and Conjecture 8 for \(\beta=\delta_s+\epsilon_t\) in \(\mathfrak{osp}(2M+1|2N)\) and \(\mathfrak{osp}(2M|2N)\) (standard Borel subalgebra): \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\). The proof of this theorem gives no formula for the singular vector; the existence of the homomorphism was already known (Musson's Šapovalov elements). Besides, there is a [chain-sum formula](#/c/chain-formula), not in the paper, for the three kinds of roots \(\delta_s\pm\epsilon_t\) and \(\delta_s\): the chain sum gives a vector of weight \(\lambda-\beta\), annihilated by \(\mathfrak n^+\) when \(2(\lambda+\rho,\beta)=(\beta,\beta)\), and nonzero when none of the linear forms of the formula vanishes; exactly where the vector vanishes is not written in Lean.
 - **Proved in the paper, not written in Lean**: Corollary 3 (its “unique” holds only modulo a left ideal), Kac modules and Theorem 5, Example 10.
 - **Computed**: the checks of the formula on small cases, the grounds of the errata, the dominance condition for Kac modules, the elimination for \(\mathfrak{osp}\) in small rank and the SageMath experiments. These are exact computations, not proofs.
 
@@ -22,7 +22,7 @@ Conjecture 8 for the exceptional Lie superalgebras is not written in Lean, so th
 
 - Part I is the preliminaries: Lie superalgebras and the super PBW theorem, the notation for \(\mathfrak{gl}(m|n)\), Verma modules, singular vectors and atypical weights.
 - Part II is the body of the paper: first an overview of the whole paper, then the formula and Theorem 1, and Kac modules and Theorem 5.
-- Part III is \(\mathfrak{osp}\): Proposition 9, Example 10 and Conjecture 8, and what is proved in Lean.
+- Part III is \(\mathfrak{osp}\): Proposition 9, Example 10 and Conjecture 8, what is proved in Lean, and the chain-sum formula, which is not in the paper.
 - Part IV is the computed checks: checking and guessing the formula, the dominance condition for Kac modules, elimination for \(\mathfrak{osp}\) in small rank, and the symbol criterion for uniqueness.
 - Appendix A explains how to read the Lean statements; Appendix B lists the errata of the arXiv version.
 

@@ -33,6 +33,6 @@ Fix \(\mathfrak g\) and \(\beta\). Take the PBW basis of \(M(\lambda)=U(\mathfra
 Each experiment has one of these outcomes:
 
 - **Computed** (`confirmed` in the data): obtained by exact computation within the range given under “Scale”. Nothing follows for cases outside it; the program is not verified, so this is not a proof.
-- **Conjecture** (`evidence`): a formula guessed from the data that the computation confirms in the cases listed. So far only [C1](#/exp/fbeta-coefficient).
+- **Conjecture** (`evidence`): a formula guessed from the data that the computation confirms in the cases listed. So far only [C1](#/exp/fbeta-coefficient); it later got a derivation on paper from the [[chain-formula]], not written in Lean.
 
 The statements “for every \(\lambda\)” and “for every \(\lambda\) on the hyperplane” come from computations over polynomial rings and hold for infinitely many weights; those marked “random points” hold only at the points taken. Each experiment page says which.

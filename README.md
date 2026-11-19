@@ -17,7 +17,7 @@ Research line: LeanProver.
 
 中英双语的研究网站，围绕 Liu–Luo–Wang 的论文：\(\mathfrak{gl}(m|n)\) 的 Verma 模里，权 \(\lambda\) 对奇正根
 \(\beta=\delta_s-\epsilon_t\) 是 atypical 时，奇异向量 \(S_{-\beta}v_\lambda^+\) 的闭公式与唯一性。它把三样东西放在一起：
-概念（23 个，含依赖图）、论文本身（页内阅读、逐条对照）、以及 `lean/` 里的 Lean 4 形式化。
+概念（24 个，含依赖图）、论文本身（页内阅读、逐条对照）、以及 `lean/` 里的 Lean 4 形式化。
 
 站上的每个结论都标明三种状态之一，处处分开：
 

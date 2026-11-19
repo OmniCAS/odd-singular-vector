@@ -24,7 +24,7 @@ layers:
     summary: "Kac 模 K(λ)、子模 I_λ 与 J_λ、Lemma 4、Theorem 5。"
   - id: L5
     title: "其他 basic 型"
-    summary: "osp(M|2n) 的根与生成元、Proposition 9、Example 10、Conjecture 8。"
+    summary: "osp(M|2n) 的根与生成元、Proposition 9、Example 10、Conjecture 8，以及论文之外的链和公式。"
   - id: L6
     title: "LeanProver：计算与新路线"
     summary: "公式的计算核对、Kac 模的支配条件、osp 小秩情形的精确消元、唯一性的符号判据。都是算出来的，不是证明。"
@@ -246,7 +246,7 @@ concepts:
     layer: L5
     kind: example
     status: paper
-    summary: "δ+ε 型的根没有已知的闭公式；论文给出 osp(6|2)、β = δ₁+ε₁ 的 15 项显式奇异向量。15 个系数都对，第 3、6 项的单项式印错（勘误 9）。"
+    summary: "论文对 δ+ε 型的根没有给出公式，只给出 osp(6|2)、β = δ₁+ε₁ 的 15 项显式奇异向量。15 个系数都对，第 3、6 项的单项式印错（勘误 9）。论文之外的链和公式另有一节。"
     deps: [osp, singular-vector, atypical]
     sources: ["LLW 2019 Example 10"]
 
@@ -256,9 +256,19 @@ concepts:
     layer: L5
     kind: conjecture
     status: conjecture
-    summary: "对 basic 李超代数与 isotropic 奇正根 β，(λ+ρ,β) = 0 时 Hom(M(λ−β), M(λ)) = ℂ。Hom 非零由 Musson 的 Šapovalov 元给出；唯一性在 gl(m|n)、osp 的 δ−ε、D(2|1;ζ) 已知。osp(M|2N)（标准 Borel）的 δ+ε 由本仓库的 Lean 证明并经 comparator 认证（没有给出公式）；G(3)、F(4) 等其余情形未解决（检索不完全）。"
+    summary: "对 basic 李超代数与 isotropic 奇正根 β，(λ+ρ,β) = 0 时 Hom(M(λ−β), M(λ)) = ℂ。Hom 非零由 Musson 的 Šapovalov 元给出；唯一性在 gl(m|n)、osp 的 δ−ε、D(2|1;ζ) 已知。osp(M|2N)（标准 Borel）的 δ+ε 由本仓库的 Lean 证明并经 comparator 认证（这个证明不给出公式；公式另见链和公式）；G(3)、F(4) 等其余情形未解决（检索不完全）。"
     deps: [theorem-1, proposition-9, osp]
     sources: ["LLW 2019 Conjecture 8", "Musson 2017", "Musson 2013", "Cheng–Wang 2017"]
+
+  - id: chain-formula
+    title: "链和公式：osp 的奇奇异向量（论文之外）"
+    en: "The chain-sum formula: odd singular vectors of osp (not in the paper)"
+    layer: L5
+    kind: theorem
+    status: lean-certified
+    summary: "对 osp(2m+1|2n) 与 osp(2m|2n) 的三类奇正根 δ_s+ε_t、δ_s−ε_t、δ_s，同一个链和 W 给出奇异向量：每一项是沿两条链的根向量之积，系数是一次式之积。Lean 证明并经 comparator 认证：权为 λ−β，在超平面上被 n⁺ 零化，一次式都不为零时非零。向量恰好在哪里为零没有写成 Lean。"
+    deps: [osp, singular-vector, atypical]
+    sources: ["LeanProver 形式化：Defs/OSPChain.lean", "LLW 2019 §2.4"]
 
   # ---------------------------------------------------------------- L6
   - id: formula-checks

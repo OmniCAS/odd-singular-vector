@@ -138,7 +138,7 @@ function itemRow(item) {
   const main = item.lean?.[0];
   return `<tr data-id="${item.id}">
     <td><a href="#/lean/item/${item.id}">${renderMathText(item.title)}</a></td>
-    <td class="nowrap">${escapeHTML(item.paper ?? "")}</td>
+    <td class="nowrap">${renderMathText(item.paper ?? "")}</td>
     <td class="nowrap">${statusBadge(item)} ${computedBadge(computationsByItem.get(item.id)?.length ?? 0)}</td>
     <td>${main ? `<code>${escapeHTML(shortName(main.name))}</code>` : '<span class="muted-text">—</span>'}</td>
   </tr>`;
@@ -396,7 +396,7 @@ async function viewGraph(params) {
     }
     info.innerHTML = `
       <h3>${renderMathText(item.title)}</h3>
-      <div class="card-en">${escapeHTML(item.paper ?? "")}</div>
+      <div class="card-en">${renderMathText(item.paper ?? "")}</div>
       <div class="badges">${statusBadge(item)}${computedBadge(computationsByItem.get(item.id)?.length ?? 0)}<span class="badge kind">${KIND_LABEL[item.kind] ?? item.kind}</span></div>
       <p>${summaryHTML(item.summary)}</p>
       <p class="muted-text">${renderMathText(groupById.get(item.group)?.title ?? "")} · ${tr(`依赖 ${closure(itemById, item.id, "uses").size} 条 · 下游 ${closure(itemById, item.id, "usedBy").size} 条`, `depends on ${closure(itemById, item.id, "uses").size} · used by ${closure(itemById, item.id, "usedBy").size}`)}</p>
@@ -509,7 +509,7 @@ function viewItem(id) {
         <div class="crumbs"><a href="#/lean">${tr("形式化", "Formalization")}</a> › <a href="#/lean/items">${renderMathText(group?.title ?? "")}</a></div>
         <header class="concept-head" style="--c:${groupColor(item.group)}">
           <h1>${renderMathText(item.title)}</h1>
-          <div class="concept-en">${escapeHTML(item.paper ?? "")} <code>${escapeHTML(item.id)}</code></div>
+          <div class="concept-en">${renderMathText(item.paper ?? "")} <code>${escapeHTML(item.id)}</code></div>
           <div class="badges">${statusBadge(item)}${computedBadge(computed.length)}<span class="badge kind">${KIND_LABEL[item.kind] ?? item.kind}</span><a class="badge link-badge" href="#/lean/graph?focus=${item.id}">${tr("依赖图 →", "Dependency graph →")}</a></div>
           <p class="lead">${summaryHTML(item.summary)}</p>
         </header>

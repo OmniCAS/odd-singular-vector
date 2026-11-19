@@ -1,4 +1,4 @@
-这里是 28 个 (代数, 根) 的奇异向量，逐项写出，来自[实验“奇异向量逐项写出”](#/exp/singular-vectors)：26 个 \(\beta=\delta_s+\epsilon_t\)，那里论文说公式不容易推广（[[conjecture-8]]、[[example-10]]）；2 个 \(\beta=\delta_s-\epsilon_t\) 作对照，那里公式 (7) 已经给出答案（[[proposition-9|Proposition 9]]）。全部是**算出来的**（精确计算），不是证明。
+这里是 28 个 (代数, 根) 的奇异向量，逐项写出，来自[实验“奇异向量逐项写出”](#/exp/singular-vectors)：26 个 \(\beta=\delta_s+\epsilon_t\)，那里论文说公式不容易推广（[[conjecture-8]]、[[example-10]]；论文之外的 [[chain-formula]] 换了写法，不按 PBW 单项式写）；2 个 \(\beta=\delta_s-\epsilon_t\) 作对照，那里公式 (7) 已经给出答案（[[proposition-9|Proposition 9]]）。全部是**算出来的**（精确计算），不是证明。
 
 ## 记号
 
@@ -19,4 +19,4 @@
 
 ## 读系数
 
-系数按因式分解写出，标出“一次因子之积”的项。\(\delta-\epsilon\) 的两个对照案例里全部是一次因子之积；\(\delta+\epsilon\) 里这种项的比例随 \(M\) 下降，例如 \(\mathfrak{osp}(6|2)\) 是 11/15，\(\mathfrak{osp}(8|2)\) 是 30/55。根向量 \(f_\beta\) 本身那一项（最后一项）的系数在这 28 个案例里都是一次因子之积，这是[猜测 C1](#/exp/fbeta-coefficient)说的那一项。项数超过 60 的案例只给摘要。
+系数按因式分解写出，标出“一次因子之积”的项。\(\delta-\epsilon\) 的两个对照案例里全部是一次因子之积；\(\delta+\epsilon\) 里这种项的比例随 \(M\) 下降，例如 \(\mathfrak{osp}(6|2)\) 是 11/15，\(\mathfrak{osp}(8|2)\) 是 30/55。根向量 \(f_\beta\) 本身那一项（最后一项）的系数在这 28 个案例里都是一次因子之积，这是[猜测 C1](#/exp/fbeta-coefficient)说的那一项，它由 [[chain-formula]] 有纸面推导（没有写成 Lean）。项数超过 60 的案例只给摘要。
