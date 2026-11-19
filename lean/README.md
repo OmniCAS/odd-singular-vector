@@ -35,9 +35,11 @@ Casimir argument). For `osp(2M|2N)` with the other Borel subalgebra, the `ε`'s 
 results hold for the roots `ε_p ± δ_q` (14 statements): the chain-sum vector has weight `λ - β`
 and never vanishes, on the hyperplane it is annihilated by `n⁺` and spans, `Hom = ℂ`, and off the
 hyperplane there is no singular vector. The formula is not in the paper; its `g_0` part is the classical lowering-operator
-formula of the Mickelsson–Zhelobenko algebras. Conjecture 8 for the exceptional Lie superalgebras
-is not written in Lean, except for a draft of the definitions and statements for `D(2,1;α)` (not
-proved); Corollary 3 and the Kac modules are not written in Lean. See `STATUS.md`.
+formula of the Mickelsson–Zhelobenko algebras. For the exceptional Lie superalgebra `D(2,1;α)`
+with the Borel subalgebra of the first row of Table 3 of the paper of this repository, the same
+results hold for its four odd positive roots (7 statements; stated for every `α`, which is
+`D(2,1;α)` for `α ≠ 0, -1`). Conjecture 8 for `G(3)` and `F(4)`, Corollary 3 and the Kac modules
+are not written in Lean. See `STATUS.md`.
 
 ## Main statement
 
@@ -117,10 +119,9 @@ singular vector that spans, and that `dchainO` is this derivative.
 `Challenge/OspEps.lean` states the same results for `osp(2M|2N)` with the Borel subalgebra in
 which the `ε`'s come first and the roots `ε_p ± δ_q`, with the definitions in
 `OddSingularVector/Defs/OSPEps.lean`.
-`Challenge/D21.lean` is a **draft** (not proved, in no comparator configuration): the same kind of
-statements for the exceptional Lie superalgebra `D(2,1;α)` with the Borel subalgebra of the first
-row of Table 3 of the paper of this repository and its four odd positive roots, with the
-definitions in `OddSingularVector/Defs/D21.lean`.
+`Challenge/D21.lean` states the same kind of results for the exceptional Lie superalgebra
+`D(2,1;α)` with the Borel subalgebra of the first row of Table 3 of the paper of this repository and
+its four odd positive roots, with the definitions in `OddSingularVector/Defs/D21.lean`.
 `Challenge/OspOffHyperplane.lean` states that off the hyperplane `2 (λ + ρ, β) = (β, β)` every
 vector of weight `λ - β` annihilated by `n⁺` is zero, and every homomorphism `M(λ - β) → M(λ)` is
 zero, for `β = δ_s + ε_t`, `δ_s - ε_t` and (for `osp(2M+1|2N)`, every `M ≥ 0`) `δ_s`.
@@ -151,7 +152,7 @@ algebra `UO K odd N M` of their span (`odd = false` is `osp(2M|2N)`, `odd = true
 Its derivative `dchainO` along `δ_s + ε_t` is in `OddSingularVector/Defs/OSPChainDeriv.lean`.
 The definitions for the Borel subalgebra in which the `ε`'s come first (positive generators,
 Verma module, hyperplanes, chain sum `chainE`) are in `OddSingularVector/Defs/OSPEps.lean`.
-The draft definitions for `D(2,1;α)` (a basis and its brackets, written once: `sl(2)³` acting on
+The definitions for `D(2,1;α)` (a basis and its brackets, written once: `sl(2)³` acting on
 `ℂ² ⊗ ℂ² ⊗ ℂ²` and the odd-odd brackets with the constants `-(1 + α)`, `1`, `α`; the enveloping
 algebra, the Verma module, the hyperplanes and the vector of Definition 8.6) are in
 `OddSingularVector/Defs/D21.lean`, which uses no other file of `Defs/`.

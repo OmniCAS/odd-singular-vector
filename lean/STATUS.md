@@ -4,8 +4,8 @@ Updated 2026-11-19.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the seventeen configurations
-(65 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the eighteen configurations
+(72 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
 for the two series, and separately the existence, the uniqueness for each series, and the
 conjecture for `osp(2M+1|2N)`), and a chain-sum formula for the singular vectors of `osp`, which
@@ -15,7 +15,12 @@ vector on the hyperplane where the chain-sum vector vanishes (6 statements); off
 there is no singular vector and no non-zero homomorphism (6 statements); the uniqueness for the
 root `δ_s` without `M ≥ 1` (2 statements); and, for `osp(2M|2N)` with the other Borel subalgebra
 (the `ε`'s first), the chain-sum formula, its uniqueness, `Hom = ℂ` and the vanishing off the
-hyperplane for the roots `ε_p ± δ_q` (14 statements).
+hyperplane for the roots `ε_p ± δ_q` (14 statements); and, for the exceptional Lie superalgebra
+`D(2,1;α)` with the Borel subalgebra of the first row of Table 3 of the paper of this repository,
+the vector of Definition 8.6, its uniqueness, `Hom = ℂ` and the vanishing off the hyperplane for the
+four odd positive roots (7 statements; stated for every `α`: for `α ≠ 0, -1` the algebra is
+`D(2,1;α)`, for `α = 0, -1` it is not simple, a side case — Section 8 of the paper only concerns
+`α ≠ 0, -1`).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -53,6 +58,11 @@ hyperplane for the roots `ε_p ± δ_q` (14 statements).
 | `eps_plus_unique`, `eps_minus_unique` | `Challenge/OspEps.lean` | on the hyperplane: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of the chain-sum vector |
 | `eps_plus_hom`, `eps_minus_hom` | `Challenge/OspEps.lean` | on the hyperplane: `Hom_g(M(λ - β), M(λ)) = ℂ` |
 | `eps_plus_off`, `eps_minus_off`, `eps_hom_plus_off`, `eps_hom_minus_off` | `Challenge/OspEps.lean` | off the hyperplane: no non-zero such vector, `Hom = 0` |
+| `d21_weight` | `Challenge/D21.lean` | `D(2,1;α)` (every `α`), simple roots `ε_1 - ε_2 - ε_3`, `2ε_2`, `2ε_3`, `β = ε_1 ± ε_2 ± ε_3`: the vector `W(λ) v_λ⁺` of Definition 8.6 has weight `λ - β` (every `λ`) |
+| `d21_primitive` | `Challenge/D21.lean` | on the hyperplane `2 (λ + ρ, β) = (β, β)` it is annihilated by `n⁺` |
+| `d21_ne_zero` | `Challenge/D21.lean` | it is never zero (Proposition 8.10 (b)) |
+| `d21_unique`, `d21_hom` | `Challenge/D21.lean` | on the hyperplane it spans the vectors of weight `λ - β` annihilated by `n⁺`; `Hom_g(M(λ - β), M(λ)) = ℂ` (Theorem 8.1 (b)) |
+| `d21_off`, `d21_hom_off` | `Challenge/D21.lean` | off the hyperplane: no non-zero such vector, `Hom = 0` (Theorem 8.1 (a)) |
 | `dchain_plus_derivative` | `Challenge/OspChainDeriv.lean` | `δ_s + ε_t`, the two series, every `λ`: the element `dchainO` is the derivative of the chain-sum element along `β` (the chain-sum element at `λ + τ β` is a polynomial in `τ` whose coefficient of `τ` is `dchainO`) |
 | `dchain_plus_ne_zero` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, every `λ`: the vector `dchainO • v_λ⁺` is not zero |
 | `dchain_plus_weight`, `dchain_plus_primitive`, `dchain_plus_singular` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, `β`-atypical `λ` with `l_t = 0` (where the chain-sum vector vanishes): `dchainO • v_λ⁺` has weight `λ - β`, is annihilated by `n⁺`, is a singular vector |
@@ -224,18 +234,29 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
   annihilated by `n⁺` are proportional, for every `λ`; the corner generator is the root vector of
   `-(ε_M - δ_1)`, the pivots are those of `gl(M)` and `sp(2N)`); `Hom`, `Main`.
 
+* `OddSingularVector/D21/`: `D(2,1;α)` (`Defs/D21.lean`), for every `α` and every field of
+  characteristic zero, without a Casimir argument (for `α = 0, -1` the invariant form degenerates).
+  `Basic`, `Calc`, `Exist`: in the enveloping algebra, `W(λ) v` is a combination of at most four
+  vectors `F_1^a F_2^b V(t) v`; `E 0`, `E 1`, `E 2` annihilate it for every `λ`, and the simple odd
+  root vector sends it to `-2^k` times the left-hand side of `AtypicalD` times
+  `F_1^{[s 1]} F_2^{[s 2]} v` (using `c_0 + c_1 + c_2 = 0`). `Span`, `WtSpace`: `M(λ)` is spanned
+  by the words in the lowering generators; projecting to the weight `λ - β` (independence of the
+  simultaneous generalised eigenspaces) leaves the vectors of the expansion. `Struct`,
+  `JacobiA`–`JacobiF`, `Jacobi`, `Model`, `Main`: the adjoint representation puts `D(2,1;α)` into
+  `gl(9|8)` (basis ordered by height, so the Borel subalgebra is upper triangular) and the Fock
+  model of `Model/` restricts to it; its relations are the super Jacobi identity, checked entry by
+  entry by the kernel (the structure constants are `bP + α bQ` with integer tables, so every entry is
+  a polynomial of degree at most `2` in `α` with integer coefficients; 153 `decide` theorems,
+  generated by a script of the project notes). The lowering generators act independently of `λ`.
+  `Indep`, `Final`: a relation `u v_λ = 0` (`u` a combination of lowering monomials) holds in the
+  model for every `λ'`, and raising operators at suitable `λ'` give linear independence; hence
+  `W(λ) v ≠ 0`, a vector of weight `λ - β` annihilated by `E 1`, `E 2` is a multiple of `W(λ) v`
+  (for every `λ`), and off the hyperplane the simple odd root vector gives zero.
+
 ## Stated, not proved
 
-`Challenge/D21.lean` (**draft, under review**; no solution file, in no comparator configuration):
-7 statements for the exceptional Lie superalgebra `D(2,1;α)` (every `α ∈ ℂ`; for `α ≠ 0, -1` it is
-`D(2,1;α)`) with the Borel subalgebra of the first row of Table 3 of the paper of this repository
-(simple roots `ε_1 - ε_2 - ε_3`, `2ε_2`, `2ε_3`) and its four odd positive roots
-`β = ε_1 ± ε_2 ± ε_3`: the vector `W(λ) v_λ⁺` of Definition 8.6 has weight `λ - β` and never
-vanishes; on the hyperplane `2 (λ + ρ, β) = (β, β)` it is annihilated by `n⁺` and spans, and
-`Hom_g(M(λ - β), M(λ)) = ℂ`; off the hyperplane there is no singular vector and `Hom = 0`. The
-definitions (`OddSingularVector/Defs/D21.lean`: the basis and the brackets, the enveloping
-algebra, the Verma module, the hyperplanes, the vector `W`) are a draft as well. Every other file
-of `Challenge/` has a solution file and all its statements are proved.
+Nothing: every statement of the files of `Challenge/` is proved, and every file of `Challenge/`
+has a solution file.
 
 ## Computed, not proved
 
@@ -258,8 +279,7 @@ of the project notes (outside this repository) and tested in the same way: 152 c
 ## Not written in Lean
 
 Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
-the exceptional Lie superalgebras `G(3)` and `F(4)` (for `D(2,1;α)` the definitions and
-statements are a draft, above; there are no proofs yet). For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
+the exceptional Lie superalgebras `G(3)` and `F(4)` (for `D(2,1;α)` it is proved, above). For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
 the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes.
 
 ## Differences from the paper

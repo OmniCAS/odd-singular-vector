@@ -1,0 +1,19 @@
+{
+    "challenge_module": "Challenge.D21",
+    "solution_module": "Solution.D21",
+    "theorem_names": [
+        "OddSingularVector.d21_weight",
+        "OddSingularVector.d21_primitive",
+        "OddSingularVector.d21_ne_zero",
+        "OddSingularVector.d21_unique",
+        "OddSingularVector.d21_hom",
+        "OddSingularVector.d21_off",
+        "OddSingularVector.d21_hom_off"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}
