@@ -1,8 +1,7 @@
-// The two tables of the guide #/classification (content/classification.yaml): Kac's classification of
-// the simple Lie superalgebras, and, type by type, the state of the odd singular vectors. A cell is a
-// list of chips, one per state (certified, on paper, computed, not covered); "in the literature" is
-// an extra mark. The guide's Markdown places the tables with a line `{{classification:kac}}` or
-// `{{classification:status}}`.
+// The table of the guide #/classification (content/classification.yaml): type by type, the state of
+// the odd singular vectors. A cell is a list of chips, one per state (certified, on paper, computed,
+// not covered); "in the literature" is an extra mark. The guide's Markdown places the legend and the
+// table with a line `{{classification:legend}}` or `{{classification:status}}`.
 import yaml from "js-yaml";
 
 import source from "../content/classification.yaml?raw";
@@ -27,38 +26,6 @@ export const STATES = {
 export function legendHTML() {
   return `<ul class="cls-legend">${Object.entries(STATES).map(([key, { label, note }]) =>
     `<li><span class="cls-chip cls-${key}"><b>${escapeHTML(label)}</b></span> ${escapeHTML(note)}</li>`).join("")}</ul>`;
-}
-
-/** Kac's classification. */
-export function kacTableHTML() {
-  const classLabel = {
-    basic: tr("basic", "basic"),
-    exceptional: tr("basic，例外", "basic, exceptional"),
-    strange: tr("strange", "strange"),
-    cartan: tr("Cartan 型", "Cartan type"),
-  };
-  // `data-label` heads each cell when the table is stacked on a narrow screen (styles.css).
-  const label = value => `data-label="${escapeHTML(value)}"`;
-  const rows = classification.kac.map(entry => `
-      <tr class="cls-kac-${entry.class}">
-        <td ${label(tr("类", "Class"))}>${escapeHTML(classLabel[entry.class])}</td>
-        <td class="cls-name">${renderMathText(lang === "en" && entry.nameEn ? entry.nameEn : entry.name)}</td>
-        <td ${label(tr("实现", "Realization"))}>${math(entry.realization)}</td>
-        <td ${label(tr("偶部", "Even part"))}>${math(entry.even)}</td>
-        <td class="cls-center" ${label(tr("型", "Type"))}>${escapeHTML(String(entry.type))}</td>
-        <td ${label(tr("奇根", "Odd roots"))}>${math(entry.odd)}</td>
-      </tr>`).join("");
-  return `
-    <div class="table-scroll cls-scroll">
-      <table class="cls-table cls-kac">
-        <thead><tr>
-          <th>${tr("类", "Class")}</th><th>${tr("记号", "Notation")}</th><th>${tr("实现", "Realization")}</th>
-          <th>${renderMathText(tr("偶部 \\(\\mathfrak g_{\\bar0}\\)", "Even part \\(\\mathfrak g_{\\bar0}\\)"))}</th>
-          <th>${tr("型", "Type")}</th><th>${tr("奇根", "Odd roots")}</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>`;
 }
 
 /** One chip: the state, its text (linked to a page of the book) and links to the registry items. */
@@ -110,6 +77,5 @@ export function statusTableHTML({ leanLink = null } = {}) {
 export function fillClassification(html, options) {
   return html
     .replace(/<p>\{\{classification:legend\}\}<\/p>/, () => legendHTML())
-    .replace(/<p>\{\{classification:kac\}\}<\/p>/, () => kacTableHTML())
     .replace(/<p>\{\{classification:status\}\}<\/p>/, () => statusTableHTML(options));
 }

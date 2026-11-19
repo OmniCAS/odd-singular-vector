@@ -39,10 +39,10 @@ W=\sum_{I\subseteq R}\ \sum_{J\subseteq C}\ \prod_{x\in R\setminus I}A(x)\prod_{
 
 1. **权与零化.** \(Wv_\lambda^+\) 的权是 \(\lambda-\beta\)；若 \(2(\lambda+\rho,\beta)=(\beta,\beta)\)，它被 \(\mathfrak n^+\) 零化。
 2. **在哪里为零.** 对 \(\delta_s-\epsilon_t\)、\(\delta_s\)，以及 \(\mathfrak{osp}(2m+1|2n)\) 的 \(\delta_s+\epsilon_t\)，\(Wv_\lambda^+\ne0\) 对每个 \(\lambda\) 成立。对 \(\mathfrak{osp}(2m|2n)\) 的 \(\delta_s+\epsilon_t\)，\(Wv_\lambda^+=0\) 当且仅当 \(l_t=0\)。
-3. **张成.** 若 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 且 \(Wv_\lambda^+\ne0\)，则 \(M(\lambda)\) 里权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量都是 \(Wv_\lambda^+\) 的倍数（\(\beta=\delta_s\) 时要求 \(m\ge1\)）。
+3. **张成.** 若 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 且 \(Wv_\lambda^+\ne0\)，则 \(M(\lambda)\) 里权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量都是 \(Wv_\lambda^+\) 的倍数。
 4. **\(l_t=0\) 处用导数.** 对 \(\mathfrak{osp}(2m|2n)\) 的 \(\delta_s+\epsilon_t\)：沿直线 \(\lambda+\tau\beta\)（它留在超平面里），\(A(x)\) 变成 \(A(x)+\tau A'(x)\)，\(A'(\epsilon_t)=-2\)，其余 \(A'(x)=-1\)，\(B(k)\) 变成 \(B(k)+\tau\)。把 \(W\) 每一项的系数换成它对 \(\tau\) 在 \(0\) 处的导数，得到 \(W'\)（Lean 证明了 \(W'\) 确实是 \(W(\lambda+\tau\beta)\) 的一次项）。\(W'v_\lambda^+\) 对每个 \(\lambda\) 都不为零；若 \(\lambda\) atypical 且 \(l_t=0\)，它是权为 \(\lambda-\beta\) 的奇异向量，并且张成。
 
-所以在超平面的每个权上都有显式的、张成的奇异向量：一般是 \(Wv_\lambda^+\)，只有 \(\mathfrak{osp}(2m|2n)\) 的 \(\delta_s+\epsilon_t\) 在 \(l_t=0\) 上换成 \(W'v_\lambda^+\)。\(\beta=\delta_s\pm\epsilon_t\) 是 isotropic 的，\((\beta,\beta)=0\)，条件就是 atypical 条件 \((\lambda+\rho,\beta)=0\)；\(\beta=\delta_s\) 时条件是 \(a_s+s-m-1=0\)，这时（\(m\ge1\)）还有 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。在 \(l_t\ne0\) 处 \(W'v_\lambda^+\) 一般不是奇异向量，那里用 \(Wv_\lambda^+\) 本身。
+所以在超平面的每个权上都有显式的、张成的奇异向量：一般是 \(Wv_\lambda^+\)，只有 \(\mathfrak{osp}(2m|2n)\) 的 \(\delta_s+\epsilon_t\) 在 \(l_t=0\) 上换成 \(W'v_\lambda^+\)。\(\beta=\delta_s\pm\epsilon_t\) 是 isotropic 的，\((\beta,\beta)=0\)，条件就是 atypical 条件 \((\lambda+\rho,\beta)=0\)；\(\beta=\delta_s\) 时条件是 \(a_s+s-m-1=0\)，这时还有 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)（包括 \(m=0\)，即 \(\mathfrak{osp}(1|2n)\)）。在 \(l_t\ne0\) 处 \(W'v_\lambda^+\) 一般不是奇异向量，那里用 \(Wv_\lambda^+\) 本身。
 
 ## 例子
 
@@ -73,14 +73,14 @@ W=F_{\bar\epsilon_1,(0)}F_{(0),\epsilon_1}F_{\epsilon_1,\delta_1}-2l_1\,F_{\bar\
 
 - **首项系数与除法.** 字母最多的 PBW 单项式（单根向量之积）在 \(W\) 里的系数记作 \(c_0\)。\(c_0=\pm1\)，只有一个例外：\(\mathfrak{osp}(2m|2n)\) 且 \(\beta=\delta_s+\epsilon_t\) 时 \(c_0=\pm2l_t\)。这时 \(W/(2l_t)\) 的系数仍是 \(\lambda\) 的多项式，而且对每个 \(\lambda\) 都不为零。Lean 里 \(l_t=0\) 上用的是导数 \(W'\)，不需要这个除法。Example 10 里除去的 \(-2l_1\) 就是这个 \(c_0\)（相差符号）。
 - **\(f_\beta\) 那一项.** 把 PBW 单项式的奇字母排在最右（SageMath 的实验与案例都用这个次序），非空的链都落在 \(U(\mathfrak n_0^-)F_{x_a,k_b}v_\lambda^+\) 里，所以 \(f_\beta v_\lambda^+\) 只来自空链，在 \(W\) 里的系数是 \(\prod_RA\prod_CB\)。除以 \(c_0\)，就是[猜测 C1](#/exp/fbeta-coefficient) 的乘积（相差一个常数）。换一种 PBW 次序，这个系数会变。
-- **\(\mathfrak{osp}(1|2n)\) 的 \(\delta_s\)**（\(m=0\)）的唯一性，以及 \(\epsilon\) 在前的 Borel（例如 \(\mathfrak{osp}(2|2n)\) 的 distinguished Borel）上的同类公式；纸面证明对 \(\mathfrak{osp}(2m|2n)\) 的这种 Borel 也成立。
+- **\(\epsilon\) 在前的 Borel**（例如 \(\mathfrak{osp}(2|2n)\) 的 distinguished Borel）上的同类公式；纸面证明对 \(\mathfrak{osp}(2m|2n)\) 的这种 Borel 都成立。
 
 ## 证据与范围
 
-- Lean，共 23 条陈述，对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 的全部 \(M,N\)：
+- Lean，共 25 条陈述，对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 的全部 \(M,N\)：
   - 权、零化，以及“所有 \(A\)、\(B\) 都不为零 \(\Rightarrow\) 非零”：`chain_plus_weight` {{lean:chain_plus_weight}}、`chain_plus_primitive` {{lean:chain_plus_primitive}}、`chain_plus_singular` {{lean:chain_plus_singular}}、`chain_minus_weight` {{lean:chain_minus_weight}}、`chain_minus_primitive` {{lean:chain_minus_primitive}}、`chain_minus_singular` {{lean:chain_minus_singular}}、`chain_zero_weight` {{lean:chain_zero_weight}}、`chain_zero_primitive` {{lean:chain_zero_primitive}}、`chain_zero_singular` {{lean:chain_zero_singular}}（证明的四步见[形式化条目](#/lean/item/chain-formula)）；
   - 在哪里为零：`chain_plus_ne_zero_odd` {{lean:chain_plus_ne_zero_odd}}、`chain_plus_eq_zero_iff_even` {{lean:chain_plus_eq_zero_iff_even}}、`chain_minus_ne_zero` {{lean:chain_minus_ne_zero}}、`chain_zero_ne_zero` {{lean:chain_zero_ne_zero}}（证明取模型里的首项，见[形式化条目](#/lean/item/chain-zero)）；
-  - 张成：`chain_plus_unique` {{lean:chain_plus_unique}}、`chain_minus_unique` {{lean:chain_minus_unique}}、`chain_zero_unique` {{lean:chain_zero_unique}}，以及 \(\delta_s\) 的 Hom：`hom_delta` {{lean:hom_delta}}（[形式化条目](#/lean/item/chain-unique)）；
+  - 张成：`chain_plus_unique` {{lean:chain_plus_unique}}、`chain_minus_unique` {{lean:chain_minus_unique}}、`chain_zero_unique` {{lean:chain_zero_unique}}，以及 \(\delta_s\) 的 Hom：`hom_delta` {{lean:hom_delta}}；\(m=0\) 也包括在内的 `chain_zero_unique_all` {{lean:chain_zero_unique_all}}、`hom_delta_all` {{lean:hom_delta_all}}（[形式化条目](#/lean/item/chain-unique)）；
   - \(l_t=0\) 处的导数：`dchain_plus_derivative` {{lean:dchain_plus_derivative}}、`dchain_plus_ne_zero` {{lean:dchain_plus_ne_zero}}、`dchain_plus_weight` {{lean:dchain_plus_weight}}、`dchain_plus_primitive` {{lean:dchain_plus_primitive}}、`dchain_plus_singular` {{lean:dchain_plus_singular}}、`dchain_plus_unique` {{lean:dchain_plus_unique}}（[形式化条目](#/lean/item/chain-deriv)）。
 - 可信定义的转写用程序核对过（不是证明）：把 `Defs/OSPChain.lean` 逐字搬到 Python，在 \(N+M\le4\) 的 152 个情形里，向量在超平面上被 \(\mathfrak n^+\) 零化、权正确、与解线性方程组得到的奇异向量成比例；其中向量为零的 15 例都是 \(\mathfrak{osp}(2M|2N)\)、\(\delta_s+\epsilon_t\) 的 \(l_t=0\)。
 
@@ -90,7 +90,7 @@ W=F_{\bar\epsilon_1,(0)}F_{(0),\epsilon_1}F_{\epsilon_1,\delta_1}-2l_1\,F_{\bar\
 
 在一次有限的检索里，没有查到把这个向量认作 \(\mathfrak{osp}\) 的 \(\delta_s+\epsilon_t\) 奇异向量的一般陈述。最接近的是 Su–Zhang（[arXiv:0911.0735](https://arxiv.org/abs/0911.0735)，\(\mathfrak{osp}(k|2)\) 的广义 Verma 模）：在一个引理的证明里写出了 \(\mathfrak{osp}(2m+1|2)\)、\(\delta+\epsilon_1\) 的同类向量，它的系数还没有和这里逐项对上。
 
-非迷向的根 \(\delta_s\)（\(\mathfrak{osp}(2m+1|2n)\)，标准 Borel）另有 Sale 2017（[arXiv:1710.09966](https://arxiv.org/abs/1710.09966)）：那里已经给出奇异向量的存在与一个显式公式，没有确定 Hom 的维数是否为 1。这里认证的一维性（\(m\ge1\)）不在那里；两个公式没有逐项比较。
+非迷向的根 \(\delta_s\)（\(\mathfrak{osp}(2m+1|2n)\)，标准 Borel）另有 Sale 2017（[arXiv:1710.09966](https://arxiv.org/abs/1710.09966)）：那里已经给出奇异向量的存在与一个显式公式，没有确定 Hom 的维数是否为 1。这里认证的一维性（每个 \(m\ge0\)）不在那里；两个公式没有逐项比较。
 
 ## 在论文中的作用
 

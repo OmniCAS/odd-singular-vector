@@ -1,37 +1,82 @@
-这一页把有限维单李超代数的分类，与各型的奇奇异向量现状放在一起看。问题是：\(\mathfrak g\) 是 basic 李超代数，取定 Borel \(\mathfrak b\)，\(\beta\) 是奇正根，\(\lambda\) 是权；Verma 模 \(M(\lambda)\) 里权为 \(\lambda-\beta\) 的奇异向量有多少（等价地，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\) 有多大）？预期的答案是：在超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上恰好一维，在超平面之外为零。\(\beta\) 迷向时条件就是 \((\lambda+\rho,\beta)=0\)，这正是 LLW 的 Conjecture 8（[[conjecture-8]]）。
+这一章把前面各章的结论按李超代数的分类收拢起来：哪些型、哪些 Borel 已经有结果，结果核验到什么程度，能写成什么定理，剩下的写成什么猜想。分类与 Borel 子代数见[第 1 章](#/book/lie-superalgebras)（[[superalgebra-classification]]、[[borel-subalgebras]]）。
+
+## 问题
+
+设 \(\mathfrak g\) 是 basic 李超代数（A 型取 \(\mathfrak{gl}(m|n)\)），取定 Borel 子代数 \(\mathfrak b=\mathfrak h\oplus\mathfrak n^+\)，\(\beta\) 是奇正根，\(\lambda\) 是权。记
+
+\[
+V_\beta(\lambda)=\{v\in M(\lambda)_{\lambda-\beta}:\ \mathfrak n^+v=0\},
+\]
+
+它的非零元就是 \(M(\lambda)\) 里权为 \(\lambda-\beta\) 的奇异向量。同态 \(M(\lambda-\beta)\to M(\lambda)\) 由最高权向量的像决定，而这个像可以是 \(V_\beta(\lambda)\) 的任意元素，所以 \(\dim V_\beta(\lambda)=\dim\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\)。预期的答案是一个二分：
+
+\[
+\dim V_\beta(\lambda)=\begin{cases}1, & 2(\lambda+\rho,\beta)=(\beta,\beta),\\ 0, & \text{否则}.\end{cases}
+\]
+
+\(\beta\) 迷向时条件就是 \((\lambda+\rho,\beta)=0\)，超平面上的那一半就是 LLW 的 [[conjecture-8]]。超平面之外的那一半是经典的：若 \(V_\beta(\lambda)\ne0\)，二次 Casimir 元在 \(M(\lambda)\) 上与在权 \(\lambda-\beta\) 的奇异向量上的标量相同，即 \((\lambda+\rho,\lambda+\rho)=(\lambda-\beta+\rho,\lambda-\beta+\rho)\)，这正是 \(2(\lambda+\rho,\beta)=(\beta,\beta)\)。这个论证对每个 basic 型、每个 Borel 都成立（\(\rho\) 取那个 Borel 的）。
+
+## 定理
+
+**定理.** 设 \((\mathfrak g,\mathfrak b)\) 是下列之一：
+
+1. \(\mathfrak{gl}(m|n)\)，标准 Borel；
+2. \(\mathfrak{osp}(M|2n)\)，\(M\ge1\)，“\(\delta\) 在前”的 Borel（\(M\) 为奇数或 \(M\ge4\) 时就是标准 Borel；\(M=2\) 时它有两个奇单根）；
+3. \(\mathfrak{osp}(2m|2n)\)，\(m\ge1\)，“\(\epsilon\) 在前”的 Borel（\(m=1\) 时就是 \(C(n+1)\) 的标准 Borel）；
+4. \(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\) 的标准 Borel，以及 \(F(4)\) 的第二个只有一个奇单根的 Borel。
+
+则对 \(\mathfrak g\) 的每个奇正根 \(\beta\) 和每个权 \(\lambda\)，上面的二分成立；并且在超平面上，\(V_\beta(\lambda)\) 由一个显式写出的向量张成。
+
+各部分核验到的程度不同（状态的含义见下面“四种状态”一节）：
+
+| 情形 | 超平面之外为零 | 超平面上恰好一维 | 显式的张成向量 |
+| --- | --- | --- | --- |
+| 1. \(\mathfrak{gl}(m|n)\) | 经典论证，没有写成 Lean | **认证**（Theorem 1） | **认证**（公式 (7)） |
+| 2. \(\mathfrak{osp}(M|2n)\)，“\(\delta\) 在前” | **认证** | **认证** | **认证**（链和；\(l_t=0\) 上用导数） |
+| 3. “\(\epsilon\) 在前” | **纸面** | **纸面**，小秩**计算** | **纸面**（链和） |
+| 4. 例外型 | **纸面** | **纸面**，**计算** | **纸面**（移位 Casimir 之积） |
+
+“认证”的部分见[形式化](#/lean)的 \(\mathfrak{gl}\) 与 \(\mathfrak{osp}\) 两组条目；“纸面”的部分是 LeanProver 的证明稿，经另一个模型实例审稿，没有经过人审查。
+
+**推论.** 每个 basic 型（A 型取 \(\mathfrak{gl}(m|n)\)），在它的标准 Borel 下，对每个奇正根，二分成立，超平面上有显式的张成向量。其中 \(B(m|n)\)（包括 \(B(0|n)=\mathfrak{osp}(1|2n)\)）与 \(D(m|n)\) 两半都已认证；A 型超平面上的一半已认证，另一半是经典论证；\(C\) 型与三个例外型只有纸面证明。
+
+这是因为每个 basic 型的标准 Borel 都在定理的情形里：A 型是情形 1，\(B\)、\(D\) 型是情形 2，\(C\) 型是情形 3，例外型是情形 4。
+
+## 猜想
+
+**猜想.** 对每个 basic 李超代数 \(\mathfrak g\)（A 型取 \(\mathfrak{gl}(m|n)\)）、每个 Borel 子代数、每个奇正根 \(\beta\) 与每个权 \(\lambda\)，二分成立。
+
+- 超平面之外的那一半对每个 Borel 都是经典的，所以猜想的内容是超平面上恰好一维。\(\beta\) 迷向时这就是 LLW 的 Conjecture 8（论文没有限定 Borel）；把非迷向的奇根（\(B(m|n)\) 的 \(\delta_s\)、\(G(3)\) 的 \(\delta\)）也放进来，是本站的推广。
+- 支持它的：定理的全部情形，其中“\(\delta\) 在前”的 \(\mathfrak{osp}(2|2n)\) 是一个有两个奇单根的 Borel，已经认证；\(F(4)\) 的第三个只有一个奇单根的 Borel（分次深度 4，证明的方法不适用），精确计算了 2923 个 (根, 权)，全部符合，包括落在 \(\mathfrak g_3\) 里的两个奇正根。没有发现反例。
+- 没有做文献检索来确定这个猜想是否已有人证明或否定。
+
+要把猜想变成定理，还差：
+
+- 有几个奇单根的 Borel：除了 \(\mathfrak{osp}(2|2n)\) 的“\(\delta\) 在前”，没有结果；现有证明靠“由一个奇单根给出、深度不超过 2 的分次”，对它们不适用。
+- \(F(4)\) 深度为 4 的 Borel：只有计算。
+- 纸面证明经人审查；写成 Lean 的还缺“\(\epsilon\) 在前”的 Borel、例外型，以及 \(\mathfrak{gl}(m|n)\) 超平面之外的那一半。
+
+不在猜想里的：\(\mathfrak{sl}(n|n)\)、\(\mathfrak{psl}(n|n)\)（型退化或单根线性相关），以及 strange 型与 Cartan 型（没有非退化的偶不变型，问题没有提法）。
 
 ## 四种状态
 
-表里的每个格子由一个或几个标签组成，每个标签是下面四种状态之一，外加“文献已有”的标记：
+下面逐格的表里，每个格子由一个或几个标签组成，每个标签是四种状态之一，外加“文献已有”的标记：
 
 {{classification:legend}}
 
-四种状态分开写，不合并。一个格子里可以有几个标签，各管一部分：例如“纸面”的证明加“计算”的核对，或者 \(m\ge1\) 的“认证”与 \(m=0\) 的“纸面”。
+四种状态分开写，不合并。一个格子里可以有几个标签，各管一部分：例如“纸面”的证明加“计算”的核对，或者例外型的“纸面”证明加上“文献已有”的标记。
 
-超平面之外为零，这一半不在表里：若 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\ne0\)，二次 Casimir 元在 \(M(\lambda-\beta)\) 与 \(M(\lambda)\) 上的标量相同，即 \((\lambda-\beta+\rho,\lambda-\beta+\rho)=(\lambda+\rho,\lambda+\rho)\)，也就是 \(2(\lambda+\rho,\beta)=(\beta,\beta)\)。这对每个 basic 型、每个 Borel 都成立，是经典的论证，没有写成 Lean。所以表只问超平面上的事。
+## 逐格的现状
 
-## 分类
-
-复数域上奇部不为零的有限维单李超代数由 Kac 分类（Kac 1977）。偶部在奇部上完全可约的叫 classical（等价地，偶部是约化李代数）；classical 的里面，有非退化不变双线性型的叫 basic，其余两族 \(P(n)\)、\(Q(n)\) 叫 strange；不是 classical 的是 Cartan 型。型 I 指奇部是两个不可约 \(\mathfrak g_{\bar0}\)-模之和，型 II 指奇部不可约。
-
-{{classification:kac}}
-
-- 表里的事实与 Frappat–Sciarrino–Sorba 的 *Dictionary on Lie superalgebras*（arXiv:hep-th/9607161）的表 II、表 III，以及其中 \(F(4)\)、\(G(3)\)、\(D(2,1;\alpha)\)、\(P(n)\)、\(Q(n)\)、Cartan 型各节核对过。\(A(m|n)\cong A(n|m)\)，那里写成 \(m>n\ge0\)。
-- 实际计算中 A 型用 \(\mathfrak{gl}(m|n)\)。\(\mathfrak{sl}(n|n)\) 上的型退化，\(\mathfrak{psl}(n|n)\) 的单根线性相关，这两种这里都没有处理。
-- 同一个 \(\mathfrak g\) 有几个不共轭的 Borel，由奇反射相连；结论要对每个 Borel 分别说。只有一个奇单根的 Borel 里有一个叫标准（distinguished）Borel：\(B(m|n)\)、\(D(m|n)\) 的标准 Borel 是“\(\delta\) 在前”，\(C(n+1)\) 的是“\(\epsilon\) 在前”。
-- \(\mathfrak{osp}(2m|2n)\) 在 \(m=1\) 时就是 \(C(n+1)\)；它的“\(\delta\) 在前”的 Borel 有两个奇单根 \(\delta_1\pm\epsilon_1\)，Lean 里的 \(\mathfrak{osp}(2M|2N)\) 包括 \(M=1\)，所以这个 Borel 也在认证的范围里。
-
-## 各型的现状
-
-行按型分组，每一行是一个 Borel 与一类奇正根。三列分别问：在超平面上，奇异向量是否恰好一维；有没有显式公式；公式在哪里为零，为零处用什么代替。认证的标签链接到本书相应的一节，“◆ Lean”链接到形式化登记表的条目。
+行按型分组，每一行是一个 Borel 与一类奇正根。三列分别问：在超平面上，奇异向量是否恰好一维；有没有显式公式；公式在哪里为零，为零处用什么代替。认证的标签链接到本书相应的一节，“◆ Lean”链接到形式化登记表的条目。超平面之外为零不单列：“\(\delta\) 在前”的 \(\mathfrak{osp}\) 已认证（[登记表](#/lean)的“超平面之外没有奇异向量”一条），其余是经典论证。
 
 {{classification:status}}
 
 ## 怎么读这张表
 
 - **认证的范围**：\(\mathfrak{gl}(m|n)\) 与 \(\mathfrak{osp}\) 的“\(\delta\) 在前”的 Borel。\(\mathfrak{osp}\) 的 Lean 陈述对一般的 \(M\)、\(N\) 成立（\(\mathfrak{osp}(2M|2N)\) 与 \(\mathfrak{osp}(2M+1|2N)\)），不是小秩；它们与论文的对应依赖 [[osp]] 的可信定义。
-- **纸面的范围**：\(\mathfrak{osp}(2m|2n)\) 的“\(\epsilon\) 在前”的 Borel（包括 \(C(n+1)\) 的标准 Borel）；\(\mathfrak{osp}(1|2n)\) 的根 \(\delta_s\) 的唯一性；例外型 \(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\) 上由一个奇单根给出、分次深度不超过 2 的 Borel（\(F(4)\) 有两个这样的 Borel）。这些是 LeanProver 的证明稿，经另一个模型实例审稿，没有经过人审查，没有写成 Lean。
-- **计算的规模**：例外型的精确计算，\(D(2,1;\alpha)\) 取 7 个 \(\alpha\) 值，共 53201 个 (根, 权)；\(G(3)\) 13170 个；\(F(4)\) 的标准 Borel 60271 个，另两个 Borel 各 2923 个；没有发现反例。\(F(4)\) 的第三个 Borel 分次深度为 4，证明的方法不适用，那里只有这些计算。
+- **纸面的范围**：\(\mathfrak{osp}(2m|2n)\) 的“\(\epsilon\) 在前”的 Borel（包括 \(C(n+1)\) 的标准 Borel）；例外型 \(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\) 上由一个奇单根给出、分次深度不超过 2 的 Borel（\(F(4)\) 有两个这样的 Borel）。
+- **计算的规模**：例外型的精确计算，\(D(2,1;\alpha)\) 取 7 个 \(\alpha\) 值，共 53201 个 (根, 权)；\(G(3)\) 13170 个；\(F(4)\) 的标准 Borel 60271 个，另两个 Borel 各 2923 个；没有发现反例。
 - **同态的存在**（\(\beta\) 迷向时）本来已知：Musson 的 Šapovalov 元（Musson 2017，见 [[conjecture-8]]）。非迷向的根，即 \(\mathfrak{osp}(2m+1|2n)\) 的 \(\delta_s\) 与 \(G(3)\) 的 \(\delta\)，Sale 2017（arXiv:1710.09966）已经给出奇异向量的存在与显式公式，那里没有确定 Hom 的维数是否为 1；那个公式与链和公式没有逐项比较。表里各型的内容是唯一性（对每个 \(\lambda\)，维数不超过 1）、显式公式和它的零点。
 - **链和公式不是新公式**：它在 \(\mathfrak g_0\) 上的部分是经典的 Mickelsson–Zhelobenko 降算子公式（见 [[chain-formula]] 的“文献”一节）。
 - **不能说论文的 Conjecture 8 已经完全证明**：例外型只有纸面证明与计算，没有写成 Lean，也没有经人审查；有几个奇单根的 Borel 没有覆盖（\(\mathfrak{osp}(2|2n)\) 的“\(\delta\) 在前”除外）。
@@ -39,7 +84,6 @@
 
 ## 出处
 
-- V. G. Kac, *Lie superalgebras*, Adv. Math. 26 (1977), 8–96：分类。
-- L. Frappat, A. Sciarrino, P. Sorba, *Dictionary on Lie superalgebras*, arXiv:hep-th/9607161：核对分类表用。
 - LLW 2019：Theorem 1、Proposition 9、Conjecture 8、Example 10。
+- 分类：Kac 1977；核对用 Frappat–Sciarrino–Sorba 1996。
 - 认证的条目：[形式化](#/lean)；纸面证明与计算核对：LeanProver 的证明稿与计算脚本（不在本站上）。

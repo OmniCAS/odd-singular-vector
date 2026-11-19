@@ -187,12 +187,6 @@ for (const file of ["book/intro.md", "en/book/intro.md"]) {
     }
     if (typeof pair.en === "string" && /[一-鿿]/.test(pair.en.replace(/\\\([\s\S]*?\\\)/g, ""))) err(`${where}: Chinese in the English text`);
   };
-  for (const [index, entry] of (data.kac ?? []).entries()) {
-    const where = `classification.yaml: kac[${index}]`;
-    if (!["basic", "exceptional", "strange", "cartan"].includes(entry.class)) err(`${where}: unknown class ${entry.class}`);
-    for (const key of ["realization", "even", "odd"]) bilingual(`${where}.${key}`, entry[key]);
-    bilingual(`${where}.name`, entry.nameEn ? { zh: entry.name, en: entry.nameEn } : entry.name);
-  }
   let certifiedChips = 0;
   for (const group of data.status ?? []) {
     const where = `classification.yaml: ${group.id}`;

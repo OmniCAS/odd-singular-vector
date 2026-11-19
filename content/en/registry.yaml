@@ -67,6 +67,10 @@ sources:
 concepts:
   lie-superalgebra:
     summary: "The ℤ/2-graded analogue of a Lie algebra: the bracket is super-antisymmetric and satisfies the super Jacobi identity, with an extra minus sign when two odd elements are exchanged. gl(m|n) is the basic example."
+  superalgebra-classification:
+    summary: "Kac's classification: the classical ones (reductive even part) split into the basic ones (with a non-degenerate even invariant form: A, B, C, D and the exceptional D(2,1;α), G(3), F(4)) and the strange ones (P(n), Q(n)); the rest are of Cartan type. Conjecture 8 is posed for the basic types only."
+  borel-subalgebras:
+    summary: "The roots of a basic type are even or odd, and an odd root is isotropic or not. A Borel subalgebra is given by a set of positive roots; the Borel subalgebras are not all conjugate, they are related by odd reflections, and ρ depends on the Borel subalgebra. Among those with a single odd simple root is the distinguished one, which gives a grading of depth at most 2."
   enveloping-algebra:
     summary: "U(𝔤) is the tensor algebra modulo x⊗y − (−1)^{|x||y|} y⊗x − [x,y]. For gl(m|n) it is the free algebra on the generators E_{ij} modulo the supercommutation relations. This is how the trusted definition in Lean is written."
   super-pbw:

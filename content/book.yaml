@@ -16,14 +16,22 @@ parts:
   - id: preliminaries
     title: { zh: 预备知识, en: Preliminaries }
     chapters:
-      - id: superalgebras
-        title: { zh: 李超代数与超 PBW 定理, en: Lie superalgebras and the super PBW theorem }
+      - id: lie-superalgebras
+        title: { zh: 李超代数及其分类, en: Lie superalgebras and their classification }
         intro:
           zh: |-
-            本章介绍全书用到的超代数语言：李超代数的符号规则、超泛包络代数，以及超 PBW 定理。Lean 的可信定义直接用生成元与关系写出 \(U(\mathfrak{gl}(m|n))\)；超 PBW 定理的两半在形式化里分别承担“非零”（线性无关）与“唯一”（张成）。
+            本章先给出李超代数的定义与符号规则，再介绍有限维单李超代数的分类：classical 的分 basic 与 strange，其余是 Cartan 型；basic 型是 \(A\)、\(B\)、\(C\)、\(D\) 四个系列与三个例外型 \(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\)。论文的问题与 Conjecture 8 都只对 basic 型提出。最后一节讲 basic 型的根系、Borel 子代数与奇反射：同一个李超代数有几个不共轭的 Borel，奇异向量与超平面条件都要相对于取定的 Borel 来说。读完这一章，就能看懂第三部分末尾按型、按 Borel 列出的[现状](#/classification)。
           en: |-
-            This chapter introduces the super language used throughout the book: the sign rule of Lie superalgebras, the super enveloping algebra, and the super PBW theorem. The trusted Lean definition writes \(U(\mathfrak{gl}(m|n))\) directly by generators and relations; in the formalization the two halves of the super PBW theorem carry “nonzero” (linear independence) and “unique” (spanning).
-        sections: [lie-superalgebra, enveloping-algebra, super-pbw]
+            This chapter first gives the definition of a Lie superalgebra and the sign rule, then the classification of the finite-dimensional simple Lie superalgebras: the classical ones split into basic and strange, the rest are of Cartan type; the basic types are the four series \(A\), \(B\), \(C\), \(D\) and the three exceptional types \(D(2,1;\alpha)\), \(G(3)\), \(F(4)\). The paper's question and Conjecture 8 are posed for the basic types only. The last section is about the roots, Borel subalgebras and odd reflections of the basic types: one Lie superalgebra has several Borel subalgebras that are not conjugate, and singular vectors and the hyperplane condition are relative to a fixed one. With this chapter one can read [the state of each type](#/classification), listed type by type and Borel by Borel at the end of Part III.
+        sections: [lie-superalgebra, superalgebra-classification, borel-subalgebras]
+      - id: superalgebras
+        title: { zh: 超泛包络代数与超 PBW 定理, en: The enveloping superalgebra and the super PBW theorem }
+        intro:
+          zh: |-
+            本章介绍超泛包络代数与超 PBW 定理。Lean 的可信定义直接用生成元与关系写出 \(U(\mathfrak{gl}(m|n))\)；超 PBW 定理的两半在形式化里分别承担“非零”（线性无关）与“唯一”（张成）。
+          en: |-
+            This chapter introduces the enveloping superalgebra and the super PBW theorem. The trusted Lean definition writes \(U(\mathfrak{gl}(m|n))\) directly by generators and relations; in the formalization the two halves of the super PBW theorem carry “nonzero” (linear independence) and “unique” (spanning).
+        sections: [enveloping-algebra, super-pbw]
       - id: gl-mn
         title: { zh: "gl(m|n)：指标、根与权", en: "gl(m|n): indices, roots and weights" }
         intro:
@@ -74,7 +82,7 @@ parts:
             This chapter covers §2.4 of the paper: the ortho-symplectic Lie superalgebra \(\mathfrak{osp}(M|2n)\) has two kinds of isotropic odd positive roots. For \(\delta_s-\epsilon_t\) the same formula gives the unique singular vector (Proposition 9); for \(\delta_s+\epsilon_t\) the paper gives only an example with 15 terms (Example 10), and poses Conjecture 8 for basic Lie superalgebras in general. With the standard Borel subalgebra, \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\) is proved in Lean and certified by comparator for both kinds of roots. The last section is an explicit formula for the singular vector, the [chain-sum formula](#/c/chain-formula), which is not in the paper: one expression for the three kinds of roots \(\delta_s\pm\epsilon_t\) and \(\delta_s\), giving the unique singular vector on the hyperplane (for \(\delta_s+\epsilon_t\) in \(\mathfrak{osp}(2M|2N)\) on \(l_t=0\), replaced by its derivative along \(\beta\)); this is certified too. The exceptional types are not written in Lean.
         sections: [osp, proposition-9, example-10, conjecture-8, chain-formula]
       - id: classification
-        title: { zh: 李超代数的分类与各型的现状, en: The classification and the state of each type }
+        title: { zh: 各型的现状：定理与猜想, en: "The state of each type: a theorem and a conjecture" }
         guide: classification
   - id: computed
     title: { zh: 计算核对, en: Computed checks }

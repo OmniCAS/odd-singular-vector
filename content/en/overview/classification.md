@@ -1,37 +1,82 @@
-This page puts the classification of the finite-dimensional simple Lie superalgebras next to what is known, type by type, about odd singular vectors. The question: \(\mathfrak g\) is a basic Lie superalgebra with a fixed Borel subalgebra \(\mathfrak b\), \(\beta\) is an odd positive root and \(\lambda\) a weight; how many singular vectors of weight \(\lambda-\beta\) does the Verma module \(M(\lambda)\) have (equivalently, how large is \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\))? The expected answer: exactly a line on the hyperplane \(2(\lambda+\rho,\beta)=(\beta,\beta)\), and zero off it. When \(\beta\) is isotropic the condition reads \((\lambda+\rho,\beta)=0\), and this is LLW's Conjecture 8 ([[conjecture-8]]).
+This chapter gathers the results of the earlier chapters along the classification of Lie superalgebras: which types and which Borel subalgebras have results, how far those results are verified, what can be stated as a theorem, and what remains as a conjecture. For the classification and the Borel subalgebras see [Chapter 1](#/book/lie-superalgebras) ([[superalgebra-classification]], [[borel-subalgebras]]).
+
+## The question
+
+Let \(\mathfrak g\) be a basic Lie superalgebra (type A in the form \(\mathfrak{gl}(m|n)\)) with a fixed Borel subalgebra \(\mathfrak b=\mathfrak h\oplus\mathfrak n^+\), \(\beta\) an odd positive root and \(\lambda\) a weight. Write
+
+\[
+V_\beta(\lambda)=\{v\in M(\lambda)_{\lambda-\beta}:\ \mathfrak n^+v=0\};
+\]
+
+its non-zero elements are the singular vectors of \(M(\lambda)\) of weight \(\lambda-\beta\). A homomorphism \(M(\lambda-\beta)\to M(\lambda)\) is determined by the image of the highest weight vector, which can be any element of \(V_\beta(\lambda)\), so \(\dim V_\beta(\lambda)=\dim\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\). The expected answer is a dichotomy:
+
+\[
+\dim V_\beta(\lambda)=\begin{cases}1, & 2(\lambda+\rho,\beta)=(\beta,\beta),\\ 0, & \text{otherwise}.\end{cases}
+\]
+
+For isotropic \(\beta\) the condition reads \((\lambda+\rho,\beta)=0\), and the half on the hyperplane is LLW's [[conjecture-8]]. The half off the hyperplane is classical: if \(V_\beta(\lambda)\ne0\), the quadratic Casimir element acts by the same scalar on \(M(\lambda)\) and on a singular vector of weight \(\lambda-\beta\), that is \((\lambda+\rho,\lambda+\rho)=(\lambda-\beta+\rho,\lambda-\beta+\rho)\), which is \(2(\lambda+\rho,\beta)=(\beta,\beta)\). The argument works for every basic type and every Borel subalgebra (with the \(\rho\) of that Borel subalgebra).
+
+## Theorem
+
+**Theorem.** Let \((\mathfrak g,\mathfrak b)\) be one of:
+
+1. \(\mathfrak{gl}(m|n)\) with the distinguished Borel subalgebra;
+2. \(\mathfrak{osp}(M|2n)\), \(M\ge1\), with the Borel subalgebra “\(\delta\) first” (the distinguished one when \(M\) is odd or \(M\ge4\); for \(M=2\) it has two odd simple roots);
+3. \(\mathfrak{osp}(2m|2n)\), \(m\ge1\), with the Borel subalgebra “\(\epsilon\) first” (for \(m=1\) the distinguished Borel subalgebra of \(C(n+1)\));
+4. \(D(2,1;\alpha)\), \(G(3)\), \(F(4)\) with the distinguished Borel subalgebra, and \(F(4)\) with its second Borel subalgebra with a single odd simple root.
+
+Then for every odd positive root \(\beta\) of \(\mathfrak g\) and every weight \(\lambda\) the dichotomy above holds; and on the hyperplane \(V_\beta(\lambda)\) is spanned by an explicitly written vector.
+
+The parts are verified to different degrees (for the meaning of the states see the section “The four states” below):
+
+| Case | Zero off the hyperplane | A line on the hyperplane | An explicit spanning vector |
+| --- | --- | --- | --- |
+| 1. \(\mathfrak{gl}(m|n)\) | classical argument, not in Lean | **certified** (Theorem 1) | **certified** (formula (7)) |
+| 2. \(\mathfrak{osp}(M|2n)\), “\(\delta\) first” | **certified** | **certified** | **certified** (chain sum; on \(l_t=0\) its derivative) |
+| 3. “\(\epsilon\) first” | **on paper** | **on paper**, **computed** in small ranks | **on paper** (chain sum) |
+| 4. exceptional types | **on paper** | **on paper**, **computed** | **on paper** (product of shifted Casimir elements) |
+
+What is “certified” is in the \(\mathfrak{gl}\) and \(\mathfrak{osp}\) groups of [the formalization](#/lean); what is “on paper” are proof drafts by LeanProver, refereed by another model instance and not checked by a human.
+
+**Corollary.** For every basic type (type A in the form \(\mathfrak{gl}(m|n)\)) with its distinguished Borel subalgebra and every odd positive root, the dichotomy holds, with an explicit spanning vector on the hyperplane. Both halves are certified for \(B(m|n)\) (including \(B(0|n)=\mathfrak{osp}(1|2n)\)) and \(D(m|n)\); for type A the half on the hyperplane is certified and the other half is the classical argument; type \(C\) and the three exceptional types have proofs on paper only.
+
+This is because the distinguished Borel subalgebra of every basic type is among the cases of the theorem: type A is case 1, types \(B\) and \(D\) case 2, type \(C\) case 3, and the exceptional types case 4.
+
+## Conjecture
+
+**Conjecture.** For every basic Lie superalgebra \(\mathfrak g\) (type A in the form \(\mathfrak{gl}(m|n)\)), every Borel subalgebra, every odd positive root \(\beta\) and every weight \(\lambda\), the dichotomy holds.
+
+- The half off the hyperplane is classical for every Borel subalgebra, so the content of the conjecture is that there is exactly a line on the hyperplane. For isotropic \(\beta\) this is LLW's Conjecture 8 (the paper does not restrict the Borel subalgebra); including the non-isotropic odd roots (\(\delta_s\) of \(B(m|n)\), \(\delta\) of \(G(3)\)) is this site's extension.
+- What supports it: all the cases of the theorem, among them \(\mathfrak{osp}(2|2n)\) “\(\delta\) first”, a Borel subalgebra with two odd simple roots, which is certified; the third Borel subalgebra of \(F(4)\) with a single odd simple root (a grading of depth 4, where the method of proof does not apply), where an exact computation of 2923 pairs (root, weight) agrees throughout, including the two odd positive roots that lie in \(\mathfrak g_3\). No counterexample was found.
+- No search of the literature was made to see whether the conjecture has been proved or disproved.
+
+To turn the conjecture into a theorem one still needs:
+
+- Borel subalgebras with several odd simple roots: apart from \(\mathfrak{osp}(2|2n)\) “\(\delta\) first” there is no result; the present proofs rest on a grading given by one odd simple root, of depth at most 2, which these do not have.
+- The Borel subalgebra of depth 4 of \(F(4)\): computed only.
+- A human check of the proofs on paper; and, in Lean, the Borel subalgebra “\(\epsilon\) first”, the exceptional types, and the half of \(\mathfrak{gl}(m|n)\) off the hyperplane.
+
+Outside the conjecture: \(\mathfrak{sl}(n|n)\) and \(\mathfrak{psl}(n|n)\) (a degenerate form, or linearly dependent simple roots), and the strange and Cartan types (no non-degenerate even invariant form, so the question is not posed).
 
 ## The four states
 
-Every cell of the table consists of one or more labels; each label is one of the four states below, and there is an extra mark “in the literature”:
+In the table below, every cell consists of one or more labels; each label is one of the four states, and there is an extra mark “in the literature”:
 
 {{classification:legend}}
 
-The four states are kept apart and never merged. A cell may carry several labels, each for its own part: for example a proof “on paper” together with “computed” checks, or “certified” for \(m\ge1\) and “on paper” for \(m=0\).
+The four states are kept apart and never merged. A cell may carry several labels, each for its own part: for example a proof “on paper” together with “computed” checks, or a proof “on paper” for an exceptional type together with the mark “in the literature”.
 
-The half “zero off the hyperplane” is not in the table: if \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))\ne0\), the quadratic Casimir element acts on \(M(\lambda-\beta)\) and on \(M(\lambda)\) by the same scalar, that is \((\lambda-\beta+\rho,\lambda-\beta+\rho)=(\lambda+\rho,\lambda+\rho)\), which is \(2(\lambda+\rho,\beta)=(\beta,\beta)\). This holds for every basic type and every Borel subalgebra; it is the classical argument and is not written in Lean. So the table only asks about the hyperplane.
+## Cell by cell
 
-## The classification
-
-The finite-dimensional simple Lie superalgebras over the complex numbers with non-zero odd part were classified by Kac (Kac 1977). Those whose even part acts completely reducibly on the odd part are called classical (equivalently, the even part is a reductive Lie algebra); among the classical ones, those with a non-degenerate invariant bilinear form are called basic, and the other two families \(P(n)\), \(Q(n)\) are called strange; the ones that are not classical are of Cartan type. Type I means that the odd part is the sum of two irreducible \(\mathfrak g_{\bar0}\)-modules, type II that it is irreducible.
-
-{{classification:kac}}
-
-- The facts of the table were checked against Tables II and III of Frappat–Sciarrino–Sorba, *Dictionary on Lie superalgebras* (arXiv:hep-th/9607161), and against its sections on \(F(4)\), \(G(3)\), \(D(2,1;\alpha)\), \(P(n)\), \(Q(n)\) and the Cartan types. \(A(m|n)\cong A(n|m)\); the dictionary writes \(m>n\ge0\).
-- In the computations type A is used in the form \(\mathfrak{gl}(m|n)\). On \(\mathfrak{sl}(n|n)\) the form is degenerate, and the simple roots of \(\mathfrak{psl}(n|n)\) are linearly dependent; neither is treated here.
-- One \(\mathfrak g\) has several Borel subalgebras that are not conjugate, related by odd reflections, and a statement has to be made for each of them. Among the Borel subalgebras with a single odd simple root, one is called distinguished: for \(B(m|n)\) and \(D(m|n)\) it is “\(\delta\) first”, for \(C(n+1)\) it is “\(\epsilon\) first”.
-- For \(m=1\), \(\mathfrak{osp}(2m|2n)\) is \(C(n+1)\); its Borel subalgebra “\(\delta\) first” has two odd simple roots \(\delta_1\pm\epsilon_1\). The Lean \(\mathfrak{osp}(2M|2N)\) includes \(M=1\), so this Borel subalgebra is within the certified range as well.
-
-## The state of each type
-
-The rows are grouped by type; each row is one Borel subalgebra with one kind of odd positive root. The three columns ask: on the hyperplane, do the singular vectors form exactly a line; is there an explicit formula; where does the formula vanish, and what replaces it there. A certified label links to the section of this book, and “◆ Lean” to the item of the formalization registry.
+The rows are grouped by type; each row is one Borel subalgebra with one kind of odd positive root. The three columns ask: on the hyperplane, do the singular vectors form exactly a line; is there an explicit formula; where does the formula vanish, and what replaces it there. A certified label links to the section of this book, and “◆ Lean” to the item of the formalization registry. Zero off the hyperplane has no column of its own: it is certified for \(\mathfrak{osp}\) with “\(\delta\) first” (the item “no singular vector off the hyperplane” of [the registry](#/lean)), and is the classical argument elsewhere.
 
 {{classification:status}}
 
 ## How to read the table
 
 - **What is certified**: \(\mathfrak{gl}(m|n)\), and \(\mathfrak{osp}\) with the Borel subalgebra “\(\delta\) first”. The Lean statements for \(\mathfrak{osp}\) hold for general \(M\), \(N\) (\(\mathfrak{osp}(2M|2N)\) and \(\mathfrak{osp}(2M+1|2N)\)), not for small ranks only; their match with the paper rests on the trusted definitions of [[osp]].
-- **What is on paper**: \(\mathfrak{osp}(2m|2n)\) with the Borel subalgebra “\(\epsilon\) first” (including the distinguished Borel subalgebra of \(C(n+1)\)); uniqueness for the root \(\delta_s\) of \(\mathfrak{osp}(1|2n)\); the exceptional types \(D(2,1;\alpha)\), \(G(3)\), \(F(4)\) with the Borel subalgebras given by one odd simple root and a grading of depth at most 2 (\(F(4)\) has two of these). These are proof drafts by LeanProver, refereed by another model instance, not checked by a human, and not written in Lean.
-- **How far the computations go**: the exact computations on the exceptional types cover 53201 pairs (root, weight) for \(D(2,1;\alpha)\) with 7 values of \(\alpha\), 13170 for \(G(3)\), 60271 for the distinguished Borel subalgebra of \(F(4)\) and 2923 for each of its other two; no counterexample was found. The third Borel subalgebra of \(F(4)\) has a grading of depth 4, where the method of proof does not apply; there are only these computations.
+- **What is on paper**: \(\mathfrak{osp}(2m|2n)\) with the Borel subalgebra “\(\epsilon\) first” (including the distinguished Borel subalgebra of \(C(n+1)\)); the exceptional types \(D(2,1;\alpha)\), \(G(3)\), \(F(4)\) with the Borel subalgebras given by one odd simple root and a grading of depth at most 2 (\(F(4)\) has two of these).
+- **How far the computations go**: the exact computations on the exceptional types cover 53201 pairs (root, weight) for \(D(2,1;\alpha)\) with 7 values of \(\alpha\), 13170 for \(G(3)\), 60271 for the distinguished Borel subalgebra of \(F(4)\) and 2923 for each of its other two; no counterexample was found.
 - **Existence of the homomorphism** (for isotropic \(\beta\)) was known: Musson's Šapovalov elements (Musson 2017, see [[conjecture-8]]). For the non-isotropic roots, \(\delta_s\) of \(\mathfrak{osp}(2m+1|2n)\) and \(\delta\) of \(G(3)\), Sale 2017 (arXiv:1710.09966) already gives existence and an explicit formula for the singular vector, without settling whether the space of homomorphisms is one-dimensional; that formula has not been compared term by term with the chain-sum formula. What the table records type by type is uniqueness (dimension at most 1 for every \(\lambda\)), an explicit formula, and where it vanishes.
 - **The chain-sum formula is not a new formula**: its part on \(\mathfrak g_0\) is the classical lowering-operator formula of Mickelsson–Zhelobenko (see the section “Literature” of [[chain-formula]]).
 - **The paper's Conjecture 8 cannot be called fully proved**: the exceptional types have proofs on paper and computations only, are not written in Lean and were not checked by a human; Borel subalgebras with several odd simple roots are not covered (except “\(\delta\) first” for \(\mathfrak{osp}(2|2n)\)).
@@ -39,7 +84,6 @@ The rows are grouped by type; each row is one Borel subalgebra with one kind of 
 
 ## Sources
 
-- V. G. Kac, *Lie superalgebras*, Adv. Math. 26 (1977), 8–96: the classification.
-- L. Frappat, A. Sciarrino, P. Sorba, *Dictionary on Lie superalgebras*, arXiv:hep-th/9607161: used to check the table of the classification.
 - LLW 2019: Theorem 1, Proposition 9, Conjecture 8, Example 10.
+- The classification: Kac 1977; checked against Frappat–Sciarrino–Sorba 1996.
 - The certified items: [the formalization](#/lean); the proofs on paper and the computations: LeanProver's proof drafts and scripts (not on this site).

@@ -155,11 +155,11 @@ const OVERVIEW_DOCS = {
   },
   classification: {
     file: "classification",
-    get crumb() { return tr("分类与现状", "Classification and state"); },
-    get title() { return tr("李超代数的分类与各型的奇奇异向量", "The classification of Lie superalgebras and the odd singular vectors of each type"); },
-    get subtitle() { return tr("Kac 的分类表；按型、Borel 与根的种类，分四种状态（认证、纸面、计算、未覆盖）写出现状", "Kac's classification; type by type, Borel by Borel and root by root, the state in four kinds (certified, on paper, computed, not covered)"); },
+    get crumb() { return tr("各型的现状", "The state of each type"); },
+    get title() { return tr("各型的奇奇异向量：已有的定理与猜想", "Odd singular vectors type by type: the theorem we have and a conjecture"); },
+    get subtitle() { return tr("按分类与 Borel 收拢全书的结论：一条定理（各部分分认证、纸面、计算）、它的推论与一条猜想，以及逐格的现状", "The results of the book gathered along the classification and the Borel subalgebras: a theorem (its parts certified, on paper or computed), its corollary and a conjecture, and the state cell by cell"); },
     get other() { return [["paper-guide", tr("论文导读", "The paper")], ["computations", tr("计算核对", "Computed checks")], ["errata", tr("勘误", "Errata")]]; },
-    concepts: ["conjecture-8", "chain-formula", "osp", "proposition-9", "theorem-1", "atypical", "lie-superalgebra"],
+    concepts: ["superalgebra-classification", "borel-subalgebras", "conjecture-8", "chain-formula", "osp", "proposition-9", "theorem-1"],
   },
   computations: {
     file: "computations",

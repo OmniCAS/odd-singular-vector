@@ -75,6 +75,26 @@ concepts:
     deps: []
     sources: ["Cheng–Wang 2012 Ch. 1", "LLW 2019 §2.1"]
 
+  - id: superalgebra-classification
+    title: "有限维单李超代数的分类"
+    en: "The classification of the simple Lie superalgebras"
+    layer: L0
+    kind: background
+    status: classical
+    summary: "Kac 的分类：classical（偶部约化）分 basic（有非退化的偶不变型：A、B、C、D 与例外型 D(2,1;α)、G(3)、F(4)）与 strange（P(n)、Q(n)），其余是 Cartan 型。Conjecture 8 只对 basic 型提出。"
+    deps: [lie-superalgebra]
+    sources: ["Kac 1977", "Frappat–Sciarrino–Sorba 1996", "Cheng–Wang 2012 Ch. 1"]
+
+  - id: borel-subalgebras
+    title: "根系、Borel 子代数与奇反射"
+    en: "Roots, Borel subalgebras and odd reflections"
+    layer: L0
+    kind: background
+    status: classical
+    summary: "basic 型的根分偶根与奇根，奇根分迷向与非迷向。Borel 子代数由一组正根给出，彼此不全共轭，由奇反射相连；ρ 依赖于 Borel。只有一个奇单根的 Borel 里有标准 Borel，它给出深度至多 2 的分次。"
+    deps: [superalgebra-classification]
+    sources: ["Frappat–Sciarrino–Sorba 1996", "Cheng–Wang 2012 Ch. 1", "LLW 2019 §2.4"]
+
   - id: enveloping-algebra
     title: "超泛包络代数"
     en: "Universal enveloping superalgebra"
@@ -227,7 +247,7 @@ concepts:
     kind: definition
     status: classical
     summary: "保持一个偶的超对称双线性型的算子，偶部是 so(M) ⊕ sp(2n)。奇正根 δᵢ ± ε_k 都是 isotropic。论文的根向量表里 e_{δᵢ−δⱼ} 的符号要改（勘误 8）。"
-    deps: [lie-superalgebra, roots-rho]
+    deps: [lie-superalgebra, roots-rho, borel-subalgebras]
     sources: ["LLW 2019 §2.4", "Cheng–Wang 2012 Ch. 1"]
 
   - id: proposition-9
@@ -257,7 +277,7 @@ concepts:
     kind: conjecture
     status: conjecture
     summary: "对 basic 李超代数与 isotropic 奇正根 β，(λ+ρ,β) = 0 时 Hom(M(λ−β), M(λ)) = ℂ。Hom 非零由 Musson 的 Šapovalov 元给出；唯一性在 gl(m|n)、osp 的 δ−ε、D(2|1;ζ) 已知。osp(M|2N)（标准 Borel）的 δ+ε 由本仓库的 Lean 证明并经 comparator 认证，奇异向量的显式公式（链和公式）也已认证；G(3)、F(4) 等其余情形未解决（检索不完全）。"
-    deps: [theorem-1, proposition-9, osp]
+    deps: [theorem-1, proposition-9, osp, superalgebra-classification]
     sources: ["LLW 2019 Conjecture 8", "Musson 2017", "Musson 2013", "Cheng–Wang 2017"]
 
   - id: chain-formula

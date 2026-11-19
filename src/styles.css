@@ -3778,7 +3778,6 @@ h1 .book-num {
   font-size: 13px;
 }
 
-.prose table.cls-kac { min-width: 680px; }
 .prose table.cls-status { min-width: 700px; table-layout: fixed; }
 
 .prose .cls-table th,
@@ -3803,9 +3802,7 @@ h1 .book-num {
   color: var(--muted);
 }
 
-.cls-table tr.cls-out td,
-.cls-kac tr.cls-kac-strange td,
-.cls-kac tr.cls-kac-cartan td {
+.cls-table tr.cls-out td {
   color: var(--muted);
 }
 
@@ -3813,10 +3810,9 @@ h1 .book-num {
   text-align: center;
 }
 
-/* On a narrow screen the two tables are stacked: one card per row, each cell headed by its column. */
+/* On a narrow screen the table is stacked: one card per row, each cell headed by its column. */
 @media (max-width: 640px) {
   .prose table.cls-table,
-  .prose table.cls-kac,
   .prose table.cls-status {
     display: block;
     min-width: 0;
@@ -3865,7 +3861,6 @@ h1 .book-num {
     text-align: left;
   }
 
-  .cls-kac td.cls-name,
   .cls-status td.cls-borel {
     font-weight: 600;
   }

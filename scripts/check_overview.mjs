@@ -44,8 +44,8 @@ const PAGES = {
     en: ["Where the data come from", "Reproducing", "Method", "Reading the results"],
   },
   "classification.md": {
-    zh: ["四种状态", "分类", "各型的现状", "怎么读这张表", "出处"],
-    en: ["The four states", "The classification", "The state of each type", "How to read the table", "Sources"],
+    zh: ["问题", "定理", "猜想", "四种状态", "逐格的现状", "怎么读这张表", "出处"],
+    en: ["The question", "Theorem", "Conjecture", "The four states", "Cell by cell", "How to read the table", "Sources"],
   },
   "cases.md": {
     zh: ["记号", "三条结论", "读系数"],

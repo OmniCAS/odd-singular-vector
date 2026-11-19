@@ -23,6 +23,24 @@ papers:
     url: null
     file: null
 
+  - id: kac-1977
+    cite: ["Kac 1977"]
+    authors: "V. G. Kac"
+    title: "Lie superalgebras"
+    venue: "Adv. Math. 26 (1977), 8–96"
+    year: 1977
+    url: null
+    file: null
+
+  - id: fss-1996
+    cite: ["Frappat–Sciarrino–Sorba 1996"]
+    authors: "L. Frappat, A. Sciarrino, P. Sorba"
+    title: "Dictionary on Lie superalgebras"
+    venue: "arXiv:hep-th/9607161"
+    year: 1996
+    url: "https://arxiv.org/abs/hep-th/9607161"
+    file: null
+
   - id: musson-2017
     cite: ["Musson 2017"]
     authors: "Ian M. Musson"

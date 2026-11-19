@@ -19,7 +19,7 @@ Research line: LeanProver.
 
 中英双语的研究网站，围绕 Liu–Luo–Wang 的论文：\(\mathfrak{gl}(m|n)\) 的 Verma 模里，权 \(\lambda\) 对奇正根
 \(\beta=\delta_s-\epsilon_t\) 是 atypical 时，奇异向量 \(S_{-\beta}v_\lambda^+\) 的闭公式与唯一性。它把三样东西放在一起：
-概念（24 个，含依赖图）、论文本身（页内阅读、逐条对照）、以及 `lean/` 里的 Lean 4 形式化。
+概念（26 个，含依赖图）、论文本身（页内阅读、逐条对照）、以及 `lean/` 里的 Lean 4 形式化。
 
 站上的每个结论都标明三种状态之一，处处分开：
 
@@ -60,8 +60,8 @@ npm run dev:plain / build:plain         # 不带“形式化”一栏
 | 入口 | 路由 | 内容 |
 |---|---|---|
 | 总览 | `#/` | 定理、三种状态的计数、阅读入口、模块脉络与各层概念 |
-| 正文 | `#/book`、`#/book/<章>`，以及书里的概念页与导读 | 全书：四部分九章、两个附录，左栏目录、中间正文、右栏提纲与 Lean 状态；导言、各章首页、上一节 / 下一节。目录在 `content/book.yaml`，见下 |
-| 计算 | `#/computations`、`#/experiments`、`#/exp/<id>`、`#/cases`、`#/case/<id>` | 计算核对（也是正文第 9 章，`?at=<id>` 定位一项）、SageMath 实验、28 个案例 |
+| 正文 | `#/book`、`#/book/<章>`，以及书里的概念页与导读 | 全书：四部分十章、两个附录，左栏目录、中间正文、右栏提纲与 Lean 状态；导言、各章首页、上一节 / 下一节。目录在 `content/book.yaml`，见下 |
+| 计算 | `#/computations`、`#/experiments`、`#/exp/<id>`、`#/cases`、`#/case/<id>` | 计算核对（也是正文第 10 章，`?at=<id>` 定位一项）、SageMath 实验、28 个案例 |
 | 概念 | `#/list`、`#/results`、`#/graph`、`#/c/<id>` | 概念检索、按状态分组的结论总表、依赖图、概念页 |
 | 形式化 | `#/lean/...` | 三种状态、Theorem 1 的各部分、论文覆盖、条目依赖图、全部条目、Lean 源码 |
 | 文献 | `#/papers`、`#/paper/<id>` | 文献表；原文阅读器，右栏“Lean 形式化”页签逐条对照（`?side=lean`） |
@@ -74,9 +74,10 @@ comparator 目标数。编号、目录树、面包屑、上一节 / 下一节都
 每个概念恰好一节、标题与小引中英文齐全、公式能渲染。原有路由（`#/c/<id>`、`#/paper-guide` 等）不变，打开的就是书里的那一页。
 版式与 Lusztig 站（OmniCAS/lusztig-a-function）的“正文”相同。
 
-第 8 章“李超代数的分类与各型的现状”（`#/classification`）的两张表来自 `content/classification.yaml`，由
-`src/classification.js` 画出；导读 `content/overview/classification.md` 用单独一行的 `{{classification:legend}}`、
-`{{classification:kac}}`、`{{classification:status}}` 放置图例与表。格子的状态是认证、纸面、计算、未覆盖四种（另有“文献已有”的标记），
+李超代数的分类在第 1 章（概念页 `superalgebra-classification`、`borel-subalgebras`，分类表直接写在 Markdown 里，按
+Frappat–Sciarrino–Sorba 核对过）。第 9 章“各型的现状：定理与猜想”（`#/classification`）把全书的结论按分类收拢成一条定理、
+一条推论与一条猜想；逐格的表来自 `content/classification.yaml`，由 `src/classification.js` 画出，导读
+`content/overview/classification.md` 用单独一行的 `{{classification:legend}}`、`{{classification:status}}` 放置图例与表。格子的状态是认证、纸面、计算、未覆盖四种（另有“文献已有”的标记），
 不合并；认证的格子要列出登记表条目，`scripts/check-content.mjs` 核对这些条目都已认证。登记表的状态变了，这张表要手改。
 
 ### 中英文

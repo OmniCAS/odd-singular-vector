@@ -1,10 +1,8 @@
-# The classification of the finite-dimensional simple Lie superalgebras over ℂ (Kac 1977) and, type
-# by type, what is known here about odd singular vectors. The guide #/classification
-# (content/overview/classification.md) shows the two tables (src/classification.js).
-#
-# Facts of `kac` were checked against Frappat–Sciarrino–Sorba, Dictionary on Lie superalgebras
-# (arXiv:hep-th/9607161): Tables II and III, and the sections on F(4), G(3), D(2,1;α), P(n), Q(n)
-# and the Cartan type superalgebras.
+# Type by type, Borel by Borel, what is known here about odd singular vectors. The guide
+# #/classification (content/overview/classification.md, "the state of each type: a theorem and a
+# conjecture") shows the table (src/classification.js). Kac's classification itself is the section
+# content/concepts/superalgebra-classification.md (checked against Frappat–Sciarrino–Sorba,
+# arXiv:hep-th/9607161).
 #
 # `status`: one group per type, one row per (Borel, odd positive roots). The three columns are
 #   dim      — the singular vectors of weight λ−β on the hyperplane 2(λ+ρ,β) = (β,β) form a line;
@@ -18,93 +16,6 @@
 #   none      — nothing here;
 #   literature — not a state: the result is already in the literature (shown as an extra mark).
 # The four states are never merged into one. `href` links the chip to a page of the book.
-
-kac:
-  - class: basic
-    name: '\(A(m|n)\)，\(m\ne n\)，\(m,n\ge0\)'
-    nameEn: '\(A(m|n)\), \(m\ne n\), \(m,n\ge0\)'
-    realization: '\(\mathfrak{sl}(m+1|n+1)\)'
-    even: '\(\mathfrak{sl}(m+1)\oplus\mathfrak{sl}(n+1)\oplus\mathbb C\)'
-    type: I
-    odd: { zh: 全部迷向, en: all isotropic }
-  - class: basic
-    name: '\(A(n|n)\)，\(n\ge1\)'
-    nameEn: '\(A(n|n)\), \(n\ge1\)'
-    realization: '\(\mathfrak{psl}(n+1|n+1)\)'
-    even: '\(\mathfrak{sl}(n+1)\oplus\mathfrak{sl}(n+1)\)'
-    type: I
-    odd: { zh: 全部迷向, en: all isotropic }
-  - class: basic
-    name: '\(B(m|n)\)，\(m\ge0\)，\(n\ge1\)'
-    nameEn: '\(B(m|n)\), \(m\ge0\), \(n\ge1\)'
-    realization: '\(\mathfrak{osp}(2m+1|2n)\)'
-    even: '\(\mathfrak{so}(2m+1)\oplus\mathfrak{sp}(2n)\)'
-    type: II
-    odd:
-      zh: '\(\pm\delta_i\pm\epsilon_j\) 迷向；\(\pm\delta_i\) 非迷向（\(2\delta_i\) 是偶根）'
-      en: '\(\pm\delta_i\pm\epsilon_j\) isotropic; \(\pm\delta_i\) not isotropic (\(2\delta_i\) is an even root)'
-  - class: basic
-    name: '\(C(n+1)\)，\(n\ge1\)'
-    nameEn: '\(C(n+1)\), \(n\ge1\)'
-    realization: '\(\mathfrak{osp}(2|2n)\)'
-    even: '\(\mathbb C\oplus\mathfrak{sp}(2n)\)'
-    type: I
-    odd: { zh: 全部迷向, en: all isotropic }
-  - class: basic
-    name: '\(D(m|n)\)，\(m\ge2\)，\(n\ge1\)'
-    nameEn: '\(D(m|n)\), \(m\ge2\), \(n\ge1\)'
-    realization: '\(\mathfrak{osp}(2m|2n)\)'
-    even: '\(\mathfrak{so}(2m)\oplus\mathfrak{sp}(2n)\)'
-    type: II
-    odd: { zh: 全部迷向, en: all isotropic }
-  - class: exceptional
-    name: '\(D(2,1;\alpha)\)，\(\alpha\ne0,-1\)'
-    nameEn: '\(D(2,1;\alpha)\), \(\alpha\ne0,-1\)'
-    realization:
-      zh: '维数 \(9|8\)；\(\alpha=1\) 时是 \(D(2|1)=\mathfrak{osp}(4|2)\)；论文记作 \(D(2|1;\zeta)\)'
-      en: 'dimension \(9|8\); for \(\alpha=1\) it is \(D(2|1)=\mathfrak{osp}(4|2)\); the paper writes \(D(2|1;\zeta)\)'
-    even: '\(\mathfrak{sl}(2)\oplus\mathfrak{sl}(2)\oplus\mathfrak{sl}(2)\)'
-    type: II
-    odd:
-      zh: '\(\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3\)，全部迷向；正的 4 个'
-      en: '\(\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3\), all isotropic; 4 positive'
-  - class: exceptional
-    name: '\(G(3)\)'
-    realization: { zh: '维数 \(17|14\)', en: 'dimension \(17|14\)' }
-    even: '\(G_2\oplus\mathfrak{sl}(2)\)'
-    type: II
-    odd:
-      zh: '\(\pm\epsilon_i\pm\delta\)（12 个）迷向；\(\pm\delta\) 非迷向（\(2\delta\) 是偶根）；正的 7 个'
-      en: '\(\pm\epsilon_i\pm\delta\) (12 of them) isotropic; \(\pm\delta\) not isotropic (\(2\delta\) is an even root); 7 positive'
-  - class: exceptional
-    name: '\(F(4)\)'
-    realization: { zh: '维数 \(24|16\)', en: 'dimension \(24|16\)' }
-    even: '\(\mathfrak{so}(7)\oplus\mathfrak{sl}(2)\)'
-    type: II
-    odd:
-      zh: '\(\tfrac12(\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3\pm\delta)\)，全部迷向；正的 8 个'
-      en: '\(\tfrac12(\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3\pm\delta)\), all isotropic; 8 positive'
-  - class: strange
-    name: '\(P(n)\)，\(n\ge2\)'
-    nameEn: '\(P(n)\), \(n\ge2\)'
-    realization: { zh: '\(\mathfrak{sl}(n+1|n+1)\) 的子代数', en: 'a subalgebra of \(\mathfrak{sl}(n+1|n+1)\)' }
-    even: '\(\mathfrak{sl}(n+1)\)'
-    type: I
-    odd: { zh: 没有非退化的偶不变型，不是 basic, en: 'no non-degenerate even invariant form: not basic' }
-  - class: strange
-    name: '\(Q(n)\)，\(n\ge2\)'
-    nameEn: '\(Q(n)\), \(n\ge2\)'
-    realization: { zh: '\(\mathfrak{sl}(n+1|n+1)\) 的子代数模去中心', en: 'a subalgebra of \(\mathfrak{sl}(n+1|n+1)\) modulo its centre' }
-    even: '\(\mathfrak{sl}(n+1)\)'
-    type: II
-    odd: { zh: 没有非退化的偶不变型，不是 basic, en: 'no non-degenerate even invariant form: not basic' }
-  - class: cartan
-    name: '\(W(n)\)、\(S(n)\)、\(\tilde S(n)\)、\(H(n)\)'
-    nameEn: '\(W(n)\), \(S(n)\), \(\tilde S(n)\), \(H(n)\)'
-    realization: { zh: 'Grassmann 代数的导子代数 \(W(n)\) 与它的子代数', en: 'the derivations \(W(n)\) of a Grassmann algebra and subalgebras of it' }
-    even: '—'
-    type: '—'
-    odd: { zh: 不是 classical（偶部在奇部上不完全可约）, en: 'not classical (the even part does not act completely reducibly on the odd part)' }
 
 status:
   - id: type-a
@@ -154,9 +65,7 @@ status:
       - borel: { zh: 'δ 在前（标准）', en: 'δ first (distinguished)' }
         roots: { zh: '\(\delta_s\)：非迷向，不在 Conjecture 8 里', en: '\(\delta_s\): not isotropic, outside Conjecture 8' }
         dim:
-          - { state: certified, text: '\(m\ge1\)', href: '#/c/chain-formula', lean: [chain-unique] }
-          - { state: certified, text: { zh: '\(m=0\)，即 \(\mathfrak{osp}(1|2n)\)：存在', en: '\(m=0\), that is \(\mathfrak{osp}(1|2n)\): existence' }, href: '#/c/chain-formula', lean: [chain-formula, chain-zero] }
-          - { state: paper, text: { zh: '\(m=0\)：唯一', en: '\(m=0\): uniqueness' } }
+          - { state: certified, text: { zh: '每个 \(m\ge0\)，包括 \(\mathfrak{osp}(1|2n)\)', en: 'every \(m\ge0\), including \(\mathfrak{osp}(1|2n)\)' }, href: '#/c/chain-formula', lean: [chain-unique] }
         formula:
           - { state: certified, text: { zh: '链和公式', en: 'the chain-sum formula' }, href: '#/c/chain-formula', lean: [chain-formula] }
           - { state: literature, text: { zh: 'Sale 2017：存在与一个公式（那里没有确定维数是否为 1）', en: 'Sale 2017: existence and a formula (whether the dimension is 1 is not settled there)' } }

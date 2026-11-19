@@ -104,7 +104,7 @@ concepts:
   example-10:
     items: [plan-later, conj-8-plus, chain-formula, chain-zero]
   conjecture-8:
-    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d, chain-formula, chain-zero, chain-deriv]
+    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d, chain-formula, chain-zero, chain-deriv, off-hyperplane]
   chain-formula:
     items: [def-osp-chain, chain-formula, chain-zero, chain-unique, chain-deriv]
     decls: [posO, FO, ellO, rowsO, colsO, chainO]
