@@ -100,13 +100,13 @@ concepts:
     note: |-
       `Gen N M` 列出生成元的名字：\(T_{a,b}\)、\(P_{a,b}\)、\(Q_{a,b}\)、\(R^\pm_a\)；`mat odd x` 是它们的矩阵（论文 §2.4 的根向量，\(e_{\delta_i-\delta_j}\) 用改正后的减号）。`UO` 是这些符号上的自由代数模去关系 `RelO`：矩阵之间的线性关系，以及“超交换子等于矩阵的超括号”，所以没有手写的结构常数。`IsPos` 选出正根向量；`SO` 是公式 (7) 把 \(E_{a,b}\) 换成 \(T_{a,b}\)；`AtypicalPlus` 是 \(\beta=\delta_s+\epsilon_t\) 的 atypical 条件。Lean 的 \(N,M\) 是论文的 \(n,m\)。
   proposition-9:
-    items: [prop-9-primitive, prop-9-singular, prop-9-unique]
+    items: [prop-9-primitive, prop-9-singular, prop-9-unique, chain-unique]
   example-10:
-    items: [plan-later, conj-8-plus, chain-formula]
+    items: [plan-later, conj-8-plus, chain-formula, chain-zero]
   conjecture-8:
-    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d, chain-formula]
+    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d, chain-formula, chain-zero]
   chain-formula:
-    items: [def-osp-chain, chain-formula]
+    items: [def-osp-chain, chain-formula, chain-zero, chain-unique]
     decls: [posO, FO, ellO, rowsO, colsO, chainO]
     note: |-
       基向量 `some (false, a)`、`some (true, a)`、`none` 是权为 \(\epsilon_a\)、\(-\epsilon_a\)、\(0\) 的向量，这里位置 \(a<N\) 是 \(\delta_{N-a}\)，\(a\ge N\) 是 \(\epsilon_{a-N+1}\)（与 [[osp]] 相同）；`posO` 给出正文里的全序。`FO x y` 是 \(F_{x,y}\)，按九种情形写成生成元 \(T\)、\(P\)、\(Q\)、\(R^\pm\)；`ellO` 是 \(\ell\)；`rowsO`、`colsO` 是 \(R\)、\(C\) 的位置。`chainO odd lam i₀ p` 就是 \(W\)：\(\delta_s\) 在位置 \(p=N-s\)，起点 `i₀` 取 `some (true, q)`、`some (false, q)`、`none`，分别对应 \(\delta_s+\epsilon_t\)、\(\delta_s-\epsilon_t\)、\(\delta_s\)（\(t=q-N+1\)）。Lean 用位置写的 \(B(k)=\lambda_p-\lambda_k+(k-p)\) 就是正文的 \(a_s-a_j+(s-j)\)。

@@ -21,7 +21,7 @@
 
 ## 在论文中的作用
 
-支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。Example 10 本身没有写成 Lean。这一类根的一维性 `conjecture_8_plus` {{lean:conjecture_8_plus}} 已证并经 comparator 认证，\(\mathfrak{osp}(6|2)\) 的 \(\delta_1+\epsilon_1\) 在其中，所以论文“唯一”的那句话对超平面上的每个权成立；但这个证明不给出公式。[[chain-formula]] 给出这个奇异向量的另一种写法（对 \(2^5\) 个子集求和），Lean 证明并认证了它在一次式都不为零处是奇异向量；改正后的 Example 10 的元素也是奇异向量（算出来的），所以由唯一性，在那里两者成比例。把链和展开成这 15 个 PBW 单项式没有做，15 个系数仍然是靠计算核对的。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性；SageMath 实验推到 50 个代数、401 个情形，并且对每个权给出完整的结论（[实验](#/exp/conjecture-8)；都是算出来的）。末项 \(f_\beta\) 的系数是一次因子之积，[猜测 C1](#/exp/fbeta-coefficient) 把它推广成一般的乘积公式；后来链和公式给出了它的纸面推导，没有写成 Lean（[[chain-formula]]）。
+支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。Example 10 本身没有写成 Lean。这一类根的一维性 `conjecture_8_plus` {{lean:conjecture_8_plus}} 已证并经 comparator 认证，\(\mathfrak{osp}(6|2)\) 的 \(\delta_1+\epsilon_1\) 在其中，所以论文“唯一”的那句话对超平面上的每个权成立；这个奇异向量也有显式公式：[[chain-formula]] 把它写成对 \(2^5\) 个子集的和，Lean 证明并认证了它在超平面上恰在 \(l_1=b_1+2=0\) 处为零，其余地方张成奇异向量；改正后的 Example 10 的元素也是奇异向量（算出来的），所以在 \(l_1\ne0\) 处两者成比例。把链和展开成这 15 个 PBW 单项式没有做，15 个系数仍然是靠计算核对的。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性；SageMath 实验推到 50 个代数、401 个情形，并且对每个权给出完整的结论（[实验](#/exp/conjecture-8)；都是算出来的）。末项 \(f_\beta\) 的系数是一次因子之积，[猜测 C1](#/exp/fbeta-coefficient) 把它推广成一般的乘积公式；后来链和公式给出了它的纸面推导，没有写成 Lean（[[chain-formula]]）。
 
 ## 出处
 

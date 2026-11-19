@@ -28,7 +28,7 @@ The statements are over \(\mathbb C\). Among the internal theorems, non-vanishin
 
 ## Role in the paper
 
-It shows that Conjecture 8 holds for half of the isotropic odd positive roots of \(\mathfrak{osp}\) (\(\delta_s-\epsilon_t\)), with the same formula as for \(\mathfrak{gl}\). For the other half (\(\delta_s+\epsilon_t\)) the paper gives only one example, [[example-10]]; one-dimensionality for these roots was later proved in Lean and certified, but that proof gives no formula ([[conjecture-8]]). The [[chain-formula]], which is not in the paper, is one expression for both kinds of roots; for \(\delta_s-\epsilon_t\) it is not the same expression as the formula here term by term, but by the uniqueness here the two give proportional vectors wherever the chain sum does not vanish.
+It shows that Conjecture 8 holds for half of the isotropic odd positive roots of \(\mathfrak{osp}\) (\(\delta_s-\epsilon_t\)), with the same formula as for \(\mathfrak{gl}\). For the other half (\(\delta_s+\epsilon_t\)) the paper gives only one example, [[example-10]]; one-dimensionality for these roots was later proved in Lean and certified ([[conjecture-8]]), and there is now an explicit formula for the singular vector as well: the [[chain-formula]], which is not in the paper, is one expression for both kinds of roots, and it is certified. For \(\delta_s-\epsilon_t\) it is not the same expression as the formula here term by term, but the chain-sum vector never vanishes and spans the singular vectors (certified in Lean), so the two give the same line.
 
 ## Sources
 

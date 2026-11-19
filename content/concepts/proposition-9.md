@@ -28,7 +28,7 @@ e_J=e_{\epsilon_t-\epsilon_{j_p}}e_{\epsilon_{j_p}-\epsilon_{j_{p-1}}}\cdots e_{
 
 ## 在论文中的作用
 
-说明 Conjecture 8 对 \(\mathfrak{osp}\) 的一半 isotropic 奇正根（\(\delta_s-\epsilon_t\)）成立，并且有与 \(\mathfrak{gl}\) 相同的公式。另一半（\(\delta_s+\epsilon_t\)）论文只给了 [[example-10]] 一个例子；它的一维性后来在 Lean 里证明并认证了，但那个证明不给出公式（[[conjecture-8]]）。论文之外的 [[chain-formula]] 对两类根是同一个式子；对 \(\delta_s-\epsilon_t\)，它与这里的公式不是逐项相同的表达式，但由这里的唯一性，在链和不为零处两者给出成比例的向量。
+说明 Conjecture 8 对 \(\mathfrak{osp}\) 的一半 isotropic 奇正根（\(\delta_s-\epsilon_t\)）成立，并且有与 \(\mathfrak{gl}\) 相同的公式。另一半（\(\delta_s+\epsilon_t\)）论文只给了 [[example-10]] 一个例子；它的一维性后来在 Lean 里证明并认证了（[[conjecture-8]]），奇异向量的显式公式也有了：论文之外的 [[chain-formula]] 对两类根是同一个式子，已认证。对 \(\delta_s-\epsilon_t\)，它与这里的公式不是逐项相同的表达式，但链和向量处处非零并张成奇异向量（Lean 已认证），所以两者给出同一条线。
 
 ## 出处
 

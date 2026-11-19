@@ -1,6 +1,6 @@
 ## Statement
 
-The formula of this section is **not in the paper**. LeanProver found it while formalizing [[conjecture-8]]; it has not been compared with the literature. For \(\mathfrak{osp}(2m+1|2n)\) and \(\mathfrak{osp}(2m|2n)\) (the Borel subalgebra of §2.4 of the paper, \(\delta\) first) it is one and the same expression for three kinds of odd positive roots: \(\beta=\delta_s+\epsilon_t\), \(\delta_s-\epsilon_t\) and \(\delta_s\). The root \(\delta_s\) exists only in \(\mathfrak{osp}(2m+1|2n)\), and it is not isotropic.
+This section gives an **explicit formula** for the odd singular vectors of \(\mathfrak{osp}\), certified in Lean. The formula is not in the paper: LeanProver derived it from a product of Casimir elements while formalizing [[conjecture-8]]; its \(\mathfrak g_0\) part is classical (see “Literature” below). For \(\mathfrak{osp}(2m+1|2n)\) and \(\mathfrak{osp}(2m|2n)\) (the Borel subalgebra of §2.4 of the paper, \(\delta\) first) it is one and the same expression for three kinds of odd positive roots: \(\beta=\delta_s+\epsilon_t\), \(\delta_s-\epsilon_t\) and \(\delta_s\). The root \(\delta_s\) exists only in \(\mathfrak{osp}(2m+1|2n)\), and it is not isotropic.
 
 **Basis and root vectors.** Name the basis vectors of the natural representation \(V\) by their weights: \(\delta_i\), \(\epsilon_k\), and \(\bar\delta_i\), \(\bar\epsilon_k\) of the opposite weights; \(\mathfrak{osp}(2m+1|2n)\) also has the vector \((0)\) of weight \(0\). Order them as
 
@@ -37,11 +37,11 @@ Each term is a product of three pieces: a chain in the \(\epsilon\) block going 
 
 **Theorem** (proved in Lean, certified by comparator). For the three kinds of roots above and every weight \(\lambda\):
 
-1. \(Wv_\lambda^+\) has weight \(\lambda-\beta\);
-2. if \(2(\lambda+\rho,\beta)=(\beta,\beta)\), then \(Wv_\lambda^+\) is annihilated by \(\mathfrak n^+\);
-3. if moreover none of the \(A(x)\) (\(x\in R\)) and \(B(k)\) (\(k\in C\)) vanishes at \(\lambda\), then \(Wv_\lambda^+\ne0\), so it is a singular vector of weight \(\lambda-\beta\).
+1. **Weight and annihilation.** \(Wv_\lambda^+\) has weight \(\lambda-\beta\); if \(2(\lambda+\rho,\beta)=(\beta,\beta)\), it is annihilated by \(\mathfrak n^+\).
+2. **Where it vanishes.** For \(\delta_s-\epsilon_t\), for \(\delta_s\), and for \(\delta_s+\epsilon_t\) in \(\mathfrak{osp}(2m+1|2n)\), \(Wv_\lambda^+\ne0\) for every \(\lambda\). For \(\delta_s+\epsilon_t\) in \(\mathfrak{osp}(2m|2n)\), \(Wv_\lambda^+=0\) if and only if \(l_t=0\).
+3. **Spanning.** If \(2(\lambda+\rho,\beta)=(\beta,\beta)\) and \(Wv_\lambda^+\ne0\), every vector of \(M(\lambda)\) of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\) is a multiple of \(Wv_\lambda^+\) (for \(\beta=\delta_s\) this needs \(m\ge1\)).
 
-The roots \(\beta=\delta_s\pm\epsilon_t\) are isotropic, \((\beta,\beta)=0\), and condition 2 is the atypicality condition \((\lambda+\rho,\beta)=0\); for \(\beta=\delta_s\) the condition is \(a_s+s-m-1=0\). Condition 3 holds on a non-empty Zariski open subset of the hyperplane.
+So on the hyperplane (for \(\delta_s+\epsilon_t\) in \(\mathfrak{osp}(2m|2n)\), away from \(l_t=0\)), \(Wv_\lambda^+\) is the singular vector, unique up to a scalar. The roots \(\beta=\delta_s\pm\epsilon_t\) are isotropic, \((\beta,\beta)=0\), and the condition is the atypicality condition \((\lambda+\rho,\beta)=0\); for \(\beta=\delta_s\) the condition is \(a_s+s-m-1=0\), and then (for \(m\ge1\)) also \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\). For \(\delta_s+\epsilon_t\) in \(\mathfrak{osp}(2m|2n)\) at \(l_t=0\) the singular vector still exists and is unique ([[conjecture-8]]), but it is not \(Wv_\lambda^+\); it is the value there of \(W/(2l_t)\), which has a proof on paper only (see “Not written in Lean”).
 
 ## Example
 
@@ -51,9 +51,9 @@ The roots \(\beta=\delta_s\pm\epsilon_t\) are isotropic, \((\beta,\beta)=0\), an
 W=F_{\bar\epsilon_1,(0)}F_{(0),\epsilon_1}F_{\epsilon_1,\delta_1}-2l_1\,F_{\bar\epsilon_1,(0)}F_{(0),\delta_1}+l_1(2l_1-1)\,F_{\bar\epsilon_1,\delta_1}.
 \]
 
-The first term is the product of three simple root vectors; the last is \(f_\beta=F_{\bar\epsilon_1,\delta_1}\) itself. This hand expansion agrees with a literal transcription of the Lean definition at 12 random weights (computed).
+The first term is the product of three simple root vectors; the last is \(f_\beta=F_{\bar\epsilon_1,\delta_1}\) itself. This is a case of \(\mathfrak{osp}(2m+1|2n)\), so \(Wv_\lambda^+\) is non-zero for every \(\lambda\), and on \(a=b_1+1\) it is the unique singular vector. This hand expansion agrees with a literal transcription of the Lean definition at 12 random weights (computed).
 
-The root \(\delta_1+\epsilon_1\) of \(\mathfrak{osp}(6|2)\) is [[example-10]]: \(R\) has 5 basis vectors, \(W\) is a sum over \(2^5\) subsets, and the terms containing some \(F_{x,\bar x}\) are zero. The coefficient of the \(f_\beta\) term is \(\prod_{x\in R}A(x)=-2l_1\,(l_1+l_2)(l_1+l_3)(l_1-l_2)(l_1-l_3)\); with \(l_1=b_1+2\), \(l_2=b_2+1\), \(l_3=b_3\), after removing \(-2l_1\) this is exactly the coefficient \((b_1-b_2+1)(b_1+b_2+3)(b_1-b_3+2)(b_1+b_3+2)\) of the 15th term of Example 10. Why \(-2l_1\) is removed is explained under “Not written in Lean” below.
+The root \(\delta_1+\epsilon_1\) of \(\mathfrak{osp}(6|2)\) is [[example-10]]: \(R\) has 5 basis vectors, \(W\) is a sum over \(2^5\) subsets, and the terms containing some \(F_{x,\bar x}\) are zero. The coefficient of the \(f_\beta\) term is \(\prod_{x\in R}A(x)=-2l_1\,(l_1+l_2)(l_1+l_3)(l_1-l_2)(l_1-l_3)\); with \(l_1=b_1+2\), \(l_2=b_2+1\), \(l_3=b_3\), after removing \(-2l_1\) this is exactly the coefficient \((b_1-b_2+1)(b_1+b_2+3)(b_1-b_3+2)(b_1+b_3+2)\) of the 15th term of Example 10. This is a case of \(\mathfrak{osp}(2m|2n)\): \(Wv_\lambda^+\) vanishes exactly on \(l_1=b_1+2=0\); on the rest of the hyperplane it spans the singular vectors, and the corrected element of Example 10 is a singular vector too (computed), so the two are proportional. Why \(-2l_1\) is removed is explained under “Not written in Lean” below.
 
 ## Intuition
 
@@ -63,27 +63,38 @@ The Lean proof of existence in [[conjecture-8]] uses the same product. There it 
 
 ## Relation to the formulas of the paper
 
-- **\(\delta_s-\epsilon_t\).** Here \(R=\{\epsilon_1,\dots,\epsilon_{t-1}\}\) and \(A(\epsilon_k)=l_t-l_k=b_t-b_k-(t-k)\), which is the \(c_k\) of formula (7) at the \(\epsilon\) positions. At the \(\delta\) positions, however, \(B(k)\) differs from the paper's \(c_k\) by \(1\), and the paper writes the chain of \(\mathfrak{gl}(n)\) to the right of the odd root vector, here it is on the left; so \(W\) and the \(S_{-\beta}\) of [[proposition-9]] are not the same expression term by term. Both give singular vectors, so by the uniqueness in Proposition 9 (certified in Lean) the two vectors are proportional wherever \(Wv_\lambda^+\ne0\). The term-by-term conversion has not been done.
+- **\(\delta_s-\epsilon_t\).** Here \(R=\{\epsilon_1,\dots,\epsilon_{t-1}\}\) and \(A(\epsilon_k)=l_t-l_k=b_t-b_k-(t-k)\), which is the \(c_k\) of formula (7) at the \(\epsilon\) positions. At the \(\delta\) positions, however, \(B(k)\) differs from the paper's \(c_k\) by \(1\), and the paper writes the chain of \(\mathfrak{gl}(n)\) to the right of the odd root vector, here it is on the left; so \(W\) and the \(S_{-\beta}\) of [[proposition-9]] are not the same expression term by term. But on the hyperplane \(Wv_\lambda^+\) never vanishes and spans the singular vectors (certified in Lean), so the two give the same line. The term-by-term conversion has not been done.
 - **\(\delta_s+\epsilon_t\).** The paper gives only one example, [[example-10]], and says that the formula does not generalize easily. Written in PBW monomials, the coefficients are indeed not all products of linear factors (the coefficient of the 5th term of Example 10 is an irreducible quadratic). The chain sum is written differently: products of root vectors along chains are not PBW monomials, and in this form the coefficients are products of linear forms. Expanding in PBW monomials, each PBW coefficient is an integer combination of such products, and in general no longer a product.
 
 ## Not written in Lean
 
-Lean proves only “no \(A\), \(B\) vanishes \(\Rightarrow\) non-zero”. The following have a proof on paper (a proof draft by LeanProver, refereed by another model instance, not checked by a human) and are not written in Lean:
+The following have a proof on paper (a proof draft by LeanProver, refereed by another model instance, not checked by a human) and are not written in Lean:
 
-- **Exactly where it vanishes.** Let \(c_0\) be the coefficient in \(W\) of the PBW monomial with the most letters (the product of the simple root vectors). Then \(c_0=\pm1\), with one exception: for \(\mathfrak{osp}(2m|2n)\) and \(\beta=\delta_s+\epsilon_t\), \(c_0=\pm2l_t\). In that case \(W\) vanishes exactly on \(l_t=0\), and \(W/c_0\) still has polynomial coefficients and is non-zero for every \(\lambda\). In all other cases \(W\) is non-zero for every \(\lambda\). The \(-2l_1\) removed in Example 10 is this \(c_0\) (up to sign).
+- **The singular vector at \(l_t=0\).** Let \(c_0\) be the coefficient in \(W\) of the PBW monomial with the most letters (the product of the simple root vectors). Then \(c_0=\pm1\), with one exception: for \(\mathfrak{osp}(2m|2n)\) and \(\beta=\delta_s+\epsilon_t\), \(c_0=\pm2l_t\). In that case \(W/(2l_t)\) still has coefficients polynomial in \(\lambda\) and is non-zero for every \(\lambda\), so on \(l_t=0\) the singular vector is its value there. Lean proves that the zeros are exactly \(l_t=0\), but not this division. The \(-2l_1\) removed in Example 10 is this \(c_0\) (up to sign).
 - **The \(f_\beta\) term.** Order the PBW monomials with the odd letter rightmost (the order of the SageMath experiments and cases). Every non-empty chain lies in \(U(\mathfrak n_0^-)F_{x_a,k_b}v_\lambda^+\), so \(f_\beta v_\lambda^+\) comes only from the empty chains, with coefficient \(\prod_RA\prod_CB\) in \(W\). Divided by \(c_0\), this is the product of [guess C1](#/exp/fbeta-coefficient) (up to a constant). In another PBW order this coefficient changes.
-- **Uniqueness for \(\delta_s\)**, and the analogous formula for the Borel subalgebra with \(\epsilon\) first (for example the distinguished Borel of \(\mathfrak{osp}(2|2n)\)); the proof on paper covers this Borel for \(\mathfrak{osp}(2m|2n)\) as well.
+- **Uniqueness for \(\delta_s\) in \(\mathfrak{osp}(1|2n)\)** (\(m=0\)), and the analogous formula for the Borel subalgebra with \(\epsilon\) first (for example the distinguished Borel of \(\mathfrak{osp}(2|2n)\)); the proof on paper covers this Borel for \(\mathfrak{osp}(2m|2n)\) as well.
 
 ## Evidence and scope
 
-- Lean: nine statements `chain_plus_weight` {{lean:chain_plus_weight}}, `chain_plus_primitive` {{lean:chain_plus_primitive}}, `chain_plus_singular` {{lean:chain_plus_singular}}, `chain_minus_weight` {{lean:chain_minus_weight}}, `chain_minus_primitive` {{lean:chain_minus_primitive}}, `chain_minus_singular` {{lean:chain_minus_singular}}, `chain_zero_weight` {{lean:chain_zero_weight}}, `chain_zero_primitive` {{lean:chain_zero_primitive}}, `chain_zero_singular` {{lean:chain_zero_singular}}, for \(\mathfrak{osp}(2M+1|2N)\) and \(\mathfrak{osp}(2M|2N)\) and all \(M,N\). The four steps of the proof are in the [formalization item](#/lean/item/chain-formula).
+- Lean, 17 statements in all, for \(\mathfrak{osp}(2M+1|2N)\) and \(\mathfrak{osp}(2M|2N)\) and all \(M,N\):
+  - weight, annihilation, and “no \(A\), \(B\) vanishes \(\Rightarrow\) non-zero”: `chain_plus_weight` {{lean:chain_plus_weight}}, `chain_plus_primitive` {{lean:chain_plus_primitive}}, `chain_plus_singular` {{lean:chain_plus_singular}}, `chain_minus_weight` {{lean:chain_minus_weight}}, `chain_minus_primitive` {{lean:chain_minus_primitive}}, `chain_minus_singular` {{lean:chain_minus_singular}}, `chain_zero_weight` {{lean:chain_zero_weight}}, `chain_zero_primitive` {{lean:chain_zero_primitive}}, `chain_zero_singular` {{lean:chain_zero_singular}} (the four steps of the proof are in the [formalization item](#/lean/item/chain-formula));
+  - where it vanishes: `chain_plus_ne_zero_odd` {{lean:chain_plus_ne_zero_odd}}, `chain_plus_eq_zero_iff_even` {{lean:chain_plus_eq_zero_iff_even}}, `chain_minus_ne_zero` {{lean:chain_minus_ne_zero}}, `chain_zero_ne_zero` {{lean:chain_zero_ne_zero}} (the proof takes the leading term in the model, see the [formalization item](#/lean/item/chain-zero));
+  - spanning: `chain_plus_unique` {{lean:chain_plus_unique}}, `chain_minus_unique` {{lean:chain_minus_unique}}, `chain_zero_unique` {{lean:chain_zero_unique}}, and Hom for \(\delta_s\): `hom_delta` {{lean:hom_delta}} ([formalization item](#/lean/item/chain-unique)).
 - The trusted definitions were checked by a program (not a proof): `Defs/OSPChain.lean` transcribed literally into Python; in 152 cases with \(N+M\le4\), the vector is annihilated by \(\mathfrak n^+\) on the hyperplane, has the right weight, and is proportional to the singular vector obtained by solving the linear system. The 15 cases where the vector is zero are all \(\mathfrak{osp}(2M|2N)\), \(\delta_s+\epsilon_t\), with \(l_t=0\).
+
+## Literature
+
+The formula is not in the paper of Liu–Luo–Wang: after Proposition 9 the paper says that the formula does not generalize easily to \(\delta_s+\epsilon_t\), and at the end it leaves the general closed formula as a problem. But the \(\mathfrak g_0\) part of the formula is classical: the chain sum in the \(\epsilon\) block is the formula for the lowering operators of the Mickelsson–Zhelobenko algebras (formula (3.8) of Molev's survey [arXiv:math/0211289](https://arxiv.org/abs/math/0211289), one expression for types B, C, D), the \(\delta\) block is the analogous formula for \(\mathfrak{gl}\) (formulas (2.16)–(2.17) of the same survey), and the linear forms \(A\), \(B\) match the denominators there; the product of Casimir elements is the projection given by the characteristic identities (Proposition 2.16 of the same survey). So it should not be called a new formula.
+
+A limited search found no general statement identifying this vector as the singular vector of \(\mathfrak{osp}\) for \(\delta_s+\epsilon_t\). The closest is Su–Zhang ([arXiv:0911.0735](https://arxiv.org/abs/0911.0735), generalised Verma modules of \(\mathfrak{osp}(k|2)\)): inside the proof of a lemma they write a vector of the same kind for \(\mathfrak{osp}(2m+1|2)\) and \(\delta+\epsilon_1\); its coefficients have not yet been matched with the ones here term by term.
 
 ## Role in the paper
 
-§2.4 of the paper gives a formula only for \(\delta_s-\epsilon_t\) (Proposition 9), and for \(\delta_s+\epsilon_t\) only Example 10. The chain-sum formula writes the singular vectors for both kinds of roots of \(\mathfrak{osp}\) (and for \(\delta_s\)) in one way; for \(\delta_s+\epsilon_t\) it is an explicit expression for the image of the homomorphism of Conjecture 8 (where it does not vanish). It is a result of this repository, not of the paper.
+§2.4 of the paper gives a formula only for \(\delta_s-\epsilon_t\) (Proposition 9), for \(\delta_s+\epsilon_t\) only Example 10, and it leaves the general closed formula as a problem. The chain-sum formula writes the singular vectors for both kinds of roots of \(\mathfrak{osp}\) (and for \(\delta_s\)) in one way; for \(\delta_s+\epsilon_t\) it is the unique singular vector of Conjecture 8 (for \(\mathfrak{osp}(2m|2n)\), away from \(l_t=0\)).
 
 ## Sources
 
-- LeanProver's formalization: `lean/OddSingularVector/Defs/OSPChain.lean` (definitions), `lean/OddSingularVector/OSP/ChainFormula.lean` (proof).
+- LeanProver's formalization: `lean/OddSingularVector/Defs/OSPChain.lean` (definitions), `ChainFormula.lean` and the other `Chain*` files in `lean/OddSingularVector/OSP/` (proofs).
+- Molev, *Gelfand–Tsetlin bases for classical Lie algebras*, arXiv:math/0211289, (2.16)–(2.17), (3.8), Proposition 2.16.
+- Su–Zhang, *Generalised Verma modules for the orthosymplectic Lie superalgebra osp(k|2)*, arXiv:0911.0735.
 - Notation as in LLW 2019 §2.4.

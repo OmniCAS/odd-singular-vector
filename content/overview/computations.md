@@ -32,7 +32,7 @@
 
 ## osp 型：存在与唯一
 
-Conjecture 8 说 \(M(\lambda)\) 里权 \(\lambda-\beta\) 的奇异向量空间恰好一维。存在性有 Musson 的 Šapovalov 元；唯一性在 LLW 之后，除 \(\mathfrak{gl}\)、\(\mathfrak{osp}\) 的 \(\delta-\epsilon\) 与 \(D(2|1;\zeta)\) 外没有找到结果（[[conjecture-8]]）。其中 \(\mathfrak{gl}\) 与 \(\mathfrak{osp}\) 的 \(\delta-\epsilon\) 两种情形在本仓库里已有 Lean 证明并经 comparator 认证（Theorem 1、Proposition 9）。\(\mathfrak{osp}\) 的 \(\delta+\epsilon\) 型后来也在 Lean 里证明并认证了（`conjecture_8_plus`，这个证明不给出公式，[[conjecture-8]]；论文之外的公式见 [[chain-formula]]）；下面的计算与 [SageMath 实验](#/experiments) 都在那之前，现在是对照。
+Conjecture 8 说 \(M(\lambda)\) 里权 \(\lambda-\beta\) 的奇异向量空间恰好一维。存在性有 Musson 的 Šapovalov 元；唯一性在 LLW 之后，除 \(\mathfrak{gl}\)、\(\mathfrak{osp}\) 的 \(\delta-\epsilon\) 与 \(D(2|1;\zeta)\) 外没有找到结果（[[conjecture-8]]）。其中 \(\mathfrak{gl}\) 与 \(\mathfrak{osp}\) 的 \(\delta-\epsilon\) 两种情形在本仓库里已有 Lean 证明并经 comparator 认证（Theorem 1、Proposition 9）。\(\mathfrak{osp}\) 的 \(\delta+\epsilon\) 型后来也在 Lean 里证明并认证了（`conjecture_8_plus`，[[conjecture-8]]），奇异向量的显式公式也已认证（论文之外的 [[chain-formula]]）；下面的计算与 [SageMath 实验](#/experiments) 都在那之前，现在是对照。
 
 方程组“单根向量零化”在 PBW 基下的矩阵 \(D(\lambda)\) 对 \(\lambda\) 是仿射线性的。在超平面的坐标环 \(\mathbb Q[\lambda]\) 里消元，只用**非零常数**作主元；如果消到只剩一列、没有剩余方程，那么对超平面上**每一个** \(\lambda\)，解空间都恰好一维，并且解可以取成 \(\lambda\) 的多项式。13 个代数（\(\mathfrak{osp}(2|2)\) 到 \(\mathfrak{osp}(8|2)\)，\(\mathfrak{osp}(2|4)\) 到 \(\mathfrak{osp}(6|4)\)，\(\mathfrak{osp}(4|6)\)）的全部 isotropic 奇正根，共 80 个 (代数, 根)，其中 \(\delta+\epsilon\) 型 40 个，都消到了只剩一列（[[osp-elimination]]）。对这些情形，这是精确的符号计算而不是抽样；但程序没有经过验证，所以仍然列为“算出来的”。之后的 SageMath 实验换了方法（按 PBW 次数分块，只对与 \(\lambda\) 无关的块求逆），推到 50 个代数、401 个 \(\delta_s+\epsilon_t\)，并对每个 \(\lambda\) 得到：奇异向量一维当且仅当 \(\lambda\) 在超平面上（[实验](#/exp/conjecture-8)，同样是算出来的）。
 

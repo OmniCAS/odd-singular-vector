@@ -256,7 +256,7 @@ concepts:
     layer: L5
     kind: conjecture
     status: conjecture
-    summary: "对 basic 李超代数与 isotropic 奇正根 β，(λ+ρ,β) = 0 时 Hom(M(λ−β), M(λ)) = ℂ。Hom 非零由 Musson 的 Šapovalov 元给出；唯一性在 gl(m|n)、osp 的 δ−ε、D(2|1;ζ) 已知。osp(M|2N)（标准 Borel）的 δ+ε 由本仓库的 Lean 证明并经 comparator 认证（这个证明不给出公式；公式另见链和公式）；G(3)、F(4) 等其余情形未解决（检索不完全）。"
+    summary: "对 basic 李超代数与 isotropic 奇正根 β，(λ+ρ,β) = 0 时 Hom(M(λ−β), M(λ)) = ℂ。Hom 非零由 Musson 的 Šapovalov 元给出；唯一性在 gl(m|n)、osp 的 δ−ε、D(2|1;ζ) 已知。osp(M|2N)（标准 Borel）的 δ+ε 由本仓库的 Lean 证明并经 comparator 认证，奇异向量的显式公式（链和公式）也已认证；G(3)、F(4) 等其余情形未解决（检索不完全）。"
     deps: [theorem-1, proposition-9, osp]
     sources: ["LLW 2019 Conjecture 8", "Musson 2017", "Musson 2013", "Cheng–Wang 2017"]
 
@@ -266,9 +266,9 @@ concepts:
     layer: L5
     kind: theorem
     status: lean-certified
-    summary: "对 osp(2m+1|2n) 与 osp(2m|2n) 的三类奇正根 δ_s+ε_t、δ_s−ε_t、δ_s，同一个链和 W 给出奇异向量：每一项是沿两条链的根向量之积，系数是一次式之积。Lean 证明并经 comparator 认证：权为 λ−β，在超平面上被 n⁺ 零化，一次式都不为零时非零。向量恰好在哪里为零没有写成 Lean。"
+    summary: "对 osp(2m+1|2n) 与 osp(2m|2n) 的三类奇正根 δ_s+ε_t、δ_s−ε_t、δ_s，同一个链和 W 给出奇异向量：每一项是沿两条链的根向量之积，系数是一次式之积。Lean 证明并经 comparator 认证：权为 λ−β，在超平面上被 n⁺ 零化并张成全部奇异向量（δ_s 要求 m ≥ 1）；它只在 osp(2m|2n) 的 δ_s+ε_t、l_t = 0 处为零。g₀ 的部分是经典的降算子公式。"
     deps: [osp, singular-vector, atypical]
-    sources: ["LeanProver 形式化：Defs/OSPChain.lean", "LLW 2019 §2.4"]
+    sources: ["LeanProver 形式化：Defs/OSPChain.lean", "LLW 2019 §2.4", "Molev, arXiv:math/0211289, (2.16)–(2.17), (3.8)", "Su–Zhang, arXiv:0911.0735"]
 
   # ---------------------------------------------------------------- L6
   - id: formula-checks

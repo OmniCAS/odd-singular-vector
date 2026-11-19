@@ -12,7 +12,7 @@
 
 本站把三种状态分开写。
 
-- **Lean 证明并经 comparator 认证**（共 {{certified}} 条陈述）：Theorem 1 的全部、Example 2、Proposition 9 的全部，以及 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\)（标准 Borel）上 \(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。这条定理的证明不给出奇异向量的公式；同态的存在本来已知（Musson 的 Šapovalov 元）。另有论文之外的[链和公式](#/c/chain-formula)（三类根 \(\delta_s\pm\epsilon_t\) 与 \(\delta_s\)）：链和给出权为 \(\lambda-\beta\) 的向量，在 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 时被 \(\mathfrak n^+\) 零化，公式里的一次式都不为零时非零；向量恰在哪里为零没有写成 Lean。
+- **Lean 证明并经 comparator 认证**（共 {{certified}} 条陈述）：Theorem 1 的全部、Example 2、Proposition 9 的全部，以及 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\)（标准 Borel）上 \(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。同态的存在本来已知（Musson 的 Šapovalov 元）。这个奇异向量还有显式公式，也已认证：论文之外的[链和公式](#/c/chain-formula)（三类根 \(\delta_s\pm\epsilon_t\) 与 \(\delta_s\) 是同一个式子）。它在超平面上就是那个唯一的奇异向量，只有 \(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 例外：那里它恰在 \(l_t=0\) 上为零。
 - **论文证明、没有写成 Lean 的**：Corollary 3（其中的“唯一”只在模去一个左理想时成立）、Kac 模与 Theorem 5、Example 10。
 - **算出来的**：公式在小情形上的核对、勘误的依据、Kac 模的支配条件、\(\mathfrak{osp}\) 小秩情形的消元与 SageMath 实验。都是精确计算，不是证明。
 
