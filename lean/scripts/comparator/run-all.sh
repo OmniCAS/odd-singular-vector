@@ -11,9 +11,10 @@
 #   comparator/osp-plus.json         Conjecture 8 (beta = delta_s + eps_t): existence for both series; the conjecture for osp(2M+1|2N)
 #   comparator/osp-conjecture.json   Conjecture 8 (beta = delta_s + eps_t) for osp(2M+1|2N) and osp(2M|2N): Hom(M(lam - beta), M(lam)) = C
 #   comparator/osp-chain.json        the chain-sum formula (not in the paper): weight, annihilated by n^+, singular vector; roots delta_s +- eps_t and delta_s
+#   comparator/osp-chain-zero.json   the chain-sum vector: where it vanishes (never, or exactly on l_t = 0 for osp(2M|2N) and delta_s + eps_t); it spans
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json comparator/osp-unique.json comparator/osp-plus-unique.json comparator/osp-plus.json comparator/osp-conjecture.json comparator/osp-chain.json; do
+for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json comparator/osp-unique.json comparator/osp-plus-unique.json comparator/osp-plus.json comparator/osp-conjecture.json comparator/osp-chain.json comparator/osp-chain-zero.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done

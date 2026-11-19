@@ -54,3 +54,7 @@ import OddSingularVector.OSP.ChainAbs
 import OddSingularVector.OSP.ChainScalar
 import OddSingularVector.OSP.ChainModel
 import OddSingularVector.OSP.ChainFormula
+import OddSingularVector.OSP.ChainTopAbs
+import OddSingularVector.OSP.ChainTop
+import OddSingularVector.OSP.ChainTopD
+import OddSingularVector.OSP.ChainZero

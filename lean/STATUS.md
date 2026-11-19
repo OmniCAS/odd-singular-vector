@@ -4,12 +4,13 @@ Updated 2026-11-19.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the eleven configurations
-(29 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the twelve configurations
+(34 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
 for the two series, and separately the existence, the uniqueness for each series, and the
 conjecture for `osp(2M+1|2N)`), and a chain-sum formula for the singular vectors of `osp`, which
-is not in the paper (9 statements).
+is not in the paper (9 statements), with the exact set where the vector it gives vanishes
+(5 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -34,6 +35,9 @@ is not in the paper (9 statements).
 | `chain_plus_weight`, `chain_minus_weight`, `chain_zero_weight` | `Challenge/OspChain.lean` | not in the paper: for `β = δ_s + ε_t`, `δ_s - ε_t`, and `δ_s` (`osp(2M+1|2N)`), the chain-sum vector `chainO • v_λ⁺` has weight `λ - β` (for every `λ`) |
 | `chain_plus_primitive`, `chain_minus_primitive`, `chain_zero_primitive` | `Challenge/OspChain.lean` | not in the paper: if `2 (λ + ρ, β) = (β, β)`, the chain-sum vector is annihilated by `n⁺` |
 | `chain_plus_singular`, `chain_minus_singular`, `chain_zero_singular` | `Challenge/OspChain.lean` | not in the paper: if moreover no linear form of the formula vanishes at `λ`, the chain-sum vector is a singular vector (not zero) |
+| `chain_plus_ne_zero_odd`, `chain_minus_ne_zero`, `chain_zero_ne_zero` | `Challenge/OspChainZero.lean` | for every `λ` the chain-sum vector is not zero: `osp(2M+1|2N)` and `δ_s + ε_t`; the two series and `δ_s - ε_t`; `osp(2M+1|2N)` and `δ_s` |
+| `chain_plus_eq_zero_iff_even` | `Challenge/OspChainZero.lean` | `osp(2M|2N)` and `δ_s + ε_t`: the chain-sum vector is zero exactly when `λ_q + (N + M - 1 - q) = 0`, that is `l_t = 0` |
+| `chain_plus_unique` | `Challenge/OspChainZero.lean` | `δ_s + ε_t`, `β`-atypical `λ`, vector not zero: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of the chain-sum vector |
 
 The challenge statements are over `ℂ`. The proofs work over any field, except those of the
 uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `prop_9_hom`,
@@ -141,8 +145,24 @@ and of the chain-sum formula (`chain_*`), which need characteristic zero.
   with the Casimir scalar of `λ`; the chain-sum vector of the Verma module has degree `-1`, where
   the map to the model is injective, so it has weight `λ - β` and is annihilated by `n⁺` on the
   hyperplane. It is not zero when no `A(x)`, `B(k)` vanishes (the product is the scalar `κ`).
-  The exact set where the vector vanishes is not proved here: on paper, it never vanishes for
-  `osp(2M+1|2N)`, and for `osp(2M|2N)` and `δ_s + ε_t` it vanishes exactly on `l_t = 0`.
+  The formula is not in the paper, but its `g_0` part is classical: it is the lowering-operator
+  formula of the Mickelsson–Zhelobenko algebras (see Molev's survey, arXiv:math/0211289), and the
+  product of Casimir factors is the projection given by the characteristic identities.
+
+* `OddSingularVector/OSP/` (`ChainTopAbs`, `ChainTop`, `ChainTopD`, `ChainZero`): where the
+  chain-sum vector vanishes. In the model a chain with `k` letters has degree `k`, so only the
+  longest chains contribute to the top degree. The abstract chain sum satisfies a recursion when
+  the largest element is added to the set, and, filtered by the degree, only the step to the
+  nearest earlier position survives (`ChainTopAbs.lean`); the top term is a power of `4` and of
+  `2` times the creation part of the odd letter applied to a product of linear polynomials
+  (`ChainTop.lean`), which is not zero. This settles `osp(2M+1|2N)` and the roots `δ_s - ε_t`.
+  For `so(2M)` and `δ_s + ε_t` the chain has to pass the two middle positions, between which the
+  root vector is zero: two chains have the top degree, their top polynomials are equal, and the
+  coefficients add up to `-8 l_t` (`ChainTopD.lean`). So the vector is not zero when `l_t ≠ 0`.
+  When `l_t = 0` its degree drops by one; by the uniqueness theorem the top degree of a non-zero
+  vector annihilated by the positive part of `g_0` depends only on the weight difference, so the
+  vector is zero (`ChainZero.lean`). Where it is not zero it spans, by the uniqueness of the
+  homomorphism.
 
 ## Stated, not proved
 
@@ -170,10 +190,11 @@ of the project notes (outside this repository) and tested in the same way: 152 c
 ## Not written in Lean
 
 Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
-the exceptional Lie superalgebras. For the chain-sum formula: the exact set where the vector
-vanishes (the coefficient of the product of the simple root vectors), the statement that it spans
-the singular vectors for the root `δ_s` (uniqueness is proved in Lean only for `δ_s ± ε_t`), and
-the other Borel subalgebra of `osp(2M|2N)` (`ε` first, the distinguished one for type `C`).
+the exceptional Lie superalgebras. For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
+the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes; the
+statement that the vector spans the singular vectors for the root `δ_s` (uniqueness is proved in
+Lean only for `δ_s ± ε_t`); and the other Borel subalgebra of `osp(2M|2N)` (`ε` first, the
+distinguished one for type `C`).
 
 ## Differences from the paper
 
