@@ -53,18 +53,24 @@ npm run dev:plain / build:plain         # 不带“形式化”一栏
 
 ### 页面
 
-顶栏五个入口；所有路由都是 hash 路由。
+顶栏六个入口；所有路由都是 hash 路由。
 
 | 入口 | 路由 | 内容 |
 |---|---|---|
 | 总览 | `#/` | 定理、三种状态的计数、阅读入口、模块脉络与各层概念 |
-| 导读 › 论文导读 | `#/paper-guide` | 记号、主公式、证明的结构、用到的外部结果、编号条目一览 |
-| 导读 › 怎么读 Lean 陈述 | `#/lean-reading` | 位置记号与论文记号的对照、主命题逐项读、需要人来读的文件 |
-| 导读 › 勘误 | `#/errata` | arXiv 版的校对结果，逐条写原文、应为与依据 |
-| 导读 › 计算 | `#/computations` | 计算引擎、公式的验证、猜公式、\(\mathfrak{osp}\) 的实验；全部计算核对的清单（`?at=<id>` 定位一项） |
+| 正文 | `#/book`、`#/book/<章>`，以及书里的概念页与导读 | 全书：四部分八章、两个附录，左栏目录、中间正文、右栏提纲与 Lean 状态；导言、各章首页、上一节 / 下一节。目录在 `content/book.yaml`，见下 |
+| 计算 | `#/computations`、`#/experiments`、`#/exp/<id>`、`#/cases`、`#/case/<id>` | 计算核对（也是正文第 8 章，`?at=<id>` 定位一项）、SageMath 实验、28 个案例 |
 | 概念 | `#/list`、`#/results`、`#/graph`、`#/c/<id>` | 概念检索、按状态分组的结论总表、依赖图、概念页 |
 | 形式化 | `#/lean/...` | 三种状态、Theorem 1 的各部分、论文覆盖、条目依赖图、全部条目、Lean 源码 |
 | 文献 | `#/papers`、`#/paper/<id>` | 文献表；原文阅读器，右栏“Lean 形式化”页签逐条对照（`?side=lean`） |
+
+### 正文（书）
+
+`content/book.yaml` 把每个概念页编进一章（恰好一次），导读 `paper-guide`、`computations`、`lean-reading`、`errata`
+各开一章；没有导读的章在这里写两到四句小引（中英文）。导言是 `content/book/intro.md` 与英文版，`{{certified}}` 渲染时换成
+comparator 目标数。编号、目录树、面包屑、上一节 / 下一节都由 `src/book.js` 从它生成；`scripts/check-content.mjs` 核对
+每个概念恰好一节、标题与小引中英文齐全、公式能渲染。原有路由（`#/c/<id>`、`#/paper-guide` 等）不变，打开的就是书里的那一页。
+版式与 Lusztig 站（OmniCAS/lusztig-a-function）的“正文”相同。
 
 ### 中英文
 

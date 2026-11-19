@@ -1,0 +1,90 @@
+# The book: the reading part of the site ("正文"), organized as parts, chapters and sections.
+# Every concept page (content/concepts/<id>.md) appears exactly once as a section, and every guide
+# of the book (content/overview/<file>.md) at most once, as the opening page of a chapter;
+# scripts/check-content.mjs checks this. The table of contents, the numbering, the previous and next
+# page and the breadcrumbs of the book are all generated from this file (src/book.js).
+#
+# A chapter has an id (its route is #/book/<id>, or the guide's route when it has a guide), a title
+# in both languages, and either a guide (the route name of a guide in src/main.js) or a short
+# introduction (zh, en) shown above the list of its sections. The SageMath experiments and cases
+# (#/experiments, #/cases) are data pages, not part of the book; they stay under "计算".
+
+intro:
+  title: { zh: 导言, en: Introduction }
+
+parts:
+  - id: preliminaries
+    title: { zh: 预备知识, en: Preliminaries }
+    chapters:
+      - id: superalgebras
+        title: { zh: 李超代数与超 PBW 定理, en: Lie superalgebras and the super PBW theorem }
+        intro:
+          zh: |-
+            本章介绍全书用到的超代数语言：李超代数的符号规则、超泛包络代数，以及超 PBW 定理。Lean 的可信定义直接用生成元与关系写出 \(U(\mathfrak{gl}(m|n))\)；超 PBW 定理的两半在形式化里分别承担“非零”（线性无关）与“唯一”（张成）。
+          en: |-
+            This chapter introduces the super language used throughout the book: the sign rule of Lie superalgebras, the super enveloping algebra, and the super PBW theorem. The trusted Lean definition writes \(U(\mathfrak{gl}(m|n))\) directly by generators and relations; in the formalization the two halves of the super PBW theorem carry “nonzero” (linear independence) and “unique” (spanning).
+        sections: [lie-superalgebra, enveloping-algebra, super-pbw]
+      - id: gl-mn
+        title: { zh: "gl(m|n)：指标、根与权", en: "gl(m|n): indices, roots and weights" }
+        intro:
+          zh: |-
+            本章固定 \(\mathfrak{gl}(m|n)\) 的记号：指标集的全序、矩阵单位与它们的奇偶、根系与双线性型、\(\rho\)，以及权与支配整权。论文与 Lean 的指标写法不同，这里给出对照；全书的公式都用这里的约定。
+          en: |-
+            This chapter fixes the notation for \(\mathfrak{gl}(m|n)\): the total order on the index set, the matrix units and their parities, the root system and the bilinear form, \(\rho\), and weights and dominant integral weights. The paper and Lean index things differently; the correspondence is given here, and the formulas of the whole book use these conventions.
+        sections: [gl-mn, roots-rho, weights]
+      - id: verma-modules
+        title: { zh: Verma 模、奇异向量与 atypical 权, en: "Verma modules, singular vectors and atypical weights" }
+        intro:
+          zh: |-
+            本章是论文所讨论问题的舞台：Verma 模 \(M(\lambda)\)，奇异向量与同态 \(M(\mu)\to M(\lambda)\) 的对应，以及对奇正根 \(\beta\) 的 atypical 条件 \((\lambda+\rho,\beta)=0\)。只有在这个超平面上，\(M(\lambda)\) 里才可能有权为 \(\lambda-\beta\) 的奇异向量；这是超的情形特有的现象。
+          en: |-
+            This chapter sets the stage for the problem of the paper: the Verma module \(M(\lambda)\), singular vectors and their correspondence with homomorphisms \(M(\mu)\to M(\lambda)\), and the atypicality condition \((\lambda+\rho,\beta)=0\) for an odd positive root \(\beta\). Only on this hyperplane can \(M(\lambda)\) contain a singular vector of weight \(\lambda-\beta\); this is special to the super case.
+        sections: [verma-module, singular-vector, atypical]
+  - id: gl-formula
+    title: { zh: "gl(m|n) 的奇奇异向量公式", en: "The odd singular vector formula for gl(m|n)" }
+    chapters:
+      - id: paper
+        title: { zh: 论文概览, en: The paper at a glance }
+        guide: paper-guide
+      - id: theorem-1
+        title: { zh: 公式与 Theorem 1, en: The formula and Theorem 1 }
+        intro:
+          zh: |-
+            本章是论文的主结果。公式 (3)–(7) 写出 \(S_{-\beta}=\sum_Jd_JE_J\)；Theorem 1 说 \(\lambda\) 是 \(\beta\)-atypical 时，\(S_{-\beta}v_\lambda^+\) 是权为 \(\lambda-\beta\) 的奇异向量，相差标量唯一，因而 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。Theorem 1 已在 Lean 里证明并经 comparator 认证。之后是 Lean 证明奇异性所用的递推，以及 Corollary 3 的奇 Šapovalov 元（它的“唯一”只在模去一个左理想时成立）。
+          en: |-
+            This chapter is the main result of the paper. Formulas (3)–(7) write out \(S_{-\beta}=\sum_Jd_JE_J\); Theorem 1 says that when \(\lambda\) is \(\beta\)-atypical, \(S_{-\beta}v_\lambda^+\) is a singular vector of weight \(\lambda-\beta\), unique up to a scalar, so that \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\). Theorem 1 is proved in Lean and certified by comparator. Then come the recursion used by the Lean proof of singularity, and the odd Šapovalov element of Corollary 3 (its “unique” holds only modulo a left ideal).
+        sections: [formula-s, theorem-1, lean-recursion, shapovalov-element]
+      - id: kac-modules
+        title: { zh: Kac 模与 Theorem 5, en: Kac modules and Theorem 5 }
+        intro:
+          zh: |-
+            本章讲论文 §2.3：\(\lambda\) 是 \(\beta\)-atypical、\(\lambda\) 与 \(\lambda-\beta\) 都是支配整权时，\(S_{-\beta}v_\lambda^+\) 下降为 Kac 模 \(K(\lambda)\) 里相差标量唯一的奇异向量（Theorem 5）；条件 \(\lambda-\beta\in P^+\) 不能去掉（Remark 7）。这一部分没有写成 Lean；计算核对见第 8 章。
+          en: |-
+            This chapter covers §2.3 of the paper: when \(\lambda\) is \(\beta\)-atypical and \(\lambda\), \(\lambda-\beta\) are both dominant integral, \(S_{-\beta}v_\lambda^+\) descends to the singular vector of the Kac module \(K(\lambda)\), unique up to a scalar (Theorem 5); the condition \(\lambda-\beta\in P^+\) cannot be dropped (Remark 7). This part is not written in Lean; for the computed checks see Chapter 8.
+        sections: [kac-module, theorem-5]
+  - id: osp-types
+    title: { zh: "osp 与 Conjecture 8", en: "osp and Conjecture 8" }
+    chapters:
+      - id: osp
+        title: { zh: "osp(M|2n)、Proposition 9 与 Conjecture 8", en: "osp(M|2n), Proposition 9 and Conjecture 8" }
+        intro:
+          zh: |-
+            本章讲论文 §2.4：正交辛李超代数 \(\mathfrak{osp}(M|2n)\) 有两类 isotropic 奇正根。对 \(\delta_s-\epsilon_t\)，同一个公式给出唯一的奇异向量（Proposition 9）；对 \(\delta_s+\epsilon_t\)，论文只给了一个 15 项的例子（Example 10），并对一般的 basic 李超代数提出 Conjecture 8。在标准 Borel 下，两类根的 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\) 都已在 Lean 里证明并经 comparator 认证。\(\delta_s+\epsilon_t\) 的这个证明不给出公式；另有一个论文之外的链和公式，在它的一次式都不为零处给出奇异向量，也已认证（[形式化](#/lean/item/chain-formula)）。例外型没有写成 Lean。
+          en: |-
+            This chapter covers §2.4 of the paper: the ortho-symplectic Lie superalgebra \(\mathfrak{osp}(M|2n)\) has two kinds of isotropic odd positive roots. For \(\delta_s-\epsilon_t\) the same formula gives the unique singular vector (Proposition 9); for \(\delta_s+\epsilon_t\) the paper gives only an example with 15 terms (Example 10), and poses Conjecture 8 for basic Lie superalgebras in general. With the standard Borel subalgebra, \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\) is proved in Lean and certified by comparator for both kinds of roots. For \(\delta_s+\epsilon_t\) this proof gives no formula; a chain-sum formula, not in the paper, gives the singular vector where none of its linear forms vanishes, and is certified too ([formalization](#/lean/item/chain-formula)). The exceptional types are not written in Lean.
+        sections: [osp, proposition-9, example-10, conjecture-8]
+  - id: computed
+    title: { zh: 计算核对, en: Computed checks }
+    chapters:
+      - id: computations
+        title: { zh: 计算核对与新路线, en: Computed checks and new routes }
+        guide: computations
+        sections: [formula-checks, kac-dominance, osp-elimination, symbol-criterion]
+
+appendices:
+  - id: lean-reading
+    title: { zh: 怎么读 Lean 陈述, en: Reading the Lean statements }
+    guide: lean-reading
+  - id: errata
+    title: { zh: 勘误, en: Errata }
+    guide: errata

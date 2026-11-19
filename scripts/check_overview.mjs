@@ -19,7 +19,7 @@ const byId = new Map(registry.concepts.map((c) => [c.id, c]));
 const computations = new Set((yaml.load(fs.readFileSync(path.join(siteDir, "content", "computations.yaml"), "utf8")).computations ?? []).map(entry => entry.id));
 const experimentIds = new Set(JSON.parse(fs.readFileSync(path.join(siteDir, "content", "sage", "experiments", "index.json"), "utf8")).map(entry => entry.id));
 const caseIds = new Set(JSON.parse(fs.readFileSync(path.join(siteDir, "content", "sage", "cases", "index.json"), "utf8")).map(entry => entry.id));
-const ROUTES = ["c", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "experiments", "exp", "cases", "case", "list", "results", "graph"];
+const ROUTES = ["c", "book", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "experiments", "exp", "cases", "case", "list", "results", "graph"];
 
 // Required H2 headings (a heading counts when it contains the text), Chinese and English.
 const PAGES = {

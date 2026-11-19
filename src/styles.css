@@ -3348,3 +3348,287 @@ a.card:hover {
 .sage-table .katex, .sage-pbw .katex, .sage-card dd .katex { white-space: nowrap; }
 .sage-table td:first-child { white-space: nowrap; }
 .sage-roots > span { white-space: nowrap; }
+
+/* ---------- the book ("正文", src/book.js): contents | text | aside ---------- */
+
+.page.book-layout {
+  max-width: 1560px;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* With a PDF open on the right, the contents move into the drawer. */
+.page.book-layout.with-paper {
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.book-main {
+  min-width: 0;
+}
+
+.book-left {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 86px);
+  overflow-y: auto;
+  padding: 2px 4px 24px 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.book-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-toc a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.book-toc a:hover {
+  background: var(--surface-2);
+  text-decoration: none;
+}
+
+.book-toc a.current,
+.book-toc li.current > a {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.book-toc-intro {
+  font-weight: 600;
+}
+
+.book-part {
+  margin-top: 14px;
+}
+
+.book-part-title {
+  padding: 0 8px 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.book-chapter > details > summary {
+  display: flex;
+  align-items: flex-start;
+  list-style: none;
+  cursor: pointer;
+}
+
+.book-chapter > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.book-chapter > details > summary::before {
+  content: "▸";
+  flex: none;
+  width: 14px;
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.book-chapter > details[open] > summary::before {
+  content: "▾";
+}
+
+.book-chapter > details > summary > a {
+  flex: 1;
+}
+
+.book-chapter.leaf > a {
+  margin-left: 14px;
+}
+
+.book-chapter details ol {
+  margin: 2px 0 6px 21px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.book-num {
+  margin-right: 0.45em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-toc a.current .book-num,
+.book-toc li.current > a .book-num {
+  color: inherit;
+}
+
+h1 .book-num {
+  margin-right: 0.5em;
+  font-weight: 500;
+}
+
+.book-toc-button {
+  display: none;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.book-layout.with-paper .book-left {
+  display: none;
+}
+
+.book-layout.with-paper .book-toc-button {
+  display: inline-flex;
+}
+
+/* The sections of a chapter on its opening page. */
+.book-sections {
+  margin-top: 26px;
+}
+
+.book-sections h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.book-sections ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-sections li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.book-sections li > a {
+  font-weight: 600;
+}
+
+.book-summary {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.book-chapter-intro {
+  margin-top: 10px;
+}
+
+/* Lists of pages in the right column: the sections a page uses and is used by. */
+.book-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.book-links li + li {
+  margin-top: 3px;
+}
+
+.book-links li.current > a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.book-pager a {
+  display: grid;
+  max-width: 48%;
+}
+
+.book-pager .next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.book-pager small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.book-right summary {
+  cursor: pointer;
+}
+
+.book-right summary h4 {
+  display: inline;
+}
+
+/* Medium screens: the aside moves below the text. */
+@media (max-width: 1280px) {
+  .page.book-layout:not(.with-paper) {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .book-layout:not(.with-paper) .book-right {
+    grid-column: 2;
+    position: static;
+    max-height: none;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    align-items: start;
+  }
+}
+
+/* Narrow screens: one column; the contents open as a drawer from a button. */
+@media (max-width: 1000px) {
+  .page.book-layout,
+  .page.book-layout.with-paper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book-left {
+    display: none;
+  }
+
+  .book-toc-button {
+    display: inline-flex;
+  }
+
+  .book-layout .book-right {
+    grid-column: 1;
+    position: static;
+    max-height: none;
+  }
+}
+
+/* The drawer (narrow screens, or with a PDF open). */
+.book-layout.toc-open .book-left {
+  display: block;
+  position: fixed;
+  top: var(--topbar-h);
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  width: min(330px, 88vw);
+  max-height: none;
+  padding: 14px 12px 24px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(15, 23, 30, 0.18);
+}
+
+/* A long entry of an outline wraps under itself, with its number on the first line. */
+.book-right .toc button {
+  vertical-align: top;
+}

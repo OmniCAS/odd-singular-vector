@@ -125,6 +125,48 @@ for (const p of papers) {
   }
 }
 
+// The book (content/book.yaml, src/book.js): every concept is a section exactly once, every guide
+// opens at most one chapter, titles and the short introductions of chapters exist in both languages
+// and their formulas render, and the introduction page exists in both languages.
+const GUIDES = new Set(["paper-guide", "lean-reading", "errata", "computations"]);
+const book = yaml.load(fs.readFileSync(path.join(contentDir, "book.yaml"), "utf8"));
+const bookChapters = [...(book.parts ?? []).flatMap((part) => {
+  if (!part.title?.zh || !part.title?.en) err(`book.yaml: part ${part.id} needs a title in both languages`);
+  return part.chapters ?? [];
+}), ...(book.appendices ?? [])];
+const placed = new Map(), guides = new Map(), chapterIds = new Set();
+const renderable = (where, text) => {
+  for (const m of String(text ?? "").matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)) {
+    try { katex.renderToString(m[1] ?? m[2], { throwOnError: true, strict: "ignore" }); }
+    catch { err(`${where}: formula does not render: ${(m[1] ?? m[2]).trim().slice(0, 60)}`); }
+  }
+  for (const [, id] of String(text ?? "").matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) if (!byId.has(id.trim())) err(`${where}: [[${id}]] is not a concept`);
+  for (const [, id] of String(text ?? "").matchAll(/\(#\/book\/([a-z0-9-]+)\)/g)) if (!bookChapters.some((chapter) => chapter.id === id)) err(`${where}: link to unknown chapter ${id}`);
+};
+for (const chapter of bookChapters) {
+  const where = `book.yaml: chapter ${chapter.id}`;
+  if (chapterIds.has(chapter.id)) err(`${where}: duplicate chapter id`);
+  chapterIds.add(chapter.id);
+  if (!chapter.title?.zh || !chapter.title?.en) err(`${where} needs a title in both languages`);
+  if (chapter.guide) {
+    if (!GUIDES.has(chapter.guide)) err(`${where}: unknown guide ${chapter.guide}`);
+    if (guides.has(chapter.guide)) err(`${where}: guide ${chapter.guide} also opens chapter ${guides.get(chapter.guide)}`);
+    guides.set(chapter.guide, chapter.id);
+  } else if (!chapter.intro?.zh || !chapter.intro?.en) err(`${where} has no guide, so it needs an introduction in both languages`);
+  for (const language of ["zh", "en"]) renderable(`${where} intro (${language})`, chapter.intro?.[language]);
+  for (const id of chapter.sections ?? []) {
+    if (!byId.has(id)) err(`${where}: ${id} is not a concept`);
+    else if (placed.has(id)) err(`${where}: ${id} is already a section of chapter ${placed.get(id)}`);
+    placed.set(id, chapter.id);
+  }
+}
+for (const concept of concepts) if (!placed.has(concept.id)) err(`book.yaml: concept ${concept.id} is not a section of the book`);
+for (const file of ["book/intro.md", "en/book/intro.md"]) {
+  const target = path.join(contentDir, file);
+  if (!fs.existsSync(target)) err(`content/${file} is missing`);
+  else renderable(`content/${file}`, fs.readFileSync(target, "utf8"));
+}
+
 for (const w of warnings) console.log(`warn: ${w}`);
 for (const e of errors) console.log(`error: ${e}`);
 const scope = only ? `${only.size} selected` : `${concepts.length}`;

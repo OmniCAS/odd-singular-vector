@@ -17,6 +17,7 @@
 - 每个概念一个文件：`content/concepts/<id>.md`，`<id>` 与 `content/registry.yaml` 一致。不写 front matter，不写 H1。
 - 概念页末尾的“Lean 里怎么表达”一节不写在正文里：写在 `content/lean-concepts.yaml`（要展示的 Lean 声明与 Mathlib 定义，加一段说明；`items` 是概念页右栏“Lean 形式化”列出的条目），英文说明在 `content/en/lean-concepts.yaml`。
 - 导读在 `content/overview/`；英文版都在 `content/en/` 下的同名位置。
+- 新概念页要编进正文：在 `content/book.yaml` 里放进某一章的 `sections`（每个概念恰好一次，`npm run check` 会核对）。
 
 ## 结构
 
