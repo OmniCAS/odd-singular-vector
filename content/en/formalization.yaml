@@ -15,7 +15,7 @@ groups:
     summary: '\(M(\lambda)\) is spanned by the ordered monomials (the other half of PBW), and a vector of weight \(\lambda-\beta\) is a combination of “chains”; taking coefficients row by row in the model, such a vector is determined by the coefficient of the longest chain. Proved and certified by comparator.'
   osp:
     title: '§2.4: the \(\mathfrak{osp}\) types'
-    summary: 'The trusted definition of \(U(\mathfrak{osp})\) (given by the root vector matrices of the paper). All of Proposition 9 (a singular vector, unique, Hom one-dimensional) is proved and certified by comparator. Conjecture 8 for \(\beta=\delta_s+\epsilon_t\): proved and certified by comparator for both \(\mathfrak{osp}(2M+1|2N)\) and \(\mathfrak{osp}(2M|2N)\) (existence, uniqueness at every weight, and together Hom one-dimensional). A formula for the singular vector (the “chain-sum formula”, which is not in the paper, one expression for the three kinds of roots \(\delta_s\pm\epsilon_t\) and \(\delta_s\)): that it is annihilated by \(\mathfrak n^+\) and has weight \(\lambda-\beta\) is proved and certified by comparator; exactly where it vanishes is proved and certified too: for \(\mathfrak{osp}(2M+1|2N)\) it never vanishes, and for \(\delta_s+\epsilon_t\) in \(\mathfrak{osp}(2M|2N)\) it vanishes exactly on \(l_t=0\); where it is non-zero it spans all singular vectors.'
+    summary: 'The trusted definition of \(U(\mathfrak{osp})\) (given by the root vector matrices of the paper). All of Proposition 9 (a singular vector, unique, Hom one-dimensional) is proved and certified by comparator. Conjecture 8 for \(\beta=\delta_s+\epsilon_t\): proved and certified by comparator for both \(\mathfrak{osp}(2M+1|2N)\) and \(\mathfrak{osp}(2M|2N)\) (existence, uniqueness at every weight, and together Hom one-dimensional). A formula for the singular vector (the “chain-sum formula”, which is not in the paper, one expression for the three kinds of roots \(\delta_s\pm\epsilon_t\) and \(\delta_s\)): that it is annihilated by \(\mathfrak n^+\) and has weight \(\lambda-\beta\) is proved and certified by comparator; exactly where it vanishes is proved and certified too: for \(\mathfrak{osp}(2M+1|2N)\) it never vanishes, and for \(\delta_s+\epsilon_t\) in \(\mathfrak{osp}(2M|2N)\) it vanishes exactly on \(l_t=0\); where it is non-zero it spans all singular vectors; on \(l_t=0\), the derivative of the chain sum along \(\beta\) is a singular vector and spans, which is proved and certified too.'
   later:
     title: 'What comes later'
     summary: 'Corollary 3, Kac modules (Theorem 5), Example 10. Not yet written in Lean.'
@@ -249,7 +249,7 @@ items:
 
       **Spanning (`chainO_plus_unique`).** The chain-sum vector gives a homomorphism \(M(\lambda-\beta)\to M(\lambda)\), and by [uniqueness for both series](#/item/conj-8-plus) every other homomorphism is a multiple of it.
 
-      For “spanning” for the roots \(\delta_s-\epsilon_t\) and \(\delta_s\) see the [other item](#/item/chain-unique). **Not written in Lean:** the other Borel subalgebra (\(\epsilon\) first).
+      For “spanning” for the roots \(\delta_s-\epsilon_t\) and \(\delta_s\) see the [other item](#/item/chain-unique); for the explicit singular vector on \(l_t=0\) see [the derivative of the chain sum](#/item/chain-deriv). **Not written in Lean:** the other Borel subalgebra (\(\epsilon\) first).
   chain-unique:
     title: 'The chain-sum vector spans: \(\delta_s-\epsilon_t\) and \(\delta_s\); Hom one-dimensional for the non-isotropic roots \(\delta_s\)'
     paper: 'not in the paper (the roots of Proposition 9, and the non-isotropic roots \(\delta_s\))'
@@ -262,6 +262,25 @@ items:
       **\(\delta_s\) (`chainO_zero_unique`, `hom_zero`).** A vector of weight \(\lambda-\delta_s\) has \(\delta\)-degree \(-1\), so a vector annihilated by \(\mathfrak n^+\) comes from a family of polynomials (`singFam_of_primitive_gen`); the [uniqueness for \(\mathfrak{osp}(2M+1|2N)\)](#/item/conj-8-plus-unique-b) holds for every weight, so the two families are proportional. The chain-sum vector never vanishes and gives a non-zero homomorphism.
 
       **Limits.** \(M=0\) (that is, \(\mathfrak{osp}(1|2N)\)) is not included: there uniqueness needs a separate analysis of the leading term. The paper's Conjecture 8 is about isotropic roots only, so this item on \(\delta_s\) is outside the scope of the conjecture.
+  chain-deriv:
+    title: 'The explicit singular vector on \(l_t=0\): the derivative of the chain sum along \(\beta\)'
+    paper: 'not in the paper (the roots \(\delta_s+\epsilon_t\) of Conjecture 8, \(\mathfrak{osp}(2M|2N)\))'
+    summary: '\(\mathfrak{osp}(2M|2N)\), \(\beta=\delta_s+\epsilon_t\), \(\lambda\) atypical with \(l_t=0\) ([exactly where the chain-sum vector vanishes](#/item/chain-zero)): the derivative `dchainO` of the chain-sum element along \(\beta\), applied to the highest weight vector, gives a singular vector of weight \(\lambda-\beta\), and every such singular vector is a multiple of it. Together with the [chain-sum formula](#/item/chain-formula), every atypical weight of \(\mathfrak{osp}(2M|2N)\) now has an explicit spanning singular vector.'
+    notes: |-
+      Proved and certified by comparator (`comparator/osp-chain-deriv.json`, six targets). The internal theorems hold over any field of characteristic zero.
+
+      **Definition (trusted, `Defs/OSPChainDeriv.lean`).** The line \(\lambda+\tau\beta\) (`linePlus`: add \(\tau\) at the positions \(p\) and \(q\)) stays in the hyperplane \((\lambda+\rho,\beta)=0\). Along this line the scalars of the [chain-sum formula](#/item/def-osp-chain) become \(A(x)+\tau A'(x)\) and \(B(k)+\tau\), where \(A'(x)=-2\) (\(x=(0,q)\)) or \(-1\) (otherwise). `dchainO` replaces the product of scalars of each term by its derivative in \(\tau\) (written out by the product rule):
+      \[\texttt{dchainO}=\sum_{I\subseteq R}\sum_{J\subseteq C}\Bigl(\sum_{y\in R\setminus I}A'(y)\!\!\prod_{x\in R\setminus I,\,x\ne y}\!\!A(x)\prod_{k\in C\setminus J}B(k)+\prod_{x\in R\setminus I}A(x)\sum_{l\in C\setminus J}\ \prod_{k\in C\setminus J,\,k\ne l}\!\!B(k)\Bigr)\cdot F\cdots F.\]
+
+      **It is indeed the derivative (`dchain_plus_derivative`, both series).** There are elements \(c_0,\dots,c_{n-1}\) of the enveloping algebra such that for every \(\tau\): \(\texttt{chainO}(\lambda+\tau\beta)=\texttt{chainO}(\lambda)+\tau\,\texttt{dchainO}(\lambda)+\sum_k\tau^{k+2}c_k\). This determines `dchainO` uniquely, so the transcription of the product rule needs no separate trust.
+
+      **The argument by differentiation (`line_deriv`, `dchainO_model`).** In the [model](#/item/prop-9-singular) the action of the lowering generators does not depend on the weight (`repO_chainMonoO_indep`), so along the line the chain-sum vector is a polynomial in \(\tau\), \(w(\tau)=\sum_k\tau^k m_k\), with fixed vectors as coefficients (`model_line`), and \(m_1\) is the vector of `dchainO`; the operators of the other generators are affine in the weight: \(\Theta_{\lambda+\tau\beta}(X)=T_0+\tau T_1\). “Annihilated by \(\mathfrak n^+\)” holds for every \(\tau\): \((T_0+\tau T_1)\,w(\tau)=0\). Taking the term linear in \(\tau\): \(T_0m_1+T_1m_0=0\); on \(l_t=0\) we have \(m_0=0\), so \(T_0m_1=0\). The weight equations are treated the same way.
+
+      **Non-zero (`dchain_plus_ne_zero`, at every weight).** The [leading term of the candidate vector](#/item/chain-zero) is a non-zero constant times \(\ell(i_0)=-l_t\) times a fixed vector; the slope of \(\ell(i_0)\) along the line is \(-1\), so the leading term of \(m_1\) is a non-zero constant times the same vector.
+
+      **Spanning (`dchain_plus_unique`).** By [uniqueness for \(\mathfrak{osp}(2M|2N)\)](#/item/conj-8-plus-unique-d).
+
+      Where \(l_t\ne0\), the vector of `dchainO` is in general not a singular vector; there the chain-sum vector itself is used.
   thm-1-primitive:
     title: 'First half of Theorem 1: \(S_{-\beta}v_\lambda^+\) is annihilated by \(\mathfrak n^+\) and has weight \(\lambda-\beta\)'
     summary: 'When \(\lambda\) is \(\beta\)-atypical, \(E_{i,j}\,S_{-\beta}v_\lambda^+=0\) (\(i<j\)); for any \(\lambda\), the weight of \(S_{-\beta}v_\lambda^+\) is \(\lambda-\beta\).'

@@ -40,8 +40,9 @@ W=\sum_{I\subseteq R}\ \sum_{J\subseteq C}\ \prod_{x\in R\setminus I}A(x)\prod_{
 1. **权与零化.** \(Wv_\lambda^+\) 的权是 \(\lambda-\beta\)；若 \(2(\lambda+\rho,\beta)=(\beta,\beta)\)，它被 \(\mathfrak n^+\) 零化。
 2. **在哪里为零.** 对 \(\delta_s-\epsilon_t\)、\(\delta_s\)，以及 \(\mathfrak{osp}(2m+1|2n)\) 的 \(\delta_s+\epsilon_t\)，\(Wv_\lambda^+\ne0\) 对每个 \(\lambda\) 成立。对 \(\mathfrak{osp}(2m|2n)\) 的 \(\delta_s+\epsilon_t\)，\(Wv_\lambda^+=0\) 当且仅当 \(l_t=0\)。
 3. **张成.** 若 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 且 \(Wv_\lambda^+\ne0\)，则 \(M(\lambda)\) 里权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量都是 \(Wv_\lambda^+\) 的倍数（\(\beta=\delta_s\) 时要求 \(m\ge1\)）。
+4. **\(l_t=0\) 处用导数.** 对 \(\mathfrak{osp}(2m|2n)\) 的 \(\delta_s+\epsilon_t\)：沿直线 \(\lambda+\tau\beta\)（它留在超平面里），\(A(x)\) 变成 \(A(x)+\tau A'(x)\)，\(A'(\epsilon_t)=-2\)，其余 \(A'(x)=-1\)，\(B(k)\) 变成 \(B(k)+\tau\)。把 \(W\) 每一项的系数换成它对 \(\tau\) 在 \(0\) 处的导数，得到 \(W'\)（Lean 证明了 \(W'\) 确实是 \(W(\lambda+\tau\beta)\) 的一次项）。\(W'v_\lambda^+\) 对每个 \(\lambda\) 都不为零；若 \(\lambda\) atypical 且 \(l_t=0\)，它是权为 \(\lambda-\beta\) 的奇异向量，并且张成。
 
-所以在超平面上（\(\mathfrak{osp}(2m|2n)\) 的 \(\delta_s+\epsilon_t\) 再除去 \(l_t=0\)），\(Wv_\lambda^+\) 就是那个相差标量唯一的奇异向量。\(\beta=\delta_s\pm\epsilon_t\) 是 isotropic 的，\((\beta,\beta)=0\)，条件就是 atypical 条件 \((\lambda+\rho,\beta)=0\)；\(\beta=\delta_s\) 时条件是 \(a_s+s-m-1=0\)，这时（\(m\ge1\)）还有 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。\(\mathfrak{osp}(2m|2n)\)、\(\beta=\delta_s+\epsilon_t\)、\(l_t=0\) 处奇异向量仍然存在而且唯一（[[conjecture-8]]），但不是 \(Wv_\lambda^+\)；它是 \(W/(2l_t)\) 在那里的值，这一点只有纸面证明（见“没有写成 Lean 的”）。
+所以在超平面的每个权上都有显式的、张成的奇异向量：一般是 \(Wv_\lambda^+\)，只有 \(\mathfrak{osp}(2m|2n)\) 的 \(\delta_s+\epsilon_t\) 在 \(l_t=0\) 上换成 \(W'v_\lambda^+\)。\(\beta=\delta_s\pm\epsilon_t\) 是 isotropic 的，\((\beta,\beta)=0\)，条件就是 atypical 条件 \((\lambda+\rho,\beta)=0\)；\(\beta=\delta_s\) 时条件是 \(a_s+s-m-1=0\)，这时（\(m\ge1\)）还有 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。在 \(l_t\ne0\) 处 \(W'v_\lambda^+\) 一般不是奇异向量，那里用 \(Wv_\lambda^+\) 本身。
 
 ## 例子
 
@@ -53,7 +54,7 @@ W=F_{\bar\epsilon_1,(0)}F_{(0),\epsilon_1}F_{\epsilon_1,\delta_1}-2l_1\,F_{\bar\
 
 第一项是三个单根向量之积；最后一项是 \(f_\beta=F_{\bar\epsilon_1,\delta_1}\) 本身。这是 \(\mathfrak{osp}(2m+1|2n)\) 的情形，所以 \(Wv_\lambda^+\) 对每个 \(\lambda\) 都不为零，在 \(a=b_1+1\) 上就是唯一的奇异向量。这个手写的展开与 Lean 定义的逐字转写在 12 个随机权上相等（算出来的）。
 
-\(\mathfrak{osp}(6|2)\) 的 \(\delta_1+\epsilon_1\) 是 [[example-10]]：\(R\) 有 5 个基向量，\(W\) 是对 \(2^5\) 个子集的和，其中含 \(F_{x,\bar x}\) 的项是零。\(f_\beta\) 那一项的系数是 \(\prod_{x\in R}A(x)=-2l_1\,(l_1+l_2)(l_1+l_3)(l_1-l_2)(l_1-l_3)\)；\(l_1=b_1+2\)，\(l_2=b_2+1\)，\(l_3=b_3\)，所以除去 \(-2l_1\) 后它正是 Example 10 第 15 项的系数 \((b_1-b_2+1)(b_1+b_2+3)(b_1-b_3+2)(b_1+b_3+2)\)。这是 \(\mathfrak{osp}(2m|2n)\) 的情形：\(Wv_\lambda^+\) 恰在 \(l_1=b_1+2=0\) 上为零；在超平面的其余地方它张成奇异向量，而改正后的 Example 10 的元素也是奇异向量（算出来的），所以两者成比例。为什么要除去 \(-2l_1\)，见下面“没有写成 Lean 的”。
+\(\mathfrak{osp}(6|2)\) 的 \(\delta_1+\epsilon_1\) 是 [[example-10]]：\(R\) 有 5 个基向量，\(W\) 是对 \(2^5\) 个子集的和，其中含 \(F_{x,\bar x}\) 的项是零。\(f_\beta\) 那一项的系数是 \(\prod_{x\in R}A(x)=-2l_1\,(l_1+l_2)(l_1+l_3)(l_1-l_2)(l_1-l_3)\)；\(l_1=b_1+2\)，\(l_2=b_2+1\)，\(l_3=b_3\)，所以除去 \(-2l_1\) 后它正是 Example 10 第 15 项的系数 \((b_1-b_2+1)(b_1+b_2+3)(b_1-b_3+2)(b_1+b_3+2)\)。这是 \(\mathfrak{osp}(2m|2n)\) 的情形：\(Wv_\lambda^+\) 恰在 \(l_1=b_1+2=0\) 上为零，那里奇异向量由 \(W'v_\lambda^+\) 给出；在超平面的其余地方 \(Wv_\lambda^+\) 张成奇异向量，而改正后的 Example 10 的元素也是奇异向量（算出来的），所以两者成比例。为什么要除去 \(-2l_1\)，见下面“没有写成 Lean 的”。
 
 ## 直观理解
 
@@ -70,16 +71,17 @@ W=F_{\bar\epsilon_1,(0)}F_{(0),\epsilon_1}F_{\epsilon_1,\delta_1}-2l_1\,F_{\bar\
 
 下面这些有纸面证明（LeanProver 的证明稿，经另一个模型实例审稿，没有经过人审查），没有写成 Lean：
 
-- **\(l_t=0\) 处的奇异向量.** 字母最多的 PBW 单项式（单根向量之积）在 \(W\) 里的系数记作 \(c_0\)。\(c_0=\pm1\)，只有一个例外：\(\mathfrak{osp}(2m|2n)\) 且 \(\beta=\delta_s+\epsilon_t\) 时 \(c_0=\pm2l_t\)。这时 \(W/(2l_t)\) 的系数仍是 \(\lambda\) 的多项式，而且对每个 \(\lambda\) 都不为零，所以在 \(l_t=0\) 上的奇异向量就是它在那里的值。Lean 证明了零点恰在 \(l_t=0\)，没有证明这个除法。Example 10 里除去的 \(-2l_1\) 就是这个 \(c_0\)（相差符号）。
+- **首项系数与除法.** 字母最多的 PBW 单项式（单根向量之积）在 \(W\) 里的系数记作 \(c_0\)。\(c_0=\pm1\)，只有一个例外：\(\mathfrak{osp}(2m|2n)\) 且 \(\beta=\delta_s+\epsilon_t\) 时 \(c_0=\pm2l_t\)。这时 \(W/(2l_t)\) 的系数仍是 \(\lambda\) 的多项式，而且对每个 \(\lambda\) 都不为零。Lean 里 \(l_t=0\) 上用的是导数 \(W'\)，不需要这个除法。Example 10 里除去的 \(-2l_1\) 就是这个 \(c_0\)（相差符号）。
 - **\(f_\beta\) 那一项.** 把 PBW 单项式的奇字母排在最右（SageMath 的实验与案例都用这个次序），非空的链都落在 \(U(\mathfrak n_0^-)F_{x_a,k_b}v_\lambda^+\) 里，所以 \(f_\beta v_\lambda^+\) 只来自空链，在 \(W\) 里的系数是 \(\prod_RA\prod_CB\)。除以 \(c_0\)，就是[猜测 C1](#/exp/fbeta-coefficient) 的乘积（相差一个常数）。换一种 PBW 次序，这个系数会变。
 - **\(\mathfrak{osp}(1|2n)\) 的 \(\delta_s\)**（\(m=0\)）的唯一性，以及 \(\epsilon\) 在前的 Borel（例如 \(\mathfrak{osp}(2|2n)\) 的 distinguished Borel）上的同类公式；纸面证明对 \(\mathfrak{osp}(2m|2n)\) 的这种 Borel 也成立。
 
 ## 证据与范围
 
-- Lean，共 17 条陈述，对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 的全部 \(M,N\)：
+- Lean，共 23 条陈述，对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 的全部 \(M,N\)：
   - 权、零化，以及“所有 \(A\)、\(B\) 都不为零 \(\Rightarrow\) 非零”：`chain_plus_weight` {{lean:chain_plus_weight}}、`chain_plus_primitive` {{lean:chain_plus_primitive}}、`chain_plus_singular` {{lean:chain_plus_singular}}、`chain_minus_weight` {{lean:chain_minus_weight}}、`chain_minus_primitive` {{lean:chain_minus_primitive}}、`chain_minus_singular` {{lean:chain_minus_singular}}、`chain_zero_weight` {{lean:chain_zero_weight}}、`chain_zero_primitive` {{lean:chain_zero_primitive}}、`chain_zero_singular` {{lean:chain_zero_singular}}（证明的四步见[形式化条目](#/lean/item/chain-formula)）；
   - 在哪里为零：`chain_plus_ne_zero_odd` {{lean:chain_plus_ne_zero_odd}}、`chain_plus_eq_zero_iff_even` {{lean:chain_plus_eq_zero_iff_even}}、`chain_minus_ne_zero` {{lean:chain_minus_ne_zero}}、`chain_zero_ne_zero` {{lean:chain_zero_ne_zero}}（证明取模型里的首项，见[形式化条目](#/lean/item/chain-zero)）；
-  - 张成：`chain_plus_unique` {{lean:chain_plus_unique}}、`chain_minus_unique` {{lean:chain_minus_unique}}、`chain_zero_unique` {{lean:chain_zero_unique}}，以及 \(\delta_s\) 的 Hom：`hom_delta` {{lean:hom_delta}}（[形式化条目](#/lean/item/chain-unique)）。
+  - 张成：`chain_plus_unique` {{lean:chain_plus_unique}}、`chain_minus_unique` {{lean:chain_minus_unique}}、`chain_zero_unique` {{lean:chain_zero_unique}}，以及 \(\delta_s\) 的 Hom：`hom_delta` {{lean:hom_delta}}（[形式化条目](#/lean/item/chain-unique)）；
+  - \(l_t=0\) 处的导数：`dchain_plus_derivative` {{lean:dchain_plus_derivative}}、`dchain_plus_ne_zero` {{lean:dchain_plus_ne_zero}}、`dchain_plus_weight` {{lean:dchain_plus_weight}}、`dchain_plus_primitive` {{lean:dchain_plus_primitive}}、`dchain_plus_singular` {{lean:dchain_plus_singular}}、`dchain_plus_unique` {{lean:dchain_plus_unique}}（[形式化条目](#/lean/item/chain-deriv)）。
 - 可信定义的转写用程序核对过（不是证明）：把 `Defs/OSPChain.lean` 逐字搬到 Python，在 \(N+M\le4\) 的 152 个情形里，向量在超平面上被 \(\mathfrak n^+\) 零化、权正确、与解线性方程组得到的奇异向量成比例；其中向量为零的 15 例都是 \(\mathfrak{osp}(2M|2N)\)、\(\delta_s+\epsilon_t\) 的 \(l_t=0\)。
 
 ## 文献
@@ -90,7 +92,7 @@ W=F_{\bar\epsilon_1,(0)}F_{(0),\epsilon_1}F_{\epsilon_1,\delta_1}-2l_1\,F_{\bar\
 
 ## 在论文中的作用
 
-论文 §2.4 只对 \(\delta_s-\epsilon_t\) 给出公式（Proposition 9），对 \(\delta_s+\epsilon_t\) 只有 Example 10，并把一般的闭公式留作问题。链和公式给出 \(\mathfrak{osp}\) 的这两类根（以及 \(\delta_s\)）的奇异向量的统一写法；对 \(\delta_s+\epsilon_t\)，它就是 Conjecture 8 里那个唯一的奇异向量（\(\mathfrak{osp}(2m|2n)\) 时除去 \(l_t=0\)）。
+论文 §2.4 只对 \(\delta_s-\epsilon_t\) 给出公式（Proposition 9），对 \(\delta_s+\epsilon_t\) 只有 Example 10，并把一般的闭公式留作问题。链和公式给出 \(\mathfrak{osp}\) 的这两类根（以及 \(\delta_s\)）的奇异向量的统一写法；对 \(\delta_s+\epsilon_t\)，它就是 Conjecture 8 里那个唯一的奇异向量（\(\mathfrak{osp}(2m|2n)\) 在 \(l_t=0\) 上换成它沿 \(\beta\) 的导数）。
 
 ## 出处
 

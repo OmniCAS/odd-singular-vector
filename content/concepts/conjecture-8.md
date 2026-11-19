@@ -45,7 +45,7 @@
 
 - 认证的是 Lean 里的陈述；它与论文的对应依赖于 [[osp]] 的定义（根向量矩阵、Verma 模、atypical 条件），与 Proposition 9 用的是同一套。
 - 同态的存在本来是已知的（Musson 的 Šapovalov 元，见“已知的部分”）；Lean 的存在性证明不走那条路。
-- **奇异向量有显式公式，而且已认证**：[[chain-formula]]（`chain_plus_weight` {{lean:chain_plus_weight}}、`chain_plus_primitive` {{lean:chain_plus_primitive}} 等）。\(\mathfrak{osp}(2M+1|2N)\) 时它处处非零，就是那个唯一的奇异向量（`chain_plus_ne_zero_odd` {{lean:chain_plus_ne_zero_odd}}）。\(\mathfrak{osp}(2M|2N)\) 时它在 \(l_t\ne0\) 处是那个唯一的奇异向量，恰在 \(l_t=0\) 上为零（`chain_plus_eq_zero_iff_even` {{lean:chain_plus_eq_zero_iff_even}}）；那里的奇异向量是公式除以 \(2l_t\) 的极限，这一步只有纸面证明。非零处它张成全部奇异向量（`chain_plus_unique` {{lean:chain_plus_unique}}）。`conjecture_8_plus` 这条定理本身证明于公式之前，存在性靠取极限，所以单看它的证明读不出公式。
+- **奇异向量有显式公式，而且已认证**：[[chain-formula]]（`chain_plus_weight` {{lean:chain_plus_weight}}、`chain_plus_primitive` {{lean:chain_plus_primitive}} 等）。\(\mathfrak{osp}(2M+1|2N)\) 时它处处非零，就是那个唯一的奇异向量（`chain_plus_ne_zero_odd` {{lean:chain_plus_ne_zero_odd}}）。\(\mathfrak{osp}(2M|2N)\) 时它在 \(l_t\ne0\) 处是那个唯一的奇异向量，恰在 \(l_t=0\) 上为零（`chain_plus_eq_zero_iff_even` {{lean:chain_plus_eq_zero_iff_even}}）；非零处它张成全部奇异向量（`chain_plus_unique` {{lean:chain_plus_unique}}）；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数给出奇异向量并且张成（`dchain_plus_singular` {{lean:dchain_plus_singular}}、`dchain_plus_unique` {{lean:dchain_plus_unique}}）。所以每个 atypical 权上都有认证过的显式张成向量。`conjecture_8_plus` 这条定理本身证明于公式之前，存在性靠取极限，所以单看它的证明读不出公式。
 - 链和公式写成链上根向量之积，不是 PBW 单项式；按 PBW 单项式逐项写出的系数，仍然只有论文的 [[example-10]] 与 SageMath 写出的[案例](#/cases)。[猜测 C1](#/exp/fbeta-coefficient) 说的 \(f_\beta\) 那一项，由链和公式有纸面推导，没有写成 Lean。
 - \(\mathfrak{gl}(m|n)\) 的情形是 Theorem 1。例外型（\(D(2|1;\zeta)\)、\(G(3)\)、\(F(4)\)）没有写成 Lean，本站也还没有算；其中 \(D(2|1;\zeta)\) 的唯一性是 Cheng–Wang 的已知结果。所以论文的 Conjecture 8 没有全部形式化。
 
