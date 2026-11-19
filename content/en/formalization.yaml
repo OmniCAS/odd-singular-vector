@@ -262,6 +262,8 @@ items:
       **\(\delta_s\) (`chainO_zero_unique`, `hom_zero`).** A vector of weight \(\lambda-\delta_s\) has \(\delta\)-degree \(-1\), so a vector annihilated by \(\mathfrak n^+\) comes from a family of polynomials (`singFam_of_primitive_gen`); the [uniqueness for \(\mathfrak{osp}(2M+1|2N)\)](#/item/conj-8-plus-unique-b) holds for every weight, so the two families are proportional. The chain-sum vector never vanishes and gives a non-zero homomorphism.
 
       **Limits.** \(M=0\) (that is, \(\mathfrak{osp}(1|2N)\)) is not included: there uniqueness needs a separate analysis of the leading term. The paper's Conjecture 8 is about isotropic roots only, so this item on \(\delta_s\) is outside the scope of the conjecture.
+
+      **Literature.** For the non-isotropic roots, Sale (arXiv:1710.09966) already gives existence and an explicit formula for the singular vector (including \(\delta_s\) of \(\mathfrak{osp}(2m+1|2n)\)), without settling the dimension of \(\mathrm{Hom}\); what this item certifies is that the chain-sum vector spans and that \(\mathrm{Hom}\) is exactly one-dimensional. (Sale's paper was checked by the paper session; the author of this item did not read it.)
   chain-deriv:
     title: 'The explicit singular vector on \(l_t=0\): the derivative of the chain sum along \(\beta\)'
     paper: 'not in the paper (the roots \(\delta_s+\epsilon_t\) of Conjecture 8, \(\mathfrak{osp}(2M|2N)\))'
