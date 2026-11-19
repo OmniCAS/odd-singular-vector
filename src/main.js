@@ -167,8 +167,8 @@ const OVERVIEW_DOCS = {
   "thesis-game": {
     file: "thesis-game",
     get crumb() { return tr("切割游戏", "The cutting game"); },
-    get title() { return tr("学位论文里的组合证明：发卡图上的切割游戏", "The combinatorial proof of a master's thesis: a cutting game on a hairpin"); },
-    get subtitle() { return tr("王志宏（华东师范大学，2022）第四、五章：osp(2|2m) 的最长奇根，发卡形正根图、划分图、挖洞方程、游戏规则与唯一性的证明，可以在页面上玩", "Chapters 4 and 5 of Zhihong Wang's thesis (East China Normal University, 2022): the longest odd root of osp(2|2m), the hairpin, partition graphs, the equations with a hole, the rules of the game and the proof of uniqueness, playable on the page"); },
+    get title() { return tr("osp(2|2m) 的最长奇根：发卡图上的切割游戏", "The longest odd root of osp(2|2m): a cutting game on a hairpin"); },
+    get subtitle() { return tr("发卡形正根图、划分图、挖洞方程、游戏规则与唯一性的证明，可以在页面上玩", "The hairpin, partition graphs, the equations with a hole, the rules of the game and the proof of uniqueness, playable on the page"); },
     get other() { return [["classification", tr("各型的现状", "The state of each type")], ["computations", tr("计算核对", "Computed checks")], ["worked", tr("公式演算", "Worked examples")]]; },
     concepts: ["borel-subalgebras", "osp", "conjecture-8", "chain-formula", "symbol-criterion", "super-pbw", "singular-vector"],
   },

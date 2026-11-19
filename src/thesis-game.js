@@ -605,7 +605,7 @@ function renderPlay(w) {
       <label><input type="checkbox" data-opt="noA0"${state.noA0 ? " checked" : ""}> ${tr("不用", "without the equations of")} α₀${tr(" 的方程", "")}</label>
       <label><input type="checkbox" data-opt="noAm"${state.noAm ? " checked" : ""}> ${tr("不用", "without the equations of")} α${sub(m)}${tr(" 的方程", "")}</label>
       <label><input type="checkbox" data-opt="hints"${state.hints ? " checked" : ""}> ${tr("标出现在能用的方程", "mark the equations that can be used now")}</label>
-      <label><input type="checkbox" data-opt="columns"${state.columns ? " checked" : ""}> ${tr("按列排、按列走（引理 5.2）", "arrange and play column by column (Lemma 5.2)")}</label></div>
+      <label><input type="checkbox" data-opt="columns"${state.columns ? " checked" : ""}> ${tr("按列排、按列走（逐列推进的引理）", "arrange and play column by column (the lemma)")}</label></div>
     <div class="tg-live" aria-live="polite">${statusLine(w)}${message}</div>
     <div class="tg-board"><div class="tg-board-classes tg-scroll">${classesHTML(w)}</div><div class="tg-board-eqs tg-scroll">${equationsHTML(w)}</div></div>
     ${detail}${log}`;

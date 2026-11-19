@@ -23,7 +23,7 @@
 
 - 第一部分是预备知识：李超代数及其分类（basic、strange 与 Cartan 型，basic 型的根系、Borel 子代数与奇反射），超泛包络代数与超 PBW 定理，\(\mathfrak{gl}(m|n)\) 的记号，Verma 模、奇异向量与 atypical 权。
 - 第二部分是论文的主体：先是全文概览，然后是公式与 Theorem 1、Kac 模与 Theorem 5。
-- 第三部分是 \(\mathfrak{osp}\)：Proposition 9、Example 10 与 Conjecture 8，Lean 里证明了什么，以及论文之外的链和公式；然后一章按分类与 Borel 收拢全书的结论，写成一条定理（各部分标明核验程度）与一条猜想，并逐格列出现状；最后一章复述一篇硕士学位论文对 \(\mathfrak{osp}(2|2m)\) 唯一性的组合证明，那是一个切割游戏，可以[在页面上玩](#/thesis-game)。
+- 第三部分是 \(\mathfrak{osp}\)：Proposition 9、Example 10 与 Conjecture 8，Lean 里证明了什么，以及论文之外的链和公式；然后一章按分类与 Borel 收拢全书的结论，写成一条定理（各部分标明核验程度）与一条猜想，并逐格列出现状；最后一章是 \(\mathfrak{osp}(2|2m)\) 唯一性的一个组合证明：发卡图上的切割游戏，可以[在页面上玩](#/thesis-game)。
 - 第四部分是计算核对：公式的验证与“猜”法、Kac 模的支配条件、\(\mathfrak{osp}\) 小秩情形的消元、唯一性的符号判据。
 - 附录 A 讲怎么读 Lean 陈述，附录 B 是 arXiv 版的勘误。
 

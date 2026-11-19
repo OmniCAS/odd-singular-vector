@@ -95,6 +95,15 @@ papers:
     url: "https://arxiv.org/abs/1704.00846"
     file: null
 
+  - id: wang-2022
+    cite: ["Wang 2022", "王志宏 2022"]
+    authors: "王志宏 (Zhihong Wang)"
+    title: "正交辛李超代数的奇异向量公式"
+    venue: "华东师范大学硕士学位论文，2022"
+    year: 2022
+    url: null
+    file: null
+
   - id: sale-2017
     cite: ["Sale 2017"]
     authors: "T. Sale"
