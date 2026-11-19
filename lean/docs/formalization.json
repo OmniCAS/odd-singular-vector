@@ -28,7 +28,7 @@
     {
       "id": "osp",
       "title": "§2.4：\\(\\mathfrak{osp}\\) 型",
-      "summary": "\\(U(\\mathfrak{osp})\\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\\(\\beta=\\delta_s+\\epsilon_t\\) 的 Conjecture 8：对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \\(\\delta_s\\pm\\epsilon_t\\)、\\(\\delta_s\\) 统一）：它被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda-\\beta\\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\\(\\mathfrak{osp}(2M+1|2N)\\) 处处非零，\\(\\mathfrak{osp}(2M|2N)\\) 的 \\(\\delta_s+\\epsilon_t\\) 恰在 \\(l_t=0\\) 上为零；非零处它张成全部奇异向量；在 \\(l_t=0\\) 上，链和沿 \\(\\beta\\) 的导数是奇异向量并且张成，也已证并认证。"
+      "summary": "\\(U(\\mathfrak{osp})\\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\\(\\beta=\\delta_s+\\epsilon_t\\) 的 Conjecture 8：对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \\(\\delta_s\\pm\\epsilon_t\\)、\\(\\delta_s\\) 统一）：它被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda-\\beta\\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\\(\\mathfrak{osp}(2M+1|2N)\\) 处处非零，\\(\\mathfrak{osp}(2M|2N)\\) 的 \\(\\delta_s+\\epsilon_t\\) 恰在 \\(l_t=0\\) 上为零；非零处它张成全部奇异向量；在 \\(l_t=0\\) 上，链和沿 \\(\\beta\\) 的导数是奇异向量并且张成，也已证并认证。超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 之外，三类根都没有奇异向量、Hom 为零，也已证并认证。"
     },
     {
       "id": "later",
@@ -1063,7 +1063,8 @@
         "conj-8-plus-exists",
         "conj-8-plus",
         "def-osp-chain",
-        "chain-formula"
+        "chain-formula",
+        "off-hyperplane"
       ]
     },
     {
@@ -2035,7 +2036,8 @@
       "usedBy": [
         "conj-8-plus-b",
         "conj-8-plus",
-        "chain-formula"
+        "chain-formula",
+        "off-hyperplane"
       ]
     },
     {
@@ -2241,7 +2243,8 @@
       "usedBy": [
         "chain-formula",
         "chain-zero",
-        "chain-deriv"
+        "chain-deriv",
+        "off-hyperplane"
       ]
     },
     {
@@ -2491,7 +2494,8 @@
       "usedBy": [
         "chain-zero",
         "chain-unique",
-        "chain-deriv"
+        "chain-deriv",
+        "off-hyperplane"
       ]
     },
     {
@@ -2935,6 +2939,129 @@
       "usedBy": []
     },
     {
+      "id": "off-hyperplane",
+      "title": "超平面之外没有奇异向量：三类奇正根",
+      "paper": "论文之外（经典的 Casimir 论证；Conjecture 8 的根与非迷向根 \\(\\delta_s\\)）",
+      "group": "osp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.sing_plus_off",
+        "OddSingularVector.sing_minus_off",
+        "OddSingularVector.sing_zero_off",
+        "OddSingularVector.hom_plus_off",
+        "OddSingularVector.hom_minus_off",
+        "OddSingularVector.hom_zero_off"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.sing_plus_off",
+          "file": "Challenge/OspOffHyperplane.lean",
+          "line": 33,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane there is no singular vector of weight `λ - (δ_s + ε_t)`.**",
+          "code": "theorem sing_plus_off {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : ¬ AtypicalPlus odd lam p q)\n    (w : VermaO odd lam) (hw : IsPrimitiveO ℂ odd N M w)\n    (hwt : HasWeightO ℂ odd (shiftPlus lam p q) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.sing_minus_off",
+          "file": "Challenge/OspOffHyperplane.lean",
+          "line": 40,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane there is no singular vector of weight `λ - (δ_s - ε_t)`.**",
+          "code": "theorem sing_minus_off {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : ¬ Atypical lam p q)\n    (w : VermaO odd lam) (hw : IsPrimitiveO ℂ odd N M w)\n    (hwt : HasWeightO ℂ odd (shift lam p q) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.sing_zero_off",
+          "file": "Challenge/OspOffHyperplane.lean",
+          "line": 48,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane there is no singular vector of weight `λ - δ_s`** (`osp(2M+1|2N)`,\nevery `M ≥ 0`).",
+          "code": "theorem sing_zero_off {N M : ℕ} (p : Idx N M) (hp : (p : ℕ) < N) (lam : Idx N M → ℂ)\n    (hlam : ¬ AtypicalZero lam p) (w : VermaO true lam) (hw : IsPrimitiveO ℂ true N M w)\n    (hwt : HasWeightO ℂ true (shiftZero lam p) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.hom_plus_off",
+          "file": "Challenge/OspOffHyperplane.lean",
+          "line": 56,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane `Hom_g(M(λ - β), M(λ)) = 0` for `β = δ_s + ε_t`.**",
+          "code": "theorem hom_plus_off {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : ¬ AtypicalPlus odd lam p q)\n    (f : VermaO odd (shiftPlus lam p q) →ₗ[UO ℂ odd N M] VermaO odd lam) : f = 0"
+        },
+        {
+          "name": "OddSingularVector.hom_minus_off",
+          "file": "Challenge/OspOffHyperplane.lean",
+          "line": 62,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane `Hom_g(M(λ - β), M(λ)) = 0` for `β = δ_s - ε_t`.**",
+          "code": "theorem hom_minus_off {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : ¬ Atypical lam p q)\n    (f : VermaO odd (shift lam p q) →ₗ[UO ℂ odd N M] VermaO odd lam) : f = 0"
+        },
+        {
+          "name": "OddSingularVector.hom_zero_off",
+          "file": "Challenge/OspOffHyperplane.lean",
+          "line": 68,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane `Hom_g(M(λ - δ_s), M(λ)) = 0`** (`osp(2M+1|2N)`, every `M ≥ 0`).",
+          "code": "theorem hom_zero_off {N M : ℕ} (p : Idx N M) (hp : (p : ℕ) < N) (lam : Idx N M → ℂ)\n    (hlam : ¬ AtypicalZero lam p)\n    (f : VermaO true (shiftZero lam p) →ₗ[UO ℂ true N M] VermaO true lam) : f = 0"
+        },
+        {
+          "name": "OddSingularVector.eq_zero_of_Hval_ne",
+          "file": "OddSingularVector/OSP/OffHyperplane.lean",
+          "line": 62,
+          "keyword": "theorem",
+          "doc": "**A primitive vector of weight `μ` of `δ`-degree `-1` vanishes when the Casimir scalars of `λ`\nand `μ` differ.**",
+          "code": "theorem eq_zero_of_Hval_ne [CharZero K] (odd : Bool) (lam mu : Idx N M → K)\n    (hmu : lamD mu = lamD lam - 1) {w : VermaO odd lam} (hw : IsPrimitiveO K odd N M w)\n    (hwt : HasWeightO K odd mu w)\n    (hne : Hval (Sall odd) (hatv lam) ≠ Hval (Sall odd) (hatv mu)) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.ThF_up_of_primitive",
+          "file": "OddSingularVector/OSP/OffHyperplane.lean",
+          "line": 32,
+          "keyword": "theorem",
+          "doc": "A vector of the model annihilated by the operators of the positive generators is annihilated\nby every raising operator `F_{j,i}` (`j` before `i`) between indices of `Sall odd`.",
+          "code": "theorem ThF_up_of_primitive (odd : Bool) (lam : Idx N M → K) {W : Fock K (DV N M) 0}\n    (h : ∀ e : Gen N M, IsPos e → Theta lam (mat K odd e) W = 0) {j i : IdxO N M}\n    (hj : j ∈ Sall odd) (hi : i ∈ Sall odd) (hlt : (posV j : Idx (DV N M) 0) < posV i) :\n    ThF lam j i W = 0"
+        },
+        {
+          "name": "OddSingularVector.primitive_eq_zero_plus",
+          "file": "OddSingularVector/OSP/OffHyperplane.lean",
+          "line": 131,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane there is no singular vector of weight `λ - (δ_s + ε_t)`.**",
+          "code": "theorem primitive_eq_zero_plus [CharZero K] (odd : Bool) (lam : Idx N M → K) {p q : Idx N M}\n    (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) (hat : ¬ AtypicalPlus odd lam p q)\n    {w : VermaO odd lam} (hw : IsPrimitiveO K odd N M w)\n    (hwt : HasWeightO K odd (shiftPlus lam p q) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.primitive_eq_zero_minus",
+          "file": "OddSingularVector/OSP/OffHyperplane.lean",
+          "line": 139,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane there is no singular vector of weight `λ - (δ_s - ε_t)`.**",
+          "code": "theorem primitive_eq_zero_minus [CharZero K] (odd : Bool) (lam : Idx N M → K) {p q : Idx N M}\n    (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) (hat : ¬ Atypical lam p q)\n    {w : VermaO odd lam} (hw : IsPrimitiveO K odd N M w)\n    (hwt : HasWeightO K odd (shift lam p q) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.primitive_eq_zero_zero",
+          "file": "OddSingularVector/OSP/OffHyperplane.lean",
+          "line": 147,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane there is no singular vector of weight `λ - δ_s`** (`osp(2M+1|2N)`).",
+          "code": "theorem primitive_eq_zero_zero [CharZero K] (lam : Idx N M → K) {p : Idx N M}\n    (hp : (p : ℕ) < N) (hat : ¬ AtypicalZero lam p)\n    {w : VermaO true lam} (hw : IsPrimitiveO K true N M w)\n    (hwt : HasWeightO K true (shiftZero lam p) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.hom_eq_zero_of_primitive",
+          "file": "OddSingularVector/OSP/OffHyperplane.lean",
+          "line": 158,
+          "keyword": "theorem",
+          "doc": "A homomorphism `M(μ) → M(λ)` is zero when every primitive vector of weight `μ` of `M(λ)` is\nzero.",
+          "code": "theorem hom_eq_zero_of_primitive (odd : Bool) (lam mu : Idx N M → K)\n    (h : ∀ w : VermaO odd lam, IsPrimitiveO K odd N M w → HasWeightO K odd mu w → w = 0)\n    (f : VermaO odd mu →ₗ[UO K odd N M] VermaO odd lam) : f = 0"
+        }
+      ],
+      "uses": [
+        "conj-8-plus-exists",
+        "chain-formula",
+        "def-osp-chain",
+        "def-osp"
+      ],
+      "summary": "\\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\)（\\(\\delta\\) 在前的 Borel），\\(\\beta=\\delta_s+\\epsilon_t\\)、\\(\\delta_s-\\epsilon_t\\)，以及 \\(\\mathfrak{osp}(2M+1|2N)\\) 的非迷向根 \\(\\delta_s\\)（每个 \\(M\\ge0\\)）：若 \\(2(\\lambda+\\rho,\\beta)\\ne(\\beta,\\beta)\\)，则 \\(M(\\lambda)\\) 里权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量只有零，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=0\\)。超平面上的一维性见 [Conjecture 8](#/item/conj-8-plus)、[Proposition 9](#/item/prop-9-unique) 与[链和向量张成](#/item/chain-unique)。",
+      "notes": "已证并通过 comparator（`comparator/osp-off-hyperplane.json`，六个目标）。内部定理对任意特征零的域成立。\n\n**论证（`eq_zero_of_Hval_ne`）。** 经典的 Casimir 论证。在[模型](#/item/prop-9-singular)里，Casimir 型算子 \\(\\Omega=\\sum_{i,j}(-1)^{p_j}F_{ij}F_{ji}\\)（全部指标）与生成元交换，在 \\(M(\\lambda)\\) 的像上是真空上的标量 \\(H(\\lambda)\\)（`Cas_repO`）。写成正规序（`Cas_apply`），它在一个权为 \\(\\mu\\)、被全部上升算子 \\(F_{j,i}\\)（\\(j\\) 在 \\(i\\) 之前）零化的向量上是 \\(H(\\mu)\\)；每个上升算子 \\(F_{j,i}\\) 相差符号就是一个正生成元的算子（`ThF_up_of_primitive`），所以被 \\(\\mathfrak n^+\\) 零化的向量满足这个条件。于是 \\((H(\\lambda)-H(\\lambda-\\beta))\\,w=0\\)。三类根的差分别是 \\(-4\\) 乘 atypical 条件的左边（`Hval_shiftPlus`、`Hval_shift`、`Hval_shiftZero`），超平面外不为零，所以 \\(w\\) 在模型里的像是零；权 \\(\\lambda-\\beta\\) 的向量的 \\(\\delta\\)-次数是 \\(-1\\)，那里到模型的映射是单射（`inj_Zs`），所以 \\(w=0\\)。\n\n**同态（`hom_eq_zero_of_primitive`）。** 同态由最高权向量的像决定，而这个像是权 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量。\n\n**范围。** 只对 \\(\\delta\\) 在前的 Borel。论文的 Conjecture 8 只说超平面上 \\(\\mathrm{Hom}=\\mathbb C\\)；超平面外为零是经典的事实（中心特征标），不是新结果。\n",
+      "usedBy": []
+    },
+    {
       "id": "plan-later",
       "title": "Corollary 3、Theorem 5、Example 10",
       "paper": "Corollary 3，Lemma 4，Theorem 5，Example 10",
@@ -3142,9 +3269,9 @@
     }
   ],
   "source": {
-    "commit": "67fd26456d9f50bd75c74b680f6e9553e894a438",
+    "commit": "446aa5c6d9c7592569ee4250fff4d245ed4d1306",
     "date": "2026-11-19",
-    "certifiedTargets": 43,
-    "leanLines": 23517
+    "certifiedTargets": 49,
+    "leanLines": 23693
   }
 }
