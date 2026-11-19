@@ -33,7 +33,7 @@
     {
       "id": "exceptional",
       "title": "本项目论文第 8 节：例外型",
-      "summary": "\\(D(2,1;\\alpha)\\)（表 3 第一行的 Borel，单根 \\(\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3\\)）：定义 8.6 的向量的权是 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零，已证并通过 comparator。陈述对每个 \\(\\alpha\\) 成立；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时代数不单，是附带情形（论文第 8 节只对 \\(\\alpha\\ne0,-1\\) 说话）。\\(G(3)\\)、\\(F(4)\\) 尚未写成 Lean。"
+      "summary": "\\(D(2,1;\\alpha)\\)（表 3 第一行的 Borel，单根 \\(\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3\\)）：定义 8.6 的向量的权是 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零，已证并通过 comparator。陈述对每个 \\(\\alpha\\) 成立；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时代数不单，是附带情形（论文第 8 节只对 \\(\\alpha\\ne0,-1\\) 说话）。\\(G(3)\\)（表 3 第二行的 Borel）：可信定义与陈述的**草稿，待审，没有证明**；\\(F(4)\\) 尚未写成 Lean。"
     },
     {
       "id": "later",
@@ -1071,7 +1071,8 @@
         "chain-formula",
         "off-hyperplane",
         "def-osp-eps",
-        "eps-borel"
+        "eps-borel",
+        "def-g3"
       ]
     },
     {
@@ -3966,6 +3967,264 @@
       "usedBy": []
     },
     {
+      "id": "def-g3",
+      "title": "草稿：\\(G(3)\\) 的可信定义（表 3 第二行的 Borel）",
+      "paper": "论文之外（例外型 \\(G(3)\\)；本项目论文第 8 节）",
+      "group": "exceptional",
+      "kind": "definition",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.W7",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 91,
+          "keyword": "abbrev",
+          "doc": "The basis of `ℂ⁷`, as for `so(7) = osp(7|0)` in `Defs/OSP.lean`.",
+          "code": "abbrev W7 : Type"
+        },
+        {
+          "name": "OddSingularVector.GenG2",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 95,
+          "keyword": "inductive",
+          "doc": "The basis of `G_2`: long root vectors `L a b` (`a ≠ b`), short root vectors `S b a`, and the\nCartan elements `K 0`, `K 1`.",
+          "code": "inductive GenG2 : Type\n  | L (a b : Idx 0 3) (h : a ≠ b)\n  | S (b : Bool) (a : Idx 0 3)\n  | K (j : Fin 2)"
+        },
+        {
+          "name": "OddSingularVector.GenG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 101,
+          "keyword": "inductive",
+          "doc": "The basis of `G(3)`: `G_2`, the `sl(2)` of `δ`, and the odd vectors `V p d = e_p ⊗ v_d`.",
+          "code": "inductive GenG : Type\n  | G (x : GenG2)\n  | E\n  | F\n  | H\n  | V (p : W7) (d : Bool)"
+        },
+        {
+          "name": "OddSingularVector.matG2",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 116,
+          "keyword": "def",
+          "doc": "The matrix of a basis element of `G_2`, acting on `ℂ⁷`, in terms of the matrices of `so(7)`\nof `Defs/OSP.lean`.",
+          "code": "def matG2 : GenG2 → Matrix W7 W7 K\n  | .L a b _ => mat K true (.T a b)\n  | .S false a => mat K true (.Rp a) + mat K true (.Q (a + 1) (a + 2))\n  | .S true a => mat K true (.Rm a) + (2 : K)⁻¹ • mat K true (.P (a + 1) (a + 2))\n  | .K 0 => (2 : K) • mat K true (.T 0 0) - mat K true (.T 1 1) - mat K true (.T 2 2)\n  | .K 1 => mat K true (.T 1 1) - mat K true (.T 0 0)"
+        },
+        {
+          "name": "OddSingularVector.bW7",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 124,
+          "keyword": "def",
+          "doc": "The `so(7)`-invariant symmetric form on `ℂ⁷`.",
+          "code": "def bW7 : W7 → W7 → K\n  | some (b, a), some (b', a') => if a = a' ∧ b ≠ b' then 1 else 0\n  | none, none => 1\n  | _, _ => 0"
+        },
+        {
+          "name": "OddSingularVector.psiG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 130,
+          "keyword": "def",
+          "doc": "The symplectic form on `ℂ²`: `ψ(v₊, v₋) = 1`, `ψ(v₋, v₊) = -1` (`false` is `v₊`).",
+          "code": "def psiG : Bool → Bool → K\n  | false, true => 1\n  | true, false => -1\n  | _, _ => 0"
+        },
+        {
+          "name": "OddSingularVector.momG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 151,
+          "keyword": "def",
+          "doc": "The moment map of `sl(2)` for the trace form: `μ₂(+,+) = -E`, `μ₂(-,-) = F`,\n`μ₂(+,-) = μ₂(-,+) = ½ H`.",
+          "code": "def momG : Bool → Bool → FreeAlgebra K GenG\n  | false, false => -ιG K .E\n  | true, true => ιG K .F\n  | _, _ => (2 : K)⁻¹ • ιG K .H"
+        },
+        {
+          "name": "OddSingularVector.sl2V",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 157,
+          "keyword": "def",
+          "doc": "`[A, V p d]` for `A` in `sl(2)`: the action on the second factor.",
+          "code": "def sl2V : GenG → Bool → W7 → FreeAlgebra K GenG\n  | .E, d, p => if d then ιG K (.V p false) else 0\n  | .F, d, p => if d then 0 else ιG K (.V p true)\n  | .H, d, p => sgnG K d • ιG K (.V p d)\n  | _, _, _ => 0"
+        },
+        {
+          "name": "OddSingularVector.RelG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 173,
+          "keyword": "inductive",
+          "doc": "The defining relations of `U(G(3))`: `x y - (-1)^{|x||y|} y x = [x, y]`.",
+          "code": "inductive RelG : FreeAlgebra K GenG → FreeAlgebra K GenG → Prop\n  /-- `[x, y]` in `G_2`: the commutator of the matrices, written in the basis. -/\n  | g2 (x y : GenG2) (c : GenG2 →₀ K) :\n      matG2 K x * matG2 K y - matG2 K y * matG2 K x\n        = Finsupp.linearCombination K (matG2 K) c →\n      RelG (ιG K (.G x) * ιG K (.G y) - ιG K (.G y) * ιG K (.G x))\n        (Finsupp.linearCombination K (fun z => ιG K (.G z)) c)\n  /-- `[G_2, sl(2)] = 0`. -/\n  | g2sl2 (x : GenG2) (A : GenG) (hA : A = .E ∨ A = .F ∨ A = .H) :\n      RelG (ιG K (.G x) * ιG K A - ιG K A * ιG K (.G x)) 0\n  /-- `sl(2)`: `[H, E] = 2E`, `[H, F] = -2F`, `[E, F] = H`. -/\n  | hE : RelG (ιG K .H * ιG K .E - ιG K .E * ιG K .H) ((2 : K) • ιG K .E)\n  | hF : RelG (ιG K .H * ιG K .F - ιG K .F * ιG K .H) ((-2 : K) • ιG K .F)\n  | eF : RelG (ιG K .E * ιG K .F - ιG K .F * ιG K .E) (ιG K .H)\n  /-- `[X, V p d] = (X e_p) ⊗ v_d` for `X` in `G_2`. -/\n  | g2V (x : GenG2) (p : W7) (d : Bool) :\n      RelG (ιG K (.G x) * ιG K (.V p d) - ιG K (.V p d) * ιG K (.G x))\n        (∑ q, matG2 K x q p • ιG K (.V q d))\n  /-- `[A, V p d] = e_p ⊗ (A v_d)` for `A` in `sl(2)`. -/\n  | sl2V (A : GenG) (hA : A = .E ∨ A = .F ∨ A = .H) (p : W7) (d : Bool) :\n      RelG (ιG K A * ιG K (.V p d) - ιG K (.V p d) * ιG K A) (sl2V K A d p)\n  /-- `[V p d, V q d'] = 3 ψ(d, d') μ₇(p, q) - 2 bW7(p, q) μ₂(d, d')`, where\n  `μ₇(p, q) = ∑ c_z z` is characterised by `tr(X μ₇(p, q)) = bW7(X e_p, e_q)` for `X ∈ G_2`. -/\n  | VV (p q : W7) (d d' : Bool) (c : GenG2 →₀ K) :\n      (∀ y : GenG2, Matrix.trace (matG2 K y * Finsupp.linearCombination K (matG2 K) c)\n        = ∑ r, matG2 K y r p * bW7 K r q) →\n      RelG (ιG K (.V p d) * ιG K (.V q d') + ιG K (.V q d') * ιG K (.V p d))\n        ((3 * psiG K d d') • Finsupp.linearCombination K (fun z => ιG K (.G z)) c\n          - (2 * bW7 K p q) • momG K d d')"
+        },
+        {
+          "name": "OddSingularVector.UG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 205,
+          "keyword": "def",
+          "doc": "The universal enveloping algebra of `G(3)`.",
+          "code": "def UG : Type u"
+        },
+        {
+          "name": "OddSingularVector.genG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 213,
+          "keyword": "def",
+          "doc": "A basis element, as an element of the enveloping algebra.",
+          "code": "def genG (x : GenG) : UG K"
+        },
+        {
+          "name": "OddSingularVector.IsPosG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 225,
+          "keyword": "def",
+          "doc": "The positive generators: the positive root vectors of `G_2` (`ε_1`, `ε_2`, `-ε_3`, `ε_2 - ε_1`,\n`ε_1 - ε_3`, `ε_2 - ε_3`), `E` (`2δ`), and the `V p false` (`δ + μ`).",
+          "code": "def IsPosG : GenG → Prop\n  | .G (.L a b _) => (a = 1 ∧ b = 0) ∨ (a = 0 ∧ b = 2) ∨ (a = 1 ∧ b = 2)\n  | .G (.S b a) => (b = false ∧ a ≠ 2) ∨ (b = true ∧ a = 2)\n  | .G (.K _) => False\n  | .E => True\n  | .F => False\n  | .H => False\n  | .V _ d => d = false"
+        },
+        {
+          "name": "OddSingularVector.cartG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 235,
+          "keyword": "def",
+          "doc": "The basis `(K 0, K 1, H)` of the Cartan subalgebra.",
+          "code": "def cartG : Fin 3 → GenG"
+        },
+        {
+          "name": "OddSingularVector.vermaIdealG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 239,
+          "keyword": "def",
+          "doc": "The left ideal generated by the positive generators and by the `cartG i - λ(cartG i)`.",
+          "code": "def vermaIdealG (lam : Fin 3 → K) : Submodule (UG K) (UG K)"
+        },
+        {
+          "name": "OddSingularVector.VermaG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 245,
+          "keyword": "abbrev",
+          "doc": "The Verma module `M(λ)` of `G(3)`.",
+          "code": "abbrev VermaG (lam : Fin 3 → K) : Type u"
+        },
+        {
+          "name": "OddSingularVector.hwvG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 248,
+          "keyword": "def",
+          "doc": "The highest weight vector of `M(λ)`.",
+          "code": "def hwvG (lam : Fin 3 → K) : VermaG lam"
+        },
+        {
+          "name": "OddSingularVector.IsPrimitiveG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 253,
+          "keyword": "def",
+          "doc": "`v` is annihilated by `n⁺`: by all the positive generators.",
+          "code": "def IsPrimitiveG (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.HasWeightG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 257,
+          "keyword": "def",
+          "doc": "`v` has weight `μ`: `cartG i` acts on `v` by `μ i`.",
+          "code": "def HasWeightG (mu : Fin 3 → K) (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.epsG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 270,
+          "keyword": "def",
+          "doc": "The coordinates `(λ(K 0), λ(K 1), λ(H))` of `ε_{a+1}`.",
+          "code": "def epsG : Idx 0 3 → Fin 3 → K"
+        },
+        {
+          "name": "OddSingularVector.rootG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 274,
+          "keyword": "def",
+          "doc": "The odd positive root `β = δ + μ` of `V p false`, `μ` the weight of `e_p`, in coordinates.",
+          "code": "def rootG : W7 → Fin 3 → K\n  | some (false, a) => fun i => epsG K a i + ![0, 0, 1] i\n  | some (true, a) => fun i => -epsG K a i + ![0, 0, 1] i\n  | none => ![0, 0, 1]"
+        },
+        {
+          "name": "OddSingularVector.shiftG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 280,
+          "keyword": "def",
+          "doc": "The weight `λ - β`.",
+          "code": "def shiftG (lam : Fin 3 → K) (p : W7) : Fin 3 → K"
+        },
+        {
+          "name": "OddSingularVector.formG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 284,
+          "keyword": "def",
+          "doc": "The form on weights induced by the invariant form (up to a non-zero factor).",
+          "code": "def formG (u v : Fin 3 → K) : K"
+        },
+        {
+          "name": "OddSingularVector.rhoG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 289,
+          "keyword": "def",
+          "doc": "`ρ = ρ_{G_2} - (5/2) δ`, in coordinates.",
+          "code": "def rhoG : Fin 3 → K"
+        },
+        {
+          "name": "OddSingularVector.AtypicalG",
+          "file": "OddSingularVector/Defs/G3.lean",
+          "line": 292,
+          "keyword": "def",
+          "doc": "`2 (λ + ρ, β) = (β, β)` for the odd root `β = δ + μ` of `V p false`.",
+          "code": "def AtypicalG (lam : Fin 3 → K) (p : W7) : Prop"
+        }
+      ],
+      "uses": [
+        "def-osp"
+      ],
+      "summary": "**草稿，待审。** 偶部 \\(G_2\\oplus\\mathfrak{sl}(2)\\)，奇部 \\(\\mathbb C^7\\otimes\\mathbb C^2\\)。\\(G_2\\) 由 14 个 \\(7\\times7\\) 矩阵张成，用 `Defs/OSP.lean` 的 \\(\\mathfrak{so}(7)\\) 矩阵写出（长根 \\(T_{a,b}\\)，短根 \\(R^\\pm_a\\) 加 \\(Q\\)、\\(P\\)）；\\(G_2\\) 内的括号是矩阵的交换子，奇奇括号由迹型的矩映射给出：\\([V_{p,d},V_{q,d'}]=3\\psi(d,d')\\mu_7(p,q)-2B_7(p,q)\\mu_2(d,d')\\)。不输入 \\(G_2\\) 的结构常数。包络代数 `UG`、Verma 模 `VermaG`、`IsPrimitiveG`、`HasWeightG`、超平面 `AtypicalG`（一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)）。",
+      "notes": "**草稿**：可信定义在审查之前不能作为任何“已证”的依据；这里没有证明，也不进 comparator 配置。\n\n**记号。** 同 `Defs/OSP.lean`（\\(\\mathfrak{so}(7)=\\mathfrak{osp}(7|0)\\)）：`some (false, a)` 的权是 \\(\\epsilon_{a+1}\\)，`some (true, a)` 的权是 \\(-\\epsilon_{a+1}\\)；\\(\\mathbb C^2\\) 也是 `false` 为 \\(+\\)。Cartan 的基 \\((K_0,K_1,H)\\)：\\(K_0,K_1\\) 是 \\(G_2\\) 单根 \\(\\epsilon_1\\)、\\(\\epsilon_2-\\epsilon_1\\) 的余根，\\(H\\) 属于 \\(\\delta\\)；\\(\\lambda\\) 是 \\((\\lambda(K_0),\\lambda(K_1),\\lambda(H))\\)。\\(\\epsilon_1=(2,-1,0)\\)，\\(\\epsilon_2=(-1,1,0)\\)，\\(\\epsilon_3=(-1,0,0)\\)，\\(\\delta=(0,0,1)\\)。\n\n**\\(\\rho\\) 与超平面。** \\(\\rho=(1,1,-5/2)\\)；形式 \\((u,v)=2u_2v_2-2u_0v_0-3(u_0v_1+u_1v_0)-6u_1v_1\\)（不变型诱导的型的 \\(-2\\) 倍）；奇正根 \\(\\delta+\\mu\\)，\\(\\mu\\in\\{0,\\pm\\epsilon_i\\}\\)，其中 \\(\\delta\\) 非迷向，超平面写成一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)，对 \\(\\delta\\) 即 \\(\\lambda(H)=3\\)。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/g3_defs_check.py`（日志 `playground/g3-defs-check-1.log`）逐字转写：14 个矩阵线性无关、保持 \\(B_7\\)、对交换子封闭，不变 3-形式是一维的，其稳定子恰是它们的张成（14 维，即 \\(G_2\\)）；超雅可比恒等式对全部 29791 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \\(c_{G_2}=-\\tfrac32c_{\\mathfrak{sl}_2}\\)；不变型一维、非退化；根、正根、单根 \\(\\delta+\\epsilon_3,\\epsilon_1,\\epsilon_2-\\epsilon_1\\)、\\(\\rho\\)、七个超平面；与独立构造 `exc_algebras.G3`（3-形式的稳定子、解出的常数）在有理的换基下 961 个括号全部一致；Verma 模 1645 对（含 \\(\\beta=\\delta\\)）上，超平面上奇异向量一维、外面为零；错的 \\(\\rho\\)、错的常数都被查出。\n",
+      "usedBy": [
+        "g3"
+      ]
+    },
+    {
+      "id": "g3",
+      "title": "草稿：\\(G(3)\\) 的陈述（七个奇正根 \\(\\delta+\\mu\\)）",
+      "paper": "论文之外（例外型 \\(G(3)\\)；本项目论文定理 8.1）",
+      "group": "exceptional",
+      "kind": "theorem",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.g3_singular",
+          "file": "Challenge/G3.lean",
+          "line": 28,
+          "keyword": "theorem",
+          "doc": "**On the hyperplane the singular vectors of weight `λ - β` form a line.**",
+          "code": "theorem g3_singular (p : W7) (lam : Fin 3 → ℂ) (hlam : AtypicalG lam p) :\n    ∃ w : VermaG lam, w ≠ 0 ∧ IsPrimitiveG ℂ w ∧ HasWeightG (shiftG lam p) w ∧\n      ∀ w' : VermaG lam, IsPrimitiveG ℂ w' → HasWeightG (shiftG lam p) w' →\n        ∃ c : ℂ, w' = algebraMap ℂ (UG ℂ) c • w"
+        },
+        {
+          "name": "OddSingularVector.g3_hom",
+          "file": "Challenge/G3.lean",
+          "line": 35,
+          "keyword": "theorem",
+          "doc": "**`Hom_g(M(λ - β), M(λ)) = ℂ` on the hyperplane.**",
+          "code": "theorem g3_hom (p : W7) (lam : Fin 3 → ℂ) (hlam : AtypicalG lam p) :\n    ∃ f : VermaG (shiftG lam p) →ₗ[UG ℂ] VermaG lam, f ≠ 0 ∧\n      ∀ g : VermaG (shiftG lam p) →ₗ[UG ℂ] VermaG lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (UG ℂ) c • f x"
+        },
+        {
+          "name": "OddSingularVector.g3_off",
+          "file": "Challenge/G3.lean",
+          "line": 42,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane there is no non-zero vector of weight `λ - β` annihilated by `n⁺`.",
+          "code": "theorem g3_off (p : W7) (lam : Fin 3 → ℂ) (hlam : ¬ AtypicalG lam p) (w : VermaG lam)\n    (hw : IsPrimitiveG ℂ w) (hwt : HasWeightG (shiftG lam p) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.g3_hom_off",
+          "file": "Challenge/G3.lean",
+          "line": 47,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane `Hom_g(M(λ - β), M(λ)) = 0`.",
+          "code": "theorem g3_hom_off (p : W7) (lam : Fin 3 → ℂ) (hlam : ¬ AtypicalG lam p)\n    (f : VermaG (shiftG lam p) →ₗ[UG ℂ] VermaG lam) : f = 0"
+        }
+      ],
+      "uses": [
+        "def-g3"
+      ],
+      "summary": "**草稿，待审，没有证明。** \\(G(3)\\)、表 3 第二行的 Borel、七个奇正根 \\(\\beta=\\delta+\\mu\\)（含非迷向的 \\(\\delta\\)）：超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
+      "notes": "只有陈述（`Challenge/G3.lean`，4 条，没有 Solution，不进 comparator 配置）；陈述与[定义](#/item/def-g3)都是草稿，待 Fable 会话审查。不含定义 8.6 的显式公式（需要 \\(G_2\\) 的 Casimir；如需要，可另加）。纸面证明见本项目论文第 8 节。\n",
+      "usedBy": []
+    },
+    {
       "id": "plan-later",
       "title": "Corollary 3、Theorem 5、Example 10",
       "paper": "Corollary 3，Lemma 4，Theorem 5，Example 10",
@@ -4173,9 +4432,9 @@
     }
   ],
   "source": {
-    "commit": "291cf9b3bacd7b23e005724d83bdf94586b2df19",
+    "commit": "0ae708f4cb51462e9e52505ccc35d8f331ef3411",
     "date": "2026-11-19",
     "certifiedTargets": 72,
-    "leanLines": 38143
+    "leanLines": 38441
   }
 }
