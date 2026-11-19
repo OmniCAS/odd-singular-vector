@@ -1469,7 +1469,9 @@
       ],
       "summary": "权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量都是 \\(S_{-\\beta}v_\\lambda^+\\) 的倍数；于是 \\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))\\) 一维，即 Conjecture 8 对 \\(\\mathfrak{osp}\\) 的根 \\(\\delta_s-\\epsilon_t\\) 成立。",
       "notes": "已证并通过 comparator（`comparator/osp-unique.json`）。内部定理 `unique_of_primitiveO`、`hom_uniqueO` 对任意特征零的域成立。\n\n思路是把问题化到 \\(\\mathfrak{gl}(N|M)\\)，三步。\n\n**张成**（`smul_mem_Wsp`）。\\(U(\\mathfrak{osp})v\\) 由 \\(x_1\\cdots x_k\\,u\\,v\\) 张成，其中 \\(u\\in U(\\mathfrak{gl}(N|M))\\)，\\(x_i\\) 是 \\(\\mathfrak{gl}(N|M)\\) 之外的负根向量 \\(Q_{a,b}\\)、\\(R^-_a\\)。这是整理次序的论证，用到六类括号：\\([T,Q]\\)、\\([T,R^-]\\) 落在 \\(Q\\)、\\(R^-\\) 里，\\([P,Q]\\) 落在 \\(\\mathfrak{gl}\\) 里，\\([P,R^-]\\) 落在 \\(R^+\\) 里，\\([R^+,Q]\\) 落在 \\(R^-\\) 里，\\([R^+,R^-]\\) 落在 \\(\\mathfrak{gl}\\) 里（`OSP/Basic.lean`，每条都来自一个矩阵恒等式）。\n\n**用 \\(C=\\sum_aT_{a,a}\\) 分离**（`Lev.eig`、`mem_gl_of_Cel`）。\\(C\\) 是 \\(U(\\mathfrak{gl}(N|M))\\) 的中心元 \\(\\sum_aE_{a,a}\\) 的像，在 \\(uv\\) 上是标量 \\(\\sum_a\\lambda_a\\)；每个因子 \\(Q_{a,b}\\) 把特征值降 2，每个 \\(R^-_a\\) 降 1。权为 \\(\\lambda-\\beta\\) 的向量特征值正是 \\(\\sum_a\\lambda_a\\)（\\(\\beta=\\delta_s-\\epsilon_t\\) 的坐标和为 0），所以在特征零下它落在 \\(U(\\mathfrak{gl}(N|M))v\\) 里。\n\n**化到 \\(\\mathfrak{gl}(N|M)\\)**。\\(\\mathfrak{osp}\\) 的 Verma 模作为 \\(U(\\mathfrak{gl}(N|M))\\)-模，经[存在性](#/item/prop-9-singular)里的 `Phi` 映到 \\(\\mathfrak{gl}(N|M)\\) 的模型，最高权向量映到真空。[Theorem 1 的唯一性](#/item/thm-1-unique)的论证本来只用到“一个 \\(U(\\mathfrak{gl})\\)-模、一个到模型的同态”（`unique_of_chain`），于是原样适用：这样的向量是链的组合，由最长链的系数决定。\n\nHom 的陈述由 Verma 模的泛性质得到，与 \\(\\mathfrak{gl}\\) 的[情形](#/item/thm-1-hom)相同。\n",
-      "usedBy": []
+      "usedBy": [
+        "chain-unique"
+      ]
     },
     {
       "id": "conj-8-plus-unique-b",
@@ -1639,7 +1641,8 @@
         "conj-8-plus-b",
         "conj-8-plus",
         "chain-formula",
-        "chain-zero"
+        "chain-zero",
+        "chain-unique"
       ]
     },
     {
@@ -2484,7 +2487,8 @@
       "summary": "对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\)（论文的 Borel）的三类奇正根 \\(\\delta_s+\\epsilon_t\\)、\\(\\delta_s-\\epsilon_t\\)、\\(\\delta_s\\)：[链和](#/item/def-osp-chain) \\(\\texttt{chainO}\\cdot v_\\lambda^+\\) 的权是 \\(\\lambda-\\beta\\)；\\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 时它被 \\(\\mathfrak n^+\\) 零化；公式里的一次式都不为零时它非零，是奇异向量。",
       "notes": "已证并通过 comparator（`comparator/osp-chain.json`，九个目标）。公式不在论文里；对 \\(\\beta=\\delta_s+\\epsilon_t\\)，它给出 [Conjecture 8](#/item/conj-8-plus) 里那个同态的像（在公式非零处）。内部定理（`chainO_plus`、`chainO_minus`、`chainO_zero`、`chainO_ne_zero`）对任意特征零的域成立。\n\n**向量在哪里为零**见[另一条](#/item/chain-zero)（已证并认证）。**没有写成 Lean 的：** \\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\) 时向量除以 \\(2l_t\\) 之后是处处非零的多项式族（纸面结论）；另一种 Borel（\\(\\epsilon\\) 在前，\\(C\\) 型的标准 Borel）。\n\n**文献。** 公式不在 Liu–Luo–Wang 的论文里，但其中 \\(\\mathfrak g_0\\) 的部分是经典的：链和是 Mickelsson–Zhelobenko 代数的降算子公式（Molev 的综述 arXiv:math/0211289，(2.16)–(2.17) 与 (3.8)），Casimir 乘积形式是特征恒等式给出的投影。把它用作 \\(\\mathfrak{osp}\\) 奇根 \\(\\delta_s+\\epsilon_t\\) 的奇异向量公式，在有限的检索里没有查到现成的陈述（最接近的是 Su–Zhang arXiv:0911.0735 对 \\(\\mathfrak{osp}(k|2)\\) 的结果），不能据此说它是新的。\n\n**证明的路线。** 记号沿用[存在性一条](#/item/conj-8-plus-exists)：\\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}\\)，\\(\\Omega'\\)、\\(\\Omega''\\) 是两块的 Casimir 算子，\\(c'_j\\)、\\(c''_i\\) 是它们的标量，候选向量 \\(w=\\prod_{k>p}(\\Omega'-c'_k)\\prod_{x<i_0}(\\Omega''-c''_x)\\,F_{i_0,p}\\,\\mathrm{vac}\\)（`wCas`），那里已经证明它对每个 \\(\\lambda\\) 被 \\(\\mathfrak n_0^+\\) 零化（`wCas_sing`）。\n\n**第一步：三角形式（`Cas_Se_vac'`、`Cas_Sd_vac'`）。** \\(\\Omega''F_{i,j}\\mathrm{vac}=c''_iF_{i,j}\\mathrm{vac}+4\\sum_{l<i}F_{i,l}F_{l,j}\\mathrm{vac}\\)，\\(\\Omega'F_{i,j}\\mathrm{vac}=c'_jF_{i,j}\\mathrm{vac}+2\\sum_{k>j}F_{k,j}F_{i,k}\\mathrm{vac}\\)。\n\n**第二步：抽象的链和引理（`chainSum_eq_aeval`）。** 设算子 \\(\\Omega\\) 在一组向量上是三角的：\\(\\Omega E_i=c_iE_i+\\kappa\\sum_{l<i}L_{i,l}E_l\\)，\\(L_{i,l}\\) 与 \\(\\Omega\\) 交换。则\n\\[\\prod_{x<i}(\\Omega-c_x)\\,E_i=\\sum_{I\\subseteq\\{x<i\\}}\\kappa^{|I|}\\prod_{x\\notin I}(c_i-c_x)\\cdot L_{i,x_1}L_{x_1,x_2}\\cdots E_{x_a}.\\]\n证明不取一般位置：对一般的参数 \\(\\gamma\\)，以 \\(\\gamma-c_x\\) 为系数的链和等于 \\(\\bigl(\\chi_i/(X-\\gamma)\\bigr)(\\Omega)E_i\\)（`chainSum_eq_aeval_divByMonic`，\\(\\chi_i=\\prod_{x\\le i}(X-c_x)\\)，对 \\(i\\) 归纳，用到 \\(\\chi_l(\\Omega)E_l=0\\)：`aeval_prod_mul_apply_eq_zero`），再取 \\(\\gamma=c_i\\)。\n\n**第三步：候选向量是链的双重和（`aeval_Pso_chain`、`aeval_Pgl_chain`、`wCas_eq_sum`、`wCas_eq_chainO`）。** 对 \\(\\mathfrak{so}\\) 一块（\\(\\kappa=4\\)）和 \\(\\mathfrak{gl}(N)\\) 一块（\\(\\kappa=2\\)，次序反过来）各用一次引理，再把 Casimir 标量之差换成显式的一次式（`cso_sub`：\\(c''_{i_0}-c''_x=4A(x)\\)；`cgl_sub`：\\(c'_p-c'_k=2B(k)\\)），得到 \\(w=4^{|R|}2^{|C|}\\cdot\\texttt{chainO}\\cdot\\mathrm{vac}\\)。\n\n**第四步：回到 Verma 模（`lemmaA_gen`、`chainO_mem_Zs`、`chainO_spec`）。** 链和向量的 \\(\\delta\\)-次数是 \\(-1\\)，那里 Verma 模到模型的映射是单射（`inj_Zs`）。引理 A 对任意权 \\(\\mu\\) 成立，只要 \\(\\lambda\\) 与 \\(\\mu\\) 的 Casimir 标量相等；三类根的这个条件分别由 `Hval_shiftPlus`、`Hval_shift`、`Hval_shiftZero` 化成 atypical 条件。非零性：候选向量模其余位置等于 \\(\\kappa(\\lambda)F_{i_0,p}\\mathrm{vac}\\)，\\(\\kappa=4^{|R|}2^{|C|}\\prod A\\prod B\\)（`chainO_ne_zero`）。\n",
       "usedBy": [
-        "chain-zero"
+        "chain-zero",
+        "chain-unique"
       ]
     },
     {
@@ -2670,7 +2674,89 @@
         "conj-8-plus-unique-d"
       ],
       "summary": "对每个权 \\(\\lambda\\)：[链和向量](#/item/chain-formula)在 \\(\\mathfrak{osp}(2M+1|2N)\\) 的三类根上、以及在两型的 \\(\\delta_s-\\epsilon_t\\) 上处处非零；在 \\(\\mathfrak{osp}(2M|2N)\\) 的 \\(\\delta_s+\\epsilon_t\\) 上恰好在 \\(l_t=\\lambda_q+(N+M-1-q)=0\\) 处为零。对 \\(\\delta_s+\\epsilon_t\\)、atypical 的 \\(\\lambda\\)，它非零时张成全部奇异向量。",
-      "notes": "已证并通过 comparator（`comparator/osp-chain-zero.json`，五个目标）。前四条不需要 atypical 条件。\\(l_t\\) 是 \\(\\lambda+\\rho\\) 在 \\(\\epsilon_t\\) 上的坐标，\\(\\rho\\) 取 \\(\\mathfrak{so}(2M)\\) 的。\n\n**首项。** 在[模型](#/item/prop-9-singular)里按产生算子的个数取首项。一条链的向量的次数是它的字母数，所以只有字母最多的链对最高次有贡献。链和是 Casimir 乘积（[上一条](#/item/chain-formula)的 `wCas_eq_chainO`），而抽象的链和满足递推：加入最大元 \\(m\\) 时，\\(G_{T\\cup\\{m\\}}(i)=(\\gamma-c_m)\\,G_T(i)+\\kappa\\,L_{i,m}\\,G_T(m)\\)。沿位置逐个加入并按次数滤过（`chainSum_top`），每一步只有“走最近的前一个位置”这一项留在最高次：最高次是 \\(\\kappa^{k}\\) 乘以沿相邻位置的产生部分之积。\n\n**没有缺口的情形（`wCas_top_B`、`wCas_ne_zero_B`）。** \\(\\mathfrak{so}(2M+1)\\) 的位置是连续的；\\(\\mathfrak{so}(2M)\\) 而 \\(i_0=\\epsilon_t\\) 时，\\(i_0\\) 之前的位置也是连续的。首项是 \\(4^{|R|}2^{|C|}\\) 乘以 \\(\\ell(X_{\\rm odd})\\bigl(\\prod\\text{一次多项式}\\bigr)\\)，那些一次多项式都不为零，奇字母的产生部分可以用对应的湮灭算子取出（`not_mem_Fle_of_top`），所以向量非零。\n\n**分叉（`wCas_top_D`、`chainSum_fork`、`ellM_so_fork`）。** \\(\\mathfrak{so}(2M)\\) 的位置在 \\(\\epsilon_M\\)、\\(\\bar\\epsilon_M\\) 之间没有零权位置，而 \\(F_{\\bar\\epsilon_M,\\epsilon_M}=0\\)。越过这两个位置时最高次有两项，系数是 \\((\\gamma-c_{\\epsilon_M})\\) 与 \\((\\gamma-c_{\\bar\\epsilon_M})\\)，两条链的首项多项式相等（镜像关系加交换性），合起来是 \\(8\\,\\ell(i_0)=-8\\,l_t\\) 乘同一个向量。所以首项是非零常数乘 \\(l_t\\) 乘一个固定的非零向量：\\(l_t\\ne0\\) 时向量非零。\n\n**\\(l_t=0\\) 时为零（`wCas_eq_zero_iff_D`、`singFam_eq_zero_of_mem_Fle`）。** 这时向量的次数比别处低一。而[唯一性](#/item/conj-8-plus-unique-d)说明：被 \\(\\mathfrak n_0^+\\) 零化的非零向量，首项次数由权决定，与 \\(\\lambda\\) 无关（`singFam_top_gen`）；在 \\(l_t\\ne0\\) 的权上这个次数已经达到，所以次数更低的只能是零。\n\n**张成（`chainO_plus_unique`）。** 链和向量给出同态 \\(M(\\lambda-\\beta)\\to M(\\lambda)\\)，由[两型的唯一性](#/item/conj-8-plus)，别的同态都是它的倍数。\n\n**没有写成 Lean 的。** 根 \\(\\delta_s\\)、\\(\\delta_s-\\epsilon_t\\) 的“张成”没有单独写（后者由 Proposition 9 的唯一性加上非零性可得）；另一种 Borel 没有写。\n",
+      "notes": "已证并通过 comparator（`comparator/osp-chain-zero.json`，五个目标）。前四条不需要 atypical 条件。\\(l_t\\) 是 \\(\\lambda+\\rho\\) 在 \\(\\epsilon_t\\) 上的坐标，\\(\\rho\\) 取 \\(\\mathfrak{so}(2M)\\) 的。\n\n**首项。** 在[模型](#/item/prop-9-singular)里按产生算子的个数取首项。一条链的向量的次数是它的字母数，所以只有字母最多的链对最高次有贡献。链和是 Casimir 乘积（[上一条](#/item/chain-formula)的 `wCas_eq_chainO`），而抽象的链和满足递推：加入最大元 \\(m\\) 时，\\(G_{T\\cup\\{m\\}}(i)=(\\gamma-c_m)\\,G_T(i)+\\kappa\\,L_{i,m}\\,G_T(m)\\)。沿位置逐个加入并按次数滤过（`chainSum_top`），每一步只有“走最近的前一个位置”这一项留在最高次：最高次是 \\(\\kappa^{k}\\) 乘以沿相邻位置的产生部分之积。\n\n**没有缺口的情形（`wCas_top_B`、`wCas_ne_zero_B`）。** \\(\\mathfrak{so}(2M+1)\\) 的位置是连续的；\\(\\mathfrak{so}(2M)\\) 而 \\(i_0=\\epsilon_t\\) 时，\\(i_0\\) 之前的位置也是连续的。首项是 \\(4^{|R|}2^{|C|}\\) 乘以 \\(\\ell(X_{\\rm odd})\\bigl(\\prod\\text{一次多项式}\\bigr)\\)，那些一次多项式都不为零，奇字母的产生部分可以用对应的湮灭算子取出（`not_mem_Fle_of_top`），所以向量非零。\n\n**分叉（`wCas_top_D`、`chainSum_fork`、`ellM_so_fork`）。** \\(\\mathfrak{so}(2M)\\) 的位置在 \\(\\epsilon_M\\)、\\(\\bar\\epsilon_M\\) 之间没有零权位置，而 \\(F_{\\bar\\epsilon_M,\\epsilon_M}=0\\)。越过这两个位置时最高次有两项，系数是 \\((\\gamma-c_{\\epsilon_M})\\) 与 \\((\\gamma-c_{\\bar\\epsilon_M})\\)，两条链的首项多项式相等（镜像关系加交换性），合起来是 \\(8\\,\\ell(i_0)=-8\\,l_t\\) 乘同一个向量。所以首项是非零常数乘 \\(l_t\\) 乘一个固定的非零向量：\\(l_t\\ne0\\) 时向量非零。\n\n**\\(l_t=0\\) 时为零（`wCas_eq_zero_iff_D`、`singFam_eq_zero_of_mem_Fle`）。** 这时向量的次数比别处低一。而[唯一性](#/item/conj-8-plus-unique-d)说明：被 \\(\\mathfrak n_0^+\\) 零化的非零向量，首项次数由权决定，与 \\(\\lambda\\) 无关（`singFam_top_gen`）；在 \\(l_t\\ne0\\) 的权上这个次数已经达到，所以次数更低的只能是零。\n\n**张成（`chainO_plus_unique`）。** 链和向量给出同态 \\(M(\\lambda-\\beta)\\to M(\\lambda)\\)，由[两型的唯一性](#/item/conj-8-plus)，别的同态都是它的倍数。\n\n根 \\(\\delta_s-\\epsilon_t\\) 与 \\(\\delta_s\\) 的“张成”见[另一条](#/item/chain-unique)。**没有写成 Lean 的：** 另一种 Borel（\\(\\epsilon\\) 在前）。\n",
+      "usedBy": [
+        "chain-unique"
+      ]
+    },
+    {
+      "id": "chain-unique",
+      "title": "链和向量张成：\\(\\delta_s-\\epsilon_t\\) 与 \\(\\delta_s\\)；非迷向根 \\(\\delta_s\\) 的 Hom 一维",
+      "paper": "论文之外（Proposition 9 的根，以及非迷向根 \\(\\delta_s\\)）",
+      "group": "osp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.chain_minus_unique",
+        "OddSingularVector.chain_zero_unique",
+        "OddSingularVector.hom_delta"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.hom_delta",
+          "file": "Challenge/OspChainUnique.lean",
+          "line": 50,
+          "keyword": "theorem",
+          "doc": "**The non-isotropic odd root `β = δ_s` of `osp(2M+1|2N)`, `M ≥ 1`.** When\n`2 (λ + ρ, β) = (β, β)`, `Hom_g(M(λ - β), M(λ)) = ℂ`: there is a non-zero homomorphism\n`M(λ - β) → M(λ)`, and every homomorphism is a scalar multiple of it.",
+          "code": "theorem hom_delta {N M : ℕ} (hM : 0 < M) (p : Idx N M) (hp : (p : ℕ) < N)\n    (lam : Idx N M → ℂ) (hlam : AtypicalZero lam p) :\n    ∃ f : VermaO true (shiftZero lam p) →ₗ[UO ℂ true N M] VermaO true lam, f ≠ 0 ∧\n      ∀ g : VermaO true (shiftZero lam p) →ₗ[UO ℂ true N M] VermaO true lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (UO ℂ true N M) c • f x"
+        },
+        {
+          "name": "OddSingularVector.chain_zero_unique",
+          "file": "Challenge/OspChainUnique.lean",
+          "line": 41,
+          "keyword": "theorem",
+          "doc": "**The chain-sum vector for the root `β = δ_s` of `osp(2M+1|2N)`, `M ≥ 1`, spans.** When\n`2 (λ + ρ, β) = (β, β)`, every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple\nof the chain-sum vector.",
+          "code": "theorem chain_zero_unique {N M : ℕ} (hM : 0 < M) (p : Idx N M) (hp : (p : ℕ) < N)\n    (lam : Idx N M → ℂ) (hlam : AtypicalZero lam p) (w : VermaO true lam)\n    (hw : IsPrimitiveO ℂ true N M w) (hwt : HasWeightO ℂ true (shiftZero lam p) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (UO ℂ true N M) c • (chainO true lam none p • hwvO true lam)"
+        },
+        {
+          "name": "OddSingularVector.chain_minus_unique",
+          "file": "Challenge/OspChainUnique.lean",
+          "line": 31,
+          "keyword": "theorem",
+          "doc": "**The chain-sum vector for `β = δ_s - ε_t` spans.** For a `β`-atypical weight `λ`, every\nvector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of the chain-sum vector.",
+          "code": "theorem chain_minus_unique {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : Atypical lam p q) (w : VermaO odd lam)\n    (hw : IsPrimitiveO ℂ odd N M w) (hwt : HasWeightO ℂ odd (shift lam p q) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (UO ℂ odd N M) c\n      • (chainO odd lam (some (false, q)) p • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.hom_zero",
+          "file": "OddSingularVector/OSP/ChainUnique.lean",
+          "line": 112,
+          "keyword": "theorem",
+          "doc": "**`Hom(M(λ - δ_s), M(λ))` is one-dimensional** for `osp(2M+1|2N)`, `M ≥ 1`, when\n`2 (λ + ρ, δ_s) = (δ_s, δ_s)`.",
+          "code": "theorem hom_zero [CharZero K] (hM : 0 < M) (lam : Idx N M → K) {p : Idx N M}\n    (hp : (p : ℕ) < N) (hat : AtypicalZero lam p) :\n    ∃ f : VermaO true (shiftZero lam p) →ₗ[UO K true N M] VermaO true lam, f ≠ 0 ∧\n      ∀ g : VermaO true (shiftZero lam p) →ₗ[UO K true N M] VermaO true lam,\n        ∃ c : K, ∀ x, g x = c • f x"
+        },
+        {
+          "name": "OddSingularVector.chainO_zero_unique",
+          "file": "OddSingularVector/OSP/ChainUnique.lean",
+          "line": 88,
+          "keyword": "theorem",
+          "doc": "**Uniqueness for the non-isotropic root `β = δ_s` of `osp(2M+1|2N)`**, `M ≥ 1`: when\n`2 (λ + ρ, δ_s) = (δ_s, δ_s)`, every vector of weight `λ - δ_s` annihilated by `n⁺` is a multiple\nof the chain-sum vector.",
+          "code": "theorem chainO_zero_unique [CharZero K] (hM : 0 < M) (lam : Idx N M → K) {p : Idx N M}\n    (hp : (p : ℕ) < N) (hat : AtypicalZero lam p) (w : VermaO true lam)\n    (hw : IsPrimitiveO K true N M w) (hwt : HasWeightO K true (shiftZero lam p) w) :\n    ∃ c : K, w = c • (chainO true lam none p • hwvO true lam)"
+        },
+        {
+          "name": "OddSingularVector.chainO_minus_unique",
+          "file": "OddSingularVector/OSP/ChainUnique.lean",
+          "line": 28,
+          "keyword": "theorem",
+          "doc": "**The chain-sum vector for `β = δ_s - ε_t` spans**: for a `β`-atypical weight `λ`, every\nvector of weight `λ - β` annihilated by `n⁺` is a multiple of it.",
+          "code": "theorem chainO_minus_unique [CharZero K] (odd : Bool) (lam : Idx N M → K) {p q : Idx N M}\n    (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) (hat : Atypical lam p q) (w : VermaO odd lam)\n    (hw : IsPrimitiveO K odd N M w) (hwt : HasWeightO K odd (shift lam p q) w) :\n    ∃ c : K, w = c • (chainO odd lam (some (false, q)) p • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.singFam_of_primitive_gen",
+          "file": "OddSingularVector/OSP/ChainUnique.lean",
+          "line": 61,
+          "keyword": "theorem",
+          "doc": "A primitive vector whose weight `μ` has `δ`-degree `-1` comes from a family.",
+          "code": "theorem singFam_of_primitive_gen [CharZero K] (odd : Bool) (lam mu : Idx N M → K)\n    (hmu : lamD mu = lamD lam - 1) {x : VermaO odd lam}\n    (hx : IsPrimitiveO K odd N M x) (hw : HasWeightO K odd mu x) :\n    ∃ P : LO odd N M → MvPolynomial (LE odd N M) K,\n      x = ∑ c, (gen K odd c.1 * Qu K odd (P c)) • hwvO odd lam ∧ IsSingFam odd lam mu P"
+        }
+      ],
+      "uses": [
+        "chain-zero",
+        "chain-formula",
+        "prop-9-unique",
+        "conj-8-plus-unique-b"
+      ],
+      "summary": "\\(\\beta=\\delta_s-\\epsilon_t\\)（两型）、\\(\\lambda\\) atypical：每个被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda-\\beta\\) 的向量都是[链和向量](#/item/chain-formula)的倍数。\\(\\mathfrak{osp}(2M+1|2N)\\)（\\(M\\ge1\\)）的非迷向奇根 \\(\\beta=\\delta_s\\)、\\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)：同样成立，并且 \\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)。",
+      "notes": "已证并通过 comparator（`comparator/osp-chain-unique.json`，三个目标）。内部定理对任意特征零的域成立。\n\n**\\(\\delta_s-\\epsilon_t\\)（`chainO_minus_unique`）。** [Proposition 9 的唯一性](#/item/prop-9-unique)说每个这样的向量是 \\(S_{-\\beta}v_\\lambda^+\\) 的倍数；链和向量也是，而它[不为零](#/item/chain-zero)，所以两者相差非零标量。于是对这类根，链和公式与论文的公式 (7) 给出同一条线。\n\n**\\(\\delta_s\\)（`chainO_zero_unique`、`hom_zero`）。** 权 \\(\\lambda-\\delta_s\\) 的向量的 \\(\\delta\\)-次数是 \\(-1\\)，所以被 \\(\\mathfrak n^+\\) 零化的向量来自一族多项式（`singFam_of_primitive_gen`）；[\\(\\mathfrak{osp}(2M+1|2N)\\) 的唯一性](#/item/conj-8-plus-unique-b)对任意权成立，所以两族成比例。链和向量处处非零，给出非零同态。\n\n**限制。** \\(M=0\\)（即 \\(\\mathfrak{osp}(1|2N)\\)）没有包括：那里的唯一性需要另外的首项分析。论文的 Conjecture 8 只谈迷向根，所以 \\(\\delta_s\\) 这一条不在猜想的范围里。\n",
       "usedBy": []
     },
     {
@@ -2881,9 +2967,9 @@
     }
   ],
   "source": {
-    "commit": "039edd868938ee2b56501bcd91b5c3b1b166b2a4",
+    "commit": "999318a079979814d23df817801f4cd0f942d209",
     "date": "2026-11-19",
-    "certifiedTargets": 34,
-    "leanLines": 22547
+    "certifiedTargets": 37,
+    "leanLines": 22688
   }
 }
