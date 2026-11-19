@@ -4,14 +4,15 @@ Updated 2026-11-19.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the fourteen configurations
-(43 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the fifteen configurations
+(49 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
 for the two series, and separately the existence, the uniqueness for each series, and the
 conjecture for `osp(2M+1|2N)`), and a chain-sum formula for the singular vectors of `osp`, which
 is not in the paper (9 statements), with the exact set where the vector it gives vanishes
 (5 statements), uniqueness for the remaining roots (3 statements), and an explicit singular
-vector on the hyperplane where the chain-sum vector vanishes (6 statements).
+vector on the hyperplane where the chain-sum vector vanishes (6 statements); off the hyperplane
+there is no singular vector and no non-zero homomorphism (6 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -46,13 +47,15 @@ vector on the hyperplane where the chain-sum vector vanishes (6 statements).
 | `dchain_plus_ne_zero` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, every `λ`: the vector `dchainO • v_λ⁺` is not zero |
 | `dchain_plus_weight`, `dchain_plus_primitive`, `dchain_plus_singular` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, `β`-atypical `λ` with `l_t = 0` (where the chain-sum vector vanishes): `dchainO • v_λ⁺` has weight `λ - β`, is annihilated by `n⁺`, is a singular vector |
 | `dchain_plus_unique` | `Challenge/OspChainDeriv.lean` | the same weights: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `dchainO • v_λ⁺` |
+| `sing_plus_off`, `sing_minus_off`, `sing_zero_off` | `Challenge/OspOffHyperplane.lean` | off the hyperplane `2 (λ + ρ, β) = (β, β)`: every vector of weight `λ - β` annihilated by `n⁺` is zero; `δ_s + ε_t`, `δ_s - ε_t` (both series), `δ_s` (`osp(2M+1|2N)`, every `M ≥ 0`) |
+| `hom_plus_off`, `hom_minus_off`, `hom_zero_off` | `Challenge/OspOffHyperplane.lean` | the same: `Hom_g(M(λ - β), M(λ)) = 0` |
 
 The challenge statements are over `ℂ`. The proofs work over any field, except those of the
 uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `prop_9_hom`,
 `conjecture_8_plus_unique_odd`, `conjecture_8_plus_unique_even`) and of the other statements
 for `β = δ_s + ε_t` (`conjecture_8_plus_exists`, `conjecture_8_plus_odd`, `conjecture_8_plus`)
-and of the chain-sum formula (`chain_*`, `dchain_*` except `dchain_plus_derivative`), which
-need characteristic zero.
+and of the chain-sum formula (`chain_*`, `dchain_*` except `dchain_plus_derivative`) and off the
+hyperplane (`*_off`), which need characteristic zero.
 
 * `OddSingularVector/Singular.lean`: the vector is annihilated by `n⁺`, for any vector of weight
   `λ` annihilated by `n⁺` in any `U(gl(m|n))`-module. The sum over subsets is replaced by the
@@ -174,6 +177,16 @@ need characteristic zero.
   vector annihilated by the positive part of `g_0` depends only on the weight difference, so the
   vector is zero (`ChainZero.lean`). Where it is not zero it spans, by the uniqueness of the
   homomorphism.
+
+* `OddSingularVector/OSP/OffHyperplane.lean`: off the hyperplane. The Casimir-type operator
+  `Cas (Sall odd)` acts on the image of `M(λ)` in the model by the scalar `H(λ)` of the vacuum
+  (`Cas_repO`); in normal order (`Cas_apply`) it acts on a vector of weight `μ` annihilated by the
+  raising operators `F_{j,i}` by `H(μ)`, and these raising operators are, up to sign, the operators
+  of the positive generators (`ThF_up_of_primitive`). So `(H(λ) - H(λ - β)) w = 0` for a vector
+  `w` of weight `λ - β` annihilated by `n⁺`; the difference is `-4` times the left-hand side of the
+  atypicality condition (`Hval_shiftPlus`, `Hval_shift`, `Hval_shiftZero`), and on the vectors of
+  `δ`-degree `-1` the map to the model is injective (`inj_Zs`). A homomorphism is determined by the
+  image of the highest weight vector, which is such a vector.
 
 ## Stated, not proved
 

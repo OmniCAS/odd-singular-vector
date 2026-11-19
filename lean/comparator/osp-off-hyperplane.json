@@ -1,0 +1,18 @@
+{
+    "challenge_module": "Challenge.OspOffHyperplane",
+    "solution_module": "Solution.OspOffHyperplane",
+    "theorem_names": [
+        "OddSingularVector.sing_plus_off",
+        "OddSingularVector.sing_minus_off",
+        "OddSingularVector.sing_zero_off",
+        "OddSingularVector.hom_plus_off",
+        "OddSingularVector.hom_minus_off",
+        "OddSingularVector.hom_zero_off"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

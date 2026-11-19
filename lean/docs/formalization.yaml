@@ -37,7 +37,7 @@ groups:
   summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。
 - id: osp
   title: §2.4：\(\mathfrak{osp}\) 型
-  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。
+  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 之外，三类根都没有奇异向量、Hom 为零，也已证并认证。
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -1231,6 +1231,58 @@ items:
     **张成（`dchain_plus_unique`）。** 由 [\(\mathfrak{osp}(2M|2N)\) 的唯一性](#/item/conj-8-plus-unique-d)。
 
     在 \(l_t\ne0\) 处 `dchainO` 的向量一般不是奇异向量；那里用链和向量本身。
+- id: off-hyperplane
+  title: 超平面之外没有奇异向量：三类奇正根
+  paper: 论文之外（经典的 Casimir 论证；Conjecture 8 的根与非迷向根 \(\delta_s\)）
+  group: osp
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.sing_plus_off
+  - OddSingularVector.sing_minus_off
+  - OddSingularVector.sing_zero_off
+  - OddSingularVector.hom_plus_off
+  - OddSingularVector.hom_minus_off
+  - OddSingularVector.hom_zero_off
+  lean:
+  - name: OddSingularVector.sing_plus_off
+    file: Challenge/OspOffHyperplane.lean
+  - name: OddSingularVector.sing_minus_off
+    file: Challenge/OspOffHyperplane.lean
+  - name: OddSingularVector.sing_zero_off
+    file: Challenge/OspOffHyperplane.lean
+  - name: OddSingularVector.hom_plus_off
+    file: Challenge/OspOffHyperplane.lean
+  - name: OddSingularVector.hom_minus_off
+    file: Challenge/OspOffHyperplane.lean
+  - name: OddSingularVector.hom_zero_off
+    file: Challenge/OspOffHyperplane.lean
+  - name: OddSingularVector.eq_zero_of_Hval_ne
+    file: OddSingularVector/OSP/OffHyperplane.lean
+  - name: OddSingularVector.ThF_up_of_primitive
+    file: OddSingularVector/OSP/OffHyperplane.lean
+  - name: OddSingularVector.primitive_eq_zero_plus
+    file: OddSingularVector/OSP/OffHyperplane.lean
+  - name: OddSingularVector.primitive_eq_zero_minus
+    file: OddSingularVector/OSP/OffHyperplane.lean
+  - name: OddSingularVector.primitive_eq_zero_zero
+    file: OddSingularVector/OSP/OffHyperplane.lean
+  - name: OddSingularVector.hom_eq_zero_of_primitive
+    file: OddSingularVector/OSP/OffHyperplane.lean
+  uses:
+  - conj-8-plus-exists
+  - chain-formula
+  - def-osp-chain
+  - def-osp
+  summary: \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\)（\(\delta\) 在前的 Borel），\(\beta=\delta_s+\epsilon_t\)、\(\delta_s-\epsilon_t\)，以及 \(\mathfrak{osp}(2M+1|2N)\) 的非迷向根 \(\delta_s\)（每个 \(M\ge0\)）：若 \(2(\lambda+\rho,\beta)\ne(\beta,\beta)\)，则 \(M(\lambda)\) 里权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量只有零，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=0\)。超平面上的一维性见 [Conjecture 8](#/item/conj-8-plus)、[Proposition 9](#/item/prop-9-unique) 与[链和向量张成](#/item/chain-unique)。
+  notes: |
+    已证并通过 comparator（`comparator/osp-off-hyperplane.json`，六个目标）。内部定理对任意特征零的域成立。
+
+    **论证（`eq_zero_of_Hval_ne`）。** 经典的 Casimir 论证。在[模型](#/item/prop-9-singular)里，Casimir 型算子 \(\Omega=\sum_{i,j}(-1)^{p_j}F_{ij}F_{ji}\)（全部指标）与生成元交换，在 \(M(\lambda)\) 的像上是真空上的标量 \(H(\lambda)\)（`Cas_repO`）。写成正规序（`Cas_apply`），它在一个权为 \(\mu\)、被全部上升算子 \(F_{j,i}\)（\(j\) 在 \(i\) 之前）零化的向量上是 \(H(\mu)\)；每个上升算子 \(F_{j,i}\) 相差符号就是一个正生成元的算子（`ThF_up_of_primitive`），所以被 \(\mathfrak n^+\) 零化的向量满足这个条件。于是 \((H(\lambda)-H(\lambda-\beta))\,w=0\)。三类根的差分别是 \(-4\) 乘 atypical 条件的左边（`Hval_shiftPlus`、`Hval_shift`、`Hval_shiftZero`），超平面外不为零，所以 \(w\) 在模型里的像是零；权 \(\lambda-\beta\) 的向量的 \(\delta\)-次数是 \(-1\)，那里到模型的映射是单射（`inj_Zs`），所以 \(w=0\)。
+
+    **同态（`hom_eq_zero_of_primitive`）。** 同态由最高权向量的像决定，而这个像是权 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量。
+
+    **范围。** 只对 \(\delta\) 在前的 Borel。论文的 Conjecture 8 只说超平面上 \(\mathrm{Hom}=\mathbb C\)；超平面外为零是经典的事实（中心特征标），不是新结果。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10
