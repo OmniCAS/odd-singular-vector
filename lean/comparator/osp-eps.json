@@ -1,0 +1,26 @@
+{
+    "challenge_module": "Challenge.OspEps",
+    "solution_module": "Solution.OspEps",
+    "theorem_names": [
+        "OddSingularVector.eps_plus_weight",
+        "OddSingularVector.eps_plus_primitive",
+        "OddSingularVector.eps_plus_ne_zero",
+        "OddSingularVector.eps_plus_unique",
+        "OddSingularVector.eps_plus_hom",
+        "OddSingularVector.eps_plus_off",
+        "OddSingularVector.eps_hom_plus_off",
+        "OddSingularVector.eps_minus_weight",
+        "OddSingularVector.eps_minus_primitive",
+        "OddSingularVector.eps_minus_ne_zero",
+        "OddSingularVector.eps_minus_unique",
+        "OddSingularVector.eps_minus_hom",
+        "OddSingularVector.eps_minus_off",
+        "OddSingularVector.eps_hom_minus_off"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

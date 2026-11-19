@@ -37,7 +37,7 @@ groups:
   summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。
 - id: osp
   title: §2.4：\(\mathfrak{osp}\) 型
-  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 之外，三类根都没有奇异向量、Hom 为零，也已证并认证。
+  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 之外，三类根都没有奇异向量、Hom 为零，也已证并认证。另一个 Borel（\(\epsilon\) 在前，\(C\) 型的标准 Borel）的 \(\epsilon_p\pm\delta_q\)：链和公式、张成、\(\mathrm{Hom}=\mathbb C\)、超平面外为零，也已证并认证。
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -1304,7 +1304,7 @@ items:
   paper: 论文之外（\(\mathfrak{osp}(2M|2N)\) 的另一个 Borel，\(C\) 型的标准 Borel）
   group: osp
   kind: definition
-  status: stated
+  status: proved
   lean:
   - name: OddSingularVector.chainE
     file: OddSingularVector/Defs/OSPEps.lean
@@ -1341,7 +1341,7 @@ items:
   - def-osp-chain
   summary: '包络代数仍是 \(U(\mathfrak{osp}(2M|2N))\)（`UO K false N M`），只换“正”的生成元：次序 \(\epsilon_1\prec\dots\prec\epsilon_M\prec\delta_1\prec\dots\prec\delta_N\prec\bar\delta_N\prec\dots\prec\bar\epsilon_1\)，奇单根 \(\epsilon_M-\delta_1\)。Verma 模 `VermaE`、最高权向量 `hwvE`、被 \(\mathfrak n^+\) 零化 `IsPrimitiveE`、超平面 `AtypicalPlusE`、`AtypicalMinusE`、链和元素 `chainE`。'
   notes: |
-    定义与陈述经 Fable 会话逐行审过（2026-11-19），此后冻结。陈述还没有证明（[陈述一条](#/item/eps-borel)）。
+    定义与陈述经 Fable 会话逐行审过（2026-11-19），此后冻结；[陈述](#/item/eps-borel)已证并通过 comparator。
 
     **记号。** \(\epsilon_k\) 是向量 \((0,N+k-1)\)（同 `Defs/OSP.lean`）；**\(\delta_q\) 是 \((0,q-1)\)**，与 Borel (I) 的文件（那里位置 \(p\) 是 \(\delta_{N-p}\)）不同，这样 \(\delta\) 的位置 \(0<1<\dots<N-1\) 就是论文 (II) 的次序 \(\delta_1\prec\dots\prec\delta_N\)。\(T_{a,b}\) 为正当且仅当 \((0,a)\) 在 \((0,b)\) 之前（`ordE`）；所有 \(P_{a,b}\) 为正，\(Q_{a,b}\) 都不是。
 
@@ -1351,11 +1351,26 @@ items:
 
     **核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/eps_first_defs_check.py` 把定义逐字转写成 Python，在 \(N+M\le5\) 的全部 \(\mathfrak{osp}(2M|2N)\)、全部奇正根上用 PBW 基的 Verma 模核对：正生成元恰好张成 (II) 的 \(\mathfrak n^+\)；两个一次式就是 \((\lambda+\rho,\beta)\)，超平面上奇异向量一维、超平面外为零；链和向量的权、被 \(\mathfrak n^+\) 零化、张成、单根单项式的系数为 \(\pm1\)；故意改错的三种定义都会失败。
 - id: eps-borel
-  title: \(\epsilon\) 在前的 Borel 的陈述（\(\beta=\epsilon_p\pm\delta_q\)）
+  title: \(\epsilon\) 在前的 Borel：链和公式、张成、\(\mathrm{Hom}=\mathbb C\)、超平面外为零（\(\beta=\epsilon_p\pm\delta_q\)）
   paper: 论文之外（\(\mathfrak{osp}(2M|2N)\) 的 Borel (II)）
   group: osp
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - OddSingularVector.eps_plus_weight
+  - OddSingularVector.eps_plus_primitive
+  - OddSingularVector.eps_plus_ne_zero
+  - OddSingularVector.eps_plus_unique
+  - OddSingularVector.eps_plus_hom
+  - OddSingularVector.eps_plus_off
+  - OddSingularVector.eps_hom_plus_off
+  - OddSingularVector.eps_minus_weight
+  - OddSingularVector.eps_minus_primitive
+  - OddSingularVector.eps_minus_ne_zero
+  - OddSingularVector.eps_minus_unique
+  - OddSingularVector.eps_minus_hom
+  - OddSingularVector.eps_minus_off
+  - OddSingularVector.eps_hom_minus_off
   lean:
   - name: OddSingularVector.eps_plus_weight
     file: Challenge/OspEps.lean
@@ -1385,11 +1400,53 @@ items:
     file: Challenge/OspEps.lean
   - name: OddSingularVector.eps_hom_minus_off
     file: Challenge/OspEps.lean
+  - name: OddSingularVector.chainE_primitive
+    file: OddSingularVector/OSPE/Main.lean
+  - name: OddSingularVector.lemmaAE
+    file: OddSingularVector/OSPE/LemmaA.lean
+  - name: OddSingularVector.WE_eq_chainE
+    file: OddSingularVector/OSPE/ChainFormula.lean
+  - name: OddSingularVector.ThetaE_WE_inner
+    file: OddSingularVector/OSPE/ChainInv.lean
+  - name: OddSingularVector.CasE_SeE_vac'
+    file: OddSingularVector/OSPE/ChainModel.lean
+  - name: OddSingularVector.cspE_sub
+    file: OddSingularVector/OSPE/BlockScalars.lean
+  - name: OddSingularVector.repE_chainE_ne_zero
+    file: OddSingularVector/OSPE/ChainTop.lean
+  - name: OddSingularVector.primitiveE_unique
+    file: OddSingularVector/OSPE/Unique.lean
+  - name: OddSingularVector.singFamE_unique
+    file: OddSingularVector/OSPE/Unique.lean
+  - name: OddSingularVector.primitiveE_eq_zero_plus
+    file: OddSingularVector/OSPE/Off.lean
+  - name: OddSingularVector.HvalE_shiftPlus
+    file: OddSingularVector/OSPE/HvalE.lean
+  - name: OddSingularVector.inj_ZsE
+    file: OddSingularVector/OSPE/Inj.lean
+  - name: OddSingularVector.chainE_plus_weight
+    file: OddSingularVector/OSPE/Weight.lean
   uses:
   - def-osp-eps
-  summary: '**只有陈述，没有证明。** \(\mathfrak{osp}(2M|2N)\)、\(\epsilon\) 在前的 Borel、\(\beta=\epsilon_p\pm\delta_q\)：链和向量的权是 \(\lambda-\beta\)、处处非零；超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上被 \(\mathfrak n^+\) 零化并张成，\(\mathrm{Hom}=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。照 \(\delta\) 在前的几组（[链和公式](#/item/chain-formula)、[张成](#/item/chain-unique)、[超平面之外](#/item/off-hyperplane)）。'
+  - def-osp-chain
+  - def-osp
+  summary: \(\mathfrak{osp}(2M|2N)\)、\(\epsilon\) 在前的 Borel（次序 \(\epsilon_1\prec\dots\prec\epsilon_M\prec\delta_1\prec\dots\prec\delta_N\prec\bar\delta_N\prec\dots\prec\bar\epsilon_1\)）、\(\beta=\epsilon_p\pm\delta_q\)：[链和向量](#/item/def-osp-eps) \(\texttt{chainE}\cdot v_\lambda^+\) 的权是 \(\lambda-\beta\)、处处非零；超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上它被 \(\mathfrak n^+\) 零化并张成全部奇异向量，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。
   notes: |
-    只有陈述（`Challenge/OspEps.lean`，14 条，还没有 Solution，不进 comparator 配置）；陈述与[定义](#/item/def-osp-eps)已经 Fable 会话审过。纸面证明见 `paper/main.tex` 第 2–6 节（两种 Borel 一起写）。
+    已证并通过 comparator（`comparator/osp-eps.json`，14 个目标）。内部定理对任意特征零的域成立。证明在 `OddSingularVector/OSPE/`（约 9700 行），与 \(\delta\) 在前的证明平行，换成次序 (II)、\(\epsilon\)-次数与 \(\mathfrak g_0=\mathfrak{gl}(M)\oplus\mathfrak{sp}(2N)\)。
+
+    **权（`chainE_plus_weight`）。** 对每个 \(\lambda\)、在任意模里：\(F_{x,y}\) 把权移 \(\mathrm{wt}\,x-\mathrm{wt}\,y\)，沿链相消。
+
+    **模型。** 次序 (II) 的 Fock 模型（奇位置是 \(\delta\)、\(\bar\delta\) 的位置），\(\epsilon\)-次数 \(-1\)、\(0\) 的向量的形式与首项无关（`inj_ZsE`），照 \(\delta\) 在前的 `Lower`、`PBW`、`Graded` 改写；不同处：长根 \(Q_{a,a}\) 的首项系数是 2。
+
+    **被 \(\mathfrak n^+\) 零化（`chainE_primitive`）。** 两块的 Casimir 算子在 \(F_{i,j}v\) 上是三角的（常数 \(-4\)、\(-2\)，`CasE_SeE_vac'`），标量差是 \(-4A(x)\)、\(-2B(k)\)（`cspE_sub`）；移位 Casimir 之积作用在 \(F_{i_0,\epsilon_p}v\) 上等于 \((-4)^{|R|}(-2)^{|C|}\,\texttt{chainE}\,v\)（`WE_eq_chainE`），由三角系统的 Cayley–Hamilton 对每个 \(\lambda\) 被 \(\mathfrak n_0^+\) 零化（`ThetaE_WE_inner`）；超平面上引理 A（`lemmaAE`）给出被 \(\mathfrak n^+\) 零化。
+
+    **非零（`repE_chainE_ne_zero`）。** 模型里只有最长的一对链达到顶次，系数为 1，顶次项是非零多项式乘一个奇变量；(II) 的内块没有为零的字母（中间一步是长根）。
+
+    **张成（`primitiveE_unique`）。** 对每个 \(\lambda\)、\(\mu\)：\(\epsilon\)-次数 \(-1\)、权 \(\mu\) 的两个被 \(\mathfrak n^+\) 零化的向量成比例。首项分析照 \(\delta\) 在前的 B 型：角上的奇生成元是 \(-(\epsilon_M-\delta_1)\) 的根向量，\(\mathfrak{gl}(M)\) 与 \(\mathfrak{sp}(2N)\) 两块的主元（\(\mathfrak{sp}\) 的中间一步是长根，没有缺口），单根变量的指数由权决定。
+
+    **超平面外（`primitiveE_eq_zero_plus`）。** Casimir 的标量差是 4 乘超平面的一次式（`HvalE_shiftPlus`），照[\(\delta\) 在前的一条](#/item/off-hyperplane)。
+
+    **另一条路（算出来的，没有采用）。** \(\beta=\epsilon_p-\delta_q\) 时 `chainE` 与 Levi \(\mathfrak{gl}(M|N)\) 里 LLW 公式 (7) 逐项相等（纸面理由：奇字母移过 \(\epsilon\) 链的递推与 LLW 的相同）。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10

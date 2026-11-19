@@ -4,16 +4,18 @@ Updated 2026-11-19.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the sixteen configurations
-(51 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the seventeen configurations
+(65 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
 for the two series, and separately the existence, the uniqueness for each series, and the
 conjecture for `osp(2M+1|2N)`), and a chain-sum formula for the singular vectors of `osp`, which
 is not in the paper (9 statements), with the exact set where the vector it gives vanishes
 (5 statements), uniqueness for the remaining roots (3 statements), and an explicit singular
 vector on the hyperplane where the chain-sum vector vanishes (6 statements); off the hyperplane
-there is no singular vector and no non-zero homomorphism (6 statements); and the uniqueness for
-the root `δ_s` without `M ≥ 1` (2 statements).
+there is no singular vector and no non-zero homomorphism (6 statements); the uniqueness for the
+root `δ_s` without `M ≥ 1` (2 statements); and, for `osp(2M|2N)` with the other Borel subalgebra
+(the `ε`'s first), the chain-sum formula, its uniqueness, `Hom = ℂ` and the vanishing off the
+hyperplane for the roots `ε_p ± δ_q` (14 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -45,6 +47,12 @@ the root `δ_s` without `M ≥ 1` (2 statements).
 | `chain_zero_unique` | `Challenge/OspChainUnique.lean` | the root `δ_s` of `osp(2M+1|2N)`, `M ≥ 1`, and `2 (λ + ρ, β) = (β, β)`: the same |
 | `hom_delta` | `Challenge/OspChainUnique.lean` | the root `δ_s` of `osp(2M+1|2N)`, `M ≥ 1`, and `2 (λ + ρ, β) = (β, β)`: `Hom_g(M(λ - β), M(λ)) = ℂ` |
 | `chain_zero_unique_all`, `hom_delta_all` | `Challenge/OspChainUniqueAll.lean` | the same two statements for every `M ≥ 0`; the new case is `M = 0`, `osp(1|2N)` |
+| `eps_plus_weight`, `eps_minus_weight` | `Challenge/OspEps.lean` | `osp(2M|2N)`, Borel subalgebra (II) (`ε_1 ≺ ⋯ ≺ ε_M ≺ δ_1 ≺ ⋯ ≺ δ_N ≺ δ̄_N ≺ ⋯ ≺ ε̄_1`), `β = ε_p ± δ_q`: the chain-sum vector `chainE • v_λ⁺` has weight `λ - β` (every `λ`) |
+| `eps_plus_primitive`, `eps_minus_primitive` | `Challenge/OspEps.lean` | the same, on the hyperplane `2 (λ + ρ, β) = (β, β)`: it is annihilated by `n⁺` |
+| `eps_plus_ne_zero`, `eps_minus_ne_zero` | `Challenge/OspEps.lean` | the same, every `λ`: the chain-sum vector is not zero |
+| `eps_plus_unique`, `eps_minus_unique` | `Challenge/OspEps.lean` | on the hyperplane: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of the chain-sum vector |
+| `eps_plus_hom`, `eps_minus_hom` | `Challenge/OspEps.lean` | on the hyperplane: `Hom_g(M(λ - β), M(λ)) = ℂ` |
+| `eps_plus_off`, `eps_minus_off`, `eps_hom_plus_off`, `eps_hom_minus_off` | `Challenge/OspEps.lean` | off the hyperplane: no non-zero such vector, `Hom = 0` |
 | `dchain_plus_derivative` | `Challenge/OspChainDeriv.lean` | `δ_s + ε_t`, the two series, every `λ`: the element `dchainO` is the derivative of the chain-sum element along `β` (the chain-sum element at `λ + τ β` is a polynomial in `τ` whose coefficient of `τ` is `dchainO`) |
 | `dchain_plus_ne_zero` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, every `λ`: the vector `dchainO • v_λ⁺` is not zero |
 | `dchain_plus_weight`, `dchain_plus_primitive`, `dchain_plus_singular` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, `β`-atypical `λ` with `l_t = 0` (where the chain-sum vector vanishes): `dchainO • v_λ⁺` has weight `λ - β`, is annihilated by `n⁺`, is a singular vector |
@@ -57,7 +65,7 @@ uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `pr
 `conjecture_8_plus_unique_odd`, `conjecture_8_plus_unique_even`) and of the other statements
 for `β = δ_s + ε_t` (`conjecture_8_plus_exists`, `conjecture_8_plus_odd`, `conjecture_8_plus`)
 and of the chain-sum formula (`chain_*`, `dchain_*` except `dchain_plus_derivative`) and off the
-hyperplane (`*_off`), which need characteristic zero.
+hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need characteristic zero.
 
 * `OddSingularVector/Singular.lean`: the vector is annihilated by `n⁺`, for any vector of weight
   `λ` annihilated by `n⁺` in any `U(gl(m|n))`-module. The sum over subsets is replaced by the
@@ -199,16 +207,27 @@ hyperplane (`*_off`), which need characteristic zero.
   (`pderiv_eq_zero_of_invB`), and its exponent is fixed by the weight (`topData_zero`). The last
   steps are those of `UniqueGen.lean`.
 
+* `OddSingularVector/OSPE/`: the Borel subalgebra (II) of `osp(2M|2N)` (the `ε`'s first;
+  `Defs/OSPEps.lean`), in parallel with the files of (I), with the order `posE`, the `ε`-degree `dE`
+  and `g_0 = gl(M) ⊕ sp(2N)`. `Model` (the Fock model of the order (II)); `Weight` (the weight of
+  `chainE • v`, in any module); `Lower`, `PBW`, `Graded`, `Inj` (the vectors of `ε`-degree `0` and
+  `-1`, their leading terms in the model, injectivity there; the long root `Q a a` has leading
+  coefficient `2`); `Casimir`, `CasScalar`, `HvalE` (the Casimir operator in normal form for `posE`;
+  its scalar is `2 (μ, μ + 2ρ)`), `OffModel`, `Off` (off the hyperplane); `ChainModel` (the two
+  Casimir operators of `g_0` on `F_{i,j} vac` in triangular form, constants `-4` and `-2`),
+  `BlockScalars`, `ChainExp`, `ChainInv`, `ChainFormula` (the product of the shifted Casimir
+  operators is `(-4)^{|R|} (-2)^{|C|} chainE · vac`; by Cayley–Hamilton for the triangular systems it
+  is annihilated by `n_0⁺` for every `λ` — no limit argument), `LemmaA`, `Spec` (annihilation by
+  `n⁺` on the hyperplane); `ChainTop` (the top term in the model: the vector never vanishes; the
+  inner block has no vanishing letter, the middle step is the long root); `Symbol`, `Weights`,
+  `SingFam`, `Invariant`, `Gradient`, `Unique` (two vectors of `ε`-degree `-1` and the same weight
+  annihilated by `n⁺` are proportional, for every `λ`; the corner generator is the root vector of
+  `-(ε_M - δ_1)`, the pivots are those of `gl(M)` and `sp(2N)`); `Hom`, `Main`.
+
 ## Stated, not proved
 
-`Challenge/OspEps.lean` (reviewed statements, not yet proved; no solution file, in no comparator configuration):
-14 statements for `osp(2M|2N)` with the other Borel subalgebra, the `ε`'s first (Borel (II) of the
-paper of this repository), and the roots `β = ε_p ± δ_q`: the chain-sum vector `chainE • v_λ⁺` has
-weight `λ - β` and never vanishes; on the hyperplane `2 (λ + ρ, β) = (β, β)` it is annihilated by
-`n⁺` and spans, and `Hom_g(M(λ - β), M(λ)) = ℂ`; off the hyperplane there is no singular vector and
-`Hom = 0`. The definitions are in `OddSingularVector/Defs/OSPEps.lean` (the positive generators, the
-Verma module, the hyperplanes, the chain sum). Every other file of `Challenge/`
-has a solution file and all its statements are proved.
+Nothing: every statement of the files of `Challenge/` is proved, and every file of `Challenge/`
+has a solution file.
 
 ## Computed, not proved
 
@@ -232,9 +251,7 @@ of the project notes (outside this repository) and tested in the same way: 152 c
 
 Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
 the exceptional Lie superalgebras. For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
-the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes; and
-the proofs for the other Borel subalgebra of `osp(2M|2N)` (`ε` first, the distinguished one for
-type `C`), whose definitions and statements are written (above).
+the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes.
 
 ## Differences from the paper
 

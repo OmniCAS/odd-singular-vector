@@ -31,7 +31,10 @@ the hyperplane `l_t = 0`; and where it is not zero it spans the singular vectors
 (6 statements), so that for `osp(2M|2N)` there is an explicit spanning singular vector at every
 `β`-atypical weight. Off the hyperplane there is no singular vector of weight `λ - β` and every
 homomorphism `M(λ - β) → M(λ)` is zero, for the three kinds of roots (6 statements; the classical
-Casimir argument). The formula is not in the paper; its `g_0` part is the classical lowering-operator
+Casimir argument). For `osp(2M|2N)` with the other Borel subalgebra, the `ε`'s first, the same
+results hold for the roots `ε_p ± δ_q` (14 statements): the chain-sum vector has weight `λ - β`
+and never vanishes, on the hyperplane it is annihilated by `n⁺` and spans, `Hom = ℂ`, and off the
+hyperplane there is no singular vector. The formula is not in the paper; its `g_0` part is the classical lowering-operator
 formula of the Mickelsson–Zhelobenko algebras. Conjecture 8 for the exceptional Lie superalgebras,
 Corollary 3 and the Kac modules are not written in Lean. See `STATUS.md`.
 
@@ -110,9 +113,9 @@ and the same for the weight, for non-vanishing, and for the roots `δ_s - ε_t` 
 singular vector that spans, and that `dchainO` is this derivative.
 `Challenge/OspChainUniqueAll.lean` states the same two statements for the root `δ_s` for every
 `M ≥ 0` (the new case is `osp(1|2N)`).
-`Challenge/OspEps.lean` is **not yet proved** (in no comparator configuration): the same
-statements for `osp(2M|2N)` with the Borel subalgebra in which the `ε`'s come first, with the
-definitions in `OddSingularVector/Defs/OSPEps.lean`.
+`Challenge/OspEps.lean` states the same results for `osp(2M|2N)` with the Borel subalgebra in
+which the `ε`'s come first and the roots `ε_p ± δ_q`, with the definitions in
+`OddSingularVector/Defs/OSPEps.lean`.
 `Challenge/OspOffHyperplane.lean` states that off the hyperplane `2 (λ + ρ, β) = (β, β)` every
 vector of weight `λ - β` annihilated by `n⁺` is zero, and every homomorphism `M(λ - β) → M(λ)` is
 zero, for `β = δ_s + ε_t`, `δ_s - ε_t` and (for `osp(2M+1|2N)`, every `M ≥ 0`) `δ_s`.
@@ -156,6 +159,7 @@ Verma module, hyperplanes, chain sum `chainE`) are in `OddSingularVector/Defs/OS
 | `OddSingularVector/Model/` | a model of the Verma module: `Fock.lean` (the super Fock space, for any parity sequence), `Super.lean` (formal super brackets), `Step.lean`, `Closure.lean`, `Induct.lean` (one row of the construction and the proof of the relations), `Stages.lean` (all rows), `Rep.lean` (the module, the map from `M(λ)`, non-vanishing), `Unique.lean` (uniqueness, homomorphisms) |
 | `OddSingularVector/OSP/` | `osp`: `Basic.lean` (relations of the enveloping algebra from identities between matrices), `Prop9.lean` (annihilated by `n⁺`, weight), `Model.lean` (a module with a highest weight vector, inside the model of `gl(V)`), `Restrict.lean`, `Intertwine.lean` (restriction to the model of `gl(N|M)`), `Existence.lean` (non-vanishing), `Unique.lean` (spanning, uniqueness, homomorphisms) |
 | `OddSingularVector/OSP/Chain*.lean` | the chain-sum formula: `ChainAbs.lean` (the chain sum of a triangular system of vectors, no `osp`), `ChainScalar.lean` (the Casimir scalars in closed form), `ChainModel.lean` (the Casimir candidate as a double sum over chains), `ChainFormula.lean` (the statements in the Verma module), `ChainTopAbs.lean`, `ChainTop.lean`, `ChainTopD.lean` (the top term of the chain-sum vector in the model), `ChainZero.lean` (where the vector vanishes; it spans), `ChainUnique.lean` (uniqueness for `δ_s - ε_t` and `δ_s`), `ChainDeriv.lean` (the derivative of the chain sum on `l_t = 0`); `ChainUniqueAll.lean` (uniqueness for `δ_s` when `M = 0`); `OffHyperplane.lean`: no singular vector off the hyperplane (the Casimir operator) |
+| `OddSingularVector/OSPE/` | the Borel subalgebra (II) of `osp(2M|2N)` (the `ε`'s first), in parallel with `OSP/`: the Fock model of the order (II), the `ε`-degree, Casimir operators, the chain-sum formula by Cayley–Hamilton, Lemma A, the top term, the uniqueness by leading terms, `Main.lean` (the statements) |
 | `scripts/check_statements.py`, `scripts/check_osp.py`, `scripts/superpbw.py` | numerical tests of the definitions and of the statements on small `gl(m|n)` and `osp` (not a proof) |
 | `scripts/comparator/` | acceptance check with `comparator` |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the items |
