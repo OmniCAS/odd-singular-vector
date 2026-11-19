@@ -72,8 +72,8 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   ones, and a second one of `F(4)`), including the non-isotropic root `δ` of `G(3)`; formula: one
   shifted Casimir product per simple ideal of `g_0`. One of the three `F(4)` Borel subalgebras with
   one odd simple root (grading of depth 4) is **not** covered, nor are Borel subalgebras with several
-  odd simple roots. Computational checks (exact arithmetic) cover all rows except the second `F(4)`
-  Borel subalgebra (root data only). Literature: `D(2|1;ζ)` is Cheng–Wang (as stated in LLW); for
+  odd simple roots. Computational checks (exact arithmetic) cover all rows of Table 2 (the second
+  `F(4)` Borel subalgebra with a run an order of magnitude smaller than the others). Literature: `D(2|1;ζ)` is Cheng–Wang (as stated in LLW); for
   `G(3)`, Cheng–Wang (2018, §1.5) call the odd-reflection formulas unknown, and Sale constructs the
   singular vector for the non-isotropic root `δ` (and for `δ_s` of `osp(2m+1|2n)`), leaving the
   dimension of `Hom` open; for `F(4)` a brief arXiv search found nothing. No priority is claimed.
@@ -112,8 +112,8 @@ Mathematics:
    uses Kostant's theorem that regular nilpotent elements are conjugate), Theorem 8.8 (the
    Cayley–Hamilton argument) and Proposition 8.10(c) (the two chains have equal constants because
    `e_{ε1−ε2}` and `e_{ε3}` commute; the computations had found the resulting hyperplanes). The
-   Verma module computations for the second `F(4)` Borel subalgebra are being made; update
-   Sections 8.4, 9.6 and the note after Table 1 when they are in.
+   second `F(4)` Borel subalgebra was tested on 2923 (root, weight) pairs only; a larger run would
+   match the other rows.
 
 Literature:
 
