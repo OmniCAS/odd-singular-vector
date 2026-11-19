@@ -16,13 +16,13 @@ The site keeps three states apart.
 - **Proved in the paper, not written in Lean**: Corollary 3 (its “unique” holds only modulo a left ideal), Kac modules and Theorem 5, Example 10.
 - **Computed**: the checks of the formula on small cases, the grounds of the errata, the dominance condition for Kac modules, the elimination for \(\mathfrak{osp}\) in small rank and the SageMath experiments. These are exact computations, not proofs.
 
-Conjecture 8 for the exceptional Lie superalgebras is not written in Lean, so the paper's Conjecture 8 is not formalized in full. For the state of each item see [the formalization](#/lean); for how to read the Lean statements see [Appendix A](#/lean-reading); the paper can be read side by side with the Lean items ([the reader](#/paper/llw-2019?side=lean)).
+Conjecture 8 for the exceptional Lie superalgebras is not written in Lean and has only proofs on paper (not checked by a human) and computed checks, so the paper's Conjecture 8 cannot be called fully proved, and it is not formalized in full. The state type by type, Borel by Borel and root by root is in [the classification and the state of each type](#/classification) (Chapter 8). For the state of each item see [the formalization](#/lean); for how to read the Lean statements see [Appendix A](#/lean-reading); the paper can be read side by side with the Lean items ([the reader](#/paper/llw-2019?side=lean)).
 
 ## The structure of the book
 
 - Part I is the preliminaries: Lie superalgebras and the super PBW theorem, the notation for \(\mathfrak{gl}(m|n)\), Verma modules, singular vectors and atypical weights.
 - Part II is the body of the paper: first an overview of the whole paper, then the formula and Theorem 1, and Kac modules and Theorem 5.
-- Part III is \(\mathfrak{osp}\): Proposition 9, Example 10 and Conjecture 8, what is proved in Lean, and the chain-sum formula, which is not in the paper.
+- Part III is \(\mathfrak{osp}\): Proposition 9, Example 10 and Conjecture 8, what is proved in Lean, and the chain-sum formula, which is not in the paper; its last chapter tabulates the classification of Lie superalgebras and the state of each type.
 - Part IV is the computed checks: checking and guessing the formula, the dominance condition for Kac modules, elimination for \(\mathfrak{osp}\) in small rank, and the symbol criterion for uniqueness.
 - Appendix A explains how to read the Lean statements; Appendix B lists the errata of the arXiv version.
 

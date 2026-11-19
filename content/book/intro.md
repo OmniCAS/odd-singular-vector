@@ -16,13 +16,13 @@
 - **论文证明、没有写成 Lean 的**：Corollary 3（其中的“唯一”只在模去一个左理想时成立）、Kac 模与 Theorem 5、Example 10。
 - **算出来的**：公式在小情形上的核对、勘误的依据、Kac 模的支配条件、\(\mathfrak{osp}\) 小秩情形的消元与 SageMath 实验。都是精确计算，不是证明。
 
-例外型李超代数的 Conjecture 8 没有写成 Lean，所以论文的 Conjecture 8 并没有全部形式化。逐条的状态见[形式化](#/lean)；怎样读 Lean 陈述见[附录 A](#/lean-reading)；论文原文可以与 Lean 条目逐条并排阅读（[原文阅读器](#/paper/llw-2019?side=lean)）。
+例外型李超代数的 Conjecture 8 没有写成 Lean，只有纸面证明（没有经人审查）与计算核对，所以不能说论文的 Conjecture 8 已经完全证明，它也没有全部形式化。按型、Borel 与根的种类列出的现状见[李超代数的分类与各型的现状](#/classification)（第 8 章）。逐条的状态见[形式化](#/lean)；怎样读 Lean 陈述见[附录 A](#/lean-reading)；论文原文可以与 Lean 条目逐条并排阅读（[原文阅读器](#/paper/llw-2019?side=lean)）。
 
 ## 本书的结构
 
 - 第一部分是预备知识：李超代数与超 PBW 定理，\(\mathfrak{gl}(m|n)\) 的记号，Verma 模、奇异向量与 atypical 权。
 - 第二部分是论文的主体：先是全文概览，然后是公式与 Theorem 1、Kac 模与 Theorem 5。
-- 第三部分是 \(\mathfrak{osp}\)：Proposition 9、Example 10 与 Conjecture 8，Lean 里证明了什么，以及论文之外的链和公式。
+- 第三部分是 \(\mathfrak{osp}\)：Proposition 9、Example 10 与 Conjecture 8，Lean 里证明了什么，以及论文之外的链和公式；最后一章把李超代数的分类与各型的现状列成一张表。
 - 第四部分是计算核对：公式的验证与“猜”法、Kac 模的支配条件、\(\mathfrak{osp}\) 小秩情形的消元、唯一性的符号判据。
 - 附录 A 讲怎么读 Lean 陈述，附录 B 是 arXiv 版的勘误。
 

@@ -19,7 +19,7 @@ const byId = new Map(registry.concepts.map((c) => [c.id, c]));
 const computations = new Set((yaml.load(fs.readFileSync(path.join(siteDir, "content", "computations.yaml"), "utf8")).computations ?? []).map(entry => entry.id));
 const experimentIds = new Set(JSON.parse(fs.readFileSync(path.join(siteDir, "content", "sage", "experiments", "index.json"), "utf8")).map(entry => entry.id));
 const caseIds = new Set(JSON.parse(fs.readFileSync(path.join(siteDir, "content", "sage", "cases", "index.json"), "utf8")).map(entry => entry.id));
-const ROUTES = ["c", "book", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "experiments", "exp", "cases", "case", "list", "results", "graph"];
+const ROUTES = ["c", "book", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "classification", "experiments", "exp", "cases", "case", "list", "results", "graph"];
 
 // Required H2 headings (a heading counts when it contains the text), Chinese and English.
 const PAGES = {
@@ -42,6 +42,10 @@ const PAGES = {
   "experiments.md": {
     zh: ["数据从哪里来", "怎么复现", "方法", "怎么读结果"],
     en: ["Where the data come from", "Reproducing", "Method", "Reading the results"],
+  },
+  "classification.md": {
+    zh: ["四种状态", "分类", "各型的现状", "怎么读这张表", "出处"],
+    en: ["The four states", "The classification", "The state of each type", "How to read the table", "Sources"],
   },
   "cases.md": {
     zh: ["记号", "三条结论", "读系数"],

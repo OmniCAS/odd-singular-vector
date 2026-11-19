@@ -1,0 +1,313 @@
+# The classification of the finite-dimensional simple Lie superalgebras over ℂ (Kac 1977) and, type
+# by type, what is known here about odd singular vectors. The guide #/classification
+# (content/overview/classification.md) shows the two tables (src/classification.js).
+#
+# Facts of `kac` were checked against Frappat–Sciarrino–Sorba, Dictionary on Lie superalgebras
+# (arXiv:hep-th/9607161): Tables II and III, and the sections on F(4), G(3), D(2,1;α), P(n), Q(n)
+# and the Cartan type superalgebras.
+#
+# `status`: one group per type, one row per (Borel, odd positive roots). The three columns are
+#   dim      — the singular vectors of weight λ−β on the hyperplane 2(λ+ρ,β) = (β,β) form a line;
+#   formula  — an explicit formula for the singular vector;
+#   zeros    — where that formula gives zero, and what replaces it there.
+# Each column is a list of chips. `state` is one of
+#   certified — written in Lean and accepted by comparator; `lean` names the registry items
+#               (lean/docs/formalization.json), scripts/check-content.mjs checks they are certified;
+#   paper     — a complete proof in prose, refereed by a model, not by a human, not in Lean;
+#   computed  — exact computation only, not a proof;
+#   none      — nothing here;
+#   literature — not a state: the result is already in the literature (shown as an extra mark).
+# The four states are never merged into one. `href` links the chip to a page of the book.
+
+kac:
+  - class: basic
+    name: '\(A(m|n)\)，\(m\ne n\)，\(m,n\ge0\)'
+    nameEn: '\(A(m|n)\), \(m\ne n\), \(m,n\ge0\)'
+    realization: '\(\mathfrak{sl}(m+1|n+1)\)'
+    even: '\(\mathfrak{sl}(m+1)\oplus\mathfrak{sl}(n+1)\oplus\mathbb C\)'
+    type: I
+    odd: { zh: 全部迷向, en: all isotropic }
+  - class: basic
+    name: '\(A(n|n)\)，\(n\ge1\)'
+    nameEn: '\(A(n|n)\), \(n\ge1\)'
+    realization: '\(\mathfrak{psl}(n+1|n+1)\)'
+    even: '\(\mathfrak{sl}(n+1)\oplus\mathfrak{sl}(n+1)\)'
+    type: I
+    odd: { zh: 全部迷向, en: all isotropic }
+  - class: basic
+    name: '\(B(m|n)\)，\(m\ge0\)，\(n\ge1\)'
+    nameEn: '\(B(m|n)\), \(m\ge0\), \(n\ge1\)'
+    realization: '\(\mathfrak{osp}(2m+1|2n)\)'
+    even: '\(\mathfrak{so}(2m+1)\oplus\mathfrak{sp}(2n)\)'
+    type: II
+    odd:
+      zh: '\(\pm\delta_i\pm\epsilon_j\) 迷向；\(\pm\delta_i\) 非迷向（\(2\delta_i\) 是偶根）'
+      en: '\(\pm\delta_i\pm\epsilon_j\) isotropic; \(\pm\delta_i\) not isotropic (\(2\delta_i\) is an even root)'
+  - class: basic
+    name: '\(C(n+1)\)，\(n\ge1\)'
+    nameEn: '\(C(n+1)\), \(n\ge1\)'
+    realization: '\(\mathfrak{osp}(2|2n)\)'
+    even: '\(\mathbb C\oplus\mathfrak{sp}(2n)\)'
+    type: I
+    odd: { zh: 全部迷向, en: all isotropic }
+  - class: basic
+    name: '\(D(m|n)\)，\(m\ge2\)，\(n\ge1\)'
+    nameEn: '\(D(m|n)\), \(m\ge2\), \(n\ge1\)'
+    realization: '\(\mathfrak{osp}(2m|2n)\)'
+    even: '\(\mathfrak{so}(2m)\oplus\mathfrak{sp}(2n)\)'
+    type: II
+    odd: { zh: 全部迷向, en: all isotropic }
+  - class: exceptional
+    name: '\(D(2,1;\alpha)\)，\(\alpha\ne0,-1\)'
+    nameEn: '\(D(2,1;\alpha)\), \(\alpha\ne0,-1\)'
+    realization:
+      zh: '维数 \(9|8\)；\(\alpha=1\) 时是 \(D(2|1)=\mathfrak{osp}(4|2)\)；论文记作 \(D(2|1;\zeta)\)'
+      en: 'dimension \(9|8\); for \(\alpha=1\) it is \(D(2|1)=\mathfrak{osp}(4|2)\); the paper writes \(D(2|1;\zeta)\)'
+    even: '\(\mathfrak{sl}(2)\oplus\mathfrak{sl}(2)\oplus\mathfrak{sl}(2)\)'
+    type: II
+    odd:
+      zh: '\(\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3\)，全部迷向；正的 4 个'
+      en: '\(\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3\), all isotropic; 4 positive'
+  - class: exceptional
+    name: '\(G(3)\)'
+    realization: { zh: '维数 \(17|14\)', en: 'dimension \(17|14\)' }
+    even: '\(G_2\oplus\mathfrak{sl}(2)\)'
+    type: II
+    odd:
+      zh: '\(\pm\epsilon_i\pm\delta\)（12 个）迷向；\(\pm\delta\) 非迷向（\(2\delta\) 是偶根）；正的 7 个'
+      en: '\(\pm\epsilon_i\pm\delta\) (12 of them) isotropic; \(\pm\delta\) not isotropic (\(2\delta\) is an even root); 7 positive'
+  - class: exceptional
+    name: '\(F(4)\)'
+    realization: { zh: '维数 \(24|16\)', en: 'dimension \(24|16\)' }
+    even: '\(\mathfrak{so}(7)\oplus\mathfrak{sl}(2)\)'
+    type: II
+    odd:
+      zh: '\(\tfrac12(\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3\pm\delta)\)，全部迷向；正的 8 个'
+      en: '\(\tfrac12(\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3\pm\delta)\), all isotropic; 8 positive'
+  - class: strange
+    name: '\(P(n)\)，\(n\ge2\)'
+    nameEn: '\(P(n)\), \(n\ge2\)'
+    realization: { zh: '\(\mathfrak{sl}(n+1|n+1)\) 的子代数', en: 'a subalgebra of \(\mathfrak{sl}(n+1|n+1)\)' }
+    even: '\(\mathfrak{sl}(n+1)\)'
+    type: I
+    odd: { zh: 没有非退化的偶不变型，不是 basic, en: 'no non-degenerate even invariant form: not basic' }
+  - class: strange
+    name: '\(Q(n)\)，\(n\ge2\)'
+    nameEn: '\(Q(n)\), \(n\ge2\)'
+    realization: { zh: '\(\mathfrak{sl}(n+1|n+1)\) 的子代数模去中心', en: 'a subalgebra of \(\mathfrak{sl}(n+1|n+1)\) modulo its centre' }
+    even: '\(\mathfrak{sl}(n+1)\)'
+    type: II
+    odd: { zh: 没有非退化的偶不变型，不是 basic, en: 'no non-degenerate even invariant form: not basic' }
+  - class: cartan
+    name: '\(W(n)\)、\(S(n)\)、\(\tilde S(n)\)、\(H(n)\)'
+    nameEn: '\(W(n)\), \(S(n)\), \(\tilde S(n)\), \(H(n)\)'
+    realization: { zh: 'Grassmann 代数的导子代数 \(W(n)\) 与它的子代数', en: 'the derivations \(W(n)\) of a Grassmann algebra and subalgebras of it' }
+    even: '—'
+    type: '—'
+    odd: { zh: 不是 classical（偶部在奇部上不完全可约）, en: 'not classical (the even part does not act completely reducibly on the odd part)' }
+
+status:
+  - id: type-a
+    title: { zh: 'A 型，以 \(\mathfrak{gl}(m|n)\) 的形式', en: 'Type A, in the form \(\mathfrak{gl}(m|n)\)' }
+    rows:
+      - borel: { zh: 标准, en: distinguished }
+        roots: { zh: '全部奇正根 \(\delta_s-\epsilon_t\)', en: 'all odd positive roots \(\delta_s-\epsilon_t\)' }
+        dim:
+          - { state: certified, text: 'Theorem 1', href: '#/c/theorem-1', lean: [thm-1-hom] }
+          - { state: literature, text: { zh: 'LLW 的 Theorem 1', en: 'Theorem 1 of LLW' } }
+        formula:
+          - { state: certified, text: { zh: 'LLW 的公式 (7)', en: 'formula (7) of LLW' }, href: '#/c/formula-s', lean: [thm-1-singular] }
+          - { state: literature, text: { zh: 'LLW', en: 'LLW' } }
+        zeros:
+          - { state: certified, text: { zh: '超平面上不为零', en: 'not zero on the hyperplane' }, href: '#/c/theorem-1', lean: [thm-1-singular] }
+      - borel: { zh: '—', en: '—' }
+        roots: { zh: '\(\mathfrak{sl}(n|n)\)、\(\mathfrak{psl}(n|n)\)', en: '\(\mathfrak{sl}(n|n)\), \(\mathfrak{psl}(n|n)\)' }
+        dim:
+          - { state: none, text: { zh: '没有处理（型退化，或单根线性相关）', en: 'not treated (the form is degenerate, or the simple roots are linearly dependent)' } }
+        formula:
+          - { state: none }
+        zeros:
+          - { state: none }
+
+  - id: type-b
+    title: { zh: 'B 型：\(\mathfrak{osp}(2m+1|2n)\)', en: 'Type B: \(\mathfrak{osp}(2m+1|2n)\)' }
+    rows:
+      - borel: { zh: 'δ 在前（标准）', en: 'δ first (distinguished)' }
+        roots: { zh: '\(\delta_s-\epsilon_t\)', en: '\(\delta_s-\epsilon_t\)' }
+        dim:
+          - { state: certified, text: 'Proposition 9', href: '#/c/proposition-9', lean: [prop-9-unique] }
+          - { state: literature, text: { zh: 'LLW 的 Proposition 9', en: 'Proposition 9 of LLW' } }
+        formula:
+          - { state: certified, text: { zh: '公式 (7)', en: 'formula (7)' }, href: '#/c/proposition-9', lean: [prop-9-singular] }
+          - { state: literature, text: { zh: 'LLW', en: 'LLW' } }
+          - { state: certified, text: { zh: '链和公式', en: 'the chain-sum formula' }, href: '#/c/chain-formula', lean: [chain-formula, chain-unique] }
+        zeros:
+          - { state: certified, text: { zh: '链和处处不为零', en: 'the chain sum is nowhere zero' }, href: '#/c/chain-formula', lean: [chain-zero] }
+      - borel: { zh: 'δ 在前（标准）', en: 'δ first (distinguished)' }
+        roots: { zh: '\(\delta_s+\epsilon_t\)', en: '\(\delta_s+\epsilon_t\)' }
+        dim:
+          - { state: certified, text: { zh: 'Conjecture 8 的这一情形（LLW 列为未解决）', en: 'this case of Conjecture 8 (left open by LLW)' }, href: '#/c/conjecture-8', lean: [conj-8-plus-b, conj-8-plus] }
+        formula:
+          - { state: certified, text: { zh: '链和公式', en: 'the chain-sum formula' }, href: '#/c/chain-formula', lean: [chain-formula, chain-zero] }
+        zeros:
+          - { state: certified, text: { zh: '处处不为零', en: 'nowhere zero' }, href: '#/c/chain-formula', lean: [chain-zero] }
+      - borel: { zh: 'δ 在前（标准）', en: 'δ first (distinguished)' }
+        roots: { zh: '\(\delta_s\)：非迷向，不在 Conjecture 8 里', en: '\(\delta_s\): not isotropic, outside Conjecture 8' }
+        dim:
+          - { state: certified, text: '\(m\ge1\)', href: '#/c/chain-formula', lean: [chain-unique] }
+          - { state: certified, text: { zh: '\(m=0\)，即 \(\mathfrak{osp}(1|2n)\)：存在', en: '\(m=0\), that is \(\mathfrak{osp}(1|2n)\): existence' }, href: '#/c/chain-formula', lean: [chain-formula, chain-zero] }
+          - { state: paper, text: { zh: '\(m=0\)：唯一', en: '\(m=0\): uniqueness' } }
+        formula:
+          - { state: certified, text: { zh: '链和公式', en: 'the chain-sum formula' }, href: '#/c/chain-formula', lean: [chain-formula] }
+        zeros:
+          - { state: certified, text: { zh: '处处不为零', en: 'nowhere zero' }, href: '#/c/chain-formula', lean: [chain-zero] }
+      - borel: { zh: 'ε 在前（两个奇单根）', en: 'ε first (two odd simple roots)' }
+        roots: { zh: 全部, en: all }
+        dim:
+          - { state: none }
+        formula:
+          - { state: none }
+        zeros:
+          - { state: none }
+
+  - id: type-c
+    title: { zh: 'C 型：\(C(n+1)=\mathfrak{osp}(2|2n)\)', en: 'Type C: \(C(n+1)=\mathfrak{osp}(2|2n)\)' }
+    rows:
+      - borel: { zh: 'ε 在前（标准）', en: 'ε first (distinguished)' }
+        roots: { zh: '\(\epsilon_1\pm\delta_q\)', en: '\(\epsilon_1\pm\delta_q\)' }
+        dim:
+          - { state: paper }
+          - { state: computed, text: { zh: 小秩, en: small ranks } }
+        formula:
+          - { state: paper, text: { zh: '链和公式', en: 'the chain-sum formula' } }
+        zeros:
+          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
+      - borel: { zh: 'δ 在前（两个奇单根 \(\delta_1\pm\epsilon_1\)）', en: 'δ first (two odd simple roots \(\delta_1\pm\epsilon_1\))' }
+        roots: { zh: '\(\delta_s\pm\epsilon_1\)：Lean 的 \(\mathfrak{osp}(2M|2N)\) 取 \(M=1\)', en: '\(\delta_s\pm\epsilon_1\): the Lean \(\mathfrak{osp}(2M|2N)\) with \(M=1\)' }
+        dim:
+          - { state: certified, text: { zh: '\(\delta_s-\epsilon_1\)：Proposition 9', en: '\(\delta_s-\epsilon_1\): Proposition 9' }, href: '#/c/proposition-9', lean: [prop-9-unique] }
+          - { state: literature, text: { zh: 'LLW 的 Proposition 9', en: 'Proposition 9 of LLW' } }
+          - { state: certified, text: '\(\delta_s+\epsilon_1\)', href: '#/c/conjecture-8', lean: [conj-8-plus] }
+        formula:
+          - { state: certified, text: { zh: '链和公式', en: 'the chain-sum formula' }, href: '#/c/chain-formula', lean: [chain-formula] }
+        zeros:
+          - { state: certified, text: { zh: '\(\delta_s-\epsilon_1\)：处处不为零', en: '\(\delta_s-\epsilon_1\): nowhere zero' }, href: '#/c/chain-formula', lean: [chain-zero] }
+          - { state: certified, text: { zh: '\(\delta_s+\epsilon_1\)：恰在 \(l_1=0\) 上为零；那里用链和沿 \(\beta\) 的导数', en: '\(\delta_s+\epsilon_1\): zero exactly on \(l_1=0\); there the derivative of the chain sum along \(\beta\)' }, href: '#/c/chain-formula', lean: [chain-zero, chain-deriv] }
+
+  - id: type-d
+    title: { zh: 'D 型：\(\mathfrak{osp}(2m|2n)\)，\(m\ge2\)', en: 'Type D: \(\mathfrak{osp}(2m|2n)\), \(m\ge2\)' }
+    rows:
+      - borel: { zh: 'δ 在前（标准）', en: 'δ first (distinguished)' }
+        roots: { zh: '\(\delta_s-\epsilon_t\)', en: '\(\delta_s-\epsilon_t\)' }
+        dim:
+          - { state: certified, text: 'Proposition 9', href: '#/c/proposition-9', lean: [prop-9-unique] }
+          - { state: literature, text: { zh: 'LLW 的 Proposition 9', en: 'Proposition 9 of LLW' } }
+        formula:
+          - { state: certified, text: { zh: '公式 (7)', en: 'formula (7)' }, href: '#/c/proposition-9', lean: [prop-9-singular] }
+          - { state: literature, text: { zh: 'LLW', en: 'LLW' } }
+          - { state: certified, text: { zh: '链和公式', en: 'the chain-sum formula' }, href: '#/c/chain-formula', lean: [chain-formula, chain-unique] }
+        zeros:
+          - { state: certified, text: { zh: '链和处处不为零', en: 'the chain sum is nowhere zero' }, href: '#/c/chain-formula', lean: [chain-zero] }
+      - borel: { zh: 'δ 在前（标准）', en: 'δ first (distinguished)' }
+        roots: { zh: '\(\delta_s+\epsilon_t\)', en: '\(\delta_s+\epsilon_t\)' }
+        dim:
+          - { state: certified, text: { zh: 'Conjecture 8 的这一情形（LLW 列为未解决，只有 \(\mathfrak{osp}(6|2)\) 的 Example 10）', en: 'this case of Conjecture 8 (left open by LLW, with only Example 10 for \(\mathfrak{osp}(6|2)\))' }, href: '#/c/conjecture-8', lean: [conj-8-plus] }
+        formula:
+          - { state: certified, text: { zh: '链和公式', en: 'the chain-sum formula' }, href: '#/c/chain-formula', lean: [chain-formula, chain-zero] }
+        zeros:
+          - { state: certified, text: { zh: '恰在 \(l_t=0\) 上为零', en: 'zero exactly on \(l_t=0\)' }, href: '#/c/chain-formula', lean: [chain-zero] }
+          - { state: certified, text: { zh: '那里用链和沿 \(\beta\) 的导数', en: 'there, the derivative of the chain sum along \(\beta\)' }, href: '#/c/chain-formula', lean: [chain-deriv] }
+      - borel: { zh: 'ε 在前（一个奇单根，不是标准的）', en: 'ε first (one odd simple root, not the distinguished one)' }
+        roots: { zh: '\(\epsilon_p\pm\delta_q\)', en: '\(\epsilon_p\pm\delta_q\)' }
+        dim:
+          - { state: paper }
+          - { state: computed, text: { zh: 小秩, en: small ranks } }
+        formula:
+          - { state: paper, text: { zh: '链和公式', en: 'the chain-sum formula' } }
+        zeros:
+          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
+
+  - id: type-d21
+    title: { zh: '\(D(2,1;\alpha)\)（论文记作 \(D(2|1;\zeta)\)）', en: '\(D(2,1;\alpha)\) (written \(D(2|1;\zeta)\) in the paper)' }
+    rows:
+      - borel: { zh: '标准（另两个只有一个奇单根的 Borel 由参数的对称换过来）', en: 'distinguished (the other two Borels with one odd simple root are related to it by the symmetries of the parameter)' }
+        roots: { zh: '4 个，全部迷向', en: '4, all isotropic' }
+        dim:
+          - { state: paper }
+          - { state: computed, text: { zh: '7 个 \(\alpha\) 值', en: '7 values of \(\alpha\)' } }
+          - { state: literature, text: { zh: 'Cheng–Wang 2017 的 Lemma 2.3（LLW 的说法）', en: 'Cheng–Wang 2017, Lemma 2.3 (as stated by LLW)' } }
+        formula:
+          - { state: paper, text: { zh: '两个 \(\mathfrak{sl}(2)\) 的移位 Casimir 之积', en: 'a product of shifted Casimir elements of two copies of \(\mathfrak{sl}(2)\)' } }
+          - { state: computed, text: { zh: '7 个 \(\alpha\) 值', en: '7 values of \(\alpha\)' } }
+        zeros:
+          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
+          - { state: computed, text: { zh: '7 个 \(\alpha\) 值', en: '7 values of \(\alpha\)' } }
+
+  - id: type-g3
+    title: { zh: '\(G(3)\)', en: '\(G(3)\)' }
+    rows:
+      - borel: { zh: '标准（唯一一个只有一个奇单根的 Borel）', en: 'distinguished (the only Borel with one odd simple root)' }
+        roots: { zh: '7 个：6 个迷向，\(\delta\) 非迷向', en: '7: six isotropic, \(\delta\) not isotropic' }
+        dim:
+          - { state: paper }
+          - { state: computed }
+        formula:
+          - { state: paper, text: { zh: '\(G_2\) 的移位 Casimir 之积', en: 'a product of shifted Casimir elements of \(G_2\)' } }
+          - { state: computed }
+        zeros:
+          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
+          - { state: computed }
+
+  - id: type-f4
+    title: { zh: '\(F(4)\)', en: '\(F(4)\)' }
+    rows:
+      - borel: { zh: '标准（\([\mathfrak g_0,\mathfrak g_0]=\mathfrak{so}(7)\)）', en: 'distinguished (\([\mathfrak g_0,\mathfrak g_0]=\mathfrak{so}(7)\))' }
+        roots: { zh: '8 个', en: '8' }
+        dim:
+          - { state: paper }
+          - { state: computed }
+        formula:
+          - { state: paper, text: { zh: '\(\mathfrak{so}(7)\) 的移位 Casimir 之积', en: 'a product of shifted Casimir elements of \(\mathfrak{so}(7)\)' } }
+          - { state: computed }
+        zeros:
+          - { state: paper, text: { zh: '5 个根：处处不为零', en: '5 roots: nowhere zero' } }
+          - { state: computed, text: { zh: '另 3 个根：恰在一张超平面上为零（位置只有计算）', en: 'the other 3 roots: zero exactly on one hyperplane (its position is computed only)' } }
+          - { state: paper, text: { zh: '那里：除以首项系数，或求导', en: 'there: divide by the leading coefficient, or differentiate' } }
+      - borel: { zh: '第二个只有一个奇单根的 Borel（\(\mathfrak{sl}(2)\oplus\mathfrak{so}(5)\)）', en: 'the second Borel with one odd simple root (\(\mathfrak{sl}(2)\oplus\mathfrak{so}(5)\))' }
+        roots: { zh: '8 个', en: '8' }
+        dim:
+          - { state: paper }
+          - { state: computed }
+        formula:
+          - { state: paper, text: { zh: '两个因子的移位 Casimir 之积', en: 'a product of shifted Casimir elements of the two factors' } }
+          - { state: computed }
+        zeros:
+          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
+          - { state: computed }
+      - borel: { zh: '第三个只有一个奇单根的 Borel（\(\mathfrak{sl}(2)\oplus\mathfrak{sl}(3)\)，分次深度 4）', en: 'the third Borel with one odd simple root (\(\mathfrak{sl}(2)\oplus\mathfrak{sl}(3)\), grading of depth 4)' }
+        roots: { zh: '8 个', en: '8' }
+        dim:
+          - { state: computed, text: { zh: '2923 个 (根, 权) 全部成立；证明的方法不适用', en: 'all 2923 pairs (root, weight) agree; the method of proof does not apply' } }
+        formula:
+          - { state: none }
+        zeros:
+          - { state: none }
+
+  - id: other-borels
+    title: { zh: '其余的 Borel（有几个奇单根），各型', en: 'The other Borels (several odd simple roots), every type' }
+    rows:
+      - borel: { zh: '多个奇单根', en: 'several odd simple roots' }
+        roots: { zh: '上面 C 型“δ 在前”一行除外', en: 'except the row “δ first” of type C above' }
+        dim:
+          - { state: none }
+        formula:
+          - { state: none }
+        zeros:
+          - { state: none }
+
+  - id: out-of-scope
+    out: true
+    title: { zh: '\(P(n)\)、\(Q(n)\) 与 Cartan 型', en: '\(P(n)\), \(Q(n)\) and the Cartan types' }
+    note:
+      zh: '它们不是 basic：\(P(n)\)、\(Q(n)\) 没有非退化的偶不变型，Cartan 型不是 classical。Conjecture 8 只对 basic 李超代数提出，对它们没有提法；它们不在这张表的问题里。'
+      en: 'They are not basic: \(P(n)\) and \(Q(n)\) have no non-degenerate even invariant form, and the Cartan types are not classical. Conjecture 8 is posed for basic Lie superalgebras only and says nothing about them; they are outside the question of this table.'

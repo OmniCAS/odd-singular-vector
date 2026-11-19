@@ -26,6 +26,7 @@ import { bookFrame, chapterSectionsHTML, chapters as bookChapters, crumbsHTML, i
 import introSource from "../content/book/intro.md?raw";
 import introEnglish from "../content/en/book/intro.md?raw";
 import { parseHash } from "./route.js";
+import { fillClassification } from "./classification.js";
 import { citations, paperById, paperFileUrl, paperDownloadUrl, papers, sourceRefs, sourceDisplayRefs, isPdf, paperFormat } from "./papers.js";
 import { PAPER_ID, matchesQuery, plainTitle } from "../formalization/model.js";
 import { lang, tr, setLang, applyLang } from "./i18n.js";
@@ -144,6 +145,14 @@ const OVERVIEW_DOCS = {
     get subtitle() { return tr("逐条写原文、应为与依据；主结论不受影响", "Each with the printed text, the correction and its grounds; the main results are not affected"); },
     get other() { return [["paper-guide", tr("论文导读", "The paper")], ["computations", tr("计算核对", "Computed checks")]]; },
     concepts: ["weights", "shapovalov-element", "kac-module", "theorem-5", "osp", "example-10", "conjecture-8"],
+  },
+  classification: {
+    file: "classification",
+    get crumb() { return tr("分类与现状", "Classification and state"); },
+    get title() { return tr("李超代数的分类与各型的奇奇异向量", "The classification of Lie superalgebras and the odd singular vectors of each type"); },
+    get subtitle() { return tr("Kac 的分类表；按型、Borel 与根的种类，分四种状态（认证、纸面、计算、未覆盖）写出现状", "Kac's classification; type by type, Borel by Borel and root by root, the state in four kinds (certified, on paper, computed, not covered)"); },
+    get other() { return [["paper-guide", tr("论文导读", "The paper")], ["computations", tr("计算核对", "Computed checks")], ["errata", tr("勘误", "Errata")]]; },
+    concepts: ["conjecture-8", "chain-formula", "osp", "proposition-9", "theorem-1", "atypical", "lie-superalgebra"],
   },
   computations: {
     file: "computations",
@@ -596,6 +605,7 @@ function viewHome() {
             <div class="actions">
               <a class="button primary" href="#/paper-guide">${tr("读论文导读", "Read the paper guide")}</a>
               ${loadFormalization ? `<a class="button" href="#/lean">${tr("看 Lean 形式化", "See the Lean formalization")}</a>` : ""}
+              <a class="button" href="#/classification">${tr("各型的现状", "The state of each type")}</a>
               <a class="button" href="#/errata">${tr("勘误", "Errata")}</a>
               <a class="button" href="#/graph">${tr("概念依赖图", "Concept dependency graph")}</a>
             </div>
@@ -631,7 +641,9 @@ function viewOverviewDoc(route, params = new URLSearchParams()) {
   const english = lang === "en" ? englishOverviewPages.get(doc.file) : null;
   const source = english ?? overviewPages.get(doc.file) ?? "";
   const untranslated = lang === "en" && !english && source;
-  const { html, headings } = renderMarkdown(source, resolve, { leanBadge });
+  const rendered = renderMarkdown(source, resolve, { leanBadge });
+  const { headings } = rendered;
+  const html = route === "classification" ? fillClassification(rendered.html, { leanLink: loadFormalization ? classificationLeanLink : null }) : rendered.html;
   const main = paperById.get(PAPER_ID);
   const extraHeadings = route === "computations" ? [{ id: "all-computations", text: tr("全部计算核对", "All computed checks") }]
     : route === "experiments" ? experimentsHeadings()
@@ -1042,6 +1054,12 @@ const DECLARATION_STATE = {
   get definition() { return tr("可信定义", "trusted definition"); },
   get "not-formalized"() { return tr("未形式化", "not formalized"); },
 };
+
+/** A link to a registry item from a chip of the classification page (src/classification.js). */
+function classificationLeanLink(id, label) {
+  const item = formalizationItems.find(entry => entry.id === id);
+  return item ? `<a class="cls-lean" href="#/lean/item/${item.id}" title="${escapeHTML(plainTitle(item.title))}">${escapeHTML(label)}</a>` : "";
+}
 
 /** The mark {{lean:<name>}} of the prose: the current state of that declaration, linked to its item. */
 function leanBadge(name) {
@@ -1620,6 +1638,7 @@ function render() {
     "paper-guide": () => viewOverviewDoc("paper-guide", route.params),
     "lean-reading": () => viewOverviewDoc("lean-reading", route.params),
     errata: () => viewOverviewDoc("errata", route.params),
+    classification: () => viewOverviewDoc("classification", route.params),
     computations: () => viewOverviewDoc("computations", route.params),
     experiments: () => viewOverviewDoc("experiments", route.params),
     cases: () => viewOverviewDoc("cases", route.params),

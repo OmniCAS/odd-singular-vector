@@ -128,7 +128,7 @@ for (const p of papers) {
 // The book (content/book.yaml, src/book.js): every concept is a section exactly once, every guide
 // opens at most one chapter, titles and the short introductions of chapters exist in both languages
 // and their formulas render, and the introduction page exists in both languages.
-const GUIDES = new Set(["paper-guide", "lean-reading", "errata", "computations"]);
+const GUIDES = new Set(["paper-guide", "lean-reading", "errata", "computations", "classification"]);
 const book = yaml.load(fs.readFileSync(path.join(contentDir, "book.yaml"), "utf8"));
 const bookChapters = [...(book.parts ?? []).flatMap((part) => {
   if (!part.title?.zh || !part.title?.en) err(`book.yaml: part ${part.id} needs a title in both languages`);
@@ -165,6 +165,67 @@ for (const file of ["book/intro.md", "en/book/intro.md"]) {
   const target = path.join(contentDir, file);
   if (!fs.existsSync(target)) err(`content/${file} is missing`);
   else renderable(`content/${file}`, fs.readFileSync(target, "utf8"));
+}
+
+// The classification page (content/classification.yaml, src/classification.js): every text exists in
+// both languages and renders; a chip has one of the four states (or the mark "literature"); a
+// certified chip names registry items, each certified in lean/docs/formalization.json; no other chip
+// names any; links to concept pages resolve.
+{
+  const file = path.join(contentDir, "classification.yaml");
+  const data = yaml.load(fs.readFileSync(file, "utf8"));
+  const registryFile = path.join(root, "lean", "docs", "formalization.json");
+  const leanItems = fs.existsSync(registryFile) ? new Map(JSON.parse(fs.readFileSync(registryFile, "utf8")).items.map((item) => [item.id, item])) : null;
+  if (!leanItems) warn("classification.yaml: lean/docs/formalization.json not present, Lean links not checked");
+  const STATES = new Set(["certified", "paper", "computed", "none", "literature"]);
+  const bilingual = (where, value, { optional = false } = {}) => {
+    if (value === undefined && optional) return;
+    const pair = value && typeof value === "object" ? value : { zh: value, en: value };
+    for (const language of ["zh", "en"]) {
+      if (typeof pair[language] !== "string" || !pair[language]) err(`${where}: missing ${language} text`);
+      else renderable(`${where} (${language})`, pair[language]);
+    }
+    if (typeof pair.en === "string" && /[一-鿿]/.test(pair.en.replace(/\\\([\s\S]*?\\\)/g, ""))) err(`${where}: Chinese in the English text`);
+  };
+  for (const [index, entry] of (data.kac ?? []).entries()) {
+    const where = `classification.yaml: kac[${index}]`;
+    if (!["basic", "exceptional", "strange", "cartan"].includes(entry.class)) err(`${where}: unknown class ${entry.class}`);
+    for (const key of ["realization", "even", "odd"]) bilingual(`${where}.${key}`, entry[key]);
+    bilingual(`${where}.name`, entry.nameEn ? { zh: entry.name, en: entry.nameEn } : entry.name);
+  }
+  let certifiedChips = 0;
+  for (const group of data.status ?? []) {
+    const where = `classification.yaml: ${group.id}`;
+    bilingual(`${where}.title`, group.title);
+    if (group.out) { bilingual(`${where}.note`, group.note); continue; }
+    for (const [index, row] of (group.rows ?? []).entries()) {
+      bilingual(`${where}[${index}].borel`, row.borel);
+      bilingual(`${where}[${index}].roots`, row.roots);
+      for (const column of ["dim", "formula", "zeros"]) {
+        const chips = row[column];
+        if (!Array.isArray(chips) || !chips.length) { err(`${where}[${index}].${column}: no chip`); continue; }
+        for (const chip of chips) {
+          const at = `${where}[${index}].${column}`;
+          if (!STATES.has(chip.state)) err(`${at}: unknown state ${chip.state}`);
+          bilingual(`${at} text`, chip.text, { optional: chip.state !== "literature" });
+          const id = /^#\/c\/([a-z0-9-]+)$/.exec(chip.href ?? "")?.[1];
+          if (chip.href && !id && !/^#\/(lean|computations|book\/[a-z0-9-]+)$/.test(chip.href)) err(`${at}: unexpected link ${chip.href}`);
+          if (id && !byId.has(id)) err(`${at}: ${id} is not a concept`);
+          if (chip.state === "certified") {
+            certifiedChips += 1;
+            if (!chip.lean?.length) err(`${at}: a certified chip must name registry items`);
+            for (const item of chip.lean ?? []) {
+              if (!leanItems) continue;
+              const found = leanItems.get(item);
+              if (!found) err(`${at}: no registry item ${item}`);
+              else if (found.status !== "proved" || !found.certified?.length) err(`${at}: registry item ${item} is not certified`);
+            }
+          } else if (chip.lean?.length) err(`${at}: only a certified chip names registry items`);
+        }
+      }
+    }
+  }
+  if (!certifiedChips) err("classification.yaml: no certified chip");
 }
 
 for (const w of warnings) console.log(`warn: ${w}`);

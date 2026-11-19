@@ -3634,3 +3634,223 @@ h1 .book-num {
 .book-right .toc button {
   vertical-align: top;
 }
+
+/* The classification page (#/classification, src/classification.js): the four states, kept apart,
+   and the mark "in the literature". "On paper" is purple, not the green of the paper's own proofs. */
+:root {
+  --cls-certified-bg: #dbeafe;
+  --cls-certified-fg: #1d4ed8;
+  --cls-paper-bg: #f3e8ff;
+  --cls-paper-fg: #7e22ce;
+  --cls-computed-bg: #ccfbf1;
+  --cls-computed-fg: #0f766e;
+  --cls-literature-fg: #0369a1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cls-certified-bg: #1c2f4d;
+    --cls-certified-fg: #93c5fd;
+    --cls-paper-bg: #33224a;
+    --cls-paper-fg: #d8b4fe;
+    --cls-computed-bg: #123a36;
+    --cls-computed-fg: #5eead4;
+    --cls-literature-fg: #7dd3fc;
+  }
+}
+
+:root[data-theme="dark"] {
+  --cls-certified-bg: #1c2f4d;
+  --cls-certified-fg: #93c5fd;
+  --cls-paper-bg: #33224a;
+  --cls-paper-fg: #d8b4fe;
+  --cls-computed-bg: #123a36;
+  --cls-computed-fg: #5eead4;
+  --cls-literature-fg: #7dd3fc;
+}
+
+.cls-certified { --cls-bg: var(--cls-certified-bg); --cls-fg: var(--cls-certified-fg); }
+.cls-paper { --cls-bg: var(--cls-paper-bg); --cls-fg: var(--cls-paper-fg); }
+.cls-computed { --cls-bg: var(--cls-computed-bg); --cls-fg: var(--cls-computed-fg); }
+.cls-none { --cls-bg: transparent; --cls-fg: var(--muted); }
+.cls-literature { --cls-bg: transparent; --cls-fg: var(--cls-literature-fg); }
+
+.cls-chip {
+  display: block;
+  margin: 0 0 5px;
+  padding: 3px 7px;
+  border-left: 3px solid var(--cls-fg);
+  border-radius: 4px;
+  background: var(--cls-bg);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.cls-chip:last-child {
+  margin-bottom: 0;
+}
+
+.cls-chip > b {
+  margin-right: 2px;
+  color: var(--cls-fg);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.cls-chip.cls-none {
+  border-left-style: dashed;
+}
+
+.cls-chip.cls-literature {
+  border: 1px dashed var(--cls-fg);
+}
+
+.cls-chip a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--cls-fg);
+  text-underline-offset: 2px;
+}
+
+.cls-chip a.cls-lean {
+  color: var(--cls-certified-fg);
+  font-size: 11.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cls-leans {
+  white-space: nowrap;
+}
+
+.cls-chip a.cls-lean:hover {
+  text-decoration: underline;
+}
+
+.cls-legend {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.cls-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.cls-legend .cls-chip {
+  display: inline-block;
+  flex: none;
+  min-width: 5.5em;
+  margin: 0;
+}
+
+.cls-scroll {
+  margin: 14px 0 18px;
+}
+
+.prose table.cls-table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: 13px;
+}
+
+.prose table.cls-kac { min-width: 680px; }
+.prose table.cls-status { min-width: 700px; table-layout: fixed; }
+
+.prose .cls-table th,
+.prose .cls-table td {
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+.cls-status th:nth-child(1) { width: 15%; }
+.cls-status th:nth-child(2) { width: 14%; }
+.cls-status th:nth-child(3) { width: 25%; }
+.cls-status th:nth-child(4),
+.cls-status th:nth-child(5) { width: 23%; }
+
+.prose .cls-table tr.cls-group th {
+  background: var(--accent-soft);
+  font-size: 13.5px;
+}
+
+.prose .cls-table tr.cls-out th {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.cls-table tr.cls-out td,
+.cls-kac tr.cls-kac-strange td,
+.cls-kac tr.cls-kac-cartan td {
+  color: var(--muted);
+}
+
+.cls-table .cls-center {
+  text-align: center;
+}
+
+/* On a narrow screen the two tables are stacked: one card per row, each cell headed by its column. */
+@media (max-width: 640px) {
+  .prose table.cls-table,
+  .prose table.cls-kac,
+  .prose table.cls-status {
+    display: block;
+    min-width: 0;
+    table-layout: auto;
+    border: 1px solid var(--line);
+  }
+
+  .cls-table thead {
+    display: none;
+  }
+
+  .cls-table tbody,
+  .cls-table tr {
+    display: block;
+  }
+
+  .cls-table tbody > tr + tr {
+    border-top: 1px solid var(--line);
+  }
+
+  .prose .cls-table td,
+  .prose .cls-table th {
+    display: block;
+    width: auto;
+    padding: 4px 10px;
+    border: none;
+  }
+
+  .prose .cls-table tr > td:first-child {
+    padding-top: 8px;
+  }
+
+  .prose .cls-table tr > td:last-child {
+    padding-bottom: 10px;
+  }
+
+  .cls-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+
+  .cls-table .cls-center {
+    text-align: left;
+  }
+
+  .cls-kac td.cls-name,
+  .cls-status td.cls-borel {
+    font-weight: 600;
+  }
+}
