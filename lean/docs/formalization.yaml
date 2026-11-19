@@ -1158,6 +1158,8 @@ items:
     **\(\delta_s\)（`chainO_zero_unique`、`hom_zero`）。** 权 \(\lambda-\delta_s\) 的向量的 \(\delta\)-次数是 \(-1\)，所以被 \(\mathfrak n^+\) 零化的向量来自一族多项式（`singFam_of_primitive_gen`）；[\(\mathfrak{osp}(2M+1|2N)\) 的唯一性](#/item/conj-8-plus-unique-b)对任意权成立，所以两族成比例。链和向量处处非零，给出非零同态。
 
     **限制。** \(M=0\)（即 \(\mathfrak{osp}(1|2N)\)）没有包括：那里的唯一性需要另外的首项分析。论文的 Conjecture 8 只谈迷向根，所以 \(\delta_s\) 这一条不在猜想的范围里。
+
+    **文献。** 对非迷向根，Sale（arXiv:1710.09966）已给出奇异向量的存在与显式公式（包括 \(\mathfrak{osp}(2m+1|2n)\) 的 \(\delta_s\)），没有确定 \(\mathrm{Hom}\) 的维数；这一条认证的是：链和向量张成，\(\mathrm{Hom}\) 恰好一维。（Sale 的文章由论文会话核对，本条的作者没有读。）
 - id: chain-deriv
   title: \(l_t=0\) 上的显式奇异向量：链和沿 \(\beta\) 的导数
   paper: 论文之外（Conjecture 8 的根 \(\delta_s+\epsilon_t\)，\(\mathfrak{osp}(2M|2N)\)）
