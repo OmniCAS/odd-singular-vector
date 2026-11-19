@@ -1,6 +1,4 @@
 /-
-**Draft statements, not yet reviewed; not in any comparator configuration.**
-
 Challenge file for `comparator` (https://github.com/leanprover/comparator).
 
 It states, with `sorry` as proof, the results of the paper (`paper/main.tex`, Theorems 1.1 and 1.2)
@@ -11,7 +9,10 @@ for `osp(2M|2N)` with the Borel subalgebra (II), in which the `ε`'s come first:
 with the odd simple root `ε_M - δ_1`. The odd positive roots are `β = ε_p + δ_q` and
 `β = ε_p - δ_q`; `e = N + p - 1` is the position of `ε_p` and `d = q - 1` that of `δ_q` (**the
 numbering of the `δ`'s differs from the files of the Borel subalgebra (I)**, see
-`Defs/OSPEps.lean`). For each of the two kinds of roots:
+`Defs/OSPEps.lean`). The weights `λ - β` are written with the functions of `Defs/OSP.lean` and
+`Defs/GL.lean`, whose documentation refers to the Borel subalgebra (I): here `shiftPlus lam d e`
+(`λ - (ε_p + δ_q)`) subtracts `1` at `d` and at `e`, and `shift lam e d` (`λ - (ε_p - δ_q)`)
+subtracts `1` at `e` and adds `1` at `d`. For each of the two kinds of roots:
 
 * `*_weight`: the chain-sum vector `chainE • v_λ⁺` has weight `λ - β` (every `λ`);
 * `*_primitive`: if `2 (λ + ρ, β) = (β, β)`, it is annihilated by `n⁺`;

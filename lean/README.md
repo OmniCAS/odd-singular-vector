@@ -110,7 +110,7 @@ and the same for the weight, for non-vanishing, and for the roots `δ_s - ε_t` 
 singular vector that spans, and that `dchainO` is this derivative.
 `Challenge/OspChainUniqueAll.lean` states the same two statements for the root `δ_s` for every
 `M ≥ 0` (the new case is `osp(1|2N)`).
-`Challenge/OspEps.lean` is a **draft** (not proved, in no comparator configuration): the same
+`Challenge/OspEps.lean` is **not yet proved** (in no comparator configuration): the same
 statements for `osp(2M|2N)` with the Borel subalgebra in which the `ε`'s come first, with the
 definitions in `OddSingularVector/Defs/OSPEps.lean`.
 `Challenge/OspOffHyperplane.lean` states that off the hyperplane `2 (λ + ρ, β) = (β, β)` every
@@ -141,7 +141,7 @@ algebra `UO K odd N M` of their span (`odd = false` is `osp(2M|2N)`, `odd = true
 `osp(2M+1|2N)`), its Verma modules, and the formula `SO`. The chain-sum formula `chainO` is in
 `OddSingularVector/Defs/OSPChain.lean` (about 150 lines, with the formula written out at the top).
 Its derivative `dchainO` along `δ_s + ε_t` is in `OddSingularVector/Defs/OSPChainDeriv.lean`.
-The draft definitions for the Borel subalgebra in which the `ε`'s come first (positive generators,
+The definitions for the Borel subalgebra in which the `ε`'s come first (positive generators,
 Verma module, hyperplanes, chain sum `chainE`) are in `OddSingularVector/Defs/OSPEps.lean`.
 
 ## Layout
