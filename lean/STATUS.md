@@ -4,13 +4,13 @@ Updated 2026-11-19.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the twelve configurations
-(34 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the thirteen configurations
+(37 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
 for the two series, and separately the existence, the uniqueness for each series, and the
 conjecture for `osp(2M+1|2N)`), and a chain-sum formula for the singular vectors of `osp`, which
 is not in the paper (9 statements), with the exact set where the vector it gives vanishes
-(5 statements).
+(5 statements) and uniqueness for the remaining roots (3 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -38,6 +38,9 @@ is not in the paper (9 statements), with the exact set where the vector it gives
 | `chain_plus_ne_zero_odd`, `chain_minus_ne_zero`, `chain_zero_ne_zero` | `Challenge/OspChainZero.lean` | for every `λ` the chain-sum vector is not zero: `osp(2M+1|2N)` and `δ_s + ε_t`; the two series and `δ_s - ε_t`; `osp(2M+1|2N)` and `δ_s` |
 | `chain_plus_eq_zero_iff_even` | `Challenge/OspChainZero.lean` | `osp(2M|2N)` and `δ_s + ε_t`: the chain-sum vector is zero exactly when `λ_q + (N + M - 1 - q) = 0`, that is `l_t = 0` |
 | `chain_plus_unique` | `Challenge/OspChainZero.lean` | `δ_s + ε_t`, `β`-atypical `λ`, vector not zero: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of the chain-sum vector |
+| `chain_minus_unique` | `Challenge/OspChainUnique.lean` | `δ_s - ε_t`, `β`-atypical `λ`: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of the chain-sum vector |
+| `chain_zero_unique` | `Challenge/OspChainUnique.lean` | the root `δ_s` of `osp(2M+1|2N)`, `M ≥ 1`, and `2 (λ + ρ, β) = (β, β)`: the same |
+| `hom_delta` | `Challenge/OspChainUnique.lean` | the root `δ_s` of `osp(2M+1|2N)`, `M ≥ 1`, and `2 (λ + ρ, β) = (β, β)`: `Hom_g(M(λ - β), M(λ)) = ℂ` |
 
 The challenge statements are over `ℂ`. The proofs work over any field, except those of the
 uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `prop_9_hom`,
@@ -192,8 +195,7 @@ of the project notes (outside this repository) and tested in the same way: 152 c
 Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
 the exceptional Lie superalgebras. For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
 the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes; the
-statement that the vector spans the singular vectors for the root `δ_s` (uniqueness is proved in
-Lean only for `δ_s ± ε_t`); and the other Borel subalgebra of `osp(2M|2N)` (`ε` first, the
+uniqueness for the root `δ_s` of `osp(1|2N)` (the case `M = 0`); and the other Borel subalgebra of `osp(2M|2N)` (`ε` first, the
 distinguished one for type `C`).
 
 ## Differences from the paper

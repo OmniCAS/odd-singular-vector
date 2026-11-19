@@ -1,0 +1,15 @@
+{
+    "challenge_module": "Challenge.OspChainUnique",
+    "solution_module": "Solution.OspChainUnique",
+    "theorem_names": [
+        "OddSingularVector.chain_minus_unique",
+        "OddSingularVector.chain_zero_unique",
+        "OddSingularVector.hom_delta"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

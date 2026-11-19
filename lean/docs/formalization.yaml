@@ -1118,7 +1118,46 @@ items:
 
     **张成（`chainO_plus_unique`）。** 链和向量给出同态 \(M(\lambda-\beta)\to M(\lambda)\)，由[两型的唯一性](#/item/conj-8-plus)，别的同态都是它的倍数。
 
-    **没有写成 Lean 的。** 根 \(\delta_s\)、\(\delta_s-\epsilon_t\) 的“张成”没有单独写（后者由 Proposition 9 的唯一性加上非零性可得）；另一种 Borel 没有写。
+    根 \(\delta_s-\epsilon_t\) 与 \(\delta_s\) 的“张成”见[另一条](#/item/chain-unique)。**没有写成 Lean 的：** 另一种 Borel（\(\epsilon\) 在前）。
+- id: chain-unique
+  title: 链和向量张成：\(\delta_s-\epsilon_t\) 与 \(\delta_s\)；非迷向根 \(\delta_s\) 的 Hom 一维
+  paper: 论文之外（Proposition 9 的根，以及非迷向根 \(\delta_s\)）
+  group: osp
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.chain_minus_unique
+  - OddSingularVector.chain_zero_unique
+  - OddSingularVector.hom_delta
+  lean:
+  - name: OddSingularVector.hom_delta
+    file: Challenge/OspChainUnique.lean
+  - name: OddSingularVector.chain_zero_unique
+    file: Challenge/OspChainUnique.lean
+  - name: OddSingularVector.chain_minus_unique
+    file: Challenge/OspChainUnique.lean
+  - name: OddSingularVector.hom_zero
+    file: OddSingularVector/OSP/ChainUnique.lean
+  - name: OddSingularVector.chainO_zero_unique
+    file: OddSingularVector/OSP/ChainUnique.lean
+  - name: OddSingularVector.chainO_minus_unique
+    file: OddSingularVector/OSP/ChainUnique.lean
+  - name: OddSingularVector.singFam_of_primitive_gen
+    file: OddSingularVector/OSP/ChainUnique.lean
+  uses:
+  - chain-zero
+  - chain-formula
+  - prop-9-unique
+  - conj-8-plus-unique-b
+  summary: \(\beta=\delta_s-\epsilon_t\)（两型）、\(\lambda\) atypical：每个被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\) 的向量都是[链和向量](#/item/chain-formula)的倍数。\(\mathfrak{osp}(2M+1|2N)\)（\(M\ge1\)）的非迷向奇根 \(\beta=\delta_s\)、\(2(\lambda+\rho,\beta)=(\beta,\beta)\)：同样成立，并且 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。
+  notes: |
+    已证并通过 comparator（`comparator/osp-chain-unique.json`，三个目标）。内部定理对任意特征零的域成立。
+
+    **\(\delta_s-\epsilon_t\)（`chainO_minus_unique`）。** [Proposition 9 的唯一性](#/item/prop-9-unique)说每个这样的向量是 \(S_{-\beta}v_\lambda^+\) 的倍数；链和向量也是，而它[不为零](#/item/chain-zero)，所以两者相差非零标量。于是对这类根，链和公式与论文的公式 (7) 给出同一条线。
+
+    **\(\delta_s\)（`chainO_zero_unique`、`hom_zero`）。** 权 \(\lambda-\delta_s\) 的向量的 \(\delta\)-次数是 \(-1\)，所以被 \(\mathfrak n^+\) 零化的向量来自一族多项式（`singFam_of_primitive_gen`）；[\(\mathfrak{osp}(2M+1|2N)\) 的唯一性](#/item/conj-8-plus-unique-b)对任意权成立，所以两族成比例。链和向量处处非零，给出非零同态。
+
+    **限制。** \(M=0\)（即 \(\mathfrak{osp}(1|2N)\)）没有包括：那里的唯一性需要另外的首项分析。论文的 Conjecture 8 只谈迷向根，所以 \(\delta_s\) 这一条不在猜想的范围里。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10
