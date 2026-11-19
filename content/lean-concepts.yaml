@@ -94,6 +94,8 @@ concepts:
     items: [plan-later]
   theorem-5:
     items: [plan-later]
+  borel-subalgebras:
+    items: [def-osp, def-osp-eps, eps-borel]
   osp:
     items: [def-osp]
     decls: [Gen, UO, IsPos, SO, AtypicalPlus]
@@ -104,9 +106,9 @@ concepts:
   example-10:
     items: [plan-later, conj-8-plus, chain-formula, chain-zero]
   conjecture-8:
-    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d, chain-formula, chain-zero, chain-deriv, off-hyperplane]
+    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d, chain-formula, chain-zero, chain-deriv, off-hyperplane, eps-borel]
   chain-formula:
-    items: [def-osp-chain, chain-formula, chain-zero, chain-unique, chain-deriv]
+    items: [def-osp-chain, chain-formula, chain-zero, chain-unique, chain-deriv, def-osp-eps, eps-borel]
     decls: [posO, FO, ellO, rowsO, colsO, chainO]
     note: |-
       基向量 `some (false, a)`、`some (true, a)`、`none` 是权为 \(\epsilon_a\)、\(-\epsilon_a\)、\(0\) 的向量，这里位置 \(a<N\) 是 \(\delta_{N-a}\)，\(a\ge N\) 是 \(\epsilon_{a-N+1}\)（与 [[osp]] 相同）；`posO` 给出正文里的全序。`FO x y` 是 \(F_{x,y}\)，按九种情形写成生成元 \(T\)、\(P\)、\(Q\)、\(R^\pm\)；`ellO` 是 \(\ell\)；`rowsO`、`colsO` 是 \(R\)、\(C\) 的位置。`chainO odd lam i₀ p` 就是 \(W\)：\(\delta_s\) 在位置 \(p=N-s\)，起点 `i₀` 取 `some (true, q)`、`some (false, q)`、`none`，分别对应 \(\delta_s+\epsilon_t\)、\(\delta_s-\epsilon_t\)、\(\delta_s\)（\(t=q-N+1\)）。Lean 用位置写的 \(B(k)=\lambda_p-\lambda_k+(k-p)\) 就是正文的 \(a_s-a_j+(s-j)\)。

@@ -7,7 +7,7 @@
 - **Theorem 1**：闭公式 \(S_{-\beta}=\sum_Jd_JE_J\) 给出 \(M(\lambda)\) 里权为 \(\lambda-\beta\) 的奇异向量 \(S_{-\beta}v_\lambda^+\)，相差标量唯一，因而 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)（[第 6 章](#/book/theorem-1)）。
 - **Theorem 5**：\(\lambda\) 与 \(\lambda-\beta\) 都是支配整权时，这个向量下降为 Kac 模 \(K(\lambda)\) 里相差标量唯一的奇异向量（[第 7 章](#/book/kac-modules)）。
 - **\(\mathfrak{osp}\)**：对 \(\beta=\delta_s-\epsilon_t\)，同一个公式成立（Proposition 9）；对 \(\beta=\delta_s+\epsilon_t\)，论文给出一个例子（Example 10），并对一般的 basic 李超代数提出 Conjecture 8（[第 8 章](#/book/osp)）。
-- **各型**：把全书的结论按李超代数的分类收拢，得到一条定理：对每个 basic 型（A 型取 \(\mathfrak{gl}(m|n)\)）的标准 Borel 和每个奇正根 \(\beta\)，\(M(\lambda)\) 里权为 \(\lambda-\beta\) 的奇异向量在超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上恰好构成一维、有显式的张成向量，超平面之外没有。其中 \(\mathfrak{gl}\) 与 \(\mathfrak{osp}\) 的“\(\delta\) 在前”的 Borel 已在 Lean 里认证，\(C\) 型与例外型只有纸面证明；对任意 Borel 的同一结论是一条猜想（[第 9 章](#/classification)）。
+- **各型**：把全书的结论按李超代数的分类收拢，得到一条定理：对每个 basic 型（A 型取 \(\mathfrak{gl}(m|n)\)）的标准 Borel 和每个奇正根 \(\beta\)，\(M(\lambda)\) 里权为 \(\lambda-\beta\) 的奇异向量在超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上恰好构成一维、有显式的张成向量，超平面之外没有。其中 \(B\)、\(C\)、\(D\) 型已在 Lean 里认证，A 型超平面上的一半已认证、超平面之外是经典论证，例外型只有纸面证明；对任意 Borel 的同一结论是一条猜想（[第 9 章](#/classification)）。
 
 ## 核验到什么程度
 

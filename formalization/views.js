@@ -138,7 +138,7 @@ function itemRow(item) {
   const main = item.lean?.[0];
   return `<tr data-id="${item.id}">
     <td><a href="#/lean/item/${item.id}">${renderMathText(item.title)}</a></td>
-    <td class="nowrap">${renderMathText(item.paper ?? "")}</td>
+    <td class="f-paper">${renderMathText(item.paper ?? "")}</td>
     <td class="nowrap">${statusBadge(item)} ${computedBadge(computationsByItem.get(item.id)?.length ?? 0)}</td>
     <td>${main ? `<code>${escapeHTML(shortName(main.name))}</code>` : '<span class="muted-text">—</span>'}</td>
   </tr>`;

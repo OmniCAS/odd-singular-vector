@@ -32,8 +32,8 @@ Verma 模 \(M(\lambda)\)、奇异向量、“奇正根”、超平面 \(2(\lambd
 | \(\mathfrak{osp}(2m+1|2n)\) | \(\delta\) 在前（标准） | 1（\(m\ge1\) 时迷向；\(m=0\) 时是非迷向的 \(\delta_1\)） | Proposition 9、Conjecture 8，Lean |
 | \(\mathfrak{osp}(2m+1|2n)\)，\(m\ge1\) | \(\epsilon\) 在前 | 2（一个迷向，一个非迷向） | 没有结果 |
 | \(\mathfrak{osp}(2m|2n)\)，\(m\ge2\) | \(\delta\) 在前（标准） | 1 | Proposition 9、Conjecture 8，Lean |
-| \(\mathfrak{osp}(2m|2n)\)，\(m\ge2\) | \(\epsilon\) 在前 | 1 | 纸面证明；Lean 里只有陈述草稿（待审，未证） |
-| \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\epsilon\) 在前（标准） | 1 | 纸面证明；Lean 里只有陈述草稿（待审，未证） |
+| \(\mathfrak{osp}(2m|2n)\)，\(m\ge2\) | \(\epsilon\) 在前 | 1 | \(\mathrm{Hom}=\mathbb C\) 与链和公式，Lean |
+| \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\epsilon\) 在前（标准） | 1 | \(\mathrm{Hom}=\mathbb C\) 与链和公式，Lean |
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\delta\) 在前 | 2（\(\delta_1\pm\epsilon_1\)） | Lean |
 | \(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\) | 标准 | 1 | 纸面证明 |
 
@@ -41,7 +41,7 @@ Verma 模 \(M(\lambda)\)、奇异向量、“奇正根”、超平面 \(2(\lambd
 
 ## 在论文中的作用
 
-论文用 \(\mathfrak{gl}(m|n)\) 的标准 Borel 与 \(\mathfrak{osp}\) 的“\(\delta\) 在前”的 Borel；Conjecture 8 没有说取哪个 Borel。Lean 形式化只用这两种。对每个型、每个 Borel 分别说现在证明到哪里，是[各型的现状](#/classification)一章的内容。
+论文用 \(\mathfrak{gl}(m|n)\) 的标准 Borel 与 \(\mathfrak{osp}\) 的“\(\delta\) 在前”的 Borel；Conjecture 8 没有说取哪个 Borel。Lean 形式化除了这两种，还有 \(\mathfrak{osp}(2m|2n)\) 的“\(\epsilon\) 在前”的 Borel。对每个型、每个 Borel 分别说现在证明到哪里，是[各型的现状](#/classification)一章的内容。
 
 ## 出处
 

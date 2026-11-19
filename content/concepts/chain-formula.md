@@ -73,15 +73,18 @@ W=F_{\bar\epsilon_1,(0)}F_{(0),\epsilon_1}F_{\epsilon_1,\delta_1}-2l_1\,F_{\bar\
 
 - **首项系数与除法.** 字母最多的 PBW 单项式（单根向量之积）在 \(W\) 里的系数记作 \(c_0\)。\(c_0=\pm1\)，只有一个例外：\(\mathfrak{osp}(2m|2n)\) 且 \(\beta=\delta_s+\epsilon_t\) 时 \(c_0=\pm2l_t\)。这时 \(W/(2l_t)\) 的系数仍是 \(\lambda\) 的多项式，而且对每个 \(\lambda\) 都不为零。Lean 里 \(l_t=0\) 上用的是导数 \(W'\)，不需要这个除法。Example 10 里除去的 \(-2l_1\) 就是这个 \(c_0\)（相差符号）。
 - **\(f_\beta\) 那一项.** 把 PBW 单项式的奇字母排在最右（SageMath 的实验与案例都用这个次序），非空的链都落在 \(U(\mathfrak n_0^-)F_{x_a,k_b}v_\lambda^+\) 里，所以 \(f_\beta v_\lambda^+\) 只来自空链，在 \(W\) 里的系数是 \(\prod_RA\prod_CB\)。除以 \(c_0\)，就是[猜测 C1](#/exp/fbeta-coefficient) 的乘积（相差一个常数）。换一种 PBW 次序，这个系数会变。
-- **\(\epsilon\) 在前的 Borel**（例如 \(\mathfrak{osp}(2|2n)\) 的 distinguished Borel）上的同类公式；纸面证明对 \(\mathfrak{osp}(2m|2n)\) 的这种 Borel 都成立；Lean 里现在只有陈述草稿（待审，未证）。
 
 ## 证据与范围
 
-- Lean，共 25 条陈述，对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 的全部 \(M,N\)：
+- Lean，\(\delta\) 在前的 Borel，共 25 条陈述，对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 的全部 \(M,N\)：
   - 权、零化，以及“所有 \(A\)、\(B\) 都不为零 \(\Rightarrow\) 非零”：`chain_plus_weight` {{lean:chain_plus_weight}}、`chain_plus_primitive` {{lean:chain_plus_primitive}}、`chain_plus_singular` {{lean:chain_plus_singular}}、`chain_minus_weight` {{lean:chain_minus_weight}}、`chain_minus_primitive` {{lean:chain_minus_primitive}}、`chain_minus_singular` {{lean:chain_minus_singular}}、`chain_zero_weight` {{lean:chain_zero_weight}}、`chain_zero_primitive` {{lean:chain_zero_primitive}}、`chain_zero_singular` {{lean:chain_zero_singular}}（证明的四步见[形式化条目](#/lean/item/chain-formula)）；
   - 在哪里为零：`chain_plus_ne_zero_odd` {{lean:chain_plus_ne_zero_odd}}、`chain_plus_eq_zero_iff_even` {{lean:chain_plus_eq_zero_iff_even}}、`chain_minus_ne_zero` {{lean:chain_minus_ne_zero}}、`chain_zero_ne_zero` {{lean:chain_zero_ne_zero}}（证明取模型里的首项，见[形式化条目](#/lean/item/chain-zero)）；
   - 张成：`chain_plus_unique` {{lean:chain_plus_unique}}、`chain_minus_unique` {{lean:chain_minus_unique}}、`chain_zero_unique` {{lean:chain_zero_unique}}，以及 \(\delta_s\) 的 Hom：`hom_delta` {{lean:hom_delta}}；\(m=0\) 也包括在内的 `chain_zero_unique_all` {{lean:chain_zero_unique_all}}、`hom_delta_all` {{lean:hom_delta_all}}（[形式化条目](#/lean/item/chain-unique)）；
   - \(l_t=0\) 处的导数：`dchain_plus_derivative` {{lean:dchain_plus_derivative}}、`dchain_plus_ne_zero` {{lean:dchain_plus_ne_zero}}、`dchain_plus_weight` {{lean:dchain_plus_weight}}、`dchain_plus_primitive` {{lean:dchain_plus_primitive}}、`dchain_plus_singular` {{lean:dchain_plus_singular}}、`dchain_plus_unique` {{lean:dchain_plus_unique}}（[形式化条目](#/lean/item/chain-deriv)）。
+- Lean，\(\epsilon\) 在前的 Borel（\(\mathfrak{osp}(2M|2N)\)，\(M,N\ge1\)，\(\beta=\epsilon_p\pm\delta_q\)；\(M=1\) 就是 \(C(N+1)\) 的标准 Borel），另 14 条，用另一组[可信定义](#/lean/item/def-osp-eps)（这些文件里 \(\delta_q\) 是位置 \(q-1\)，与上面的文件不同）：
+  - 权：`eps_plus_weight` {{lean:eps_plus_weight}}、`eps_minus_weight` {{lean:eps_minus_weight}}；被 \(\mathfrak n^+\) 零化：`eps_plus_primitive` {{lean:eps_plus_primitive}}、`eps_minus_primitive` {{lean:eps_minus_primitive}}；处处不为零：`eps_plus_ne_zero` {{lean:eps_plus_ne_zero}}、`eps_minus_ne_zero` {{lean:eps_minus_ne_zero}}；
+  - 张成与 \(\mathrm{Hom}=\mathbb C\)：`eps_plus_unique` {{lean:eps_plus_unique}}、`eps_minus_unique` {{lean:eps_minus_unique}}、`eps_plus_hom` {{lean:eps_plus_hom}}、`eps_minus_hom` {{lean:eps_minus_hom}}；超平面之外为零：`eps_plus_off` {{lean:eps_plus_off}}、`eps_minus_off` {{lean:eps_minus_off}}、`eps_hom_plus_off` {{lean:eps_hom_plus_off}}、`eps_hom_minus_off` {{lean:eps_hom_minus_off}}（[形式化条目](#/lean/item/eps-borel)）；
+  - \(\beta=\epsilon_p-\delta_q\) 时这个向量与 Levi \(\mathfrak{gl}(m|n)\) 里的公式 (7) 逐项相等：这是算出来的（另有纸面理由），没有写成 Lean。
 - 可信定义的转写用程序核对过（不是证明）：把 `Defs/OSPChain.lean` 逐字搬到 Python，在 \(N+M\le4\) 的 152 个情形里，向量在超平面上被 \(\mathfrak n^+\) 零化、权正确、与解线性方程组得到的奇异向量成比例；其中向量为零的 15 例都是 \(\mathfrak{osp}(2M|2N)\)、\(\delta_s+\epsilon_t\) 的 \(l_t=0\)。
 - 代入演算（算出来的，不是证明）：六个小例子逐步写成 \(W(\lambda)=\dots=c_0\,v\)，与 SageMath 直接解出的奇异向量逐个系数对比，包括 Example 10 的 15 个系数，见[公式演算](#/worked)。
 

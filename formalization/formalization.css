@@ -31,6 +31,7 @@ pre.lean code {
 .decl-head code {
   font-size: 13.5px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .decl-doc {
@@ -75,6 +76,20 @@ pre.lean code {
 
 .f-table .nowrap {
   white-space: nowrap;
+}
+
+/* The column "论文" of the item tables: short labels stay on one line, long ones wrap. */
+.f-table .f-paper {
+  min-width: 7em;
+  max-width: 18em;
+}
+
+/* On a narrow screen a table scrolls inside itself instead of widening the page. */
+@media (max-width: 700px) {
+  .f-table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 .f-group {

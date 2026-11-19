@@ -3928,6 +3928,20 @@ h1 .book-num {
   overflow-x: auto;
 }
 
+/* A long path or name in inline code breaks rather than widening the page. */
+.prose p code,
+.prose li code {
+  overflow-wrap: anywhere;
+}
+
+/* A displayed formula wider than the column scrolls inside itself too. */
+.prose .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
 .worked-body p code,
 .worked-body li code {
   overflow-wrap: anywhere;

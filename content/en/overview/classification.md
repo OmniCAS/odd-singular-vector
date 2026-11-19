@@ -33,12 +33,12 @@ The parts are verified to different degrees (for the meaning of the states see t
 | --- | --- | --- | --- |
 | 1. \(\mathfrak{gl}(m|n)\) | classical argument, not in Lean | **certified** (Theorem 1) | **certified** (formula (7)) |
 | 2. \(\mathfrak{osp}(M|2n)\), “\(\delta\) first” | **certified** | **certified** | **certified** (chain sum; on \(l_t=0\) its derivative) |
-| 3. “\(\epsilon\) first” (in Lean only draft statements, not yet reviewed, not proved) | **on paper** | **on paper**, **computed** in small ranks | **on paper** (chain sum) |
+| 3. \(\mathfrak{osp}(2m|2n)\), “\(\epsilon\) first” | **certified** | **certified** | **certified** (chain sum, nowhere zero) |
 | 4. exceptional types | **on paper** | **on paper**, **computed** | **on paper** (product of shifted Casimir elements) |
 
 What is “certified” is in the \(\mathfrak{gl}\) and \(\mathfrak{osp}\) groups of [the formalization](#/lean); what is “on paper” are proof drafts by LeanProver, refereed by another model instance and not checked by a human.
 
-**Corollary.** For every basic type (type A in the form \(\mathfrak{gl}(m|n)\)) with its distinguished Borel subalgebra and every odd positive root, the dichotomy holds, with an explicit spanning vector on the hyperplane. Both halves are certified for \(B(m|n)\) (including \(B(0|n)=\mathfrak{osp}(1|2n)\)) and \(D(m|n)\); for type A the half on the hyperplane is certified and the other half is the classical argument; type \(C\) and the three exceptional types have proofs on paper only.
+**Corollary.** For every basic type (type A in the form \(\mathfrak{gl}(m|n)\)) with its distinguished Borel subalgebra and every odd positive root, the dichotomy holds, with an explicit spanning vector on the hyperplane. Both halves are certified for \(B(m|n)\) (including \(B(0|n)=\mathfrak{osp}(1|2n)\)), \(C(n+1)\) and \(D(m|n)\); for type A the half on the hyperplane is certified and the other half is the classical argument; the three exceptional types have proofs on paper only.
 
 This is because the distinguished Borel subalgebra of every basic type is among the cases of the theorem: type A is case 1, types \(B\) and \(D\) case 2, type \(C\) case 3, and the exceptional types case 4.
 
@@ -54,7 +54,7 @@ To turn the conjecture into a theorem one still needs:
 
 - Borel subalgebras with several odd simple roots: apart from \(\mathfrak{osp}(2|2n)\) “\(\delta\) first” there is no result; the present proofs rest on a grading given by one odd simple root, of depth at most 2, which these do not have.
 - The Borel subalgebra of depth 4 of \(F(4)\): computed only.
-- A human check of the proofs on paper; and, in Lean, the Borel subalgebra “\(\epsilon\) first” (so far only draft statements, not yet reviewed, not proved), the exceptional types, and the half of \(\mathfrak{gl}(m|n)\) off the hyperplane.
+- A human check of the proofs on paper; and, in Lean, the exceptional types and the half of \(\mathfrak{gl}(m|n)\) off the hyperplane.
 
 Outside the conjecture: \(\mathfrak{sl}(n|n)\) and \(\mathfrak{psl}(n|n)\) (a degenerate form, or linearly dependent simple roots), and the strange and Cartan types (no non-degenerate even invariant form, so the question is not posed).
 
@@ -68,14 +68,14 @@ The four states are kept apart and never merged. A cell may carry several labels
 
 ## Cell by cell
 
-The rows are grouped by type; each row is one Borel subalgebra with one kind of odd positive root. The three columns ask: on the hyperplane, do the singular vectors form exactly a line; is there an explicit formula; where does the formula vanish, and what replaces it there. A certified label links to the section of this book, and “◆ Lean” to the item of the formalization registry. Zero off the hyperplane has no column of its own: it is certified for \(\mathfrak{osp}\) with “\(\delta\) first” (the item “no singular vector off the hyperplane” of [the registry](#/lean)), and is the classical argument elsewhere.
+The rows are grouped by type; each row is one Borel subalgebra with one kind of odd positive root. The three columns ask: on the hyperplane, do the singular vectors form exactly a line; is there an explicit formula; where does the formula vanish, and what replaces it there. A certified label links to the section of this book, and “◆ Lean” to the item of the formalization registry. Zero off the hyperplane has no column of its own: it is certified for \(\mathfrak{osp}\) with “\(\delta\) first” and with “\(\epsilon\) first” (the registry items [no singular vector off the hyperplane](#/lean/item/off-hyperplane) and [the Borel subalgebra with \(\epsilon\) first](#/lean/item/eps-borel)), and is the classical argument elsewhere.
 
 {{classification:status}}
 
 ## How to read the table
 
-- **What is certified**: \(\mathfrak{gl}(m|n)\), and \(\mathfrak{osp}\) with the Borel subalgebra “\(\delta\) first”. The Lean statements for \(\mathfrak{osp}\) hold for general \(M\), \(N\) (\(\mathfrak{osp}(2M|2N)\) and \(\mathfrak{osp}(2M+1|2N)\)), not for small ranks only; their match with the paper rests on the trusted definitions of [[osp]].
-- **What is on paper**: \(\mathfrak{osp}(2m|2n)\) with the Borel subalgebra “\(\epsilon\) first” (including the distinguished Borel subalgebra of \(C(n+1)\)); the exceptional types \(D(2,1;\alpha)\), \(G(3)\), \(F(4)\) with the Borel subalgebras given by one odd simple root and a grading of depth at most 2 (\(F(4)\) has two of these).
+- **What is certified**: \(\mathfrak{gl}(m|n)\) with its distinguished Borel subalgebra; \(\mathfrak{osp}\) with the Borel subalgebra “\(\delta\) first”; \(\mathfrak{osp}(2m|2n)\) with the Borel subalgebra “\(\epsilon\) first” (including the distinguished Borel subalgebra of \(C(n+1)\)). The Lean statements for \(\mathfrak{osp}\) hold for general \(M\), \(N\) (\(\mathfrak{osp}(2M|2N)\) and \(\mathfrak{osp}(2M+1|2N)\)), not for small ranks only; their match with the paper rests on the trusted definitions of [[osp]] (“\(\epsilon\) first” has its own set of trusted definitions, see [the registry](#/lean/item/def-osp-eps)).
+- **What is on paper**: the exceptional types \(D(2,1;\alpha)\), \(G(3)\), \(F(4)\) with the Borel subalgebras given by one odd simple root and a grading of depth at most 2 (\(F(4)\) has two of these).
 - **How far the computations go**: the exact computations on the exceptional types cover 53201 pairs (root, weight) for \(D(2,1;\alpha)\) with 7 values of \(\alpha\), 13170 for \(G(3)\), 60271 for the distinguished Borel subalgebra of \(F(4)\) and 2923 for each of its other two; no counterexample was found.
 - **Existence of the homomorphism** (for isotropic \(\beta\)) was known: Musson's Šapovalov elements (Musson 2017, see [[conjecture-8]]). For the non-isotropic roots, \(\delta_s\) of \(\mathfrak{osp}(2m+1|2n)\) and \(\delta\) of \(G(3)\), Sale 2017 (arXiv:1710.09966) already gives existence and an explicit formula for the singular vector, without settling whether the space of homomorphisms is one-dimensional; that formula has not been compared term by term with the chain-sum formula. What the table records type by type is uniqueness (dimension at most 1 for every \(\lambda\)), an explicit formula, and where it vanishes.
 - **The chain-sum formula is not a new formula**: its part on \(\mathfrak g_0\) is the classical lowering-operator formula of Mickelsson–Zhelobenko (see the section “Literature” of [[chain-formula]]).

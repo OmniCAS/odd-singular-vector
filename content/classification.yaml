@@ -84,14 +84,14 @@ status:
     title: { zh: 'C 型：\(C(n+1)=\mathfrak{osp}(2|2n)\)', en: 'Type C: \(C(n+1)=\mathfrak{osp}(2|2n)\)' }
     rows:
       - borel: { zh: 'ε 在前（标准）', en: 'ε first (distinguished)' }
-        roots: { zh: '\(\epsilon_1\pm\delta_q\)', en: '\(\epsilon_1\pm\delta_q\)' }
+        roots: { zh: '\(\epsilon_1\pm\delta_q\)：Lean 的 \(\mathfrak{osp}(2M|2N)\) 取 \(M=1\)', en: '\(\epsilon_1\pm\delta_q\): the Lean \(\mathfrak{osp}(2M|2N)\) with \(M=1\)' }
         dim:
-          - { state: paper, text: { zh: 'Lean 里只有陈述草稿（待审，未证）', en: 'in Lean only draft statements (not yet reviewed, not proved)' } }
-          - { state: computed, text: { zh: 小秩, en: small ranks } }
+          - { state: certified, text: '\(\mathrm{Hom}=\mathbb C\)', href: '#/c/chain-formula', lean: [eps-borel] }
         formula:
-          - { state: paper, text: { zh: '链和公式', en: 'the chain-sum formula' } }
+          - { state: certified, text: { zh: '链和公式', en: 'the chain-sum formula' }, href: '#/c/chain-formula', lean: [eps-borel] }
+          - { state: computed, text: { zh: '\(\epsilon_1-\delta_q\)：与 Levi \(\mathfrak{gl}(1|n)\) 里的公式 (7) 逐项相等', en: '\(\epsilon_1-\delta_q\): term by term equal to formula (7) in the Levi subalgebra \(\mathfrak{gl}(1|n)\)' } }
         zeros:
-          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
+          - { state: certified, text: { zh: '处处不为零', en: 'nowhere zero' }, href: '#/c/chain-formula', lean: [eps-borel] }
       - borel: { zh: 'δ 在前（两个奇单根 \(\delta_1\pm\epsilon_1\)）', en: 'δ first (two odd simple roots \(\delta_1\pm\epsilon_1\))' }
         roots: { zh: '\(\delta_s\pm\epsilon_1\)：Lean 的 \(\mathfrak{osp}(2M|2N)\) 取 \(M=1\)', en: '\(\delta_s\pm\epsilon_1\): the Lean \(\mathfrak{osp}(2M|2N)\) with \(M=1\)' }
         dim:
@@ -130,12 +130,12 @@ status:
       - borel: { zh: 'ε 在前（一个奇单根，不是标准的）', en: 'ε first (one odd simple root, not the distinguished one)' }
         roots: { zh: '\(\epsilon_p\pm\delta_q\)', en: '\(\epsilon_p\pm\delta_q\)' }
         dim:
-          - { state: paper, text: { zh: 'Lean 里只有陈述草稿（待审，未证）', en: 'in Lean only draft statements (not yet reviewed, not proved)' } }
-          - { state: computed, text: { zh: 小秩, en: small ranks } }
+          - { state: certified, text: '\(\mathrm{Hom}=\mathbb C\)', href: '#/c/chain-formula', lean: [eps-borel] }
         formula:
-          - { state: paper, text: { zh: '链和公式', en: 'the chain-sum formula' } }
+          - { state: certified, text: { zh: '链和公式', en: 'the chain-sum formula' }, href: '#/c/chain-formula', lean: [eps-borel] }
+          - { state: computed, text: { zh: '\(\epsilon_p-\delta_q\)：与 Levi \(\mathfrak{gl}(m|n)\) 里的公式 (7) 逐项相等', en: '\(\epsilon_p-\delta_q\): term by term equal to formula (7) in the Levi subalgebra \(\mathfrak{gl}(m|n)\)' } }
         zeros:
-          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
+          - { state: certified, text: { zh: '处处不为零', en: 'nowhere zero' }, href: '#/c/chain-formula', lean: [eps-borel] }
 
   - id: type-d21
     title: { zh: '\(D(2,1;\alpha)\)（论文记作 \(D(2|1;\zeta)\)）', en: '\(D(2,1;\alpha)\) (written \(D(2|1;\zeta)\) in the paper)' }
