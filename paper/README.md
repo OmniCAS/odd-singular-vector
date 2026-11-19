@@ -7,7 +7,7 @@ vectors of `osp(ℓ|2n)`, of the exceptional Lie superalgebras `D(2,1;α)`, `G(3
 and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–8
 are ordinary mathematics; everything about Lean is in Section 9 and Appendix A.
 
-Status: **draft.** `main.pdf` (28 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+Status: **draft.** `main.pdf` (29 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
 build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
 addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -77,6 +77,10 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   `G(3)`, Cheng–Wang (2018, §1.5) call the odd-reflection formulas unknown, and Sale constructs the
   singular vector for the non-isotropic root `δ` (and for `δ_s` of `osp(2m+1|2n)`), leaving the
   dimension of `Hom` open; for `F(4)` a brief arXiv search found nothing. No priority is claimed.
+- Table 2 of the paper (Section 1.3) gives the status by type of Kac's classification (basic types;
+  `P(n)`, `Q(n)` and Cartan type are outside the conjecture). The classification facts were checked
+  against Frappat–Sciarrino–Sorba (arXiv:hep-th/9607161, Sections 8–9, through a helper), not
+  against Kac's paper or the Cheng–Wang book.
 - The formula is **not** claimed to be new: its part inside `g_0` is the classical
   lowering-operator formula of Mickelsson–Zhelobenko algebras (Molev's survey, (2.16)–(2.17),
   (3.8); Mudrov–Stukopin), and the product-of-Casimirs form is the characteristic-identity
