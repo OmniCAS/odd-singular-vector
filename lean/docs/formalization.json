@@ -33,7 +33,7 @@
     {
       "id": "exceptional",
       "title": "本项目论文第 8 节：例外型",
-      "summary": "\\(D(2,1;\\alpha)\\)（表 3 第一行的 Borel，单根 \\(\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3\\)）：定义 8.6 的向量的权是 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零，已证并通过 comparator。陈述对每个 \\(\\alpha\\) 成立；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时代数不单，是附带情形（论文第 8 节只对 \\(\\alpha\\ne0,-1\\) 说话）。\\(G(3)\\)（表 3 第二行的 Borel）：可信定义与陈述的**草稿，待审，没有证明**；\\(F(4)\\) 尚未写成 Lean。"
+      "summary": "\\(D(2,1;\\alpha)\\)（表 3 第一行的 Borel，单根 \\(\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3\\)）：定义 8.6 的向量的权是 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零，已证并通过 comparator。陈述对每个 \\(\\alpha\\) 成立；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时代数不单，是附带情形（论文第 8 节只对 \\(\\alpha\\ne0,-1\\) 说话）。\\(G(3)\\)（表 3 第二行的 Borel）：可信定义与陈述已审，**尚未证明**；\\(F(4)\\) 尚未写成 Lean。"
     },
     {
       "id": "later",
@@ -3968,7 +3968,7 @@
     },
     {
       "id": "def-g3",
-      "title": "草稿：\\(G(3)\\) 的可信定义（表 3 第二行的 Borel）",
+      "title": "\\(G(3)\\) 的可信定义（表 3 第二行的 Borel）",
       "paper": "论文之外（例外型 \\(G(3)\\)；本项目论文第 8 节）",
       "group": "exceptional",
       "kind": "definition",
@@ -4170,15 +4170,15 @@
       "uses": [
         "def-osp"
       ],
-      "summary": "**草稿，待审。** 偶部 \\(G_2\\oplus\\mathfrak{sl}(2)\\)，奇部 \\(\\mathbb C^7\\otimes\\mathbb C^2\\)。\\(G_2\\) 由 14 个 \\(7\\times7\\) 矩阵张成，用 `Defs/OSP.lean` 的 \\(\\mathfrak{so}(7)\\) 矩阵写出（长根 \\(T_{a,b}\\)，短根 \\(R^\\pm_a\\) 加 \\(Q\\)、\\(P\\)）；\\(G_2\\) 内的括号是矩阵的交换子，奇奇括号由迹型的矩映射给出：\\([V_{p,d},V_{q,d'}]=3\\psi(d,d')\\mu_7(p,q)-2B_7(p,q)\\mu_2(d,d')\\)。不输入 \\(G_2\\) 的结构常数。包络代数 `UG`、Verma 模 `VermaG`、`IsPrimitiveG`、`HasWeightG`、超平面 `AtypicalG`（一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)）。",
-      "notes": "**草稿**：可信定义在审查之前不能作为任何“已证”的依据；这里没有证明，也不进 comparator 配置。\n\n**记号。** 同 `Defs/OSP.lean`（\\(\\mathfrak{so}(7)=\\mathfrak{osp}(7|0)\\)）：`some (false, a)` 的权是 \\(\\epsilon_{a+1}\\)，`some (true, a)` 的权是 \\(-\\epsilon_{a+1}\\)；\\(\\mathbb C^2\\) 也是 `false` 为 \\(+\\)。Cartan 的基 \\((K_0,K_1,H)\\)：\\(K_0,K_1\\) 是 \\(G_2\\) 单根 \\(\\epsilon_1\\)、\\(\\epsilon_2-\\epsilon_1\\) 的余根，\\(H\\) 属于 \\(\\delta\\)；\\(\\lambda\\) 是 \\((\\lambda(K_0),\\lambda(K_1),\\lambda(H))\\)。\\(\\epsilon_1=(2,-1,0)\\)，\\(\\epsilon_2=(-1,1,0)\\)，\\(\\epsilon_3=(-1,0,0)\\)，\\(\\delta=(0,0,1)\\)。\n\n**\\(\\rho\\) 与超平面。** \\(\\rho=(1,1,-5/2)\\)；形式 \\((u,v)=2u_2v_2-2u_0v_0-3(u_0v_1+u_1v_0)-6u_1v_1\\)（不变型诱导的型的 \\(-2\\) 倍）；奇正根 \\(\\delta+\\mu\\)，\\(\\mu\\in\\{0,\\pm\\epsilon_i\\}\\)，其中 \\(\\delta\\) 非迷向，超平面写成一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)，对 \\(\\delta\\) 即 \\(\\lambda(H)=3\\)。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/g3_defs_check.py`（日志 `playground/g3-defs-check-1.log`）逐字转写：14 个矩阵线性无关、保持 \\(B_7\\)、对交换子封闭，不变 3-形式是一维的，其稳定子恰是它们的张成（14 维，即 \\(G_2\\)）；超雅可比恒等式对全部 29791 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \\(c_{G_2}=-\\tfrac32c_{\\mathfrak{sl}_2}\\)；不变型一维、非退化；根、正根、单根 \\(\\delta+\\epsilon_3,\\epsilon_1,\\epsilon_2-\\epsilon_1\\)、\\(\\rho\\)、七个超平面；与独立构造 `exc_algebras.G3`（3-形式的稳定子、解出的常数）在有理的换基下 961 个括号全部一致；Verma 模 1645 对（含 \\(\\beta=\\delta\\)）上，超平面上奇异向量一维、外面为零；错的 \\(\\rho\\)、错的常数都被查出。\n",
+      "summary": "**已审，尚未证明。** 偶部 \\(G_2\\oplus\\mathfrak{sl}(2)\\)，奇部 \\(\\mathbb C^7\\otimes\\mathbb C^2\\)。\\(G_2\\) 由 14 个 \\(7\\times7\\) 矩阵张成，用 `Defs/OSP.lean` 的 \\(\\mathfrak{so}(7)\\) 矩阵写出（长根 \\(T_{a,b}\\)，短根 \\(R^\\pm_a\\) 加 \\(Q\\)、\\(P\\)）；\\(G_2\\) 内的括号是矩阵的交换子，奇奇括号由迹型的矩映射给出：\\([V_{p,d},V_{q,d'}]=3\\psi(d,d')\\mu_7(p,q)-2B_7(p,q)\\mu_2(d,d')\\)。不输入 \\(G_2\\) 的结构常数。包络代数 `UG`、Verma 模 `VermaG`、`IsPrimitiveG`、`HasWeightG`、超平面 `AtypicalG`（一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)）。",
+      "notes": "定义与陈述经 Fable 会话逐行审过（2026-11-19），此后冻结（`Defs/G3.lean` sha256 `9700a4c2…`，`Challenge/G3.lean` `fd778abc…`）；尚无证明，不进 comparator 配置。\n\n**记号。** 同 `Defs/OSP.lean`（\\(\\mathfrak{so}(7)=\\mathfrak{osp}(7|0)\\)）：`some (false, a)` 的权是 \\(\\epsilon_{a+1}\\)，`some (true, a)` 的权是 \\(-\\epsilon_{a+1}\\)；\\(\\mathbb C^2\\) 也是 `false` 为 \\(+\\)。Cartan 的基 \\((K_0,K_1,H)\\)：\\(K_0,K_1\\) 是 \\(G_2\\) 单根 \\(\\epsilon_1\\)、\\(\\epsilon_2-\\epsilon_1\\) 的余根，\\(H\\) 属于 \\(\\delta\\)；\\(\\lambda\\) 是 \\((\\lambda(K_0),\\lambda(K_1),\\lambda(H))\\)。\\(\\epsilon_1=(2,-1,0)\\)，\\(\\epsilon_2=(-1,1,0)\\)，\\(\\epsilon_3=(-1,0,0)\\)，\\(\\delta=(0,0,1)\\)。\n\n**\\(\\rho\\) 与超平面。** \\(\\rho=(1,1,-5/2)\\)；形式 \\((u,v)=2u_2v_2-2u_0v_0-3(u_0v_1+u_1v_0)-6u_1v_1\\)（不变型诱导的型的 \\(-2\\) 倍）；奇正根 \\(\\delta+\\mu\\)，\\(\\mu\\in\\{0,\\pm\\epsilon_i\\}\\)，其中 \\(\\delta\\) 非迷向，超平面写成一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)，对 \\(\\delta\\) 即 \\(\\lambda(H)=3\\)。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/g3_defs_check.py`（日志 `playground/g3-defs-check-1.log`）逐字转写：14 个矩阵线性无关、保持 \\(B_7\\)、对交换子封闭，不变 3-形式是一维的，其稳定子恰是它们的张成（14 维，即 \\(G_2\\)）；超雅可比恒等式对全部 29791 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \\(c_{G_2}=-\\tfrac32c_{\\mathfrak{sl}_2}\\)；不变型一维、非退化；根、正根、单根 \\(\\delta+\\epsilon_3,\\epsilon_1,\\epsilon_2-\\epsilon_1\\)、\\(\\rho\\)、七个超平面；与独立构造 `exc_algebras.G3`（3-形式的稳定子、解出的常数）在有理的换基下 961 个括号全部一致；Verma 模 1645 对（含 \\(\\beta=\\delta\\)）上，超平面上奇异向量一维、外面为零；错的 \\(\\rho\\)、错的常数都被查出。\n",
       "usedBy": [
         "g3"
       ]
     },
     {
       "id": "g3",
-      "title": "草稿：\\(G(3)\\) 的陈述（七个奇正根 \\(\\delta+\\mu\\)）",
+      "title": "\\(G(3)\\) 的陈述（七个奇正根 \\(\\delta+\\mu\\)）",
       "paper": "论文之外（例外型 \\(G(3)\\)；本项目论文定理 8.1）",
       "group": "exceptional",
       "kind": "theorem",
@@ -4220,8 +4220,8 @@
       "uses": [
         "def-g3"
       ],
-      "summary": "**草稿，待审，没有证明。** \\(G(3)\\)、表 3 第二行的 Borel、七个奇正根 \\(\\beta=\\delta+\\mu\\)（含非迷向的 \\(\\delta\\)）：超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
-      "notes": "只有陈述（`Challenge/G3.lean`，4 条，没有 Solution，不进 comparator 配置）；陈述与[定义](#/item/def-g3)都是草稿，待 Fable 会话审查。不含定义 8.6 的显式公式（需要 \\(G_2\\) 的 Casimir；如需要，可另加）。纸面证明见本项目论文第 8 节。\n",
+      "summary": "**已审，尚未证明。** \\(G(3)\\)、表 3 第二行的 Borel、七个奇正根 \\(\\beta=\\delta+\\mu\\)（含非迷向的 \\(\\delta\\)）：超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
+      "notes": "只有陈述（`Challenge/G3.lean`，4 条，没有 Solution，不进 comparator 配置）；陈述与[定义](#/item/def-g3)已经 Fable 会话审过并冻结，证明在写。不含定义 8.6 的显式公式（需要 \\(G_2\\) 的 Casimir；如需要，可另加）。纸面证明见本项目论文第 8 节。\n",
       "usedBy": []
     },
     {
@@ -4432,7 +4432,7 @@
     }
   ],
   "source": {
-    "commit": "0ae708f4cb51462e9e52505ccc35d8f331ef3411",
+    "commit": "fcef32919a1f3d1a099b53545797f6de78f09c6e",
     "date": "2026-11-19",
     "certifiedTargets": 72,
     "leanLines": 38441
