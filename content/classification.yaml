@@ -140,18 +140,15 @@ status:
   - id: type-d21
     title: { zh: '\(D(2,1;\alpha)\)（论文记作 \(D(2|1;\zeta)\)）', en: '\(D(2,1;\alpha)\) (written \(D(2|1;\zeta)\) in the paper)' }
     rows:
-      - borel: { zh: '标准（另两个只有一个奇单根的 Borel 由参数的对称换过来）', en: 'distinguished (the other two Borels with one odd simple root are related to it by the symmetries of the parameter)' }
-        roots: { zh: '4 个，全部迷向', en: '4, all isotropic' }
+      - borel: { zh: '标准（另两个只有一个奇单根的 Borel 由参数的对称换过来，这一步没有写成 Lean）', en: 'distinguished (the other two Borels with one odd simple root are related to it by the symmetries of the parameter, a step not written in Lean)' }
+        roots: { zh: '4 个 \(\epsilon_1\pm\epsilon_2\pm\epsilon_3\)，全部迷向', en: '4, \(\epsilon_1\pm\epsilon_2\pm\epsilon_3\), all isotropic' }
         dim:
-          - { state: paper }
-          - { state: computed, text: { zh: '7 个 \(\alpha\) 值', en: '7 values of \(\alpha\)' } }
+          - { state: certified, text: { zh: '\(\mathrm{Hom}=\mathbb C\)，对每个 \(\alpha\)', en: '\(\mathrm{Hom}=\mathbb C\), for every \(\alpha\)' }, lean: [d21] }
           - { state: literature, text: { zh: 'Cheng–Wang 2017 的 Lemma 2.3（LLW 的说法）', en: 'Cheng–Wang 2017, Lemma 2.3 (as stated by LLW)' } }
         formula:
-          - { state: paper, text: { zh: '两个 \(\mathfrak{sl}(2)\) 的移位 Casimir 之积', en: 'a product of shifted Casimir elements of two copies of \(\mathfrak{sl}(2)\)' } }
-          - { state: computed, text: { zh: '7 个 \(\alpha\) 值', en: '7 values of \(\alpha\)' } }
+          - { state: certified, text: { zh: '两个 \(\mathfrak{sl}(2)\) 的移位 Casimir 之积', en: 'a product of shifted Casimir elements of two copies of \(\mathfrak{sl}(2)\)' }, lean: [d21] }
         zeros:
-          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
-          - { state: computed, text: { zh: '7 个 \(\alpha\) 值', en: '7 values of \(\alpha\)' } }
+          - { state: certified, text: { zh: '处处不为零', en: 'nowhere zero' }, lean: [d21] }
 
   - id: type-g3
     title: { zh: '\(G(3)\)', en: '\(G(3)\)' }

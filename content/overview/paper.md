@@ -78,4 +78,4 @@ Liu–Luo–Wang 的这篇九页的论文（arXiv:1903.04683，Bull. Inst. Math.
 2. 读 §2.2 的公式 (3)–(7) 与 Example 2，对照 [[formula-checks]] 里 \(\mathfrak{gl}(3|2)\) 的系数表，看出“对缺的位置可乘”的形状。
 3. 读 Theorem 1 的证明：奇异性的三段计算可以逐项手算核对；唯一性一段留意它默认的 PBW 基。
 4. §2.3 的 Kac 模可以单独读；先看 Remark 7 的例子。
-5. §2.4 读 Conjecture 8 时，对照 [[conjecture-8]] 一页：\(\mathfrak{osp}\) 的两类根在 Lean 里都已证，例外型没有写；[[osp-elimination]] 与 [[symbol-criterion]] 是之前的计算与唯一性证明的思路。
+5. §2.4 读 Conjecture 8 时，对照 [[conjecture-8]] 一页：\(\mathfrak{osp}\) 的两类根在 Lean 里都已证，例外型只写了 \(D(2,1;\alpha)\)；[[osp-elimination]] 与 [[symbol-criterion]] 是之前的计算与唯一性证明的思路。

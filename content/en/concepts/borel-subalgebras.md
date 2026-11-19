@@ -35,7 +35,8 @@ The Borel subalgebras used in this book (for the notation of \(\mathfrak{osp}\) 
 | \(\mathfrak{osp}(2m|2n)\), \(m\ge2\) | \(\epsilon\) first | 1 | \(\mathrm{Hom}=\mathbb C\) and the chain-sum formula, Lean |
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\epsilon\) first (distinguished) | 1 | \(\mathrm{Hom}=\mathbb C\) and the chain-sum formula, Lean |
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\delta\) first | 2 (\(\delta_1\pm\epsilon_1\)) | Lean |
-| \(D(2,1;\alpha)\), \(G(3)\), \(F(4)\) | distinguished | 1 | proof on paper |
+| \(D(2,1;\alpha)\) | distinguished | 1 | \(\mathrm{Hom}=\mathbb C\) and an explicit formula, Lean |
+| \(G(3)\), \(F(4)\) | distinguished | 1 | proof on paper |
 
 For \(\mathfrak{osp}\), “\(\delta\) first” means that the basis of the vector representation is ordered with the \(\delta\) block first and the \(\epsilon\) block after it, so that the positive root vectors are upper triangular; “\(\epsilon\) first” is the other way round. For the roots of \(\mathfrak{gl}(m|n)\) see [[roots-rho]].
 
