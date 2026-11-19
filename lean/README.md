@@ -20,9 +20,9 @@ the vector given by the same formula is the unique singular vector of weight `λ
 `Hom_g(M(λ - β), M(λ))` is one-dimensional. For the roots `δ_s + ε_t` of `osp` (the two series):
 for a `β`-atypical weight `λ`, `Hom_g(M(λ - β), M(λ)) = ℂ`; separately, a non-zero homomorphism
 `M(λ - β) → M(λ)` exists for a `β`-atypical weight, and for every weight `λ` the space
-`Hom_g(M(λ - β), M(λ))` has dimension at most one. The proof of these statements gives no formula
-for the singular vector. A formula is stated and proved separately (9 statements, checked by
-comparator): an explicit chain sum, not in the paper, for the roots `δ_s + ε_t`, `δ_s - ε_t` and
+`Hom_g(M(λ - β), M(λ))` has dimension at most one. There is an explicit formula for the singular
+vector, stated and proved separately (9 statements, checked by comparator; the existence proof
+above was written before it and uses a limit instead): an explicit chain sum, not in the paper, for the roots `δ_s + ε_t`, `δ_s - ε_t` and
 `δ_s` of `osp`; the vector it gives has weight `λ - β`, is annihilated by `n⁺` on the hyperplane
 `2 (λ + ρ, β) = (β, β)`. Where it vanishes is also proved (5 statements): never for
 `osp(2M+1|2N)` and never for the roots `δ_s - ε_t`; for `osp(2M|2N)` and `δ_s + ε_t` exactly on

@@ -127,7 +127,9 @@ and of the chain-sum formula (`chain_*`), which need characteristic zero.
   The equations "weight `λ - β`, annihilated by the positive part of `g_0`" are affine in `τ`
   (`Model/Affine.lean`), on a finite-dimensional space of vectors that does not depend on `τ`;
   a linear system that has a non-zero solution for infinitely many `τ` has one for every `τ`,
-  in particular at `τ = 0`. No formula for the vector is obtained.
+  in particular at `τ = 0`. This argument alone gives no formula at the weights where the
+  candidate vanishes; the explicit formula, and the exact set where it vanishes, are the next two
+  items.
 
 * `OddSingularVector/Defs/OSPChain.lean` and `OddSingularVector/OSP/` (`ChainAbs`, `ChainScalar`,
   `ChainModel`, `ChainFormula`): a formula for the vector. For a position `p` of a `δ` and a
