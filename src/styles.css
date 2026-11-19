@@ -1,3 +1,19 @@
+#site-comments[hidden], #comments-jump[hidden] { display: none; }
+#site-comments { width: min(1080px, calc(100% - 40px)); margin: 48px auto 64px; scroll-margin-top: 90px; }
+#site-comments > section > h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 8px; }
+#site-comments .discussion-note { color: var(--muted); font-size: 13px; }
+#site-comments .chatcomment { color: var(--text); background: var(--surface); border-color: var(--line); border-radius: var(--radius); font-family: var(--sans); margin-top: 20px; }
+#site-comments .chatcomment h2 { font-family: var(--serif); font-size: 21px; }
+#site-comments .chatcomment :is(label,.cc-note,.cc-empty,.cc-eyebrow,.cc-status,.cc-replying,time) { color: var(--muted); }
+#site-comments .chatcomment :is(input,textarea,.cc-preview) { color: var(--text); background: var(--bg); border-color: var(--line); }
+#site-comments .chatcomment :is(article,.cc-reply) { border-color: var(--line); }
+#site-comments .chatcomment a { color: var(--accent); }
+#site-comments .chatcomment button { background: var(--accent-soft); color: var(--accent); }
+#site-comments .chatcomment button[type=submit] { background: var(--accent); color: var(--bg); }
+#site-comments .chatcomment .cc-meta { flex-wrap: wrap; gap: 4px 14px; }
+#site-comments .chatcomment .cc-reply { margin-left: 10px; padding-left: 10px; }
+@media(max-width:600px) { #site-comments { width: calc(100% - 24px); } #site-comments .chatcomment { padding: 18px 14px; } #site-comments .chatcomment .cc-actions { gap: 8px; } }
+
 /* Design tokens. Light: warm paper, ink, a deep teal accent and copper for highlights; dark: the
    same hues on slate. Headings are set in a serif, text in the system sans. */
 :root {

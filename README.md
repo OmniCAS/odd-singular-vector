@@ -1,5 +1,7 @@
 # odd-singular-vector
 
+Optional ChatComment setup: [Comments](docs/comments.md).
+
 A Lean 4 formalization of
 
 > Jie Liu, Li Luo, Weiqiang Wang, *Odd singular vector formula for general linear Lie
