@@ -1299,6 +1299,97 @@ items:
     **同态（`hom_eq_zero_of_primitive`）。** 同态由最高权向量的像决定，而这个像是权 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量。
 
     **范围。** 只对 \(\delta\) 在前的 Borel。论文的 Conjecture 8 只说超平面上 \(\mathrm{Hom}=\mathbb C\)；超平面外为零是经典的事实（中心特征标），不是新结果。
+- id: def-osp-eps
+  title: 草稿：\(\epsilon\) 在前的 Borel（论文的 (II)）的可信定义
+  paper: 论文之外（\(\mathfrak{osp}(2M|2N)\) 的另一个 Borel，\(C\) 型的标准 Borel）
+  group: osp
+  kind: definition
+  status: stated
+  lean:
+  - name: OddSingularVector.chainE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.IsPosE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.vermaIdealE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.VermaE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.hwvE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.IsPrimitiveE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.AtypicalPlusE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.AtypicalMinusE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.ordE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.posE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.atE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.ellE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.rowsE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.colsE
+    file: OddSingularVector/Defs/OSPEps.lean
+  - name: OddSingularVector.chainDownE
+    file: OddSingularVector/Defs/OSPEps.lean
+  uses:
+  - def-osp
+  - def-osp-chain
+  summary: '**草稿，待审。** 包络代数仍是 \(U(\mathfrak{osp}(2M|2N))\)（`UO K false N M`），只换“正”的生成元：次序 \(\epsilon_1\prec\dots\prec\epsilon_M\prec\delta_1\prec\dots\prec\delta_N\prec\bar\delta_N\prec\dots\prec\bar\epsilon_1\)，奇单根 \(\epsilon_M-\delta_1\)。Verma 模 `VermaE`、最高权向量 `hwvE`、被 \(\mathfrak n^+\) 零化 `IsPrimitiveE`、超平面 `AtypicalPlusE`、`AtypicalMinusE`、链和元素 `chainE`。'
+  notes: |
+    **草稿**：可信定义在审查之前不能作为任何“已证”的依据；这里没有证明，也不进 comparator 配置。
+
+    **记号。** \(\epsilon_k\) 是向量 \((0,N+k-1)\)（同 `Defs/OSP.lean`）；**\(\delta_q\) 是 \((0,q-1)\)**，与 Borel (I) 的文件（那里位置 \(p\) 是 \(\delta_{N-p}\)）不同，这样 \(\delta\) 的位置 \(0<1<\dots<N-1\) 就是论文 (II) 的次序 \(\delta_1\prec\dots\prec\delta_N\)。\(T_{a,b}\) 为正当且仅当 \((0,a)\) 在 \((0,b)\) 之前（`ordE`）；所有 \(P_{a,b}\) 为正，\(Q_{a,b}\) 都不是。
+
+    **\(\rho\) 与超平面。** \(\rho=\sum_k(M-k-N)\epsilon_k+\sum_q(N+1-q)\delta_q\)；\(\beta=\epsilon_p+\delta_q\)：\(a_p-b_q+M-2N-p+q-1=0\)；\(\beta=\epsilon_p-\delta_q\)：\(a_p+b_q+M-p-q+1=0\)（\(\lambda=\sum a_p\epsilon_p+\sum b_q\delta_q\)）。
+
+    **链和。** 论文 Definition 5.1 对 (II) 的写法：\(A(x)=\ell(i_0)-\ell(x)\)，\(\ell(\delta_q)=b_q+N+1-q\)，\(\ell(\bar\delta_q)=-\ell(\delta_q)\)；\(B(k)=a_p-a_k+(k-p)\)。
+
+    **核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/eps_first_defs_check.py` 把定义逐字转写成 Python，在 \(N+M\le5\) 的全部 \(\mathfrak{osp}(2M|2N)\)、全部奇正根上用 PBW 基的 Verma 模核对：正生成元恰好张成 (II) 的 \(\mathfrak n^+\)；两个一次式就是 \((\lambda+\rho,\beta)\)，超平面上奇异向量一维、超平面外为零；链和向量的权、被 \(\mathfrak n^+\) 零化、张成、单根单项式的系数为 \(\pm1\)；故意改错的三种定义都会失败。
+- id: eps-borel
+  title: 草稿：\(\epsilon\) 在前的 Borel 的陈述（\(\beta=\epsilon_p\pm\delta_q\)）
+  paper: 论文之外（\(\mathfrak{osp}(2M|2N)\) 的 Borel (II)）
+  group: osp
+  kind: theorem
+  status: stated
+  lean:
+  - name: OddSingularVector.eps_plus_weight
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_plus_primitive
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_plus_ne_zero
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_plus_unique
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_plus_hom
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_plus_off
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_hom_plus_off
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_minus_weight
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_minus_primitive
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_minus_ne_zero
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_minus_unique
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_minus_hom
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_minus_off
+    file: Challenge/OspEps.lean
+  - name: OddSingularVector.eps_hom_minus_off
+    file: Challenge/OspEps.lean
+  uses:
+  - def-osp-eps
+  summary: '**草稿，待审，没有证明。** \(\mathfrak{osp}(2M|2N)\)、\(\epsilon\) 在前的 Borel、\(\beta=\epsilon_p\pm\delta_q\)：链和向量的权是 \(\lambda-\beta\)、处处非零；超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上被 \(\mathfrak n^+\) 零化并张成，\(\mathrm{Hom}=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。照 \(\delta\) 在前的几组（[链和公式](#/item/chain-formula)、[张成](#/item/chain-unique)、[超平面之外](#/item/off-hyperplane)）。'
+  notes: |
+    只有陈述（`Challenge/OspEps.lean`，14 条，没有 Solution，不进 comparator 配置）；陈述与[定义](#/item/def-osp-eps)都是草稿，待 Fable 会话审查。纸面证明见 `paper/main.tex` 第 2–6 节（两种 Borel 一起写）。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10

@@ -201,8 +201,14 @@ hyperplane (`*_off`), which need characteristic zero.
 
 ## Stated, not proved
 
-Nothing: every statement of the files of `Challenge/` is proved, and every file of `Challenge/`
-has a solution file.
+`Challenge/OspEps.lean` (**draft, under review**; no solution file, in no comparator configuration):
+14 statements for `osp(2M|2N)` with the other Borel subalgebra, the `ε`'s first (Borel (II) of the
+paper of this repository), and the roots `β = ε_p ± δ_q`: the chain-sum vector `chainE • v_λ⁺` has
+weight `λ - β` and never vanishes; on the hyperplane `2 (λ + ρ, β) = (β, β)` it is annihilated by
+`n⁺` and spans, and `Hom_g(M(λ - β), M(λ)) = ℂ`; off the hyperplane there is no singular vector and
+`Hom = 0`. The definitions (`OddSingularVector/Defs/OSPEps.lean`: the positive generators, the
+Verma module, the hyperplanes, the chain sum) are a draft as well. Every other file of `Challenge/`
+has a solution file and all its statements are proved.
 
 ## Computed, not proved
 
@@ -227,7 +233,8 @@ of the project notes (outside this repository) and tested in the same way: 152 c
 Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
 the exceptional Lie superalgebras. For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
 the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes; and
-the other Borel subalgebra of `osp(2M|2N)` (`ε` first, the distinguished one for type `C`).
+the proofs for the other Borel subalgebra of `osp(2M|2N)` (`ε` first, the distinguished one for
+type `C`), whose definitions and statements are a draft (above).
 
 ## Differences from the paper
 
