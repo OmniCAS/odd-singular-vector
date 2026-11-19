@@ -93,7 +93,7 @@ Let $\g$ be a basic Lie superalgebra over $\C$, with a non-degenerate even invar
 Let $\g$ be a basic Lie superalgebra, $\beta$ an isotropic positive odd root and $\lambda$ a $\beta$-atypical weight. Then $\Hom_\g(M(\lambda-\beta),M(\lambda))=\C$.
 \end{conjecture}
 
-For $\g=\osp(2m|2n)$ and $\osp(2m+1|2n)$ they showed that their formula also gives the singular vector for the roots $\beta=\delta_s-\epsilon_t$ \cite[Proposition 9]{LLW}, so that the conjecture holds for these roots; for the other half of the isotropic roots, $\beta=\delta_s+\epsilon_t$, they computed one example, $\osp(6|2)$ and $\beta=\delta_1+\epsilon_1$ \cite[Example 10]{LLW}, and wrote that finding a closed formula in general remained a challenging and interesting problem.
+As stated in \cite{LLW}, the conjecture holds for $\gl(m|n)$ by their Theorem~1, and for the exceptional Lie superalgebra $D(2|1;\zeta)$ by \cite[Lemma 2.3]{CW17}, where formulas for the singular vectors are given. For $\g=\osp(2m|2n)$ and $\osp(2m+1|2n)$ they showed that their formula also gives the singular vector for the roots $\beta=\delta_s-\epsilon_t$ \cite[Proposition 9]{LLW}, so that the conjecture holds for these roots; for the other half of the isotropic roots, $\beta=\delta_s+\epsilon_t$, they computed one example, $\osp(6|2)$ and $\beta=\delta_1+\epsilon_1$ \cite[Example 10]{LLW}, and wrote that finding a closed formula in general remained a challenging and interesting problem.
 
 \subsection{Results}
 Throughout, $\g=\osp(\ell|2n)$ with $\ell=2m$ or $2m+1$, $n\ge1$, $\ell\ge1$. We use one of the following two Borel subalgebras (Section~\ref{sec:prelim}); they are given by their simple roots.
@@ -137,7 +137,7 @@ Let $\beta$ be an odd positive root for \ref{B1} or \ref{B2}, and let $W(\lambda
 \begin{enumerate}[label=(\alph*)]
 \item For every $\lambda$, $W(\lambda)$ has weight $\lambda-\beta$ and is annihilated by the positive part $\nzp$ of the even subalgebra $\g_0=\gl(r)\oplus\kk$ of Section~\ref{ss:grading}. If $2(\lambda+\rho,\beta)=(\beta,\beta)$, then $W(\lambda)\in\Sing_\beta(\lambda)$.
 \item Let $c_0(\lambda)$ be the coefficient in $W(\lambda)$ of the PBW monomial in the simple root vectors (Lemma~\ref{lem:m0}). Then $c_0=\pm2l_t$ for \ref{B1}, $\ell=2m$ and $\beta=\delta_s+\epsilon_t$, and $c_0=\pm1$ in all other cases. Moreover $W(\lambda)=0$ if and only if $c_0(\lambda)=0$.
-\item $W=c_0\,v$ for a unique family $v(\lambda)$ whose coefficients in a PBW basis are polynomials in $\lambda$; $v(\lambda)\ne0$ for every $\lambda$, and $\Sing_\beta(\lambda)=\C v(\lambda)$ whenever $2(\lambda+\rho,\beta)=(\beta,\beta)$.
+\item $W=c_0\,v$ for a unique family $v(\lambda)$ whose coefficients in a PBW basis are polynomials in $\lambda$; $v(\lambda)\ne0$ for every $\lambda$, and $\Sing_\beta(\lambda)=\C v(\lambda)$ whenever $2(\lambda+\rho,\beta)=(\beta,\beta)$. Where $c_0=\pm2l_t$ vanishes, $v(\lambda)=\pm\frac12\partial_\beta W(\lambda)$, the derivative of $W$ along $\beta$, which is again an explicit chain sum (Proposition~\ref{prop:derivative}).
 \end{enumerate}
 \end{theorem}
 
@@ -161,6 +161,7 @@ $\dim\Hom_\g(M(\lambda-\beta),M(\lambda))\le1$ for every $\lambda$, $\beta=\delt
 Theorem~\ref{thm:formula}(a) & checked & proved here \\
 Theorem~\ref{thm:formula}(b): where $W$ vanishes & checked & proved here \\
 Theorem~\ref{thm:formula}(c): $W$ spans $\Sing_\beta(\lambda)$ where $W\ne0$ & checked, except $\beta=\delta_s$ for $\ell=1$ (proved here) & proved here \\
+Theorem~\ref{thm:formula}(c): on $l_t=0$, $\frac12\partial_\beta W$ is a non-zero singular vector and spans (Proposition~\ref{prop:derivative}) & checked & --- \\
 Theorem~\ref{thm:formula}(c): $W/c_0$ is a polynomial family & proved here & proved here \\
 \bottomrule
 \end{tabular}
@@ -540,8 +541,27 @@ Theorem~\ref{thm:main}(a) is Corollary~\ref{cor:offH}. For (b), $0\ne v(\lambda)
 \end{proof}
 
 \begin{remark}
-On the hyperplane $l_t=0$ (for \ref{B1}, $\ell=2m$, $\beta=\delta_s+\epsilon_t$) the chain sum $W(\lambda)$ is zero and the singular vector is $v(\lambda)$; there $H_\beta$ gives $a_s+s-m=0$ as well. The existence of a non-zero singular vector on all of $H_\beta$ therefore needs the division by $c_0$, but no limit argument.
+On the hyperplane $l_t=0$ (for \ref{B1}, $\ell=2m$, $\beta=\delta_s+\epsilon_t$) the chain sum $W(\lambda)$ is zero and the singular vector is $v(\lambda)$; there $H_\beta$ gives $a_s+s-m=0$ as well. The existence of a non-zero singular vector on all of $H_\beta$ therefore needs the division by $c_0$, but no limit argument. On that hyperplane the division can also be avoided, by differentiating along $\beta$.
 \end{remark}
+
+For a polynomial family $\lambda\mapsto X(\lambda)$ in $U(\n^-)$ (coefficients polynomial in $\lambda$ in a PBW basis) let $\partial_\beta X(\lambda)=\frac{d}{d\tau}X(\lambda+\tau\beta)\big|_{\tau=0}$. Write $W(\lambda)=\mathcal W(\lambda)v_\lambda$ and $v(\lambda)=\mathcal V(\lambda)v_\lambda$ with $\mathcal W$, $\mathcal V$ such families; $\mathcal W$ is the chain-sum element of Definition~\ref{def:W}, and $\mathcal W=c_0\mathcal V$ since $u\mapsto uv_\lambda$ is injective. Put $\partial_\beta W(\lambda)=(\partial_\beta\mathcal W)(\lambda)\,v_\lambda$.
+
+\begin{proposition}[The derivative formula]\label{prop:derivative}
+Let \ref{B1}, $\ell=2m$ and $\beta=\delta_s+\epsilon_t$. Then $\partial_\beta W(\lambda)$ is given by Definition~\ref{def:W} with each coefficient $\prod_{x\in R\setminus I}A(x)\prod_{k\in C\setminus K}B(k)$ replaced by its derivative along $\beta$, computed by the product rule from
+\[
+\partial_\beta A(\epsilon_t)=-2,\qquad\partial_\beta A(x)=-1\ (x\in R,\ x\ne\epsilon_t),\qquad\partial_\beta B(k)=1 .
+\]
+\begin{enumerate}[label=(\alph*)]
+\item $[\partial_\beta W(\lambda):m_0]=\pm2$ for every $\lambda$; in particular $\partial_\beta W(\lambda)\ne0$.
+\item If $l_t=0$, then $\partial_\beta W(\lambda)=\pm2\,v(\lambda)$. Hence, if moreover $\lambda\in H_\beta$, then $\partial_\beta W(\lambda)$ is a singular vector and $\Sing_\beta(\lambda)=\C\,\partial_\beta W(\lambda)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Along $\lambda+\tau\beta$ the coordinates $a_s$ and $b_t$ increase by $\tau$ and the others do not change. So $l$ increases by $\tau\epsilon_t$, and $\partial_\beta A(x)=(\nu-\wt(x),\epsilon_t)=-1-(\wt(x),\epsilon_t)$, which is $-2$ for $x=\epsilon_t$ and $-1$ for the other $x\in R$ (note $\eb t\notin R$); and $\partial_\beta B(k)=1$. The chain monomials do not depend on $\lambda$. Differentiating $\mathcal W=c_0\mathcal V$ gives $\partial_\beta\mathcal W=(\partial_\beta c_0)\mathcal V+c_0\,\partial_\beta\mathcal V$, with $\partial_\beta c_0=\pm2$ by Proposition~\ref{prop:c0}. The $m_0$-coefficient is the coefficient of the PBW monomial $m_0$, a linear function on $U(\n^-)$ that does not depend on $\lambda$; so $[\partial_\beta W:m_0]=\partial_\beta c_0=\pm2$, which is (a). If $l_t=0$ then $c_0(\lambda)=0$ and $\partial_\beta\mathcal W(\lambda)=\pm2\mathcal V(\lambda)$; the rest is Theorem~\ref{thm:normal}(b) and Theorem~\ref{thm:main}.
+\end{proof}
+
+Thus for \ref{B1} and the roots $\delta_s+\epsilon_t$ every point of $H_\beta$ has an explicit spanning singular vector given by a chain sum without division: $W(\lambda)$ where $l_t\ne0$ (or $\ell$ is odd), and $\partial_\beta W(\lambda)$ where $l_t=0$.
 
 %======================================================================
 \section{Comparison with known formulas}\label{sec:compare}
@@ -569,17 +589,18 @@ For $\ell=2$ and \ref{B2}, $\g_0=\gl(1)\oplus\spn(2n)$, $C=\emptyset$, and for $
 This section is for readers who want to check what has been verified. The Lean development is in the directory \lean{lean/} of the repository \url{https://github.com/OmniCAS/odd-singular-vector} (currently private). It uses Lean~4 and Mathlib, both at version \texttt{v4.35.0}. It formalizes the paper \cite{LLW} (Theorem~1, Example~2 and Proposition~9) and, for $\osp$ with the Borel subalgebra \ref{B1}, the statements listed in Section~\ref{ss:status}.
 
 \subsection{What has to be trusted}
-The development separates statements from proofs: the statements are in \lean{lean/Challenge/}, the definitions they use in \lean{lean/OddSingularVector/Defs/}, and these directories import nothing else from the repository (checked by a script). For the statements about $\osp$ a reader has to read three files: \lean{Defs/GL.lean} ($170$ lines), \lean{Defs/OSP.lean} ($259$ lines) and \lean{Defs/OSPChain.lean} ($148$ lines). They define:
+The development separates statements from proofs: the statements are in \lean{lean/Challenge/}, the definitions they use in \lean{lean/OddSingularVector/Defs/}, and these directories import nothing else from the repository (checked by a script). For the statements about $\osp$ a reader has to read four files: \lean{Defs/GL.lean} ($170$ lines), \lean{Defs/OSP.lean} ($259$ lines), \lean{Defs/OSPChain.lean} ($148$ lines) and \lean{Defs/OSPChainDeriv.lean} ($59$ lines). They define:
 \begin{itemize}
 \item the root vectors of $\osp(2m|2n)$ and $\osp(2m+1|2n)$ as explicit matrices (\lean{Gen}, \lean{mat}), and the enveloping algebra \lean{UO} of their span: the free algebra on the generators modulo every linear relation among the matrices and the relations $xy-(-1)^{|x||y|}yx=[x,y]$, where the super bracket is computed with the matrices. No structure constant is typed in. For $\osp(2m|2n)$ the matrices are those printed in \cite[\S2.4]{LLW}, with one sign corrected: with the printed sign of $e_{\delta_i-\delta_j}$ the matrices do not span a Lie superalgebra;
 \item the Verma module \lean{VermaO} as the quotient of \lean{UO} by the left ideal generated by the positive root vectors and the elements $h-\lambda(h)$, with its highest weight vector \lean{hwvO}; ``annihilated by $\n^+$'' (\lean{IsPrimitiveO}) and ``has weight $\mu$'' (\lean{HasWeightO});
 \item the atypicality conditions \eqref{eq:hyperplanes} (\lean{Atypical}, \lean{AtypicalPlus}, \lean{AtypicalZero}) and the weights $\lambda-\beta$;
-\item the element \lean{chainO} of Definition~\ref{def:W} for the three kinds of roots of \ref{B1}, with the root vectors $F(x,y)$ written in terms of the generators (\lean{FO}), the order \eqref{eq:order1} (\lean{posO}, \lean{atO}), and the linear forms $A$, $B$ (through \lean{ellO}).
+\item the element \lean{chainO} of Definition~\ref{def:W} for the three kinds of roots of \ref{B1}, with the root vectors $F(x,y)$ written in terms of the generators (\lean{FO}), the order \eqref{eq:order1} (\lean{posO}, \lean{atO}), and the linear forms $A$, $B$ (through \lean{ellO});
+\item the line $\lambda+\tau\beta$ for $\beta=\delta_s+\epsilon_t$ (\lean{linePlus}) and the element \lean{dchainO}, the chain sum of Proposition~\ref{prop:derivative} with the coefficients differentiated by the product rule.
 \end{itemize}
 Homomorphisms are $U$-linear maps, without a parity condition. The statements are over $\C$; the proofs work over any field of characteristic zero.
 
 \subsection{How the statements are checked}
-Each file \lean{Challenge/X.lean} contains statements with the placeholder proof \lean{sorry}; the file \lean{Solution/X.lean} contains the same statements with proofs that import the development. The tool \lean{comparator} \cite{Comparator} checks, for each such pair, that the solution states exactly the theorems of the challenge, that the proofs use no axioms beyond \lean{propext}, \lean{Quot.sound} and \lean{Classical.choice}, and that the exported proofs are accepted by the Lean kernel. There are thirteen pairs, with $37$ statements in all (Appendix~\ref{app:table}). Twelve of them were accepted on the sources of commit \texttt{039edd8} of the repository, and the thirteenth (\lean{osp-chain-unique}) on those of commit \texttt{999318a}, which adds files and changes none of the files on which the other twelve depend. The runs were made on macOS, where the sandbox \lean{landrun} used by \lean{comparator} is not available; there the same checks run without a sandbox, which is adequate for checking one's own files.
+Each file \lean{Challenge/X.lean} contains statements with the placeholder proof \lean{sorry}; the file \lean{Solution/X.lean} contains the same statements with proofs that import the development. The tool \lean{comparator} \cite{Comparator} checks, for each such pair, that the solution states exactly the theorems of the challenge, that the proofs use no axioms beyond \lean{propext}, \lean{Quot.sound} and \lean{Classical.choice}, and that the exported proofs are accepted by the Lean kernel. There are fourteen pairs, with $43$ statements in all (Appendix~\ref{app:table}); all fourteen were accepted on the sources of commit \texttt{445ee55} of the repository. The runs were made on macOS, where the sandbox \lean{landrun} used by \lean{comparator} is not available; there the same checks run without a sandbox, which is adequate for checking one's own files.
 
 Before and after changes to the definitions, scripts transcribe them into exact rational arithmetic and evaluate the statements on small cases (all $\osp(\ell|2n)$ with $n+m\le4$ for the formula, $152$ cases), and check that deliberately wrong variants fail. This tests the statements; it proves nothing.
 
@@ -591,13 +612,14 @@ Before and after changes to the definitions, scripts transcribe them into exact 
 \item \emph{Existence in Conjecture~\ref{conj:llw}.} The checked statement \lean{conjecture_8_plus_exists} is proved without the formula: along the line $\lambda+\tau\beta$ the Casimir candidate is non-zero for all but finitely many $\tau$, and a linear system with non-zero solutions for infinitely many values of an affine parameter has one for every value.
 \item \emph{The formula.} Lemma~\ref{lem:CH} and Proposition~\ref{prop:chain-gamma} are formalized as stated, independently of $\osp$ (\lean{aeval_prod_mul_apply_eq_zero}, \lean{chainSum_eq_aeval_divByMonic}, \lean{chainSum_eq_aeval}); Proposition~\ref{prop:casimir-product} is \lean{wCas_eq_chainO}, with constants $4^{|R|}2^{|C|}$.
 \item \emph{Where $W$ vanishes.} Instead of the $m_0$-coefficient, the development computes the term of top degree of the image of $W(\lambda)$ in the Fock space, filtering the chain sums by degree; for $\so(2m)$ and $\delta_s+\epsilon_t$ the two chains of Proposition~\ref{prop:c0} reappear and their coefficients add up to a multiple of $l_t$. On $l_t=0$ the vector is shown to be zero by the uniqueness argument, as in Theorem~\ref{thm:normal}(a).
+\item \emph{The derivative.} Proposition~\ref{prop:derivative} is proved without $v$: in the Fock space the lowering generators act independently of the weight, so along the line $\lambda+\tau\beta$ the chain-sum vector is a polynomial in $\tau$, while the other generators act by operators that are affine in the weight (\lean{Theta_affine}). Taking the coefficient of $\tau$ in an identity $(T_0+\tau T_1)w(\tau)=0$ with $w(0)=0$ gives $T_0w'(0)=0$ (\lean{line_deriv}); non-vanishing comes from the slope of the leading coefficient along the line.
 \end{itemize}
 
 \subsection{What is not formalized}
 \begin{itemize}
 \item Everything about the Borel subalgebra \ref{B2}.
 \item Theorem~\ref{thm:main}(a) as a statement (the reduction is formalized), and the uniqueness for the root $\delta_s$ of $\osp(1|2n)$.
-\item Theorem~\ref{thm:normal}(b): that $W/c_0$ is a polynomial family.
+\item Theorem~\ref{thm:normal}(b) as stated: that $W/c_0$ is a polynomial family. Its values where $c_0=0$, that is $\pm\frac12\partial_\beta W$ on $l_t=0$, are checked (Proposition~\ref{prop:derivative}), and where $c_0\ne0$, $W$ itself is checked to span; so for \ref{B1} and the roots $\delta_s\pm\epsilon_t$ every point of $H_\beta$ has a checked explicit spanning vector.
 \item Section~\ref{sec:compare}, Corollary~3, Section~2.3 (Kac modules) and Example~10 of \cite{LLW}, and Conjecture~\ref{conj:llw} for the exceptional Lie superalgebras.
 \end{itemize}
 
@@ -607,16 +629,16 @@ Before and after changes to the definitions, scripts transcribe them into exact 
 \toprule
 Directory of \lean{lean/} & Content & Lines \\
 \midrule
-\lean{Challenge/} & the $37$ statements & 633 \\
-\lean{OddSingularVector/Defs/} & trusted definitions & 577 \\
+\lean{Challenge/} & the $43$ statements & 725 \\
+\lean{OddSingularVector/Defs/} & trusted definitions & 636 \\
 \lean{OddSingularVector/} (top level) & \cite{LLW}, Theorem 1 and Example 2 & 1307 \\
 \lean{OddSingularVector/Model/} & the Fock-space model & 2712 \\
-\lean{OddSingularVector/OSP/} & $\osp$: Proposition 9 of \cite{LLW}, Sections~\ref{sec:reduction}--\ref{sec:normal} & 18031 \\
-\lean{Solution/} & the proofs of the statements & 484 \\
+\lean{OddSingularVector/OSP/} & $\osp$: Proposition 9 of \cite{LLW}, Sections~\ref{sec:reduction}--\ref{sec:normal} & 18799 \\
+\lean{Solution/} & the proofs of the statements & 545 \\
 \bottomrule
 \end{tabular}
 \end{center}
-The whole development has about $23{,}800$ lines.
+The whole development has about $24{,}800$ lines.
 
 \subsection{How this work was produced}
 The Lean development and the text of this paper were written with the help of AI coding agents (Claude models of Anthropic, used through Claude Code), working on the authors' instructions. Every statement listed in Appendix~\ref{app:table} as checked has been accepted by \lean{comparator}, so its proof has been checked by the Lean kernel independently of how it was produced; the trusted definitions were compared with the text of \cite{LLW} and tested by computation. The arguments of Sections~\ref{sec:reduction}--\ref{sec:normal} that are not formalized were reviewed step by step by a separate instance of the model, which also recomputed them numerically in small cases, and they were checked by exact computations in small ranks (for all odd roots of both Borel subalgebras with $n+m\le5$); they have not been checked by a human referee. The authors take responsibility for the whole content.
@@ -628,7 +650,7 @@ The Lean development and the text of this paper were written with the help of AI
 \section{Results and their formal counterparts}\label{app:table}
 %======================================================================
 
-All Lean names are in the namespace \lean{OddSingularVector}. ``Checked'' means that the statement is among the $37$ statements accepted by \lean{comparator}; other names are theorems of the development. All formal statements concern the Borel subalgebra \ref{B1}; \lean{odd = true} is $\osp(2m+1|2n)$ and \lean{odd = false} is $\osp(2m|2n)$.
+All Lean names are in the namespace \lean{OddSingularVector}. ``Checked'' means that the statement is among the $43$ statements accepted by \lean{comparator}; other names are theorems of the development. All formal statements concern the Borel subalgebra \ref{B1}; \lean{odd = true} is $\osp(2m+1|2n)$ and \lean{odd = false} is $\osp(2m|2n)$.
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}}
 \toprule
@@ -643,13 +665,14 @@ Lemma~\ref{lem:CH}, Proposition~\ref{prop:chain-gamma} & \lean{aeval_prod_mul_ap
 Proposition~\ref{prop:casimir-product} & \lean{wCas_eq_chainO} \\
 Theorem~\ref{thm:W-invariant} & \lean{wCas_sing}, \lean{chainO_spec}; checked: \lean{chain_plus_weight}, \lean{chain_plus_primitive}, \lean{chain_minus_weight}, \lean{chain_minus_primitive}, \lean{chain_zero_weight}, \lean{chain_zero_primitive} \\
 Proposition~\ref{prop:c0}, Theorem~\ref{thm:normal}(a) & by the top degree in the model: \lean{chainSum_top}, \lean{wCas_top_B}, \lean{wCas_top_D}, \lean{wCas_eq_zero_iff_D}; checked: \lean{chain_plus_ne_zero_odd}, \lean{chain_plus_eq_zero_iff_even}, \lean{chain_minus_ne_zero}, \lean{chain_zero_ne_zero}, and \lean{chain_plus_singular}, \lean{chain_minus_singular}, \lean{chain_zero_singular} (non-vanishing where no $A(x)$, $B(k)$ vanishes) \\
-Theorem~\ref{thm:normal}(b) & not formalized \\
+Theorem~\ref{thm:normal}(b) & not formalized as stated; on $l_t=0$ see Proposition~\ref{prop:derivative} \\
+Proposition~\ref{prop:derivative} & \lean{dchainO_derivative}, \lean{line_deriv}, \lean{dchainO_spec}, \lean{dchainO_ne_zero}, \lean{dchainO_unique}; checked: \lean{dchain_plus_derivative} (both series, every $\lambda$), \lean{dchain_plus_ne_zero} ($\ell=2m$, every $\lambda$), \lean{dchain_plus_weight}, \lean{dchain_plus_primitive}, \lean{dchain_plus_singular}, \lean{dchain_plus_unique} ($\ell=2m$, $\lambda\in H_\beta$, $l_t=0$) \\
 Theorem~\ref{thm:main}(b) & checked: \lean{prop_9_hom} ($\delta_s-\epsilon_t$), \lean{conjecture_8_plus} ($\delta_s+\epsilon_t$), \lean{hom_delta} ($\delta_s$, $\ell\ge3$); that the formula spans: \lean{chain_plus_unique}, \lean{chain_minus_unique}, \lean{chain_zero_unique} \\
 Theorem~\ref{thm:main}(a); Borel \ref{B2}; uniqueness for $\delta_s$ and $\ell=1$ & not formalized \\
 \bottomrule
 \end{longtable}
 
-\subsection*{The 37 checked statements}
+\subsection*{The 43 checked statements}
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}}
 \toprule
@@ -669,6 +692,7 @@ Configuration & Statements \\
 \lean{osp-chain} (9) & \lean{chain_plus_weight}, \lean{chain_plus_primitive}, \lean{chain_plus_singular}, \lean{chain_minus_weight}, \lean{chain_minus_primitive}, \lean{chain_minus_singular}, \lean{chain_zero_weight}, \lean{chain_zero_primitive}, \lean{chain_zero_singular} \\
 \lean{osp-chain-zero} (5) & \lean{chain_plus_ne_zero_odd}, \lean{chain_plus_eq_zero_iff_even}, \lean{chain_minus_ne_zero}, \lean{chain_zero_ne_zero}, \lean{chain_plus_unique} \\
 \lean{osp-chain-unique} (3) & \lean{chain_minus_unique}, \lean{chain_zero_unique} ($\ell\ge3$), \lean{hom_delta} ($\beta=\delta_s$, $\ell\ge3$) \\
+\lean{osp-chain-deriv} (6) & \lean{dchain_plus_derivative}, \lean{dchain_plus_ne_zero}, \lean{dchain_plus_weight}, \lean{dchain_plus_primitive}, \lean{dchain_plus_singular}, \lean{dchain_plus_unique} \\
 \bottomrule
 \end{longtable}
 

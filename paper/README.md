@@ -7,7 +7,7 @@ vectors of `osp(ℓ|2n)` and the Lean formalization in [`../lean`](../lean). It 
 website. Sections 1–7 are ordinary mathematics; everything about Lean is in Section 8 and
 Appendix A.
 
-Status: **draft.** `main.pdf` (19 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+Status: **draft.** `main.pdf` (21 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
 build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
 addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -59,11 +59,14 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   **not** claim the conjecture in general (exceptional Lie superalgebras, other Borel subalgebras,
   `osp(2m+1|2n)` with the `ε`'s first are not treated).
 - Status of each statement (Table 1 of the paper): for the Liu–Luo–Wang Borel subalgebra, the
-  conjecture for `δ_s ± ε_t`, `Hom = ℂ` for `δ_s` (`ℓ ≥ 3`), and the weight, `n⁺`-annihilation,
-  exact zero set and spanning property of the chain-sum vector are checked in Lean (37 statements,
-  13 comparator configurations). The other Borel subalgebra, the vanishing off the hyperplane, the
-  uniqueness for `δ_s` in `osp(1|2n)`, and "`W/c₀` is a polynomial family" are proved in the paper
-  only. The formal existence proof of the conjecture uses a limit argument, not the formula.
+  conjecture for `δ_s ± ε_t`, `Hom = ℂ` for `δ_s` (`ℓ ≥ 3`), the weight, `n⁺`-annihilation,
+  exact zero set and spanning property of the chain-sum vector, and, on the hyperplane `l_t = 0`
+  where it vanishes, the same for its derivative along `β` (Proposition 6.4) are checked in Lean
+  (43 statements, 14 comparator configurations). So for `δ_s ± ε_t` every atypical weight has a
+  checked explicit spanning vector. The other Borel subalgebra, the vanishing off the hyperplane,
+  the uniqueness for `δ_s` in `osp(1|2n)`, and "`W/c₀` is a polynomial family" as stated are
+  proved in the paper only. The formal existence proof of the conjecture uses a limit argument,
+  not the formula.
 - The formula is **not** claimed to be new: its part inside `g_0` is the classical
   lowering-operator formula of Mickelsson–Zhelobenko algebras (Molev's survey, (2.16)–(2.17),
   (3.8); Mudrov–Stukopin), and the product-of-Casimirs form is the characteristic-identity
@@ -105,15 +108,16 @@ Literature:
    were not listed; MathSciNet and zbMATH were not searched. Repeat the search before submission.
 6. That Mudrov–Stukopin's Theorem 7.3 applies to `U(osp(ℓ|2n))` was checked only informally (the
    paper does not use it).
-7. The master's thesis of Wang Zhihong (ECNU, 2022) is cited with a translated title; decide
+7. Cheng–Wang (arXiv:1704.00846, `D(2|1;ζ)`) is cited only as stated in Liu–Luo–Wang; not read.
+8. The master's thesis of Wang Zhihong (ECNU, 2022) is cited with a translated title; decide
    whether to cite it and how.
 
 Formalization:
 
-8. Rerun the thirteen comparator configurations on Linux with the `landrun` sandbox at one tagged
-   commit; Section 8.2 now says that the runs were made on macOS without the sandbox, twelve at
-   `039edd8` and one at `999318a`.
-9. Make the Lean development public, with an archived snapshot; Section 8 gives the repository URL
+9. Rerun the fourteen comparator configurations on Linux with the `landrun` sandbox at a tagged
+   commit; Section 8.2 now says that the runs were made on macOS without the sandbox, all fourteen
+   on the sources of `445ee55`.
+10. Make the Lean development public, with an archived snapshot; Section 8 gives the repository URL
    (currently private) and should also give the commit. Freeze the line counts of Section 8.5.
 
 Policy (arXiv): generative AI tools are not listed as authors, and significant use must be
