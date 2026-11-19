@@ -7,7 +7,7 @@ vectors of `osp(ℓ|2n)`, of the exceptional Lie superalgebras `D(2,1;α)`, `G(3
 and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–8
 are ordinary mathematics; everything about Lean is in Section 9 and Appendix A.
 
-Status: **draft.** `main.pdf` (30 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+Status: **draft.** `main.pdf` (32 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
 build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
 addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -66,20 +66,29 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   central-character argument; `δ_s` for every `ℓ` odd) are checked in Lean. For the Borel
   subalgebra (II) of `osp(2m|2n)` (the `ε`'s first) and `β = ε_p ± δ_q`: the weight of the
   chain-sum vector, `n⁺`-annihilation on the hyperplane, that it never vanishes, that it spans,
-  `Hom = ℂ` on the hyperplane and `Hom = 0` off it are checked (`osp-eps`, 14 statements). In all
-  65 statements, 17 comparator configurations. So for both Borel subalgebras and all odd roots the
+  `Hom = ℂ` on the hyperplane and `Hom = 0` off it are checked (`osp-eps`, 14 statements). For
+  `D(2,1;α)` see the next item. In all 72 statements, 18 comparator configurations. So for both Borel subalgebras and all odd roots the
   statement "a line on the hyperplane, zero off it" is checked, with a checked explicit spanning
   vector at every atypical weight for the isotropic roots. Proved in the paper only: "`W/c₀` is a
   polynomial family" as stated (for (II), the value `c₀ = ±1`), and `n₀⁺`-annihilation off the
   hyperplane, which is a theorem of the development but not a checked statement. For (I) the formal
   existence proof of the conjecture uses a limit argument, not the formula; for (II) it uses the
   formula.
-- Exceptional types (Section 8, proved in the paper only, not in Lean): the same statement for
-  `D(2,1;α)` (`α ≠ 0, −1`), `G(3)` and `F(4)` with the Borel subalgebras of Table 2 (the distinguished
-  ones, and a second one of `F(4)`), including the non-isotropic root `δ` of `G(3)`; formula: one
-  shifted Casimir product per simple ideal of `g_0`. One of the three `F(4)` Borel subalgebras with
+- Exceptional types (Section 8, proved in the paper): the same statement for
+  `D(2,1;α)` (`α ≠ 0, −1`), `G(3)` and `F(4)` with the Borel subalgebras of Table 3 (the distinguished
+  ones, the two other ones of `D(2,1;α)` with one odd simple root, and a second one of `F(4)`),
+  including the non-isotropic root `δ` of `G(3)`; formula: one shifted Casimir product per simple
+  ideal of `g_0`. Checked in Lean (`d21`, 7 statements): `D(2,1;α)` with the distinguished Borel
+  subalgebra (first row of Table 3), Theorem 8.1 (zero off the hyperplane, a line on it, `Hom`), the
+  weight of `W`, `W` singular on the hyperplane, `W ≠ 0` for every `λ`, `W` spans; stated for every
+  `α` (for `α = 0, −1` the algebra is not simple, a side case that Section 8 does not consider); the
+  Lean `W` uses trace-form Casimirs and is a non-zero multiple of the paper's for `α ≠ 0, −1`. The
+  formal proof is a direct computation (weight spaces of dimension ≤ 4, a model in `gl(9|8)`), not
+  the argument of Section 8. Not in Lean: `G(3)`, `F(4)`, the general framework, and the two other
+  `D(2,1;α)` Borel subalgebras (an isomorphism `D(2,1;α) ≅ D(2,1;α')` carries them to the checked
+  case; that transfer is on paper only). One of the three `F(4)` Borel subalgebras with
   one odd simple root (grading of depth 4) is **not** covered, nor are Borel subalgebras with several
-  odd simple roots. Computational checks (exact arithmetic) cover all rows of Table 2 (the second
+  odd simple roots. Computational checks (exact arithmetic) cover all rows of Table 3 (the second
   `F(4)` Borel subalgebra with a run an order of magnitude smaller than the others). Literature: `D(2|1;ζ)` is Cheng–Wang (as stated in LLW); for
   `G(3)`, Cheng–Wang (2018, §1.5) call the odd-reflection formulas unknown, and Sale constructs the
   singular vector for the non-isotropic root `δ` (and for `δ_s` of `osp(2m+1|2n)`), leaving the
@@ -123,7 +132,8 @@ Mathematics:
    (workspace project `projects/11-17-odd-singular-vector-formalization/`: `scripts/exceptional/`,
    `playground/referee2/`, `playground/paper/`); decide whether to add them, together with the
    script that tests `Defs/OSPChain.lean` (152 cases), to the repository.
-4. Section 8: a human check (two model reviews so far, no errors found), in particular Lemma 8.4 (the `so(7)` spin case through `G_2`, which
+4. Section 8: a human check (two model reviews so far, no errors found; `D(2,1;α)` with its
+   distinguished Borel subalgebra is now also checked in Lean by another argument), in particular Lemma 8.4 (the `so(7)` spin case through `G_2`, which
    uses Kostant's theorem that regular nilpotent elements are conjugate), Theorem 8.8 (the
    Cayley–Hamilton argument) and Proposition 8.10(c) (the two chains have equal constants because
    `e_{ε1−ε2}` and `e_{ε3}` commute; the computations had found the resulting hyperplanes). The
@@ -153,10 +163,10 @@ Literature:
 
 Formalization:
 
-11. Rerun the seventeen comparator configurations on Linux with the `landrun` sandbox at a tagged
+11. Rerun the eighteen comparator configurations on Linux with the `landrun` sandbox at a tagged
    commit; Section 9.2 now says that the runs were made on macOS without the sandbox, thirteen on
    the sources of `445ee55`, `osp-conjecture` on `9b42926`, `osp-off-hyperplane` on `446aa5c`,
-   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`.
+   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`.
 12. Make the Lean development public, with an archived snapshot; Section 9 gives the repository URL
    (currently private) and should also give the commit. Freeze the line counts of Section 9.5.
 
