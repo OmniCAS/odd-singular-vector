@@ -4,15 +4,16 @@ Updated 2026-11-19.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the fifteen configurations
-(49 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the sixteen configurations
+(51 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
 for the two series, and separately the existence, the uniqueness for each series, and the
 conjecture for `osp(2M+1|2N)`), and a chain-sum formula for the singular vectors of `osp`, which
 is not in the paper (9 statements), with the exact set where the vector it gives vanishes
 (5 statements), uniqueness for the remaining roots (3 statements), and an explicit singular
 vector on the hyperplane where the chain-sum vector vanishes (6 statements); off the hyperplane
-there is no singular vector and no non-zero homomorphism (6 statements).
+there is no singular vector and no non-zero homomorphism (6 statements); and the uniqueness for
+the root `δ_s` without `M ≥ 1` (2 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -43,6 +44,7 @@ there is no singular vector and no non-zero homomorphism (6 statements).
 | `chain_minus_unique` | `Challenge/OspChainUnique.lean` | `δ_s - ε_t`, `β`-atypical `λ`: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of the chain-sum vector |
 | `chain_zero_unique` | `Challenge/OspChainUnique.lean` | the root `δ_s` of `osp(2M+1|2N)`, `M ≥ 1`, and `2 (λ + ρ, β) = (β, β)`: the same |
 | `hom_delta` | `Challenge/OspChainUnique.lean` | the root `δ_s` of `osp(2M+1|2N)`, `M ≥ 1`, and `2 (λ + ρ, β) = (β, β)`: `Hom_g(M(λ - β), M(λ)) = ℂ` |
+| `chain_zero_unique_all`, `hom_delta_all` | `Challenge/OspChainUniqueAll.lean` | the same two statements for every `M ≥ 0`; the new case is `M = 0`, `osp(1|2N)` |
 | `dchain_plus_derivative` | `Challenge/OspChainDeriv.lean` | `δ_s + ε_t`, the two series, every `λ`: the element `dchainO` is the derivative of the chain-sum element along `β` (the chain-sum element at `λ + τ β` is a polynomial in `τ` whose coefficient of `τ` is `dchainO`) |
 | `dchain_plus_ne_zero` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, every `λ`: the vector `dchainO • v_λ⁺` is not zero |
 | `dchain_plus_weight`, `dchain_plus_primitive`, `dchain_plus_singular` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, `β`-atypical `λ` with `l_t = 0` (where the chain-sum vector vanishes): `dchainO • v_λ⁺` has weight `λ - β`, is annihilated by `n⁺`, is a singular vector |
@@ -188,6 +190,15 @@ hyperplane (`*_off`), which need characteristic zero.
   `δ`-degree `-1` the map to the model is injective (`inj_Zs`). A homomorphism is determined by the
   image of the highest weight vector, which is such a vector.
 
+* `OddSingularVector/OSP/ChainUniqueAll.lean`: the root `δ_s` for `M = 0`, `osp(1|2N)`. Here
+  `g_0 = gl(N)` and the odd lowering generators are the `Rm a`; the highest odd generator
+  `T N (N-1)` of `UniqueB.lean` does not exist, and its place is taken by `Rm (N-1)`, the root
+  vector of `-δ_1`. In the row `none` of the matrix of the symbols the entries in the columns
+  `(0, b)`, `b + 1 < N`, vanish (`col_elim`), and by its symmetry they are the symbols at `Rm b`;
+  the remaining symbol is invariant, so it involves only the simple generators of `gl(N)`
+  (`pderiv_eq_zero_of_invB`), and its exponent is fixed by the weight (`topData_zero`). The last
+  steps are those of `UniqueGen.lean`.
+
 ## Stated, not proved
 
 Nothing: every statement of the files of `Challenge/` is proved, and every file of `Challenge/`
@@ -215,9 +226,8 @@ of the project notes (outside this repository) and tested in the same way: 152 c
 
 Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
 the exceptional Lie superalgebras. For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
-the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes; the
-uniqueness for the root `δ_s` of `osp(1|2N)` (the case `M = 0`); and the other Borel subalgebra of `osp(2M|2N)` (`ε` first, the
-distinguished one for type `C`).
+the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes; and
+the other Borel subalgebra of `osp(2M|2N)` (`ε` first, the distinguished one for type `C`).
 
 ## Differences from the paper
 

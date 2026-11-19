@@ -1129,7 +1129,13 @@ items:
   - OddSingularVector.chain_minus_unique
   - OddSingularVector.chain_zero_unique
   - OddSingularVector.hom_delta
+  - OddSingularVector.chain_zero_unique_all
+  - OddSingularVector.hom_delta_all
   lean:
+  - name: OddSingularVector.hom_delta_all
+    file: Challenge/OspChainUniqueAll.lean
+  - name: OddSingularVector.chain_zero_unique_all
+    file: Challenge/OspChainUniqueAll.lean
   - name: OddSingularVector.hom_delta
     file: Challenge/OspChainUnique.lean
   - name: OddSingularVector.chain_zero_unique
@@ -1144,20 +1150,30 @@ items:
     file: OddSingularVector/OSP/ChainUnique.lean
   - name: OddSingularVector.singFam_of_primitive_gen
     file: OddSingularVector/OSP/ChainUnique.lean
+  - name: OddSingularVector.hom_zero_all
+    file: OddSingularVector/OSP/ChainUniqueAll.lean
+  - name: OddSingularVector.chainO_zero_unique_all
+    file: OddSingularVector/OSP/ChainUniqueAll.lean
+  - name: OddSingularVector.topData_zero
+    file: OddSingularVector/OSP/ChainUniqueAll.lean
+  - name: OddSingularVector.hc_zero_of_ne_cZero
+    file: OddSingularVector/OSP/ChainUniqueAll.lean
   uses:
   - chain-zero
   - chain-formula
   - prop-9-unique
   - conj-8-plus-unique-b
-  summary: \(\beta=\delta_s-\epsilon_t\)（两型）、\(\lambda\) atypical：每个被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\) 的向量都是[链和向量](#/item/chain-formula)的倍数。\(\mathfrak{osp}(2M+1|2N)\)（\(M\ge1\)）的非迷向奇根 \(\beta=\delta_s\)、\(2(\lambda+\rho,\beta)=(\beta,\beta)\)：同样成立，并且 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。
+  summary: \(\beta=\delta_s-\epsilon_t\)（两型）、\(\lambda\) atypical：每个被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\) 的向量都是[链和向量](#/item/chain-formula)的倍数。\(\mathfrak{osp}(2M+1|2N)\)（每个 \(M\ge0\)，含 \(\mathfrak{osp}(1|2N)\)）的非迷向奇根 \(\beta=\delta_s\)、\(2(\lambda+\rho,\beta)=(\beta,\beta)\)：同样成立，并且 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)。
   notes: |
-    已证并通过 comparator（`comparator/osp-chain-unique.json`，三个目标）。内部定理对任意特征零的域成立。
+    已证并通过 comparator（`comparator/osp-chain-unique.json` 三个目标：\(M\ge1\)；`comparator/osp-chain-unique-all.json` 两个目标：每个 \(M\ge0\)）。内部定理对任意特征零的域成立。
 
     **\(\delta_s-\epsilon_t\)（`chainO_minus_unique`）。** [Proposition 9 的唯一性](#/item/prop-9-unique)说每个这样的向量是 \(S_{-\beta}v_\lambda^+\) 的倍数；链和向量也是，而它[不为零](#/item/chain-zero)，所以两者相差非零标量。于是对这类根，链和公式与论文的公式 (7) 给出同一条线。
 
     **\(\delta_s\)（`chainO_zero_unique`、`hom_zero`）。** 权 \(\lambda-\delta_s\) 的向量的 \(\delta\)-次数是 \(-1\)，所以被 \(\mathfrak n^+\) 零化的向量来自一族多项式（`singFam_of_primitive_gen`）；[\(\mathfrak{osp}(2M+1|2N)\) 的唯一性](#/item/conj-8-plus-unique-b)对任意权成立，所以两族成比例。链和向量处处非零，给出非零同态。
 
-    **限制。** \(M=0\)（即 \(\mathfrak{osp}(1|2N)\)）没有包括：那里的唯一性需要另外的首项分析。论文的 Conjecture 8 只谈迷向根，所以 \(\delta_s\) 这一条不在猜想的范围里。
+    **\(M=0\)，即 \(\mathfrak{osp}(1|2N)\)（`chainO_zero_unique_all`、`hom_zero_all`）。** 这时 \(\mathfrak g_0=\mathfrak{gl}(N)\)，奇的降生成元是权 \(-\delta\) 的 \(R^-_a\)。[\(M\ge1\) 的唯一性](#/item/conj-8-plus-unique-b)里的“最高奇生成元” \(T_{N,N-1}\) 不存在，换成 \(-\delta_1\) 的根向量 \(R^-_{N-1}\)：符号矩阵在行 `none` 里、列 \((0,b)\)（\(b+1<N\)）上为零（`col_elim`），由对称性这些就是 \(R^-_b\) 处的符号（`hc_zero_of_ne_cZero`）；剩下的那个是不变多项式，只含 \(\mathfrak{gl}(N)\) 的单根变量，指数由权决定（`topData_zero`）。所以两族成比例。
+
+    **范围。** 论文的 Conjecture 8 只谈迷向根，所以 \(\delta_s\) 这一条不在猜想的范围里。
 
     **文献。** 对非迷向根，Sale（arXiv:1710.09966）已给出奇异向量的存在与显式公式（包括 \(\mathfrak{osp}(2m+1|2n)\) 的 \(\delta_s\)），没有确定 \(\mathrm{Hom}\) 的维数；这一条认证的是：链和向量张成，\(\mathrm{Hom}\) 恰好一维。（Sale 的文章由论文会话核对，本条的作者没有读。）
 - id: chain-deriv

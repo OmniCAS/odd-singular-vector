@@ -14,10 +14,11 @@
 #   comparator/osp-chain-zero.json   the chain-sum vector: where it vanishes (never, or exactly on l_t = 0 for osp(2M|2N) and delta_s + eps_t); it spans
 #   comparator/osp-chain-unique.json the chain-sum vector spans for delta_s - eps_t and for delta_s; Hom(M(lam - delta_s), M(lam)) = C
 #   comparator/osp-chain-deriv.json  osp(2M|2N), delta_s + eps_t, on l_t = 0 where the chain-sum vector vanishes: its derivative along beta is a singular vector and spans
+#   comparator/osp-chain-unique-all.json  the chain-sum vector spans for delta_s and Hom(M(lam - delta_s), M(lam)) = C, for every M (including osp(1|2N))
 #   comparator/osp-off-hyperplane.json  off the hyperplane 2 (lam + rho, beta) = (beta, beta): no singular vector of weight lam - beta, Hom = 0; roots delta_s +- eps_t and delta_s
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json comparator/osp-unique.json comparator/osp-plus-unique.json comparator/osp-plus.json comparator/osp-conjecture.json comparator/osp-chain.json comparator/osp-chain-zero.json comparator/osp-chain-unique.json comparator/osp-chain-deriv.json comparator/osp-off-hyperplane.json; do
+for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json comparator/osp-unique.json comparator/osp-plus-unique.json comparator/osp-plus.json comparator/osp-conjecture.json comparator/osp-chain.json comparator/osp-chain-zero.json comparator/osp-chain-unique.json comparator/osp-chain-deriv.json comparator/osp-off-hyperplane.json comparator/osp-chain-unique-all.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done

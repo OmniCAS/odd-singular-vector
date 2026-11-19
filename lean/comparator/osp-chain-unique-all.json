@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge.OspChainUniqueAll",
+    "solution_module": "Solution.OspChainUniqueAll",
+    "theorem_names": [
+        "OddSingularVector.chain_zero_unique_all",
+        "OddSingularVector.hom_delta_all"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}
