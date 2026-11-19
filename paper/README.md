@@ -7,7 +7,7 @@ vectors of `osp(ℓ|2n)`, of the exceptional Lie superalgebras `D(2,1;α)`, `G(3
 and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–8
 are ordinary mathematics; everything about Lean is in Section 9 and Appendix A.
 
-Status: **draft.** `main.pdf` (29 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+Status: **draft.** `main.pdf` (30 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
 build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
 addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -58,17 +58,22 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   otherwise. So Conjecture 8 of Liu–Luo–Wang holds for these Borel subalgebras of `osp`. It does
   **not** claim the conjecture in general (other Borel subalgebras, `osp(2m+1|2n)` with the `ε`'s
   first are not treated; for the exceptional Lie superalgebras see below).
-- Status of each statement (Table 1 of the paper): for the Liu–Luo–Wang Borel subalgebra, the
-  conjecture for `δ_s ± ε_t`, `Hom = ℂ` for `δ_s` (every odd `ℓ`, `osp(1|2n)` included), the weight, `n⁺`-annihilation,
-  exact zero set and spanning property of the chain-sum vector, and, on the hyperplane `l_t = 0`
-  where it vanishes, the same for its derivative along `β` (Proposition 6.4), and the vanishing
-  off the hyperplane for all three kinds of roots (Corollary 3.4, the classical central-character
-  argument; `δ_s` for every `ℓ` odd) are checked in Lean (51 statements, 16 comparator
-  configurations). So for the Liu–Luo–Wang Borel subalgebra and all three kinds of odd roots the
-  statement "a line on the hyperplane, zero off it" is checked, and for `δ_s ± ε_t` every atypical
-  weight has a checked explicit spanning vector. The other Borel subalgebra and "`W/c₀` is a
-  polynomial family" as stated are proved in the paper only. The formal existence proof of the conjecture uses a limit argument,
-  not the formula.
+- Status of each statement (Table 1 of the paper): for the Liu–Luo–Wang Borel subalgebra (I), the
+  conjecture for `δ_s ± ε_t`, `Hom = ℂ` for `δ_s` (every odd `ℓ`, `osp(1|2n)` included), the weight, `n⁺`-annihilation
+  on the hyperplane, exact zero set and spanning property of the chain-sum vector, and, on the
+  hyperplane `l_t = 0` where it vanishes, the same for its derivative along `β` (Proposition 6.4),
+  and the vanishing off the hyperplane for all three kinds of roots (Corollary 3.4, the classical
+  central-character argument; `δ_s` for every `ℓ` odd) are checked in Lean. For the Borel
+  subalgebra (II) of `osp(2m|2n)` (the `ε`'s first) and `β = ε_p ± δ_q`: the weight of the
+  chain-sum vector, `n⁺`-annihilation on the hyperplane, that it never vanishes, that it spans,
+  `Hom = ℂ` on the hyperplane and `Hom = 0` off it are checked (`osp-eps`, 14 statements). In all
+  65 statements, 17 comparator configurations. So for both Borel subalgebras and all odd roots the
+  statement "a line on the hyperplane, zero off it" is checked, with a checked explicit spanning
+  vector at every atypical weight for the isotropic roots. Proved in the paper only: "`W/c₀` is a
+  polynomial family" as stated (for (II), the value `c₀ = ±1`), and `n₀⁺`-annihilation off the
+  hyperplane, which is a theorem of the development but not a checked statement. For (I) the formal
+  existence proof of the conjecture uses a limit argument, not the formula; for (II) it uses the
+  formula.
 - Exceptional types (Section 8, proved in the paper only, not in Lean): the same statement for
   `D(2,1;α)` (`α ≠ 0, −1`), `G(3)` and `F(4)` with the Borel subalgebras of Table 2 (the distinguished
   ones, and a second one of `F(4)`), including the non-isotropic root `δ` of `G(3)`; formula: one
@@ -96,6 +101,9 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   shape of the vector only and says it could not reproduce the coefficients; it does not claim an
   error. Scripts: `projects/11-17-odd-singular-vector-formalization/playground/paper/su_zhang_*.py`
   in the workspace (outside this repository).
+- The trusted definitions for (II) (`Defs/OSPEps.lean`, not in Liu–Luo–Wang) were reviewed against
+  Sections 2 and 5 of the paper by a separate model instance before the proofs were written, and
+  tested by exact computation (`osp(2m|2n)`, `m, n ≥ 1`, `n + m ≤ 5`).
 - The unformalized arguments have been checked by a model reviewer and by exact computation, not by
   a human referee (Section 9.6). Section 8 was reviewed twice by separate model instances; the
   second review, given only the paper, found no ERROR and 3 GAP / 14 MINOR points, all addressed
@@ -109,7 +117,7 @@ Mathematics:
    Lemma 4.1 (elementary proof of the Jordan type of regular nilpotents of `so(2m)`) and Steps 3–5
    of Theorem 4.2 (now infinitesimal, without the unipotent group); Proposition 5.6 and
    Theorem 5.9 (the parameter-`γ` proof and the Cayley–Hamilton argument, which replace a
-   genericity argument; both are formalized for the Borel subalgebra (I)).
+   genericity argument; both are formalized, for the Borel subalgebras (I) and (II)).
 2. Section 7.1: the termwise translation between formula (7) of Liu–Luo–Wang and `W` is not done.
 3. Sections 7.2, 7.4 and 8.4 rest on computations whose scripts live outside the repository
    (workspace project `projects/11-17-odd-singular-vector-formalization/`: `scripts/exceptional/`,
@@ -145,10 +153,10 @@ Literature:
 
 Formalization:
 
-11. Rerun the sixteen comparator configurations on Linux with the `landrun` sandbox at a tagged
+11. Rerun the seventeen comparator configurations on Linux with the `landrun` sandbox at a tagged
    commit; Section 9.2 now says that the runs were made on macOS without the sandbox, thirteen on
    the sources of `445ee55`, `osp-conjecture` on `9b42926`, `osp-off-hyperplane` on `446aa5c`,
-   `osp-chain-unique-all` on `23904b5`.
+   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`.
 12. Make the Lean development public, with an archived snapshot; Section 9 gives the repository URL
    (currently private) and should also give the commit. Freeze the line counts of Section 9.5.
 
