@@ -1,0 +1,143 @@
+/* The widgets of #/thesis-game (src/thesis-game.js): the hairpin, the cuts, the equations, the game.
+   Pieces cycle through four colours; known classes are green, the class just found is outlined. */
+.tg-widget {
+  --tg-p0: var(--fig-simple);
+  --tg-p1: var(--fig-t2);
+  --tg-p2: var(--fig-t0);
+  --tg-p3: var(--fig-t1);
+  margin: 18px 0 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.tg-loading { color: var(--muted); margin: 0; }
+.tg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+.tg-mlabel { margin-right: 2px; color: var(--muted); }
+.tg-btn {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.tg-btn:hover { border-color: var(--accent); }
+.tg-btn.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tg-btn small { opacity: 0.75; }
+.tg-options { font-size: 13.5px; color: var(--muted); gap: 4px 16px; }
+.tg-options label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.tg-hint { color: var(--muted); font-size: 14px; }
+.tg-info p { margin: 8px 0; }
+.tg-figure { overflow-x: auto; }
+.tg-figure .tg-svg { max-width: 100%; height: auto; }
+
+/* The hairpin. */
+.tg-svg { display: block; overflow: visible; }
+.tg-svg.tg-sm { width: 128px; height: auto; }
+.tg-svg.tg-xs { width: 84px; height: auto; }
+.tg-edge { stroke-width: 6; stroke-linecap: round; }
+.tg-edge.tg-plain { stroke: var(--edge); }
+.tg-edge.tg-cut { stroke: var(--edge); stroke-width: 2; stroke-dasharray: 2 5; }
+.tg-edge.tg-sel { stroke: var(--accent); }
+.tg-v { stroke-width: 2.5; }
+.tg-v.tg-plain { fill: var(--surface); stroke: var(--edge); }
+.tg-v.tg-sel { fill: var(--accent-soft); stroke: var(--accent); }
+.tg-c0 { --tg-c: var(--tg-p0); }
+.tg-c1 { --tg-c: var(--tg-p1); }
+.tg-c2 { --tg-c: var(--tg-p2); }
+.tg-c3 { --tg-c: var(--tg-p3); }
+.tg-edge:is(.tg-c0, .tg-c1, .tg-c2, .tg-c3) { stroke: var(--tg-c); }
+.tg-v:is(.tg-c0, .tg-c1, .tg-c2, .tg-c3) { stroke: var(--tg-c); fill: color-mix(in srgb, var(--tg-c) 22%, var(--surface)); }
+.tg-ring { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+.tg-cross { stroke: var(--text); stroke-width: 1.6; opacity: 0.75; }
+.tg-hole { fill: none; stroke: var(--fig-bad); stroke-width: 2; stroke-dasharray: 4 3; }
+.tg-mark { fill: none; stroke: var(--accent-2); stroke-width: 2.5; }
+.tg-common { stroke: var(--fig-bad); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: 0.8; }
+.tg-vtext { font: 600 15px var(--serif); fill: var(--text); }
+.tg-etext { font: 13px var(--serif); fill: var(--accent-2); }
+.tg-hit { fill: transparent; stroke: transparent; stroke-width: 22; cursor: pointer; pointer-events: all; }
+circle.tg-hit:hover, line.tg-hit:hover { stroke: color-mix(in srgb, var(--accent) 25%, transparent); }
+
+/* Cards: a class of cuts, or an unknown of an equation. */
+.tg-cards { display: flex; flex-wrap: wrap; gap: 8px; }
+.tg-card {
+  margin: 0;
+  padding: 6px 8px 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  min-width: 128px;
+  max-width: 220px;
+  font-size: 13px;
+}
+.tg-card figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-top: 4px; }
+.tg-card figcaption b { font-family: var(--serif); font-size: 14px; }
+.tg-roots, .tg-pbw, .tg-role, .tg-coef { flex-basis: 100%; }
+.tg-role { color: var(--muted); }
+.tg-pbw { color: var(--muted); }
+.tg-flip { padding: 0 6px; font-size: 12px; margin-left: auto; }
+.tg-uv { color: var(--accent-2); font-family: var(--mono); font-size: 12px; }
+.tg-card.known { border-color: var(--fig-good); background: color-mix(in srgb, var(--fig-good) 10%, var(--bg)); }
+.tg-card.fresh { outline: 2.5px solid var(--accent-2); outline-offset: 1px; }
+.tg-known-tag { color: var(--fig-good); font-size: 12px; }
+.tg-unknown-tag { color: var(--muted); font-size: 12px; }
+.tg-reps { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+
+/* Equations. */
+.tg-eqlist { gap: 6px; }
+.tg-eqbtn, .tg-eqrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+.tg-eqbtn:hover, .tg-eqrow:hover { border-color: var(--accent); }
+.tg-eqbtn.on, .tg-eqrow.on { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+.tg-eqhead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 8px 0 10px; }
+.tg-holecard { max-width: 360px; }
+.tg-holecard .tg-svg { width: 100%; max-width: 300px; height: auto; }
+.tg-eqtex { flex: 1 1 260px; min-width: 0; overflow-x: auto; }
+.tg-term { overflow-x: auto; }
+.tg-table { border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+.tg-table th, .tg-table td { border-bottom: 1px solid var(--line); padding: 3px 12px 3px 0; text-align: left; }
+.tg-terms { columns: 2 300px; font-size: 14px; max-height: 360px; overflow-y: auto; padding-left: 2.2em; }
+
+/* The game. */
+.tg-live { padding: 4px 0; background: var(--surface); }
+.tg-status { margin: 4px 0; font-weight: 600; }
+.tg-status.won { color: var(--fig-good); }
+.tg-status.stuck { color: var(--fig-bad); }
+.tg-msg { margin: 4px 0 8px; font-size: 14px; color: var(--muted); }
+.tg-msg.ok { color: var(--fig-good); }
+.tg-msg.no { color: var(--fig-bad); }
+.tg-board { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; }
+.tg-board-classes, .tg-board-eqs { max-height: 560px; overflow-y: auto; padding-right: 4px; }
+.tg-group h5, .tg-eqgroup h5 { margin: 6px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.tg-eqgroup.off { opacity: 0.45; }
+.tg-eqrows { display: flex; flex-wrap: wrap; gap: 5px; }
+.tg-eqtext { font-size: 12.5px; white-space: nowrap; }
+.tg-eqtext .k { color: var(--fig-good); font-weight: 600; }
+.tg-eqtext .u { color: var(--muted); }
+.tg-eqrow.hint { border-color: var(--fig-good); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fig-good) 60%, transparent); }
+.tg-eqrow.used { background: color-mix(in srgb, var(--fig-good) 8%, var(--bg)); }
+.tg-detail, .tg-logbox { margin-top: 12px; }
+.tg-detail summary, .tg-logbox summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.tg-log { columns: 3 160px; font-size: 13px; max-height: 240px; overflow-y: auto; }
+
+@media (max-width: 760px) {
+  .tg-widget { padding: 10px 10px; }
+  .tg-board { grid-template-columns: 1fr; }
+  .tg-board-classes, .tg-board-eqs { max-height: 420px; }
+  .tg-live { position: sticky; top: var(--tg-sticky-top, var(--topbar-h)); z-index: 2; border-bottom: 1px solid var(--line); }
+  .tg-card { min-width: 0; max-width: 46%; flex: 1 1 128px; }
+  .tg-svg.tg-sm { width: 100%; max-width: 128px; }
+  .tg-card.tg-holecard { max-width: none; flex-basis: 100%; }
+}

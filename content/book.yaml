@@ -84,6 +84,9 @@ parts:
       - id: classification
         title: { zh: 各型的现状：定理与猜想, en: "The state of each type: a theorem and a conjecture" }
         guide: classification
+      - id: thesis-game
+        title: { zh: 一个组合证明：学位论文里的切割游戏, en: "A combinatorial proof: the cutting game of a master's thesis" }
+        guide: thesis-game
   - id: computed
     title: { zh: 计算核对, en: Computed checks }
     chapters:

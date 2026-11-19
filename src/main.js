@@ -34,6 +34,7 @@ import introSource from "../content/book/intro.md?raw";
 import introEnglish from "../content/en/book/intro.md?raw";
 import { parseHash } from "./route.js";
 import { fillClassification } from "./classification.js";
+import { fillThesisGame, mountThesisGame } from "./thesis-game.js";
 import { viewWorkedExample, workedExamples, workedHeadings, workedSection } from "./worked.js";
 import { citations, paperById, paperFileUrl, paperDownloadUrl, papers, sourceRefs, sourceDisplayRefs, isPdf, paperFormat } from "./papers.js";
 import { PAPER_ID, matchesQuery, plainTitle } from "../formalization/model.js";
@@ -162,6 +163,14 @@ const OVERVIEW_DOCS = {
     get subtitle() { return tr("按分类与 Borel 收拢全书的结论：一条定理（各部分分认证、纸面、计算）、它的推论与一条猜想，以及逐格的现状", "The results of the book gathered along the classification and the Borel subalgebras: a theorem (its parts certified, on paper or computed), its corollary and a conjecture, and the state cell by cell"); },
     get other() { return [["paper-guide", tr("论文导读", "The paper")], ["computations", tr("计算核对", "Computed checks")], ["errata", tr("勘误", "Errata")]]; },
     concepts: ["superalgebra-classification", "borel-subalgebras", "conjecture-8", "chain-formula", "osp", "proposition-9", "theorem-1"],
+  },
+  "thesis-game": {
+    file: "thesis-game",
+    get crumb() { return tr("切割游戏", "The cutting game"); },
+    get title() { return tr("学位论文里的组合证明：发卡图上的切割游戏", "The combinatorial proof of a master's thesis: a cutting game on a hairpin"); },
+    get subtitle() { return tr("王志宏（华东师范大学，2022）第四、五章：osp(2|2m) 的最长奇根，发卡形正根图、划分图、挖洞方程、游戏规则与唯一性的证明，可以在页面上玩", "Chapters 4 and 5 of Zhihong Wang's thesis (East China Normal University, 2022): the longest odd root of osp(2|2m), the hairpin, partition graphs, the equations with a hole, the rules of the game and the proof of uniqueness, playable on the page"); },
+    get other() { return [["classification", tr("各型的现状", "The state of each type")], ["computations", tr("计算核对", "Computed checks")], ["worked", tr("公式演算", "Worked examples")]]; },
+    concepts: ["borel-subalgebras", "osp", "conjecture-8", "chain-formula", "symbol-criterion", "super-pbw", "singular-vector"],
   },
   computations: {
     file: "computations",
@@ -660,7 +669,8 @@ function viewOverviewDoc(route, params = new URLSearchParams()) {
   const untranslated = lang === "en" && !english && source;
   const rendered = renderMarkdown(source, resolve, { leanBadge });
   const { headings } = rendered;
-  const html = route === "classification" ? fillClassification(rendered.html, { leanLink: loadFormalization ? classificationLeanLink : null }) : rendered.html;
+  const html = route === "classification" ? fillClassification(rendered.html, { leanLink: loadFormalization ? classificationLeanLink : null })
+    : route === "thesis-game" ? fillThesisGame(rendered.html) : rendered.html;
   const main = paperById.get(PAPER_ID);
   const extraHeadings = route === "computations" ? [{ id: "all-computations", text: tr("全部计算核对", "All computed checks") }]
     : route === "experiments" ? experimentsHeadings()
@@ -710,6 +720,7 @@ function viewOverviewDoc(route, params = new URLSearchParams()) {
         </section>
       </aside>`;
   app.innerHTML = page ? bookFrame(page, text, aside) : `<div class="page concept-layout">${text}${aside}</div>`;
+  if (route === "thesis-game") mountThesisGame(app);
   revealBookToc();
 }
 
@@ -1659,6 +1670,7 @@ function render() {
     "lean-reading": () => viewOverviewDoc("lean-reading", route.params),
     errata: () => viewOverviewDoc("errata", route.params),
     classification: () => viewOverviewDoc("classification", route.params),
+    "thesis-game": () => viewOverviewDoc("thesis-game", route.params),
     computations: () => viewOverviewDoc("computations", route.params),
     experiments: () => viewOverviewDoc("experiments", route.params),
     cases: () => viewOverviewDoc("cases", route.params),

@@ -23,7 +23,7 @@ Conjecture 8 for the exceptional Lie superalgebras is not written in Lean and ha
 
 - Part I is the preliminaries: Lie superalgebras and their classification (basic, strange and Cartan types; the roots, Borel subalgebras and odd reflections of the basic types), the enveloping superalgebra and the super PBW theorem, the notation for \(\mathfrak{gl}(m|n)\), Verma modules, singular vectors and atypical weights.
 - Part II is the body of the paper: first an overview of the whole paper, then the formula and Theorem 1, and Kac modules and Theorem 5.
-- Part III is \(\mathfrak{osp}\): Proposition 9, Example 10 and Conjecture 8, what is proved in Lean, and the chain-sum formula, which is not in the paper; its last chapter gathers the results of the book along the classification and the Borel subalgebras into a theorem (each part marked with how far it is verified) and a conjecture, and lists the state cell by cell.
+- Part III is \(\mathfrak{osp}\): Proposition 9, Example 10 and Conjecture 8, what is proved in Lean, and the chain-sum formula, which is not in the paper; the next chapter gathers the results of the book along the classification and the Borel subalgebras into a theorem (each part marked with how far it is verified) and a conjecture, and lists the state cell by cell; the last one restates the combinatorial proof of uniqueness for \(\mathfrak{osp}(2|2m)\) in a master's thesis, a cutting game that can be [played on the page](#/thesis-game).
 - Part IV is the computed checks: checking and guessing the formula, the dominance condition for Kac modules, elimination for \(\mathfrak{osp}\) in small rank, and the symbol criterion for uniqueness.
 - Appendix A explains how to read the Lean statements; Appendix B lists the errata of the arXiv version.
 

@@ -128,7 +128,7 @@ for (const p of papers) {
 // The book (content/book.yaml, src/book.js): every concept is a section exactly once, every guide
 // opens at most one chapter, titles and the short introductions of chapters exist in both languages
 // and their formulas render, and the introduction page exists in both languages.
-const GUIDES = new Set(["paper-guide", "lean-reading", "errata", "computations", "classification"]);
+const GUIDES = new Set(["paper-guide", "lean-reading", "errata", "computations", "classification", "thesis-game"]);
 const book = yaml.load(fs.readFileSync(path.join(contentDir, "book.yaml"), "utf8"));
 const bookChapters = [...(book.parts ?? []).flatMap((part) => {
   if (!part.title?.zh || !part.title?.en) err(`book.yaml: part ${part.id} needs a title in both languages`);

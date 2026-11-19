@@ -19,7 +19,7 @@ const byId = new Map(registry.concepts.map((c) => [c.id, c]));
 const computations = new Set((yaml.load(fs.readFileSync(path.join(siteDir, "content", "computations.yaml"), "utf8")).computations ?? []).map(entry => entry.id));
 const experimentIds = new Set(JSON.parse(fs.readFileSync(path.join(siteDir, "content", "sage", "experiments", "index.json"), "utf8")).map(entry => entry.id));
 const caseIds = new Set(JSON.parse(fs.readFileSync(path.join(siteDir, "content", "sage", "cases", "index.json"), "utf8")).map(entry => entry.id));
-const ROUTES = ["c", "book", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "classification", "worked", "experiments", "exp", "cases", "case", "list", "results", "graph"];
+const ROUTES = ["c", "book", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "classification", "thesis-game", "worked", "experiments", "exp", "cases", "case", "list", "results", "graph"];
 
 // Required H2 headings (a heading counts when it contains the text), Chinese and English.
 const PAGES = {
@@ -46,6 +46,13 @@ const PAGES = {
   "classification.md": {
     zh: ["问题", "定理", "猜想", "四种状态", "逐格的现状", "怎么读这张表", "出处"],
     en: ["The question", "Theorem", "Conjecture", "The four states", "Cell by cell", "How to read the table", "Sources"],
+  },
+  "thesis-game.md": {
+    zh: ["问题与设定", "发卡图", "划分图与 PBW 基", "挖洞方程", "游戏", "为什么总能赢", "与本站结果的关系", "计算核对", "例子里的下标", "没有核对的", "出处"],
+    en: ["The setting", "The hairpin", "Partitions and the PBW basis", "Digging a hole", "The game", "Why the game is always won", "Relation to the results of this site", "Computed checks", "indices in the thesis's example", "Not checked", "Sources"],
+    // The numbered items of the master's thesis of Zhihong Wang (2022) that the page cites.
+    labels: ["definition 4.1", "definition 4.3", "definition 4.4", "definition 4.5", "lemma 4.5", "corollary 4.7", "corollary 4.8",
+      "corollary 4.9", "proposition 4.10", "theorem 5.1", "lemma 5.2", "remark 5.1", "remark 5.2"],
   },
   "worked.md": {
     zh: ["两边怎么算", "一致", "复现", "没有做的"],
@@ -96,6 +103,7 @@ const wikiPattern = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
 
 let totalErrors = 0;
 for (const [file, headings] of Object.entries(PAGES)) {
+  const pageLabels = new Set(headings.labels ?? []);
   for (const [language, dir] of [["zh", path.join(siteDir, "content", "overview")], ["en", path.join(siteDir, "content", "en", "overview")]]) {
     const full = path.join(dir, file);
     const name = `${language === "en" ? "en/" : ""}${file}`;
@@ -172,7 +180,7 @@ for (const [file, headings] of Object.entries(PAGES)) {
       for (const n of m[2].split(/\s*[–、,]\s*/)) {
         const key = `${kind} ${n.toLowerCase()}`;
         if (external) { if (!EXTERNAL[external].includes(key)) errors.push(`unchecked label “${external} ${m[1]} ${n}”`); }
-        else if (!LLW_LABELS.has(key)) errors.push(`not a label of the paper: “${m[1]} ${n}”`);
+        else if (!LLW_LABELS.has(key) && !pageLabels.has(key)) errors.push(`not a label of the paper: “${m[1]} ${n}”`);
       }
     }
     for (const m of prose.matchAll(/§\s*(\d+(?:\.\d+)*)/g)) if (!LLW_SECTIONS.has(m[1]) && !citeContext(prose, m.index)) errors.push(`not a section of the paper: §${m[1]}`);
