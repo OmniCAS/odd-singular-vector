@@ -28,7 +28,7 @@
     {
       "id": "osp",
       "title": "§2.4：\\(\\mathfrak{osp}\\) 型",
-      "summary": "\\(U(\\mathfrak{osp})\\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\\(\\beta=\\delta_s+\\epsilon_t\\) 的 Conjecture 8：对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）；证明没有给出奇异向量的公式。"
+      "summary": "\\(U(\\mathfrak{osp})\\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\\(\\beta=\\delta_s+\\epsilon_t\\) 的 Conjecture 8：对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \\(\\delta_s\\pm\\epsilon_t\\)、\\(\\delta_s\\) 统一）：它被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda-\\beta\\)、在超平面的一个非空开集上非零，已证并通过 comparator；它恰好在哪里为零还没有写成 Lean。"
     },
     {
       "id": "later",
@@ -1061,7 +1061,9 @@
         "conj-8-plus-unique-b",
         "conj-8-plus-unique-d",
         "conj-8-plus-exists",
-        "conj-8-plus"
+        "conj-8-plus",
+        "def-osp-chain",
+        "chain-formula"
       ]
     },
     {
@@ -1635,7 +1637,8 @@
         "conj-8-plus-unique-d",
         "conj-8-plus-exists",
         "conj-8-plus-b",
-        "conj-8-plus"
+        "conj-8-plus",
+        "chain-formula"
       ]
     },
     {
@@ -2025,7 +2028,8 @@
       "notes": "已证并通过 comparator（`comparator/osp-plus.json`）。这是 [Conjecture 8](#/item/conj-8-plus) 对这一类根的存在性一半，两型都有。同态的存在是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）；这里的证明不走那条路，也没有给出奇异向量的公式。内部定理 `hom_exists_plus` 对任意特征零的域成立。记号沿用[唯一性一半](#/item/conj-8-plus-unique-b)：\\(\\delta\\)-分次、\\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}\\)、模型里的首项与 PBW 的两片。\n\n**第一步：只需被 \\(\\mathfrak g_0\\) 的正部分零化（`lemmaA`、`hom_of_singFam`）。** 设 \\(w\\) 的权是 \\(\\lambda-\\beta\\)，被 \\(\\mathfrak n_0^+\\) 零化。\\(\\mathfrak{osp}\\) 的二次 Casimir 算子 \\(\\Omega=\\sum_{i,j}(-1)^{p_j}F_{ij}F_{ji}\\) 与所有生成元交换（`Cas_comm`），在模型里由真空上的值决定，是标量 \\(H(\\lambda)\\)。把它写成正规序（`Cas_normal`、`Cas_apply`）作用在 \\(w\\) 上：对角部分给 \\(H(\\lambda-\\beta)\\)，\\(\\mathfrak g_0\\) 的项被假设消去，次数 \\(\\pm2\\) 的项因次数为零，剩下 \\(\\sum_cf_c\\,e_c\\,w\\)，\\(c\\) 取遍次数 \\(\\mp1\\) 的奇根向量对。而 \\(H(\\lambda)-H(\\lambda-\\beta)=-4(\\lambda+\\rho,\\beta)\\)（`Hval_shiftPlus`），atypical 时为零，所以 \\(\\sum_cf_c\\,e_cw=0\\)；\\(e_cw\\) 的次数是 \\(0\\)，由 PBW 的无关性每个 \\(e_cw=0\\)（`lemmaA_pos`）。于是 \\(w\\) 被 \\(\\mathfrak n^+\\) 零化，给出同态。\n\n**第二步：构造（`chain_gl`、`chain_so`、`kill_gl`、`kill_so`、`wCas`）。** 记 \\(\\varphi_{i,j}\\) 为次数 \\(-1\\) 的奇根向量（\\(i\\) 是 \\(\\epsilon\\) 一侧的指标，\\(j\\) 是 \\(\\delta\\) 指标），\\(\\varphi=\\varphi_{i_0,j_0}\\) 的权是 \\(-\\beta\\)。\\(\\mathfrak{gl}(N)\\) 与 \\(\\mathfrak{so}\\) 的 Casimir 算子 \\(\\Omega'\\)、\\(\\Omega''\\) 与 \\(\\mathfrak g_0\\) 交换，在 \\(u\\,\\varphi_{i,j}\\,\\mathrm{vac}\\)（\\(u\\in U(\\mathfrak n_0^-)\\)）上是标量 \\(c'_j\\)、\\(c''_i\\) 加上“列更高”（“行更高”）的同类向量。所以\n\\[w=\\prod_{j>j_0}(\\Omega'-c'_j)\\prod_{i<i_0}(\\Omega''-c''_i)\\,\\varphi\\,\\mathrm{vac}\\]\n被 \\(\\mathfrak n_0^+\\) 零化（`wCas_raise`）：升算子把 \\(\\varphi\\,\\mathrm{vac}\\) 送进更高的行或列张成的子空间，而两个乘积分别零化它们。\\(w\\) 的权是 \\(\\lambda-\\beta\\)（`wCas_wt`），并且 \\(w\\equiv\\kappa(\\lambda)\\,\\varphi\\,\\mathrm{vac}\\) 模其余位置的张成（`wCas_congr`），\\(\\kappa(\\lambda)=\\prod_j(c'_{j_0}-c'_j)\\prod_i(c''_{i_0}-c''_i)\\)。“奇字母在后”的有序字线性无关（`OLof_injective`），所以 \\(\\kappa(\\lambda)\\ne0\\) 时 \\(w\\ne0\\)（`wCas_ne_zero`）。\n\n**第三步：取极限（`kap_line_finite`、`exists_singFam`）。** \\(\\kappa(\\lambda)\\) 可能为零。沿直线 \\(\\lambda+\\tau\\beta\\)（\\(\\beta\\) 是 isotropic 的，直线留在 atypical 超平面里），\\(\\kappa\\) 的每个因子是 \\(\\tau\\) 的仿射函数，斜率是 \\(2\\)、\\(-4\\) 或 \\(-8\\)，所以只有有限个 \\(\\tau\\) 使 \\(\\kappa=0\\)。另一方面“权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n_0^+\\) 零化”是一组关于 \\(\\tau\\) 仿射的线性方程（`Theta_affine`），未知向量在一个与 \\(\\tau\\) 无关的有限维空间里（次数有界的族的向量，`wCas_eq_Wof`、`wCas_mem_Fle`；降算子在模型里不依赖 \\(\\lambda\\)）。一族仿射依赖于 \\(\\tau\\) 的线性方程若对无穷多个 \\(\\tau\\) 有非零解，就对每个 \\(\\tau\\) 有非零解（`lim_ker_of_infinite`），特别是 \\(\\tau=0\\)。\n",
       "usedBy": [
         "conj-8-plus-b",
-        "conj-8-plus"
+        "conj-8-plus",
+        "chain-formula"
       ]
     },
     {
@@ -2123,7 +2127,359 @@
         "conj-8-plus-unique-d"
       ],
       "summary": "对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\)：\\(\\lambda\\) 对 \\(\\beta=\\delta_s+\\epsilon_t\\) atypical 时，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)。",
-      "notes": "已证并通过 comparator（`comparator/osp-conjecture.json`）。这是论文 Conjecture 8 限制到 \\(\\mathfrak{osp}\\)（标准 Borel）与另一半 isotropic 奇正根的情形（\\(\\beta=\\delta_s-\\epsilon_t\\) 的情形是 Proposition 9，[已证](#/item/prop-9-unique)）；两个系列写在一条陈述里（`odd` 是参数）。由[存在性](#/item/conj-8-plus-exists)与两个系列的唯一性（[\\(\\mathfrak{osp}(2M+1|2N)\\)](#/item/conj-8-plus-unique-b)、[\\(\\mathfrak{osp}(2M|2N)\\)](#/item/conj-8-plus-unique-d)）合起来得到。\n\n范围与限制：认证的是 Lean 里的这条陈述，它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），与 Proposition 9 用的是同一套。证明没有给出奇异向量的公式；论文说这一类根没有现成的公式，只给了 \\(\\mathfrak{osp}(6|2)\\) 的一个例子（Example 10）。同态的存在本来是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）。例外型李超代数的 Conjecture 8 没有写成 Lean。\n\n此前算出来的（不是证明，现在只作对照）：对 \\(\\mathfrak{osp}(M|2n)\\)，\\(M|2n\\) 从 \\(2|2\\) 到 \\(8|2\\)、\\(6|4\\)、\\(4|6\\) 的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元，见探索报告第 7 节）；`scripts/check_osp.py` 用本仓库的定义在 \\(N+M\\le3\\) 的随机点上重算了 10 例。\n",
+      "notes": "已证并通过 comparator（`comparator/osp-conjecture.json`）。这是论文 Conjecture 8 限制到 \\(\\mathfrak{osp}\\)（标准 Borel）与另一半 isotropic 奇正根的情形（\\(\\beta=\\delta_s-\\epsilon_t\\) 的情形是 Proposition 9，[已证](#/item/prop-9-unique)）；两个系列写在一条陈述里（`odd` 是参数）。由[存在性](#/item/conj-8-plus-exists)与两个系列的唯一性（[\\(\\mathfrak{osp}(2M+1|2N)\\)](#/item/conj-8-plus-unique-b)、[\\(\\mathfrak{osp}(2M|2N)\\)](#/item/conj-8-plus-unique-d)）合起来得到。\n\n范围与限制：认证的是 Lean 里的这条陈述，它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），与 Proposition 9 用的是同一套。这条定理的证明没有给出奇异向量的公式（公式另见[链和公式](#/item/chain-formula)）；论文说这一类根没有现成的公式，只给了 \\(\\mathfrak{osp}(6|2)\\) 的一个例子（Example 10）。同态的存在本来是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）。例外型李超代数的 Conjecture 8 没有写成 Lean。\n\n此前算出来的（不是证明，现在只作对照）：对 \\(\\mathfrak{osp}(M|2n)\\)，\\(M|2n\\) 从 \\(2|2\\) 到 \\(8|2\\)、\\(6|4\\)、\\(4|6\\) 的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元，见探索报告第 7 节）；`scripts/check_osp.py` 用本仓库的定义在 \\(N+M\\le3\\) 的随机点上重算了 10 例。\n",
+      "usedBy": []
+    },
+    {
+      "id": "def-osp-chain",
+      "title": "链和公式的可信定义：根向量 \\(F_{x,y}\\)、位置的次序、`chainO`",
+      "paper": "论文之外（沿用 §2.4 的记号）",
+      "group": "osp",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "OddSingularVector.chainO",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 129,
+          "keyword": "def",
+          "doc": "The chain-sum element for the vector `i₀` and the position `p` of a `δ`: the sum over the\nsubsets `I` of `rowsO` and `J` of `colsO` of the products of the scalars `A`, `B` over the\ncomplements, times the product of the root vectors along the two chains.",
+          "code": "def chainO (odd : Bool) (lam : Idx N M → K) (i₀ : IdxO N M) (p : Idx N M) : UO K odd N M"
+        },
+        {
+          "name": "OddSingularVector.FO",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 85,
+          "keyword": "def",
+          "doc": "The element `F x y` of `osp` with matrix `E_{x,y} - θ E_{ȳ,x̄}`, in terms of the generators.",
+          "code": "def FO (odd : Bool) : IdxO N M → IdxO N M → UO K odd N M\n  | some (false, a), some (false, b) => gen K odd (.T a b)\n  | some (true, a), some (true, b) => sigT K b a • gen K odd (.T b a)\n  | some (false, a), some (true, b) => gen K odd (.P a b)\n  | some (true, a), some (false, b) => gen K odd (.Q a b)\n  | some (false, a), none => gen K odd (.Rp a)\n  | some (true, a), none => gen K odd (.Rm a)\n  | none, some (true, b) => rhoP K b • gen K odd (.Rp b)\n  | none, some (false, b) => -gen K odd (.Rm b)\n  | none, none => 0"
+        },
+        {
+          "name": "OddSingularVector.ellO",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 98,
+          "keyword": "def",
+          "doc": "The scalar `ℓ(x)`: the coordinate of `λ + ρ` on the weight of `x`, where `ρ` is the half sum\nof the positive roots of `so`, and `-1/2` for the vector of weight `0`.",
+          "code": "def ellO (odd : Bool) (lam : Idx N M → K) : IdxO N M → K\n  | some (false, a) =>\n      lam a + ((N : K) + (M : K) - 1 - ((a : ℕ) : K) + (if odd then 1 / 2 else 0))\n  | some (true, a) =>\n      -(lam a + ((N : K) + (M : K) - 1 - ((a : ℕ) : K) + (if odd then 1 / 2 else 0)))\n  | none => -(1 / 2)"
+        },
+        {
+          "name": "OddSingularVector.posO",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 72,
+          "keyword": "def",
+          "doc": "The position of a basis vector of `V` in the order\n`(0,0) < ⋯ < (0,r-1) < z < (1,r-1) < ⋯ < (1,0)`, `r = N + M`.",
+          "code": "def posO : IdxO N M → ℕ\n  | some (false, a) => a\n  | none => N + M\n  | some (true, a) => 2 * (N + M) - a"
+        },
+        {
+          "name": "OddSingularVector.atO",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 78,
+          "keyword": "def",
+          "doc": "The basis vector of `V` at the position `n ≤ 2 (N + M)`.",
+          "code": "def atO (n : ℕ) : IdxO N M"
+        },
+        {
+          "name": "OddSingularVector.rowsO",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 107,
+          "keyword": "def",
+          "doc": "The positions before `n` of the vectors of weight `±ε_k`, and of weight `0` when\n`odd = true`.",
+          "code": "def rowsO (odd : Bool) (N M n : ℕ) : Finset ℕ"
+        },
+        {
+          "name": "OddSingularVector.colsO",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 111,
+          "keyword": "def",
+          "doc": "The positions of the `δ`'s after `p`.",
+          "code": "def colsO (p : Idx N M) : Finset (Idx N M)"
+        },
+        {
+          "name": "OddSingularVector.chainDownO",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 116,
+          "keyword": "def",
+          "doc": "The product `F x₀ x₁ * F x₁ x₂ * ⋯` along a list of positions `[x₀, x₁, …]`.",
+          "code": "def chainDownO (odd : Bool) : List ℕ → UO K odd N M\n  | a :: b :: l => FO K odd (atO a) (atO b) * chainDownO odd (b :: l)\n  | _ => 1"
+        },
+        {
+          "name": "OddSingularVector.chainUpO",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 122,
+          "keyword": "def",
+          "doc": "The product `T k₁ k₀ * T k₂ k₁ * ⋯` along a list of positions `[k₀, k₁, …]`.",
+          "code": "def chainUpO (odd : Bool) : List (Idx N M) → UO K odd N M\n  | a :: b :: l => gen K odd (.T b a) * chainUpO odd (b :: l)\n  | _ => 1"
+        },
+        {
+          "name": "OddSingularVector.AtypicalZero",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 139,
+          "keyword": "def",
+          "doc": "The condition `2 (λ + ρ, β) = (β, β)` for the non-isotropic odd root `β = δ_s` of\n`osp(2M+1|2N)` (position `p < N`, `s = N - p`): `a_s + s - M - 1 = 0`.",
+          "code": "def AtypicalZero (lam : Idx N M → K) (p : Idx N M) : Prop"
+        },
+        {
+          "name": "OddSingularVector.shiftZero",
+          "file": "OddSingularVector/Defs/OSPChain.lean",
+          "line": 143,
+          "keyword": "def",
+          "doc": "The weight `λ - δ_s`: subtract `1` at `p`.",
+          "code": "def shiftZero (lam : Idx N M → K) (p : Idx N M) : Idx N M → K"
+        }
+      ],
+      "uses": [
+        "def-osp"
+      ],
+      "summary": "链和公式用到的全部定义。空间 \\(V\\) 的基排成 \\((0,0)<\\dots<(0,r-1)<z<(1,r-1)<\\dots<(1,0)\\)；\\(F_{x,y}\\) 是矩阵为 \\(E_{x,y}-\\theta E_{\\bar y,\\bar x}\\) 的根向量，用[生成元](#/item/def-osp)写出；`chainO` 是对两条链的全部子集求和。",
+      "notes": "这些定义连同 [\\(U(\\mathfrak{osp})\\) 与 Verma 模的定义](#/item/def-osp)是[链和公式的陈述](#/item/chain-formula)所依赖的全部内容。\n\n**根向量。** \\(F_{(0,a),(0,b)}=T_{a,b}\\)，\\(F_{(1,a),(1,b)}=\\sigma\\,T_{b,a}\\)，\\(F_{(0,a),(1,b)}=P_{a,b}\\)，\\(F_{(1,a),(0,b)}=Q_{a,b}\\)，\\(F_{(0,a),z}=R^+_a\\)，\\(F_{(1,a),z}=R^-_a\\)，\\(F_{z,(1,b)}=\\rho\\,R^+_b\\)，\\(F_{z,(0,b)}=-R^-_b\\)（`FO`）。\\(x\\) 排在 \\(y\\) 之前时 \\(F_{x,y}\\) 是正根向量。\n\n**两块。** 位置 \\(0,\\dots,N-1\\) 是 \\(\\delta\\)（\\(\\mathfrak{gl}(N)\\) 的标准表示）；位置 \\(N,\\dots,2r-N\\) 是权 \\(\\pm\\epsilon_k\\) 的向量，以及 `odd = true` 时权为 \\(0\\) 的 \\(z\\)（\\(\\mathfrak{so}\\) 的标准表示）。\n\n**公式。** 取一个 \\(\\delta\\) 的位置 \\(p\\) 和第二块里的向量 \\(i_0\\)；\\(F_{i_0,(0,p)}\\) 是奇负根 \\(-\\beta\\) 的根向量，\\(\\beta=\\delta_s-\\mathrm{wt}(i_0)\\)：\\(i_0=(1,q)\\) 给 \\(\\delta_s+\\epsilon_t\\)，\\(i_0=(0,q)\\) 给 \\(\\delta_s-\\epsilon_t\\)，\\(i_0=z\\) 给 \\(\\delta_s\\)。\\(R\\) 是第二块里排在 \\(i_0\\) 之前的位置（`rowsO`），\\(C\\) 是 \\(p\\) 之后的 \\(\\delta\\) 位置（`colsO`）。对 \\(I=\\{x_1>\\dots>x_a\\}\\subseteq R\\)、\\(J=\\{k_1<\\dots<k_b\\}\\subseteq C\\)（\\(x_0=i_0\\)，\\(k_0=p\\)），\n\\[\\texttt{chainO}=\\sum_{I\\subseteq R}\\sum_{J\\subseteq C}\\ \\prod_{x\\in R\\setminus I}A(x)\\prod_{k\\in C\\setminus J}B(k)\\cdot F_{x_0,x_1}\\cdots F_{x_{a-1},x_a}\\cdot F_{k_1,k_0}\\cdots F_{k_b,k_{b-1}}\\cdot F_{x_a,k_b}.\\]\n标量：\\(A(x)=\\ell(i_0)-\\ell(x)\\)，其中 \\(\\ell_{(0,a)}=\\lambda_a+\\rho_a\\)，\\(\\ell_{(1,a)}=-(\\lambda_a+\\rho_a)\\)，\\(\\ell_z=-\\tfrac12\\)，\\(\\rho_a=N+M-1-a\\)（`odd = true` 时再加 \\(\\tfrac12\\)）是 \\(\\mathfrak{so}\\) 的 \\(\\rho\\) 的坐标（`ellO`）；等价地 \\(A(x)=\\tfrac12\\bigl(|l+\\mathrm{wt}(i_0)|^2-|l+\\mathrm{wt}(x)|^2\\bigr)\\)。\\(B(k)=\\lambda_p-\\lambda_k+(k-p)\\)。\n\n**条件与权。** \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 对三类根分别是 `AtypicalPlus`、`Atypical`、`AtypicalZero`（\\(a_s+s-M-1=0\\)）；\\(\\lambda-\\beta\\) 分别是 `shiftPlus`、`shift`、`shiftZero`。\n\n定义的转写用程序核对过（不是证明）：`projects/…/scripts/lean_defs_check.py` 把这些定义逐字搬到 Python，在 \\(N+M\\le4\\) 的 152 个情形里确认向量被 \\(\\mathfrak n^+\\) 零化、权正确、与解线性方程组得到的奇异向量成比例。\n",
+      "usedBy": [
+        "chain-formula"
+      ]
+    },
+    {
+      "id": "chain-formula",
+      "title": "链和公式给出 \\(\\mathfrak{osp}\\) 的奇奇异向量：\\(\\beta=\\delta_s\\pm\\epsilon_t\\) 与 \\(\\delta_s\\)",
+      "paper": "论文之外（Conjecture 8 与 Proposition 9 的根，以及非迷向根 \\(\\delta_s\\)）",
+      "group": "osp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.chain_plus_weight",
+        "OddSingularVector.chain_plus_primitive",
+        "OddSingularVector.chain_plus_singular",
+        "OddSingularVector.chain_minus_weight",
+        "OddSingularVector.chain_minus_primitive",
+        "OddSingularVector.chain_minus_singular",
+        "OddSingularVector.chain_zero_weight",
+        "OddSingularVector.chain_zero_primitive",
+        "OddSingularVector.chain_zero_singular"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.chain_plus_primitive",
+          "file": "Challenge/OspChain.lean",
+          "line": 49,
+          "keyword": "theorem",
+          "doc": "**The chain sum for `β = δ_s + ε_t` is annihilated by `n⁺`** when `λ` is `β`-atypical.",
+          "code": "theorem chain_plus_primitive {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : AtypicalPlus odd lam p q) :\n    IsPrimitiveO ℂ odd N M (chainO odd lam (some (true, q)) p • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.chain_plus_weight",
+          "file": "Challenge/OspChain.lean",
+          "line": 42,
+          "keyword": "theorem",
+          "doc": "**The chain sum for `β = δ_s + ε_t` has weight `λ - β`** (positions `p < N ≤ q`, `s = N - p`,\n`t = q - N + 1`; every weight `λ`).",
+          "code": "theorem chain_plus_weight {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) :\n    HasWeightO ℂ odd (shiftPlus lam p q)\n      (chainO odd lam (some (true, q)) p • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.chain_plus_singular",
+          "file": "Challenge/OspChain.lean",
+          "line": 56,
+          "keyword": "theorem",
+          "doc": "**The chain sum for `β = δ_s + ε_t` is a singular vector** when `λ` is `β`-atypical and none\nof the linear forms `A(x)`, `B(k)` of the formula vanishes at `λ`.",
+          "code": "theorem chain_plus_singular {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : AtypicalPlus odd lam p q)\n    (hA : ∀ n ∈ rowsO odd N M (posO (some (true, q) : IdxO N M)),\n      ellO odd lam (some (true, q)) - ellO odd lam (atO n) ≠ 0)\n    (hB : ∀ k ∈ colsO p, lam p - lam k + (((k : ℕ) : ℂ) - ((p : ℕ) : ℂ)) ≠ 0) :\n    IsSingularO ℂ odd N M (chainO odd lam (some (true, q)) p • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.chain_minus_primitive",
+          "file": "Challenge/OspChain.lean",
+          "line": 74,
+          "keyword": "theorem",
+          "doc": "**The chain sum for `β = δ_s - ε_t` is annihilated by `n⁺`** when `λ` is `β`-atypical.",
+          "code": "theorem chain_minus_primitive {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : Atypical lam p q) :\n    IsPrimitiveO ℂ odd N M (chainO odd lam (some (false, q)) p • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.chain_minus_weight",
+          "file": "Challenge/OspChain.lean",
+          "line": 67,
+          "keyword": "theorem",
+          "doc": "**The chain sum for `β = δ_s - ε_t` has weight `λ - β`** (every weight `λ`).",
+          "code": "theorem chain_minus_weight {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) :\n    HasWeightO ℂ odd (shift lam p q)\n      (chainO odd lam (some (false, q)) p • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.chain_minus_singular",
+          "file": "Challenge/OspChain.lean",
+          "line": 81,
+          "keyword": "theorem",
+          "doc": "**The chain sum for `β = δ_s - ε_t` is a singular vector** when `λ` is `β`-atypical and none\nof the linear forms of the formula vanishes at `λ`.",
+          "code": "theorem chain_minus_singular {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : Atypical lam p q)\n    (hA : ∀ n ∈ rowsO odd N M (posO (some (false, q) : IdxO N M)),\n      ellO odd lam (some (false, q)) - ellO odd lam (atO n) ≠ 0)\n    (hB : ∀ k ∈ colsO p, lam p - lam k + (((k : ℕ) : ℂ) - ((p : ℕ) : ℂ)) ≠ 0) :\n    IsSingularO ℂ odd N M (chainO odd lam (some (false, q)) p • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.chain_zero_primitive",
+          "file": "Challenge/OspChain.lean",
+          "line": 98,
+          "keyword": "theorem",
+          "doc": "**The chain sum for `β = δ_s` is annihilated by `n⁺`** when `2 (λ + ρ, β) = (β, β)`.",
+          "code": "theorem chain_zero_primitive {N M : ℕ} (p : Idx N M) (hp : (p : ℕ) < N) (lam : Idx N M → ℂ)\n    (hlam : AtypicalZero lam p) :\n    IsPrimitiveO ℂ true N M (chainO true lam none p • hwvO true lam)"
+        },
+        {
+          "name": "OddSingularVector.chain_zero_weight",
+          "file": "Challenge/OspChain.lean",
+          "line": 93,
+          "keyword": "theorem",
+          "doc": "**The chain sum for `β = δ_s` has weight `λ - β`** (position `p < N`, `s = N - p`; every\nweight `λ`).",
+          "code": "theorem chain_zero_weight {N M : ℕ} (p : Idx N M) (hp : (p : ℕ) < N) (lam : Idx N M → ℂ) :\n    HasWeightO ℂ true (shiftZero lam p) (chainO true lam none p • hwvO true lam)"
+        },
+        {
+          "name": "OddSingularVector.chain_zero_singular",
+          "file": "Challenge/OspChain.lean",
+          "line": 105,
+          "keyword": "theorem",
+          "doc": "**The chain sum for `β = δ_s` is a singular vector** when `2 (λ + ρ, β) = (β, β)` and none of\nthe linear forms of the formula vanishes at `λ`.",
+          "code": "theorem chain_zero_singular {N M : ℕ} (p : Idx N M) (hp : (p : ℕ) < N) (lam : Idx N M → ℂ)\n    (hlam : AtypicalZero lam p)\n    (hA : ∀ n ∈ rowsO true N M (posO (none : IdxO N M)),\n      ellO true lam (none : IdxO N M) - ellO true lam (atO n) ≠ 0)\n    (hB : ∀ k ∈ colsO p, lam p - lam k + (((k : ℕ) : ℂ) - ((p : ℕ) : ℂ)) ≠ 0) :\n    IsSingularO ℂ true N M (chainO true lam none p • hwvO true lam)"
+        },
+        {
+          "name": "OddSingularVector.chainO_spec",
+          "file": "OddSingularVector/OSP/ChainFormula.lean",
+          "line": 220,
+          "keyword": "theorem",
+          "doc": "**The chain-sum vector** has the weight `μ` given by the diagonal scalars `vv`, and, if the\nCasimir scalars of `λ` and `μ` agree, it is annihilated by all the positive generators.",
+          "code": "theorem chainO_spec [CharZero K] (odd : Bool) (lam mu : Idx N M → K) {i₀ : IdxO N M}\n    (hi : i₀ ∈ Se odd) {p : Idx N M} (hp : (p : ℕ) < N)\n    (hmu : ∀ a : Idx N M, vv lam i₀ (some (false, p)) (some (false, a)) = mu a) :\n    HasWeightO K odd mu (chainO odd lam i₀ p • hwvO odd lam)\n      ∧ (Hval (Sall odd) (hatv lam) = Hval (Sall odd) (hatv mu) →\n          IsPrimitiveO K odd N M (chainO odd lam i₀ p • hwvO odd lam))"
+        },
+        {
+          "name": "OddSingularVector.chainO_ne_zero",
+          "file": "OddSingularVector/OSP/ChainFormula.lean",
+          "line": 278,
+          "keyword": "theorem",
+          "doc": "The chain-sum vector is not zero when none of the scalars `A`, `B` of the formula vanishes.",
+          "code": "theorem chainO_ne_zero [CharZero K] (odd : Bool) (lam : Idx N M → K) {i₀ : IdxO N M}\n    (hi : i₀ ∈ Se odd) {p : Idx N M} (hp : (p : ℕ) < N)\n    (hA : ∀ n ∈ rowsO odd N M (posO i₀), ellO odd lam i₀ - ellO odd lam (atO n) ≠ 0)\n    (hB : ∀ k ∈ colsO p, lam p - lam k + (((k : ℕ) : K) - ((p : ℕ) : K)) ≠ 0) :\n    chainO odd lam i₀ p • hwvO odd lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.wCas_eq_chainO",
+          "file": "OddSingularVector/OSP/ChainFormula.lean",
+          "line": 30,
+          "keyword": "theorem",
+          "doc": "**The Casimir candidate is a constant times the chain sum.**",
+          "code": "theorem wCas_eq_chainO [CharZero K] (odd : Bool) (lam : Idx N M → K) {i₀ : IdxO N M}\n    (hi : i₀ ∈ Se odd) {p : Idx N M} (hp : (p : ℕ) < N) :\n    wCas odd lam i₀ (some (false, p))\n      = ((4 : K) ^ (rowsO odd N M (posO i₀)).card * (2 : K) ^ (colsO p).card)\n          • repO odd lam (chainO odd lam i₀ p) vac"
+        },
+        {
+          "name": "OddSingularVector.lemmaA_gen",
+          "file": "OddSingularVector/OSP/ChainFormula.lean",
+          "line": 70,
+          "keyword": "theorem",
+          "doc": "**Lemma A.** If the Casimir scalars of `λ` and `μ` agree, a vector of `δ`-degree `-1` and of\nweight `μ` that is annihilated by the positive part of `g_0` is annihilated by all the positive\ngenerators.",
+          "code": "theorem lemmaA_gen [CharZero K] (odd : Bool) (lam mu : Idx N M → K)\n    (P : LO odd N M → MvPolynomial (LE odd N M) K) (hs : IsSingFam odd lam mu P)\n    (hH : Hval (Sall odd) (hatv lam) = Hval (Sall odd) (hatv mu))\n    (e : Gen N M) (he : IsPos e) : Theta lam (mat K odd e) (Wof odd lam P) = 0"
+        },
+        {
+          "name": "OddSingularVector.chainO_mem_Zs",
+          "file": "OddSingularVector/OSP/ChainFormula.lean",
+          "line": 181,
+          "keyword": "theorem",
+          "doc": "The chain-sum vector has `δ`-degree `-1`.",
+          "code": "theorem chainO_mem_Zs [CharZero K] (odd : Bool) (lam : Idx N M → K) {i₀ : IdxO N M}\n    (hi : i₀ ∈ Se odd) {p : Idx N M} (hp : (p : ℕ) < N) :\n    chainO odd lam i₀ p • hwvO odd lam ∈ Zs odd lam (-1)"
+        },
+        {
+          "name": "OddSingularVector.wCas_eq_sum",
+          "file": "OddSingularVector/OSP/ChainModel.lean",
+          "line": 553,
+          "keyword": "theorem",
+          "doc": "**The Casimir candidate is a sum over the pairs of chains**, with the coefficients given by the\nCasimir scalars.",
+          "code": "theorem wCas_eq_sum (odd : Bool) (lam : Idx N M → K) {i₀ : IdxO N M} (hi : i₀ ∈ Se odd)\n    {p : Idx N M} (hp : (p : ℕ) < N) :\n    wCas odd lam i₀ (some (false, p))\n      = ∑ I ∈ (rowsO odd N M (posO i₀)).powerset, ∑ J ∈ (colsO p).powerset,\n          (((4 : K) ^ I.card * ∏ x ∈ rowsO odd N M (posO i₀) \\ I,\n              (cso odd lam i₀ - cso odd lam (atO x)))\n            * ((2 : K) ^ J.card * ∏ k ∈ colsO p \\ J,\n              (cgl lam (some (false, p)) - cgl lam (some (false, k)))))\n          • chainPairVec odd lam i₀ p I J"
+        },
+        {
+          "name": "OddSingularVector.aeval_Pso_chain",
+          "file": "OddSingularVector/OSP/ChainModel.lean",
+          "line": 410,
+          "keyword": "theorem",
+          "doc": "The product of the factors of `Cas Se` applied to `ThF i₀ j vac` is the sum over the chains\nof the block of the `ε`'s.",
+          "code": "theorem aeval_Pso_chain (odd : Bool) (lam : Idx N M → K) {i₀ j : IdxO N M}\n    (hi : i₀ ∈ Se odd) (hj : j ∈ (Sd : Finset (IdxO N M))) :\n    Polynomial.aeval (Cas lam (Se odd)) (Pso odd lam ((posV i₀ : Idx (DV N M) 0) : ℕ))\n        (ThF lam i₀ j vac)\n      = ∑ I ∈ (rowsO odd N M (posO i₀)).powerset,\n          ((4 : K) ^ I.card * ∏ x ∈ rowsO odd N M (posO i₀) \\ I,\n              (cso odd lam i₀ - cso odd lam (atO x)))\n            • chainVec (fun n l => ThF lam (atO n) (atO l)) (fun n => ThF lam (atO n) j vac)\n                (posO i₀) (I.sort (· ≥ ·))"
+        },
+        {
+          "name": "OddSingularVector.aeval_Pgl_chain",
+          "file": "OddSingularVector/OSP/ChainModel.lean",
+          "line": 452,
+          "keyword": "theorem",
+          "doc": "The product of the factors of `Cas Sd` applied to `ThF i (0,p) vac` is the sum over the\nchains of the block of the `δ`'s.",
+          "code": "theorem aeval_Pgl_chain (odd : Bool) (lam : Idx N M → K) {i : IdxO N M} (hi : i ∈ Se odd)\n    {p : Idx N M} (hp : (p : ℕ) < N) :\n    Polynomial.aeval (Cas lam Sd)\n        (Pgl lam ((posV (some (false, p) : IdxO N M) : Idx (DV N M) 0) : ℕ))\n        (ThF lam i (some (false, p)) vac)\n      = ∑ J ∈ (colsO p).powerset,\n          ((2 : K) ^ J.card * ∏ k ∈ colsO p \\ J,\n              (cgl lam (some (false, p)) - cgl lam (some (false, k))))\n            • chainVec (fun k k' => ThF lam (some (false, k')) (some (false, k)))\n                (fun k => ThF lam i (some (false, k)) vac) p (J.sort (· ≤ ·))"
+        },
+        {
+          "name": "OddSingularVector.Cas_Se_vac'",
+          "file": "OddSingularVector/OSP/ChainModel.lean",
+          "line": 67,
+          "keyword": "theorem",
+          "doc": "`Cas Se` on `ThF i j vac`: the scalar `cso i`, plus four times the sum over the rows `l`\nbefore `i`.",
+          "code": "theorem Cas_Se_vac' (odd : Bool) (lam : Idx N M → K) {i j : IdxO N M}\n    (hi : i ∈ Se odd) (hj : j ∈ (Sd : Finset (IdxO N M))) :\n    Cas lam (Se odd) (ThF lam i j vac) = cso odd lam i • ThF lam i j vac\n      + (4 : K) • ∑ l ∈ (Se odd).filter (fun l => (posV l : Idx (DV N M) 0) < posV i),\n          ThF lam i l (ThF lam l j vac)"
+        },
+        {
+          "name": "OddSingularVector.Cas_Sd_vac'",
+          "file": "OddSingularVector/OSP/ChainModel.lean",
+          "line": 157,
+          "keyword": "theorem",
+          "doc": "`Cas Sd` on `ThF i j vac`: the scalar `cgl j`, plus twice the sum over the columns `k`\nafter `j`.",
+          "code": "theorem Cas_Sd_vac' (odd : Bool) (lam : Idx N M → K) {i j : IdxO N M}\n    (hi : i ∈ Se odd) (hj : j ∈ (Sd : Finset (IdxO N M))) :\n    Cas lam Sd (ThF lam i j vac) = cgl lam j • ThF lam i j vac\n      + (2 : K) • ∑ k ∈ (Sd : Finset (IdxO N M)).filter\n          (fun k => (posV j : Idx (DV N M) 0) < posV k), ThF lam k j (ThF lam i k vac)"
+        },
+        {
+          "name": "OddSingularVector.repO_FO",
+          "file": "OddSingularVector/OSP/ChainModel.lean",
+          "line": 354,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem repO_FO (odd : Bool) (lam : Idx N M → K) (x y : IdxO N M)\n    (hz : odd = false → x ≠ none ∧ y ≠ none) :\n    repO odd lam (FO K odd x y) = ThF lam x y"
+        },
+        {
+          "name": "OddSingularVector.chainSum_eq_aeval",
+          "file": "OddSingularVector/OSP/ChainAbs.lean",
+          "line": 251,
+          "keyword": "theorem",
+          "doc": "**The product of the factors `Ω - c x` over the elements of `S` below `i`, applied to `E i`, is\nthe chain sum.**",
+          "code": "theorem chainSum_eq_aeval (S : Finset ι) (c : ι → K) (κ : K) (Ω : Module.End K V)\n    (L : ι → ι → Module.End K V) (E : ι → V)\n    (hcomm : ∀ i ∈ S, ∀ l ∈ S, Commute (L i l) Ω)\n    (hT : ∀ i ∈ S, Ω (E i) = c i • E i + κ • ∑ l ∈ S.filter (· < i), L i l (E l))\n    {i : ι} (hi : i ∈ S) :\n    aeval Ω (∏ x ∈ S.filter (· < i), (X - C (c x))) (E i)\n      = ∑ I ∈ (S.filter (· < i)).powerset,\n          (κ ^ I.card * ∏ x ∈ S.filter (· < i) \\ I, (c i - c x))\n            • chainVec L E i (I.sort (· ≥ ·))"
+        },
+        {
+          "name": "OddSingularVector.chainSum_eq_aeval_divByMonic",
+          "file": "OddSingularVector/OSP/ChainAbs.lean",
+          "line": 226,
+          "keyword": "theorem",
+          "doc": "**The chain sum with a general parameter `γ`**: it is the quotient by `X - C γ` of the\nproduct of the factors `X - C (c x)` over the `x ∈ S` up to `i`, evaluated at `Ω` and applied\nto `E i`.",
+          "code": "theorem chainSum_eq_aeval_divByMonic (S : Finset ι) (c : ι → K) (κ : K) (Ω : Module.End K V)\n    (L : ι → ι → Module.End K V) (E : ι → V)\n    (hcomm : ∀ i ∈ S, ∀ l ∈ S, Commute (L i l) Ω)\n    (hT : ∀ i ∈ S, Ω (E i) = c i • E i + κ • ∑ l ∈ S.filter (· < i), L i l (E l))\n    (γ : K) :\n    ∀ i ∈ S, chainSum c κ L E γ (S.filter (· < i)) i\n      = aeval Ω (((∏ x ∈ S.filter (· < i), (X - C (c x))) * (X - C (c i))) /ₘ (X - C γ))\n          (E i)"
+        },
+        {
+          "name": "OddSingularVector.aeval_prod_mul_apply_eq_zero",
+          "file": "OddSingularVector/OSP/ChainAbs.lean",
+          "line": 211,
+          "keyword": "theorem",
+          "doc": "**Cayley–Hamilton for a triangular system**: the product of the factors `Ω - c x` over the\n`x ∈ S` up to `i` kills `E i`.",
+          "code": "theorem aeval_prod_mul_apply_eq_zero (S : Finset ι) (c : ι → K) (κ : K) (Ω : Module.End K V)\n    (L : ι → ι → Module.End K V) (E : ι → V)\n    (hcomm : ∀ i ∈ S, ∀ l ∈ S, Commute (L i l) Ω)\n    (hT : ∀ i ∈ S, Ω (E i) = c i • E i + κ • ∑ l ∈ S.filter (· < i), L i l (E l)) :\n    ∀ i ∈ S,\n      aeval Ω ((∏ x ∈ S.filter (· < i), (X - C (c x))) * (X - C (c i))) (E i) = 0"
+        },
+        {
+          "name": "OddSingularVector.cso_sub",
+          "file": "OddSingularVector/OSP/ChainScalar.lean",
+          "line": 336,
+          "keyword": "theorem",
+          "doc": "The differences of the scalars of `Cas Se` are four times the differences of `ellO`.",
+          "code": "theorem cso_sub [CharZero K] (odd : Bool) (lam : Idx N M → K) {i x : IdxO N M}\n    (hi : i ∈ Se odd) (hx : x ∈ Se odd) :\n    cso odd lam i - cso odd lam x = 4 * (ellO odd lam i - ellO odd lam x)"
+        },
+        {
+          "name": "OddSingularVector.cgl_sub",
+          "file": "OddSingularVector/OSP/ChainScalar.lean",
+          "line": 351,
+          "keyword": "theorem",
+          "doc": "The differences of the scalars of `Cas Sd` are twice the scalars `B` of the chain formula.",
+          "code": "theorem cgl_sub (lam : Idx N M → K) {p k : Idx N M} (hp : (p : ℕ) < N) (hk : (k : ℕ) < N) :\n    cgl lam (some (false, p)) - cgl lam (some (false, k))\n      = 2 * (lam p - lam k + (((k : ℕ) : K) - ((p : ℕ) : K)))"
+        },
+        {
+          "name": "OddSingularVector.Hval_shift",
+          "file": "OddSingularVector/OSP/ChainScalar.lean",
+          "line": 390,
+          "keyword": "theorem",
+          "doc": "The values of `Hval` on `λ` and on `λ - β`, `β = δ_s - ε_t` (positions `p < N ≤ q`).",
+          "code": "theorem Hval_shift (odd : Bool) (lam : Idx N M → K) {p q : Idx N M} (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) :\n    Hval (Sall odd) (hatv lam) - Hval (Sall odd) (hatv (shift lam p q))\n      = -4 * (lam p + lam q + ((N : K) - ((p : ℕ) : K)) - (((q : ℕ) : K) - (N : K) + 1))"
+        },
+        {
+          "name": "OddSingularVector.Hval_shiftZero",
+          "file": "OddSingularVector/OSP/ChainScalar.lean",
+          "line": 406,
+          "keyword": "theorem",
+          "doc": "The values of `Hval` on `λ` and on `λ - δ_s` (position `p < N`), for `osp(2M+1|2N)`.",
+          "code": "theorem Hval_shiftZero (lam : Idx N M → K) {p : Idx N M} (hp : (p : ℕ) < N) :\n    Hval (Sall true) (hatv lam) - Hval (Sall true) (hatv (shiftZero lam p))\n      = -4 * (lam p + ((N : K) - ((p : ℕ) : K)) - (M : K) - 1)"
+        }
+      ],
+      "uses": [
+        "def-osp-chain",
+        "def-osp",
+        "conj-8-plus-exists",
+        "conj-8-plus-unique-b"
+      ],
+      "summary": "对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\)（论文的 Borel）的三类奇正根 \\(\\delta_s+\\epsilon_t\\)、\\(\\delta_s-\\epsilon_t\\)、\\(\\delta_s\\)：[链和](#/item/def-osp-chain) \\(\\texttt{chainO}\\cdot v_\\lambda^+\\) 的权是 \\(\\lambda-\\beta\\)；\\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 时它被 \\(\\mathfrak n^+\\) 零化；公式里的一次式都不为零时它非零，是奇异向量。",
+      "notes": "已证并通过 comparator（`comparator/osp-chain.json`，九个目标）。公式不在论文里；对 \\(\\beta=\\delta_s+\\epsilon_t\\)，它给出 [Conjecture 8](#/item/conj-8-plus) 里那个同态的像（在公式非零处）。内部定理（`chainO_plus`、`chainO_minus`、`chainO_zero`、`chainO_ne_zero`）对任意特征零的域成立。\n\n**没有写成 Lean 的。** 向量恰好在哪里为零：纸面上的结论是 \\(\\mathfrak{osp}(2M+1|2N)\\) 处处非零；\\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\) 时恰在 \\(l_t=0\\) 上为零，除以 \\(2l_t\\) 之后处处非零。Lean 里只证了“公式里的一次式都不为零 ⟹ 非零”，这是超平面上的一个非空开集。另一种 Borel（\\(\\epsilon\\) 在前，\\(C\\) 型的标准 Borel）也没有写成 Lean。\n\n**证明的路线。** 记号沿用[存在性一条](#/item/conj-8-plus-exists)：\\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}\\)，\\(\\Omega'\\)、\\(\\Omega''\\) 是两块的 Casimir 算子，\\(c'_j\\)、\\(c''_i\\) 是它们的标量，候选向量 \\(w=\\prod_{k>p}(\\Omega'-c'_k)\\prod_{x<i_0}(\\Omega''-c''_x)\\,F_{i_0,p}\\,\\mathrm{vac}\\)（`wCas`），那里已经证明它对每个 \\(\\lambda\\) 被 \\(\\mathfrak n_0^+\\) 零化（`wCas_sing`）。\n\n**第一步：三角形式（`Cas_Se_vac'`、`Cas_Sd_vac'`）。** \\(\\Omega''F_{i,j}\\mathrm{vac}=c''_iF_{i,j}\\mathrm{vac}+4\\sum_{l<i}F_{i,l}F_{l,j}\\mathrm{vac}\\)，\\(\\Omega'F_{i,j}\\mathrm{vac}=c'_jF_{i,j}\\mathrm{vac}+2\\sum_{k>j}F_{k,j}F_{i,k}\\mathrm{vac}\\)。\n\n**第二步：抽象的链和引理（`chainSum_eq_aeval`）。** 设算子 \\(\\Omega\\) 在一组向量上是三角的：\\(\\Omega E_i=c_iE_i+\\kappa\\sum_{l<i}L_{i,l}E_l\\)，\\(L_{i,l}\\) 与 \\(\\Omega\\) 交换。则\n\\[\\prod_{x<i}(\\Omega-c_x)\\,E_i=\\sum_{I\\subseteq\\{x<i\\}}\\kappa^{|I|}\\prod_{x\\notin I}(c_i-c_x)\\cdot L_{i,x_1}L_{x_1,x_2}\\cdots E_{x_a}.\\]\n证明不取一般位置：对一般的参数 \\(\\gamma\\)，以 \\(\\gamma-c_x\\) 为系数的链和等于 \\(\\bigl(\\chi_i/(X-\\gamma)\\bigr)(\\Omega)E_i\\)（`chainSum_eq_aeval_divByMonic`，\\(\\chi_i=\\prod_{x\\le i}(X-c_x)\\)，对 \\(i\\) 归纳，用到 \\(\\chi_l(\\Omega)E_l=0\\)：`aeval_prod_mul_apply_eq_zero`），再取 \\(\\gamma=c_i\\)。\n\n**第三步：候选向量是链的双重和（`aeval_Pso_chain`、`aeval_Pgl_chain`、`wCas_eq_sum`、`wCas_eq_chainO`）。** 对 \\(\\mathfrak{so}\\) 一块（\\(\\kappa=4\\)）和 \\(\\mathfrak{gl}(N)\\) 一块（\\(\\kappa=2\\)，次序反过来）各用一次引理，再把 Casimir 标量之差换成显式的一次式（`cso_sub`：\\(c''_{i_0}-c''_x=4A(x)\\)；`cgl_sub`：\\(c'_p-c'_k=2B(k)\\)），得到 \\(w=4^{|R|}2^{|C|}\\cdot\\texttt{chainO}\\cdot\\mathrm{vac}\\)。\n\n**第四步：回到 Verma 模（`lemmaA_gen`、`chainO_mem_Zs`、`chainO_spec`）。** 链和向量的 \\(\\delta\\)-次数是 \\(-1\\)，那里 Verma 模到模型的映射是单射（`inj_Zs`）。引理 A 对任意权 \\(\\mu\\) 成立，只要 \\(\\lambda\\) 与 \\(\\mu\\) 的 Casimir 标量相等；三类根的这个条件分别由 `Hval_shiftPlus`、`Hval_shift`、`Hval_shiftZero` 化成 atypical 条件。非零性：候选向量模其余位置等于 \\(\\kappa(\\lambda)F_{i_0,p}\\mathrm{vac}\\)，\\(\\kappa=4^{|R|}2^{|C|}\\prod A\\prod B\\)（`chainO_ne_zero`）。\n",
       "usedBy": []
     },
     {
@@ -2334,9 +2690,9 @@
     }
   ],
   "source": {
-    "commit": "4f9ad3a668df9d5c11cf43c100d8ff29d42166ae",
+    "commit": "292c4fa7138472193a5b92190120ad0595301211",
     "date": "2026-11-18",
-    "certifiedTargets": 20,
-    "leanLines": 19029
+    "certifiedTargets": 29,
+    "leanLines": 20839
   }
 }
