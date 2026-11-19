@@ -1031,7 +1031,7 @@ items:
   notes: |
     已证并通过 comparator（`comparator/osp-chain.json`，九个目标）。公式不在论文里；对 \(\beta=\delta_s+\epsilon_t\)，它给出 [Conjecture 8](#/item/conj-8-plus) 里那个同态的像（在公式非零处）。内部定理（`chainO_plus`、`chainO_minus`、`chainO_zero`、`chainO_ne_zero`）对任意特征零的域成立。
 
-    **向量在哪里为零**见[另一条](#/item/chain-zero)（已证并认证）。**没有写成 Lean 的：** \(\mathfrak{osp}(2M|2N)\)、\(\beta=\delta_s+\epsilon_t\) 时向量除以 \(2l_t\) 之后是处处非零的多项式族（纸面结论）；另一种 Borel（\(\epsilon\) 在前，\(C\) 型的标准 Borel）。
+    **向量在哪里为零**见[另一条](#/item/chain-zero)（已证并认证）。**没有写成 Lean 的：** \(\mathfrak{osp}(2M|2N)\)、\(\beta=\delta_s+\epsilon_t\) 时向量除以 \(2l_t\) 之后是处处非零的多项式族（纸面结论）。另一种 Borel（\(\epsilon\) 在前，\(C\) 型的标准 Borel）上的链和公式已证并认证，见[另一条](#/item/eps-borel)。
 
     **文献。** 公式不在 Liu–Luo–Wang 的论文里，但其中 \(\mathfrak g_0\) 的部分是经典的：链和是 Mickelsson–Zhelobenko 代数的降算子公式（Molev 的综述 arXiv:math/0211289，(2.16)–(2.17) 与 (3.8)），Casimir 乘积形式是特征恒等式给出的投影。把它用作 \(\mathfrak{osp}\) 奇根 \(\delta_s+\epsilon_t\) 的奇异向量公式，在有限的检索里没有查到现成的陈述（最接近的是 Su–Zhang arXiv:0911.0735 对 \(\mathfrak{osp}(k|2)\) 的结果），不能据此说它是新的。
 
@@ -1118,7 +1118,7 @@ items:
 
     **张成（`chainO_plus_unique`）。** 链和向量给出同态 \(M(\lambda-\beta)\to M(\lambda)\)，由[两型的唯一性](#/item/conj-8-plus)，别的同态都是它的倍数。
 
-    根 \(\delta_s-\epsilon_t\) 与 \(\delta_s\) 的“张成”见[另一条](#/item/chain-unique)；\(l_t=0\) 上的显式奇异向量见[链和的导数](#/item/chain-deriv)。**没有写成 Lean 的：** 另一种 Borel（\(\epsilon\) 在前）。
+    根 \(\delta_s-\epsilon_t\) 与 \(\delta_s\) 的“张成”见[另一条](#/item/chain-unique)；\(l_t=0\) 上的显式奇异向量见[链和的导数](#/item/chain-deriv)。另一种 Borel（\(\epsilon\) 在前）上链和向量处处非零，见[另一条](#/item/eps-borel)（已证并认证）。
 - id: chain-unique
   title: 链和向量张成：\(\delta_s-\epsilon_t\) 与 \(\delta_s\)；非迷向根 \(\delta_s\) 的 Hom 一维
   paper: 论文之外（Proposition 9 的根，以及非迷向根 \(\delta_s\)）
@@ -1424,6 +1424,10 @@ items:
     file: OddSingularVector/OSPE/HvalE.lean
   - name: OddSingularVector.inj_ZsE
     file: OddSingularVector/OSPE/Inj.lean
+  - name: OddSingularVector.verma_deg_neg_oneE
+    file: OddSingularVector/OSPE/Graded.lean
+  - name: OddSingularVector.QuOE_vac_injective
+    file: OddSingularVector/OSPE/PBW.lean
   - name: OddSingularVector.chainE_plus_weight
     file: OddSingularVector/OSPE/Weight.lean
   uses:
@@ -1436,7 +1440,7 @@ items:
 
     **权（`chainE_plus_weight`）。** 对每个 \(\lambda\)、在任意模里：\(F_{x,y}\) 把权移 \(\mathrm{wt}\,x-\mathrm{wt}\,y\)，沿链相消。
 
-    **模型。** 次序 (II) 的 Fock 模型（奇位置是 \(\delta\)、\(\bar\delta\) 的位置），\(\epsilon\)-次数 \(-1\)、\(0\) 的向量的形式与首项无关（`inj_ZsE`），照 \(\delta\) 在前的 `Lower`、`PBW`、`Graded` 改写；不同处：长根 \(Q_{a,a}\) 的首项系数是 2。
+    **模型。** 次序 (II) 的 Fock 模型（奇位置是 \(\delta\)、\(\bar\delta\) 的位置）。\(\epsilon\)-次数 \(0\)、\(-1\) 的向量是 \(\mathrm{Qu}(p)\,v\)、\(\sum_cf_c\,\mathrm{Qu}(p_c)\,v\)（`verma_deg_neg_oneE`），它们在模型里的像由首项决定（`QuOE_vac_injective`），正次数为零；所以到模型的映射在 \(\epsilon\)-次数 \(\ge-1\) 处是单射（`inj_ZsE`）。照 \(\delta\) 在前的 `Lower`、`PBW`、`Graded` 改写；不同处：长根 \(Q_{a,a}\) 的首项系数是 2。
 
     **被 \(\mathfrak n^+\) 零化（`chainE_primitive`）。** 两块的 Casimir 算子在 \(F_{i,j}v\) 上是三角的（常数 \(-4\)、\(-2\)，`CasE_SeE_vac'`），标量差是 \(-4A(x)\)、\(-2B(k)\)（`cspE_sub`）；移位 Casimir 之积作用在 \(F_{i_0,\epsilon_p}v\) 上等于 \((-4)^{|R|}(-2)^{|C|}\,\texttt{chainE}\,v\)（`WE_eq_chainE`），由三角系统的 Cayley–Hamilton 对每个 \(\lambda\) 被 \(\mathfrak n_0^+\) 零化（`ThetaE_WE_inner`）；超平面上引理 A（`lemmaAE`）给出被 \(\mathfrak n^+\) 零化。
 
