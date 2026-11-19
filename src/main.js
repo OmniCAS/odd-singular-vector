@@ -34,6 +34,7 @@ import introSource from "../content/book/intro.md?raw";
 import introEnglish from "../content/en/book/intro.md?raw";
 import { parseHash } from "./route.js";
 import { fillClassification } from "./classification.js";
+import { viewWorkedExample, workedExamples, workedHeadings, workedSection } from "./worked.js";
 import { citations, paperById, paperFileUrl, paperDownloadUrl, papers, sourceRefs, sourceDisplayRefs, isPdf, paperFormat } from "./papers.js";
 import { PAPER_ID, matchesQuery, plainTitle } from "../formalization/model.js";
 import { lang, tr, setLang, applyLang } from "./i18n.js";
@@ -73,6 +74,7 @@ function siteNav() {
       { route: "computations", href: "#/computations", label: tr("计算核对", "Computed checks"), hint: tr("公式的验证、从小情形猜公式、osp 型的消元：算出来的，不是证明", "Checking the formula, guessing it from small cases, elimination for osp: computed, not proved") },
       { route: "experiments", href: "#/experiments", label: tr("SageMath 实验", "SageMath experiments"), hint: tr("Conjecture 8 推到 401 个情形、公式与 Example 10 的重算、猜测 C1", "Conjecture 8 in 401 cases, the formula and Example 10 recomputed, conjecture C1") },
       { route: "cases", href: "#/cases", label: tr("案例", "Cases"), hint: tr("28 个 osp 奇异向量的逐项数据", "The singular vectors of 28 cases of osp, term by term") },
+      { route: "worked", href: "#/worked", label: tr("公式演算", "Worked examples"), hint: tr("链和公式代入 6 个例子，逐步算到 c₀·v，与 SageMath 直接求解对比", "The chain-sum formula in 6 examples, step by step down to c₀·v, against the direct solution in SageMath") },
     ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念", "All concepts, filtered by layer, kind and status") },
@@ -174,8 +176,16 @@ const OVERVIEW_DOCS = {
     get crumb() { return tr("SageMath 实验", "SageMath experiments"); },
     get title() { return tr("SageMath 实验：osp 型的奇异向量", "SageMath experiments: singular vectors of osp"); },
     get subtitle() { return tr("全部是精确计算，不是 Lean 证明；C1 是猜测", "All of them exact computations, none of them a Lean proof; C1 is a conjecture"); },
-    get other() { return [["cases", tr("案例", "Cases")], ["computations", tr("计算核对", "Computed checks")], ["errata", tr("勘误", "Errata")]]; },
+    get other() { return [["cases", tr("案例", "Cases")], ["worked", tr("公式演算", "Worked examples")], ["computations", tr("计算核对", "Computed checks")], ["errata", tr("勘误", "Errata")]]; },
     concepts: ["conjecture-8", "osp", "symbol-criterion", "osp-elimination", "example-10", "proposition-9", "formula-s"],
+  },
+  worked: {
+    file: "worked",
+    get crumb() { return tr("公式演算", "Worked examples"); },
+    get title() { return tr("公式演算：链和公式与直接求解的对比", "Worked examples: the chain-sum formula against the direct solution"); },
+    get subtitle() { return tr("6 个例子，逐步写成 W = … = c₀·v，再与 SageMath 直接解出的奇异向量对比；全部是算出来的演示，不是证明", "6 examples written out step by step as W = … = c₀·v and compared with the singular vector SageMath solves for directly; all computed demonstrations, not proofs"); },
+    get other() { return [["experiments", tr("SageMath 实验", "SageMath experiments")], ["cases", tr("案例", "Cases")], ["classification", tr("各型的现状", "The state of each type")]]; },
+    concepts: ["chain-formula", "conjecture-8", "proposition-9", "example-10", "osp", "singular-vector"],
   },
   cases: {
     file: "cases",
@@ -654,7 +664,8 @@ function viewOverviewDoc(route, params = new URLSearchParams()) {
   const main = paperById.get(PAPER_ID);
   const extraHeadings = route === "computations" ? [{ id: "all-computations", text: tr("全部计算核对", "All computed checks") }]
     : route === "experiments" ? experimentsHeadings()
-    : route === "cases" ? casesHeadings() : [];
+    : route === "cases" ? casesHeadings()
+    : route === "worked" ? workedHeadings() : [];
   // A guide of the book is the opening page of its chapter.
   const page = pageOfGuide(route);
   const text = `
@@ -667,6 +678,7 @@ function viewOverviewDoc(route, params = new URLSearchParams()) {
         ${route === "computations" ? computationsTable(params.get("at")) : ""}
         ${route === "experiments" ? experimentsSection(sageContext, params.get("at")) : ""}
         ${route === "cases" ? casesSection(sageContext) : ""}
+        ${route === "worked" ? workedSection(sageContext.inline) : ""}
         ${page ? chapterSectionsHTML(page.chapter) : ""}
         ${page ? pagerHTML(page) : ""}
       </article>`;
@@ -1649,6 +1661,9 @@ function render() {
     computations: () => viewOverviewDoc("computations", route.params),
     experiments: () => viewOverviewDoc("experiments", route.params),
     cases: () => viewOverviewDoc("cases", route.params),
+    worked: () => (route.arg
+      ? viewWorkedExample(app, { inline: sageContext.inline, leanBadge, conceptLink: id => (byId.has(id) ? conceptLink(byId.get(id)) : "") }, route.arg, () => token === renderToken)
+      : viewOverviewDoc("worked", route.params)),
     exp: () => viewExperiment(app, sageContext, route.arg, () => token === renderToken),
     case: () => viewCase(app, sageContext, route.arg, () => token === renderToken),
     results: () => viewResults(route.params),
@@ -1693,6 +1708,8 @@ function render() {
         ? byId.get(route.arg).title
         : name === "paper" && paperById.get(route.arg)
           ? paperById.get(route.arg).cite[0]
+          : name === "worked" && route.arg
+            ? (entry => (entry ? `${tr(`公式演算 · 例 ${entry.number}`, `Worked example ${entry.number}`)}${tr("：", ": ")}${entry.algebra}` : tr("公式演算", "Worked examples")))(workedExamples.find(entry => entry.id === route.arg))
           : (name === "exp" || name === "case") && sageTitle(name, route.arg)
             ? sageTitle(name, route.arg)
           : OVERVIEW_DOCS[name]

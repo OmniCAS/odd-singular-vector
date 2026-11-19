@@ -1,0 +1,31 @@
+# The worked examples of the chain-sum formula (#/worked, #/worked/<id>; src/worked.js). The data are
+# in content/worked/ (made by scripts/worked/{chain_side,sage_side,render}.py in the project
+# directory projects/11-17-odd-singular-vector-formalization/, copied unchanged; README.md there lists
+# the fields). This file gives the site's Chinese texts, one entry per example of
+# content/worked/index.json, in the order of the page; the English texts are in
+# content/en/worked.yaml. Everything here is COMPUTED: demonstrations, not proofs.
+#   note:    what the example shows (Markdown, formulas in \( \))
+#   extras:  the short lines of the column "另外" on #/worked
+examples:
+  - id: osp3-2-d1pe1
+    note: "最小的例子：\\(C\\) 为空，\\(R\\) 有两个位置；\\(c_0=-1\\)。"
+    extras: []
+  - id: osp4-2-d1pe1
+    note: "D 型：\\(c_0=-2(b_1+1)=-2l_1\\)；在 \\(l_1=0\\) 上链和为零，改用沿 \\(\\beta\\) 的导数。"
+    extras:
+      - "\\(l_1=0\\)：\\(W=0\\)，\\(\\partial_\\beta W=-2\\,v\\)"
+  - id: osp6-2-d1pe1
+    note: "LLW 的 Example 10：公式、直接求解与论文印出的 15 个系数三方对比；\\(c_0=2(b_1+2)=2l_1\\)，在 \\(l_1=0\\) 上改用导数。"
+    extras:
+      - "\\(l_1=0\\)：\\(W=0\\)，\\(\\partial_\\beta W=2\\,v\\)"
+      - "Example 10：15 个系数三方相等"
+  - id: osp3-4-d2pe1
+    note: "带 \\(\\delta\\) 那一块的链（\\(C\\) 非空）；\\(c_0=-1\\)。"
+    extras: []
+  - id: osp5-4-d2me2
+    note: "\\(\\delta_s-\\epsilon_t\\)，两条链都非空；与 LLW 的公式 (7) 对比，\\(c_0=1\\)。"
+    extras:
+      - "公式 (7)：\\(S_{-\\beta}v_\\lambda=1\\cdot v\\)；这个例子里对每个 \\(\\lambda\\) 都有 \\(W=S_{-\\beta}v_\\lambda\\)（算出来的观察，没有证明）"
+  - id: osp3-2-d1
+    note: "非迷向根 \\(\\delta_1\\)：超平面是 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)；\\(c_0=-1\\)。"
+    extras: []

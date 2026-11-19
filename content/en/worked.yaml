@@ -1,0 +1,24 @@
+# English texts of the worked examples (content/worked.yaml has the Chinese ones and the comments).
+examples:
+  osp3-2-d1pe1:
+    note: "The smallest example: \\(C\\) is empty and \\(R\\) has two positions; \\(c_0=-1\\)."
+    extras: []
+  osp4-2-d1pe1:
+    note: "Type D: \\(c_0=-2(b_1+1)=-2l_1\\); on \\(l_1=0\\) the chain sum vanishes and the derivative along \\(\\beta\\) is used instead."
+    extras:
+      - "\\(l_1=0\\): \\(W=0\\), \\(\\partial_\\beta W=-2\\,v\\)"
+  osp6-2-d1pe1:
+    note: "Example 10 of LLW: the formula, the direct solution and the 15 coefficients printed in the paper, compared three ways; \\(c_0=2(b_1+2)=2l_1\\), and on \\(l_1=0\\) the derivative is used."
+    extras:
+      - "\\(l_1=0\\): \\(W=0\\), \\(\\partial_\\beta W=2\\,v\\)"
+      - "Example 10: the 15 coefficients agree three ways"
+  osp3-4-d2pe1:
+    note: "With a chain in the \\(\\delta\\) block (\\(C\\) not empty); \\(c_0=-1\\)."
+    extras: []
+  osp5-4-d2me2:
+    note: "\\(\\delta_s-\\epsilon_t\\) with both chains non-empty; compared with formula (7) of LLW, \\(c_0=1\\)."
+    extras:
+      - "Formula (7): \\(S_{-\\beta}v_\\lambda=1\\cdot v\\); in this example \\(W=S_{-\\beta}v_\\lambda\\) for every \\(\\lambda\\) (a computed observation, not proved)"
+  osp3-2-d1:
+    note: "The non-isotropic root \\(\\delta_1\\): the hyperplane is \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\); \\(c_0=-1\\)."
+    extras: []

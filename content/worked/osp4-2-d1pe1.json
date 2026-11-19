@@ -1,0 +1,465 @@
+{
+ "id": "osp4-2-d1pe1",
+ "status": "computed",
+ "algebra": "osp(4|2)",
+ "algebra_latex": "\\mathfrak{osp}(4|2)",
+ "beta_latex": "\\delta_{1}+\\epsilon_{1}",
+ "kind": "+",
+ "note": "type D: c0 = +-2 l_1; on l_1 = 0 the chain sum vanishes and the derivative along beta is used",
+ "note_zh": "D 型：$c_0 = \\pm2l_1$；在 $l_1 = 0$ 上链和为零，改用沿 $\\beta$ 的导数",
+ "lean_targets": [
+  "chain_plus_weight",
+  "chain_plus_primitive",
+  "chain_plus_singular",
+  "chain_plus_unique",
+  "conjecture_8_plus",
+  "chain_plus_eq_zero_iff_even",
+  "dchain_plus_derivative",
+  "dchain_plus_ne_zero",
+  "dchain_plus_weight",
+  "dchain_plus_primitive",
+  "dchain_plus_singular",
+  "dchain_plus_unique"
+ ],
+ "setup": {
+  "i0_latex": "\\bar{\\epsilon_{1}}",
+  "j0_latex": "\\delta_{1}",
+  "R": [
+   {
+    "vector_latex": "\\epsilon_{1}",
+    "A_latex": "-2 b_{1} - 2"
+   },
+   {
+    "vector_latex": "\\epsilon_{2}",
+    "A_latex": "-b_{1} - b_{2} - 1"
+   },
+   {
+    "vector_latex": "\\bar{\\epsilon_{2}}",
+    "A_latex": "-b_{1} + b_{2} - 1"
+   }
+  ],
+  "C": [],
+  "hyperplane_latex": "a_{1} = b_{1} + 2",
+  "rho_latex": "(-1 \\mid 1, 0)",
+  "pbw_order_latex": [
+   "f_{\\epsilon_{1}-\\epsilon_{2}}",
+   "f_{\\epsilon_{1}+\\epsilon_{2}}",
+   "f_{2\\delta_{1}}",
+   "f_{\\delta_{1}-\\epsilon_{1}}",
+   "f_{\\delta_{1}-\\epsilon_{2}}",
+   "f_{\\delta_{1}+\\epsilon_{2}}",
+   "f_{\\delta_{1}+\\epsilon_{1}}"
+  ],
+  "letters": [
+   {
+    "F_latex": "F(\\bar{\\epsilon_{1}},\\delta_{1})",
+    "equals_latex": "-f_{\\delta_{1}+\\epsilon_{1}}"
+   },
+   {
+    "F_latex": "F(\\bar{\\epsilon_{1}},\\epsilon_{1})",
+    "equals_latex": "0"
+   },
+   {
+    "F_latex": "F(\\epsilon_{1},\\delta_{1})",
+    "equals_latex": "f_{\\delta_{1}-\\epsilon_{1}}"
+   },
+   {
+    "F_latex": "F(\\bar{\\epsilon_{1}},\\epsilon_{2})",
+    "equals_latex": "f_{\\epsilon_{1}+\\epsilon_{2}}"
+   },
+   {
+    "F_latex": "F(\\epsilon_{2},\\delta_{1})",
+    "equals_latex": "f_{\\delta_{1}-\\epsilon_{2}}"
+   },
+   {
+    "F_latex": "F(\\bar{\\epsilon_{1}},\\bar{\\epsilon_{2}})",
+    "equals_latex": "-f_{\\epsilon_{1}-\\epsilon_{2}}"
+   },
+   {
+    "F_latex": "F(\\bar{\\epsilon_{2}},\\delta_{1})",
+    "equals_latex": "-f_{\\delta_{1}+\\epsilon_{2}}"
+   },
+   {
+    "F_latex": "F(\\epsilon_{2},\\epsilon_{1})",
+    "equals_latex": "f_{\\epsilon_{1}-\\epsilon_{2}}"
+   },
+   {
+    "F_latex": "F(\\bar{\\epsilon_{2}},\\epsilon_{1})",
+    "equals_latex": "-f_{\\epsilon_{1}+\\epsilon_{2}}"
+   },
+   {
+    "F_latex": "F(\\bar{\\epsilon_{2}},\\epsilon_{2})",
+    "equals_latex": "0"
+   }
+  ]
+ },
+ "chains": [
+  {
+   "I_latex": "\\emptyset",
+   "J_latex": "\\emptyset",
+   "coefficient_symbolic_latex": "A(\\epsilon_{1}) A(\\epsilon_{2}) A(\\bar{\\epsilon_{2}})",
+   "coefficient_latex": "(-2 b_{1} - 2) (-b_{1} - b_{2} - 1) (-b_{1} + b_{2} - 1)",
+   "coefficient_expanded_latex": "-2 b_{1}^{3} - 6 b_{1}^{2} + 2 b_{1} b_{2}^{2} - 6 b_{1} + 2 b_{2}^{2} - 2",
+   "product_latex": "F(\\bar{\\epsilon_{1}},\\delta_{1})",
+   "zero": false,
+   "zero_reason": null,
+   "zero_letter_latex": null,
+   "scalar": "-1",
+   "monomial_latex": "f_{\\delta_{1}+\\epsilon_{1}}",
+   "normal_form_latex": "f_{\\delta_{1}+\\epsilon_{1}}",
+   "brackets_latex": [],
+   "dcoefficient_latex": "-6 b_{1}^{2} - 12 b_{1} + 2 b_{2}^{2} - 6"
+  },
+  {
+   "I_latex": "\\{\\epsilon_{1}\\}",
+   "J_latex": "\\emptyset",
+   "coefficient_symbolic_latex": "A(\\epsilon_{2}) A(\\bar{\\epsilon_{2}})",
+   "coefficient_latex": "(-b_{1} - b_{2} - 1) (-b_{1} + b_{2} - 1)",
+   "coefficient_expanded_latex": "b_{1}^{2} + 2 b_{1} - b_{2}^{2} + 1",
+   "product_latex": "F(\\bar{\\epsilon_{1}},\\epsilon_{1}) F(\\epsilon_{1},\\delta_{1})",
+   "zero": true,
+   "zero_reason": "F(e1bar,e1) = 0: the matrix of the generator ('Q', 1, 1) is zero (e1bar and e1 have opposite weights, and twice an eps is not a root)",
+   "zero_letter_latex": "F(\\bar{\\epsilon_{1}},\\epsilon_{1})"
+  },
+  {
+   "I_latex": "\\{\\epsilon_{2}\\}",
+   "J_latex": "\\emptyset",
+   "coefficient_symbolic_latex": "A(\\epsilon_{1}) A(\\bar{\\epsilon_{2}})",
+   "coefficient_latex": "(-2 b_{1} - 2) (-b_{1} + b_{2} - 1)",
+   "coefficient_expanded_latex": "2 b_{1}^{2} - 2 b_{1} b_{2} + 4 b_{1} - 2 b_{2} + 2",
+   "product_latex": "F(\\bar{\\epsilon_{1}},\\epsilon_{2}) F(\\epsilon_{2},\\delta_{1})",
+   "zero": false,
+   "zero_reason": null,
+   "zero_letter_latex": null,
+   "scalar": "1",
+   "monomial_latex": "f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{2}}",
+   "normal_form_latex": "f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{2}}",
+   "brackets_latex": [],
+   "dcoefficient_latex": "4 b_{1} - 2 b_{2} + 4"
+  },
+  {
+   "I_latex": "\\{\\bar{\\epsilon_{2}}\\}",
+   "J_latex": "\\emptyset",
+   "coefficient_symbolic_latex": "A(\\epsilon_{1}) A(\\epsilon_{2})",
+   "coefficient_latex": "(-2 b_{1} - 2) (-b_{1} - b_{2} - 1)",
+   "coefficient_expanded_latex": "2 b_{1}^{2} + 2 b_{1} b_{2} + 4 b_{1} + 2 b_{2} + 2",
+   "product_latex": "F(\\bar{\\epsilon_{1}},\\bar{\\epsilon_{2}}) F(\\bar{\\epsilon_{2}},\\delta_{1})",
+   "zero": false,
+   "zero_reason": null,
+   "zero_letter_latex": null,
+   "scalar": "1",
+   "monomial_latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}+\\epsilon_{2}}",
+   "normal_form_latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}+\\epsilon_{2}}",
+   "brackets_latex": [],
+   "dcoefficient_latex": "4 b_{1} + 2 b_{2} + 4"
+  },
+  {
+   "I_latex": "\\{\\epsilon_{2}, \\epsilon_{1}\\}",
+   "J_latex": "\\emptyset",
+   "coefficient_symbolic_latex": "A(\\bar{\\epsilon_{2}})",
+   "coefficient_latex": "(-b_{1} + b_{2} - 1)",
+   "coefficient_expanded_latex": "-b_{1} + b_{2} - 1",
+   "product_latex": "F(\\bar{\\epsilon_{1}},\\epsilon_{2}) F(\\epsilon_{2},\\epsilon_{1}) F(\\epsilon_{1},\\delta_{1})",
+   "zero": false,
+   "zero_reason": null,
+   "zero_letter_latex": null,
+   "scalar": "1",
+   "monomial_latex": "f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}",
+   "normal_form_latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}",
+   "brackets_latex": [
+    "[f_{\\epsilon_{1}+\\epsilon_{2}}, f_{\\epsilon_{1}-\\epsilon_{2}}] = 0"
+   ],
+   "dcoefficient_latex": "-1"
+  },
+  {
+   "I_latex": "\\{\\bar{\\epsilon_{2}}, \\epsilon_{1}\\}",
+   "J_latex": "\\emptyset",
+   "coefficient_symbolic_latex": "A(\\epsilon_{2})",
+   "coefficient_latex": "(-b_{1} - b_{2} - 1)",
+   "coefficient_expanded_latex": "-b_{1} - b_{2} - 1",
+   "product_latex": "F(\\bar{\\epsilon_{1}},\\bar{\\epsilon_{2}}) F(\\bar{\\epsilon_{2}},\\epsilon_{1}) F(\\epsilon_{1},\\delta_{1})",
+   "zero": false,
+   "zero_reason": null,
+   "zero_letter_latex": null,
+   "scalar": "1",
+   "monomial_latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}",
+   "normal_form_latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}",
+   "brackets_latex": [],
+   "dcoefficient_latex": "-1"
+  },
+  {
+   "I_latex": "\\{\\bar{\\epsilon_{2}}, \\epsilon_{2}\\}",
+   "J_latex": "\\emptyset",
+   "coefficient_symbolic_latex": "A(\\epsilon_{1})",
+   "coefficient_latex": "(-2 b_{1} - 2)",
+   "coefficient_expanded_latex": "-2 b_{1} - 2",
+   "product_latex": "F(\\bar{\\epsilon_{1}},\\bar{\\epsilon_{2}}) F(\\bar{\\epsilon_{2}},\\epsilon_{2}) F(\\epsilon_{2},\\delta_{1})",
+   "zero": true,
+   "zero_reason": "F(e2bar,e2) = 0: the matrix of the generator ('Q', 2, 2) is zero (e2bar and e2 have opposite weights, and twice an eps is not a root)",
+   "zero_letter_latex": "F(\\bar{\\epsilon_{2}},\\epsilon_{2})"
+  },
+  {
+   "I_latex": "\\{\\bar{\\epsilon_{2}}, \\epsilon_{2}, \\epsilon_{1}\\}",
+   "J_latex": "\\emptyset",
+   "coefficient_symbolic_latex": "1",
+   "coefficient_latex": "1",
+   "coefficient_expanded_latex": "1",
+   "product_latex": "F(\\bar{\\epsilon_{1}},\\bar{\\epsilon_{2}}) F(\\bar{\\epsilon_{2}},\\epsilon_{2}) F(\\epsilon_{2},\\epsilon_{1}) F(\\epsilon_{1},\\delta_{1})",
+   "zero": true,
+   "zero_reason": "F(e2bar,e2) = 0: the matrix of the generator ('Q', 2, 2) is zero (e2bar and e2 have opposite weights, and twice an eps is not a root)",
+   "zero_letter_latex": "F(\\bar{\\epsilon_{2}},\\epsilon_{2})"
+  }
+ ],
+ "equation_chain": {
+  "definition_latex": "W(\\lambda) = \\sum_{I\\subseteq R}\\sum_{J\\subseteq C}\\ \\prod_{x\\in R\\setminus I}A(x)\\prod_{k\\in C\\setminus J}B(k)\\cdot F(x_0,x_1)\\cdots F(x_{a-1},x_a)\\,F(k_1,k_0)\\cdots F(k_b,k_{b-1})\\,F(x_a,k_b)\\,v_\\lambda",
+  "chains_latex": [
+   "A(\\epsilon_{1}) A(\\epsilon_{2}) A(\\bar{\\epsilon_{2}})\\,F(\\bar{\\epsilon_{1}},\\delta_{1})\\,v_\\lambda",
+   "A(\\epsilon_{1}) A(\\bar{\\epsilon_{2}})\\,F(\\bar{\\epsilon_{1}},\\epsilon_{2}) F(\\epsilon_{2},\\delta_{1})\\,v_\\lambda",
+   "A(\\epsilon_{1}) A(\\epsilon_{2})\\,F(\\bar{\\epsilon_{1}},\\bar{\\epsilon_{2}}) F(\\bar{\\epsilon_{2}},\\delta_{1})\\,v_\\lambda",
+   "A(\\bar{\\epsilon_{2}})\\,F(\\bar{\\epsilon_{1}},\\epsilon_{2}) F(\\epsilon_{2},\\epsilon_{1}) F(\\epsilon_{1},\\delta_{1})\\,v_\\lambda",
+   "A(\\epsilon_{2})\\,F(\\bar{\\epsilon_{1}},\\bar{\\epsilon_{2}}) F(\\bar{\\epsilon_{2}},\\epsilon_{1}) F(\\epsilon_{1},\\delta_{1})\\,v_\\lambda"
+  ],
+  "root_vectors_latex": [
+   "-(-2 b_{1} - 2) (-b_{1} - b_{2} - 1) (-b_{1} + b_{2} - 1)\\,f_{\\delta_{1}+\\epsilon_{1}}\\,v_\\lambda",
+   "(-2 b_{1} - 2) (-b_{1} + b_{2} - 1)\\,f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{2}}\\,v_\\lambda",
+   "(-2 b_{1} - 2) (-b_{1} - b_{2} - 1)\\,f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}+\\epsilon_{2}}\\,v_\\lambda",
+   "(-b_{1} + b_{2} - 1)\\,f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}\\,v_\\lambda",
+   "(-b_{1} - b_{2} - 1)\\,f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}\\,v_\\lambda"
+  ],
+  "pbw_latex": [
+   "-2\\, (b_{1} + 1)\\,f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}\\,v_\\lambda",
+   "2\\, (b_{1} + 1) (b_{1} + b_{2} + 1)\\,f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}+\\epsilon_{2}}\\,v_\\lambda",
+   "2\\, (b_{1} + 1) (b_{1} - b_{2} + 1)\\,f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{2}}\\,v_\\lambda",
+   "2\\, (b_{1} + 1) (b_{1} + b_{2} + 1) (b_{1} - b_{2} + 1)\\,f_{\\delta_{1}+\\epsilon_{1}}\\,v_\\lambda"
+  ],
+  "on_H_latex": [
+   "-2\\, (b_{1} + 1)\\,f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}\\,v_\\lambda",
+   "2\\, (b_{1} + 1) (b_{1} + b_{2} + 1)\\,f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}+\\epsilon_{2}}\\,v_\\lambda",
+   "2\\, (b_{1} + 1) (b_{1} - b_{2} + 1)\\,f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{2}}\\,v_\\lambda",
+   "2\\, (b_{1} + 1) (b_{1} + b_{2} + 1) (b_{1} - b_{2} + 1)\\,f_{\\delta_{1}+\\epsilon_{1}}\\,v_\\lambda"
+  ],
+  "v_sage_latex": [
+   "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}\\,v_\\lambda",
+   "-(b_{1} + b_{2} + 1)\\,f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}+\\epsilon_{2}}\\,v_\\lambda",
+   "-(b_{1} - b_{2} + 1)\\,f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{2}}\\,v_\\lambda",
+   "-(b_{1} + b_{2} + 1) (b_{1} - b_{2} + 1)\\,f_{\\delta_{1}+\\epsilon_{1}}\\,v_\\lambda"
+  ],
+  "c0_latex": "-2\\, (b_{1} + 1)",
+  "lines_note": "aligned display: definition; one term per line for the non-zero chains, the same with the linear forms and letters substituted, the PBW form for every lambda, the PBW form on H, and c0 times v_Sage"
+ },
+ "W": [
+  {
+   "word_latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}",
+   "full_latex": "-2\\, (b_{1} + 1)",
+   "on_H_latex": "-2\\, (b_{1} + 1)"
+  },
+  {
+   "word_latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}+\\epsilon_{2}}",
+   "full_latex": "2\\, (b_{1} + 1) (b_{1} + b_{2} + 1)",
+   "on_H_latex": "2\\, (b_{1} + 1) (b_{1} + b_{2} + 1)"
+  },
+  {
+   "word_latex": "f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{2}}",
+   "full_latex": "2\\, (b_{1} + 1) (b_{1} - b_{2} + 1)",
+   "on_H_latex": "2\\, (b_{1} + 1) (b_{1} - b_{2} + 1)"
+  },
+  {
+   "word_latex": "f_{\\delta_{1}+\\epsilon_{1}}",
+   "full_latex": "2\\, (b_{1} + 1) (b_{1} + b_{2} + 1) (b_{1} - b_{2} + 1)",
+   "on_H_latex": "2\\, (b_{1} + 1) (b_{1} + b_{2} + 1) (b_{1} - b_{2} + 1)"
+  }
+ ],
+ "c0_latex": "-2\\, (b_{1} + 1)",
+ "c0_full_latex": "-2\\, (b_{1} + 1)",
+ "direct": {
+  "weight_space_dim": 4,
+  "equations": 5,
+  "symbol_criterion": true,
+  "m0_latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}",
+  "v": [
+   {
+    "word_latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}",
+    "coefficient_latex": "1"
+   },
+   {
+    "word_latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}+\\epsilon_{2}}",
+    "coefficient_latex": "-(b_{1} + b_{2} + 1)"
+   },
+   {
+    "word_latex": "f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{2}}",
+    "coefficient_latex": "-(b_{1} - b_{2} + 1)"
+   },
+   {
+    "word_latex": "f_{\\delta_{1}+\\epsilon_{1}}",
+    "coefficient_latex": "-(b_{1} + b_{2} + 1) (b_{1} - b_{2} + 1)"
+   }
+  ]
+ },
+ "comparison": {
+  "W_equals_c0_times_v_on_H": true,
+  "same_basis": true,
+  "hyperplane_agrees": true
+ },
+ "point": {
+  "lambda_latex": "(4 \\mid 2, 1)",
+  "lambda": [
+   "4",
+   "2",
+   "1"
+  ],
+  "kernel_dim": 1,
+  "matrix_size": [
+   5,
+   4
+  ],
+  "kernel_vector": [
+   "1",
+   "-4",
+   "-2",
+   "-8"
+  ],
+  "W": [
+   "-6",
+   "24",
+   "12",
+   "48"
+  ],
+  "c0": "-6",
+  "W_equals_c0_times_kernel": true,
+  "off_H_lambda": [
+   "5",
+   "2",
+   "1"
+  ],
+  "off_H_nullity": 0
+ },
+ "reproduce": [
+  "python3 scripts/worked/chain_side.py osp4-2-d1pe1",
+  "playground/sage-venv/bin/python scripts/worked/sage_side.py osp4-2-d1pe1"
+ ],
+ "slice": {
+  "l_t": {
+   "text": "b1 + 1",
+   "factored": "b1 + 1",
+   "latex": "b_{1} + 1",
+   "expanded_latex": "b_{1} + 1"
+  },
+  "slice_latex": "b_{1} = -1,\\ a_{1} = 1",
+  "W_on_slice_zero": true,
+  "dW_m0": "-2",
+  "dW_equals_c_times_v": true,
+  "terms": [
+   {
+    "latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{1}}",
+    "dW_full": {
+     "text": "-2",
+     "factored": "-2",
+     "latex": "-2",
+     "expanded_latex": "-2"
+    },
+    "dW_on_slice": {
+     "text": "-2",
+     "factored": "-2",
+     "latex": "-2",
+     "expanded_latex": "-2"
+    },
+    "v_on_slice": {
+     "text": "1",
+     "factored": "1",
+     "latex": "1",
+     "expanded_latex": "1"
+    }
+   },
+   {
+    "latex": "f_{\\epsilon_{1}-\\epsilon_{2}} f_{\\delta_{1}+\\epsilon_{2}}",
+    "dW_full": {
+     "text": "4*b1 + 2*b2 + 4",
+     "factored": "2*(2*b1 + b2 + 2)",
+     "latex": "2\\, (2 b_{1} + b_{2} + 2)",
+     "expanded_latex": "4 b_{1} + 2 b_{2} + 4"
+    },
+    "dW_on_slice": {
+     "text": "2*b2",
+     "factored": "2*b2",
+     "latex": "2\\, b_{2}",
+     "expanded_latex": "2 b_{2}"
+    },
+    "v_on_slice": {
+     "text": "-b2",
+     "factored": "-b2",
+     "latex": "-b_{2}",
+     "expanded_latex": "-b_{2}"
+    }
+   },
+   {
+    "latex": "f_{\\epsilon_{1}+\\epsilon_{2}} f_{\\delta_{1}-\\epsilon_{2}}",
+    "dW_full": {
+     "text": "4*b1 - 2*b2 + 4",
+     "factored": "2*(2*b1 - b2 + 2)",
+     "latex": "2\\, (2 b_{1} - b_{2} + 2)",
+     "expanded_latex": "4 b_{1} - 2 b_{2} + 4"
+    },
+    "dW_on_slice": {
+     "text": "-2*b2",
+     "factored": "-2*b2",
+     "latex": "-2\\, b_{2}",
+     "expanded_latex": "-2 b_{2}"
+    },
+    "v_on_slice": {
+     "text": "b2",
+     "factored": "b2",
+     "latex": "b_{2}",
+     "expanded_latex": "b_{2}"
+    }
+   },
+   {
+    "latex": "f_{\\delta_{1}+\\epsilon_{1}}",
+    "dW_full": {
+     "text": "6*b1^2 - 2*b2^2 + 12*b1 + 6",
+     "factored": "2*(3*b1^2 - b2^2 + 6*b1 + 3)",
+     "latex": "2\\, (3 b_{1}^{2} - b_{2}^{2} + 6 b_{1} + 3)",
+     "expanded_latex": "6 b_{1}^{2} - 2 b_{2}^{2} + 12 b_{1} + 6"
+    },
+    "dW_on_slice": {
+     "text": "-2*b2^2",
+     "factored": "-2*b2^2",
+     "latex": "-2\\, b_{2} ^{2}",
+     "expanded_latex": "-2 b_{2}^{2}"
+    },
+    "v_on_slice": {
+     "text": "b2^2",
+     "factored": "b2^2",
+     "latex": "b_{2} ^{2}",
+     "expanded_latex": "b_{2}^{2}"
+    }
+   }
+  ],
+  "point": {
+   "lambda": [
+    "1",
+    "-1",
+    "1"
+   ],
+   "kernel_dim": 1,
+   "kernel_vector": [
+    "1",
+    "-1",
+    "1",
+    "1"
+   ],
+   "W": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "dW": [
+    "-2",
+    "2",
+    "-2",
+    "-2"
+   ],
+   "dW_equals_c_times_kernel": true
+  }
+ }
+}

@@ -20,6 +20,6 @@ export function getCommentPages(root=fileURLToPath(new URL('../',import.meta.url
   if(fs.existsSync(path.join(root,'lean/OddSingularVector.lean'))) files.push('OddSingularVector.lean');
   const book=y('content/book.yaml');
   const bookChapters=[...book.parts.flatMap(part=>part.chapters),...book.appendices];
-  return commentPages({bookChapters,concepts:y('content/registry.yaml').concepts,experiments:j('content/sage/experiments/index.json'),cases:j('content/sage/cases/index.json'),papers:y('content/papers.yaml').papers,items:j('lean/docs/formalization.json').items,files});
+  return commentPages({bookChapters,concepts:y('content/registry.yaml').concepts,experiments:j('content/sage/experiments/index.json'),cases:j('content/sage/cases/index.json'),papers:y('content/papers.yaml').papers,items:j('lean/docs/formalization.json').items,files,worked:j('content/worked/index.json')});
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) console.log(JSON.stringify(getCommentPages(),null,2));

@@ -3865,3 +3865,73 @@ h1 .book-num {
     font-weight: 600;
   }
 }
+
+/* The worked examples (#/worked, #/worked/<id>, src/worked.js): long equations scroll inside their
+   own box, never the page; chains that vanish are greyed out. */
+.worked-eq {
+  max-width: 100%;
+  margin: 10px 0 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.worked-eq .katex-display {
+  margin: 0;
+  text-align: left;
+}
+
+.worked-eq .katex-display > .katex {
+  text-align: left;
+}
+
+.prose .worked-table {
+  display: table;
+  margin: 0;
+}
+
+.worked-table.worked-narrow {
+  width: auto;
+}
+
+.worked-table tr.worked-zero td {
+  color: var(--muted);
+}
+
+.worked-table tr.worked-fixed td:first-child {
+  font-weight: 600;
+}
+
+.worked-section + .worked-section {
+  margin-top: 8px;
+}
+
+.worked-list {
+  padding-left: 1.2em;
+}
+
+.worked-list li + li {
+  margin-top: 4px;
+}
+
+.worked-targets {
+  line-height: 1.9;
+}
+
+.worked-code {
+  overflow-x: auto;
+}
+
+/* A code block in prose scrolls inside itself, so that a long command never widens the page. */
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.worked-body p code,
+.worked-body li code {
+  overflow-wrap: anywhere;
+}
+
+.worked-vec {
+  font-variant-numeric: tabular-nums;
+}

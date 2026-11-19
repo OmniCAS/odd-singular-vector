@@ -222,6 +222,61 @@ for (const file of ["book/intro.md", "en/book/intro.md"]) {
   if (!certifiedChips) err("classification.yaml: no certified chip");
 }
 
+// The worked examples (content/worked/, content/worked.yaml, content/en/worked.yaml; src/worked.js):
+// every example of the index has its file and its texts in both languages, the texts render, every
+// LaTeX string of the data renders, every example is marked computed, and every Lean target it
+// cites is a certified declaration of the registry.
+{
+  const dir = path.join(contentDir, "worked");
+  const index = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
+  const zh = yaml.load(fs.readFileSync(path.join(contentDir, "worked.yaml"), "utf8")).examples ?? [];
+  const en = yaml.load(fs.readFileSync(path.join(contentDir, "en", "worked.yaml"), "utf8")).examples ?? {};
+  const registryFile = path.join(root, "lean", "docs", "formalization.json");
+  const certified = fs.existsSync(registryFile)
+    ? new Set(JSON.parse(fs.readFileSync(registryFile, "utf8")).items.flatMap((item) => item.certified ?? []))
+    : null;
+  const ids = new Set(index.map((entry) => entry.id));
+  const zhIds = new Set(zh.map((entry) => entry.id));
+  for (const id of ids) {
+    if (!zhIds.has(id)) err(`worked.yaml: no text for example ${id}`);
+    if (!en[id]) err(`en/worked.yaml: no text for example ${id}`);
+  }
+  for (const id of zhIds) if (!ids.has(id)) err(`worked.yaml: ${id} is not in content/worked/index.json`);
+  for (const id of Object.keys(en)) if (!ids.has(id)) err(`en/worked.yaml: ${id} is not in content/worked/index.json`);
+  const text = (where, value) => {
+    renderable(where, value);
+    if (/(^|[^\\])\$/.test(String(value ?? "").replace(/\\\([\s\S]*?\\\)/g, ""))) err(`${where}: use \\( \\) for formulas, not $`);
+  };
+  for (const entry of zh) { text(`worked.yaml ${entry.id}.note`, entry.note); (entry.extras ?? []).forEach((line, i) => text(`worked.yaml ${entry.id}.extras[${i}]`, line)); }
+  for (const [id, entry] of Object.entries(en)) {
+    text(`en/worked.yaml ${id}.note`, entry.note);
+    (entry.extras ?? []).forEach((line, i) => text(`en/worked.yaml ${id}.extras[${i}]`, line));
+    if (/[一-鿿]/.test(`${entry.note} ${(entry.extras ?? []).join(" ")}`.replace(/\\\([\s\S]*?\\\)/g, ""))) err(`en/worked.yaml ${id}: Chinese in the English text`);
+  }
+  let formulas = 0;
+  const walk = (where, value, key = "") => {
+    if (Array.isArray(value)) value.forEach((item, i) => walk(`${where}[${i}]`, item, key));
+    else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) walk(`${where}.${k}`, v, k);
+    else if (typeof value === "string" && /latex/.test(key)) {
+      formulas += 1;
+      try { katex.renderToString(value, { throwOnError: true, strict: "ignore" }); }
+      catch (e) { err(`${where}: KaTeX error: ${e.message.split("\n")[0]}`); }
+    }
+  };
+  for (const id of ids) {
+    const file = path.join(dir, `${id}.json`);
+    if (!fs.existsSync(file)) { err(`content/worked/${id}.json is missing`); continue; }
+    const data = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (data.status !== "computed") err(`content/worked/${id}.json: status must be "computed"`);
+    walk(`worked/${id}`, data);
+    if (certified) for (const name of data.lean_targets ?? []) {
+      if (!certified.has(`OddSingularVector.${name}`)) err(`content/worked/${id}.json: Lean target ${name} is not a certified declaration of the registry`);
+    }
+  }
+  walk("worked/index", index);
+  if (formulas < 100) warn(`content/worked: only ${formulas} formulas found`);
+}
+
 for (const w of warnings) console.log(`warn: ${w}`);
 for (const e of errors) console.log(`error: ${e}`);
 const scope = only ? `${only.size} selected` : `${concepts.length}`;

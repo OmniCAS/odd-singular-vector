@@ -1,0 +1,81 @@
+[
+ {
+  "id": "osp3-2-d1pe1",
+  "algebra": "osp(3|2)",
+  "algebra_latex": "\\mathfrak{osp}(3|2)",
+  "beta_latex": "\\delta_{1}+\\epsilon_{1}",
+  "chains": 4,
+  "nonzero_chains": 3,
+  "weight_space_dim": 3,
+  "c0_latex": "-1",
+  "agree": true,
+  "extras": []
+ },
+ {
+  "id": "osp4-2-d1pe1",
+  "algebra": "osp(4|2)",
+  "algebra_latex": "\\mathfrak{osp}(4|2)",
+  "beta_latex": "\\delta_{1}+\\epsilon_{1}",
+  "chains": 8,
+  "nonzero_chains": 5,
+  "weight_space_dim": 4,
+  "c0_latex": "-2\\, (b_{1} + 1)",
+  "agree": true,
+  "extras": [
+   "$l_t=0$：$W=0$，$\\partial_\\beta W = -2\\,v$"
+  ]
+ },
+ {
+  "id": "osp6-2-d1pe1",
+  "algebra": "osp(6|2)",
+  "algebra_latex": "\\mathfrak{osp}(6|2)",
+  "beta_latex": "\\delta_{1}+\\epsilon_{1}",
+  "chains": 32,
+  "nonzero_chains": 21,
+  "weight_space_dim": 15,
+  "c0_latex": "2\\, (b_{1} + 2)",
+  "agree": true,
+  "extras": [
+   "$l_t=0$：$W=0$，$\\partial_\\beta W = 2\\,v$",
+   "LLW Example 10：15 个系数三方相等"
+  ]
+ },
+ {
+  "id": "osp3-4-d2pe1",
+  "algebra": "osp(3|4)",
+  "algebra_latex": "\\mathfrak{osp}(3|4)",
+  "beta_latex": "\\delta_{2}+\\epsilon_{1}",
+  "chains": 8,
+  "nonzero_chains": 6,
+  "weight_space_dim": 6,
+  "c0_latex": "-1",
+  "agree": true,
+  "extras": []
+ },
+ {
+  "id": "osp5-4-d2me2",
+  "algebra": "osp(5|4)",
+  "algebra_latex": "\\mathfrak{osp}(5|4)",
+  "beta_latex": "\\delta_{2}-\\epsilon_{2}",
+  "chains": 4,
+  "nonzero_chains": 4,
+  "weight_space_dim": 4,
+  "c0_latex": "1",
+  "agree": true,
+  "extras": [
+   "LLW (7)：$S_{-\\beta}v = 1\\cdot v$，且对每个 $\\lambda$ 都有 $W = S_{-\\beta}v$"
+  ]
+ },
+ {
+  "id": "osp3-2-d1",
+  "algebra": "osp(3|2)",
+  "algebra_latex": "\\mathfrak{osp}(3|2)",
+  "beta_latex": "\\delta_{1}",
+  "chains": 2,
+  "nonzero_chains": 2,
+  "weight_space_dim": 2,
+  "c0_latex": "-1",
+  "agree": true,
+  "extras": []
+ }
+]
