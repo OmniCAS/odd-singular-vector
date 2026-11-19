@@ -13,7 +13,9 @@ namespace OddSingularVector
 /-- **Conjecture 8 for `osp` and `β = δ_s + ε_t`.** For a `β`-atypical weight `λ`,
 `Hom_g(M(λ - β), M(λ)) = ℂ`: there is a non-zero homomorphism `M(λ - β) → M(λ)`, and every
 homomorphism is a scalar multiple of it (`odd = true` is `osp(2M+1|2N)`, `odd = false` is
-`osp(2M|2N)`). No formula for the singular vector is obtained. -/
+`osp(2M|2N)`). The proof of this statement does not use a formula for the singular vector; explicit
+formulas are stated in `Challenge/OspChain.lean`, `Challenge/OspChainZero.lean` and
+`Challenge/OspChainDeriv.lean`. -/
 theorem conjecture_8_plus {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)
     (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : AtypicalPlus odd lam p q) :
     ∃ f : VermaO odd (shiftPlus lam p q) →ₗ[UO ℂ odd N M] VermaO odd lam, f ≠ 0 ∧

@@ -902,7 +902,7 @@ items:
   notes: |
     已证并通过 comparator（`comparator/osp-conjecture.json`）。这是论文 Conjecture 8 限制到 \(\mathfrak{osp}\)（标准 Borel）与另一半 isotropic 奇正根的情形（\(\beta=\delta_s-\epsilon_t\) 的情形是 Proposition 9，[已证](#/item/prop-9-unique)）；两个系列写在一条陈述里（`odd` 是参数）。由[存在性](#/item/conj-8-plus-exists)与两个系列的唯一性（[\(\mathfrak{osp}(2M+1|2N)\)](#/item/conj-8-plus-unique-b)、[\(\mathfrak{osp}(2M|2N)\)](#/item/conj-8-plus-unique-d)）合起来得到。
 
-    范围与限制：认证的是 Lean 里的这条陈述，它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），与 Proposition 9 用的是同一套。**奇异向量的显式公式是有的，而且已认证**：[链和公式](#/item/chain-formula)。\(\mathfrak{osp}(2M+1|2N)\) 时它处处非零，就是这条定理里那个唯一的奇异向量；\(\mathfrak{osp}(2M|2N)\) 时它在 \(l_t\ne0\) 处是那个唯一的奇异向量，恰在 \(l_t=0\) 上为零（[零点](#/item/chain-zero)），那里的奇异向量是公式除以 \(2l_t\) 的极限（这一步只有纸面证明）。本条定理本身证明于公式之前，存在性是取极限得到的，所以单看它的证明读不出公式。论文说这一类根没有现成的公式，只给了 \(\mathfrak{osp}(6|2)\) 的一个例子（Example 10）。同态的存在本来是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）。例外型李超代数的 Conjecture 8 没有写成 Lean。
+    范围与限制：认证的是 Lean 里的这条陈述，它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），与 Proposition 9 用的是同一套。**奇异向量的显式公式是有的，而且已认证**：[链和公式](#/item/chain-formula)。\(\mathfrak{osp}(2M+1|2N)\) 时它处处非零，就是这条定理里那个唯一的奇异向量；\(\mathfrak{osp}(2M|2N)\) 时它在 \(l_t\ne0\) 处是那个唯一的奇异向量，恰在 \(l_t=0\) 上为零（[零点](#/item/chain-zero)），那里的奇异向量是[链和沿 \(\beta\) 的导数](#/item/chain-deriv)，同样已认证。本条定理本身证明于公式之前，存在性是取极限得到的，所以单看它的证明读不出公式。论文说这一类根没有现成的公式，只给了 \(\mathfrak{osp}(6|2)\) 的一个例子（Example 10）。同态的存在本来是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）。例外型李超代数的 Conjecture 8 没有写成 Lean。
 
     此前算出来的（不是证明，现在只作对照）：对 \(\mathfrak{osp}(M|2n)\)，\(M|2n\) 从 \(2|2\) 到 \(8|2\)、\(6|4\)、\(4|6\) 的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元，见探索报告第 7 节）；`scripts/check_osp.py` 用本仓库的定义在 \(N+M\le3\) 的随机点上重算了 10 例。
 - id: def-osp-chain
