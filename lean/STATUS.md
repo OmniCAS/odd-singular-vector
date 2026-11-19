@@ -226,8 +226,16 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
 
 ## Stated, not proved
 
-Nothing: every statement of the files of `Challenge/` is proved, and every file of `Challenge/`
-has a solution file.
+`Challenge/D21.lean` (**draft, under review**; no solution file, in no comparator configuration):
+7 statements for the exceptional Lie superalgebra `D(2,1;α)` (every `α ∈ ℂ`; for `α ≠ 0, -1` it is
+`D(2,1;α)`) with the Borel subalgebra of the first row of Table 3 of the paper of this repository
+(simple roots `ε_1 - ε_2 - ε_3`, `2ε_2`, `2ε_3`) and its four odd positive roots
+`β = ε_1 ± ε_2 ± ε_3`: the vector `W(λ) v_λ⁺` of Definition 8.6 has weight `λ - β` and never
+vanishes; on the hyperplane `2 (λ + ρ, β) = (β, β)` it is annihilated by `n⁺` and spans, and
+`Hom_g(M(λ - β), M(λ)) = ℂ`; off the hyperplane there is no singular vector and `Hom = 0`. The
+definitions (`OddSingularVector/Defs/D21.lean`: the basis and the brackets, the enveloping
+algebra, the Verma module, the hyperplanes, the vector `W`) are a draft as well. Every other file
+of `Challenge/` has a solution file and all its statements are proved.
 
 ## Computed, not proved
 
@@ -250,7 +258,8 @@ of the project notes (outside this repository) and tested in the same way: 152 c
 ## Not written in Lean
 
 Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
-the exceptional Lie superalgebras. For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
+the exceptional Lie superalgebras `G(3)` and `F(4)` (for `D(2,1;α)` the definitions and
+statements are a draft, above; there are no proofs yet). For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
 the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes.
 
 ## Differences from the paper

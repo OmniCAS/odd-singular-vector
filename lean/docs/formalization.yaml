@@ -38,6 +38,9 @@ groups:
 - id: osp
   title: §2.4：\(\mathfrak{osp}\) 型
   summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 之外，三类根都没有奇异向量、Hom 为零，也已证并认证。另一个 Borel（\(\epsilon\) 在前，\(C\) 型的标准 Borel）的 \(\epsilon_p\pm\delta_q\)：链和公式、张成、\(\mathrm{Hom}=\mathbb C\)、超平面外为零，也已证并认证。
+- id: exceptional
+  title: 本项目论文第 8 节：例外型
+  summary: '**草稿，待审，没有证明。** \(D(2,1;\alpha)\)（表 3 第一行的 Borel，单根 \(\epsilon_1-\epsilon_2-\epsilon_3,\ 2\epsilon_2,\ 2\epsilon_3\)）的可信定义与陈述：定义 8.6 的向量的权、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成、\(\mathrm{Hom}=\mathbb C\)，超平面外为零。\(G(3)\)、\(F(4)\) 尚未写成 Lean。'
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -1451,6 +1454,98 @@ items:
     **超平面外（`primitiveE_eq_zero_plus`）。** Casimir 的标量差是 4 乘超平面的一次式（`HvalE_shiftPlus`），照[\(\delta\) 在前的一条](#/item/off-hyperplane)。
 
     **另一条路（算出来的，没有采用）。** \(\beta=\epsilon_p-\delta_q\) 时 `chainE` 与 Levi \(\mathfrak{gl}(M|N)\) 里 LLW 公式 (7) 逐项相等（纸面理由：奇字母移过 \(\epsilon\) 链的递推与 LLW 的相同）。
+- id: def-d21
+  title: 草稿：\(D(2,1;\alpha)\) 的可信定义（表 3 第一行的 Borel）
+  paper: 论文之外（例外型 \(D(2,1;\alpha)\)；本项目论文第 8 节）
+  group: exceptional
+  kind: definition
+  status: stated
+  lean:
+  - name: OddSingularVector.GenD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.gparD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.sgD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.sgnD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.psiD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.cD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.momD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.brD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.RelD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.UD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.genD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.IsPosD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.vermaIdealD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.VermaD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.hwvD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.IsPrimitiveD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.HasWeightD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.shiftD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.rhoD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.AtypicalD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.casD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.cvalD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.facD
+    file: OddSingularVector/Defs/D21.lean
+  - name: OddSingularVector.WD
+    file: OddSingularVector/Defs/D21.lean
+  summary: '**草稿，待审。** 由一组基与括号表给出（只写一次）：偶部 \(\mathfrak{sl}(2)^{3}\)（第 \(i\) 个属于 \(\epsilon_{i+1}\)），奇部 \(\mathbb C^2\otimes\mathbb C^2\otimes\mathbb C^2\)，奇奇括号 \([V_s,V_t]=\sum_ic_i\prod_{j\ne i}\psi(s_j,t_j)\,\mu_i(s_i,t_i)\)，\((c_0,c_1,c_2)=(-(1+\alpha),1,\alpha)\)。包络代数 `UD`（自由代数模去 \(xy-(-1)^{|x||y|}yx=[x,y]\)）、Verma 模 `VermaD`、被 \(\mathfrak n^+\) 零化 `IsPrimitiveD`、权 `HasWeightD`、超平面 `AtypicalD`、定义 8.6 的元素 `WD`。'
+  notes: |
+    **草稿**：可信定义在审查之前不能作为任何“已证”的依据；这里没有证明，也不进 comparator 配置。不用 `Defs/` 的其他文件。
+
+    **记号。** `Fin 3` 的 \(i=0,1,2\) 对应 \(\epsilon_1,\epsilon_2,\epsilon_3\)；\(E_i,F_i,H_i\) 是第 \(i\) 个 \(\mathfrak{sl}(2)\)，\(\epsilon_{j+1}(H_i)=\delta_{ij}\)；\(V_s=v_{s_0}\otimes v_{s_1}\otimes v_{s_2}\)（`true` 是 \(v_+\)），权 \(\sum_i\pm\epsilon_{i+1}\)。\(\lambda\) 是函数 \(i\mapsto\lambda(H_i)\)。正生成元：\(E_0,E_1,E_2\)（\(2\epsilon_1\) 在次数 2）与 \(s_0=\) `true` 的 \(V_s\)（\(\epsilon_1\pm\epsilon_2\pm\epsilon_3\)）。
+
+    **\(\rho\) 与超平面。** \(\rho=-\epsilon_1+\epsilon_2+\epsilon_3\)；\((\epsilon_{i+1},\epsilon_{i+1})\propto c_i\)，\((\beta,\beta)=0\)，\(2(\lambda+\rho,\beta)=(\beta,\beta)\) 即 \(\sum_ic_i(\lambda(H_i)+\rho(H_i))\beta(H_i)=0\)。
+
+    **定义 8.6。** \(\mathcal W(\lambda)=(\Omega_1-c(\lambda_2+1))^{[s_1]}(\Omega_2-c(\lambda_3+1))^{[s_2]}f_\beta v_\lambda\)，\(\Omega_i=E_iF_i+F_iE_i+\tfrac12H_i^2\)，\(c(m)=m(m+2)/2\)；与论文的 \(W(\lambda)\) 差一个非零常数（\(\alpha\ne0\)）。
+
+    **核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/d21_defs_check.py` 把定义逐字转写成 Python：超雅可比恒等式是 \(\alpha\) 的多项式恒等式（sympy），常数自由时奇奇奇的雅可比恒等式恰为 \(c_0+c_1+c_2=0\)；不变型是一维、非退化，\((\epsilon_1,\epsilon_1):(\epsilon_2,\epsilon_2):(\epsilon_3,\epsilon_3)=-(1+\alpha):1:\alpha\)；根、正根、单根、\(\rho\) 与超平面的一次式；与独立构造 `exc_algebras.D21`（矩映射与解出的常数）在对角换基下括号一致，奇奇括号差常数 \(-1/8\)（即那边的常数是这里的 \(-1/8\) 倍，同一个 \(\alpha\)）；七个 \(\alpha\)、四个奇正根、8540 对 \((\beta,\lambda)\)（含 \(\alpha=0,-1\)）上，陈述与解线性方程组的结果一致。
+- id: d21
+  title: 草稿：\(D(2,1;\alpha)\) 的陈述（四个奇正根 \(\epsilon_1\pm\epsilon_2\pm\epsilon_3\)）
+  paper: 论文之外（例外型 \(D(2,1;\alpha)\)；本项目论文定理 8.1、定义 8.6、命题 8.10(b)）
+  group: exceptional
+  kind: theorem
+  status: stated
+  lean:
+  - name: OddSingularVector.d21_weight
+    file: Challenge/D21.lean
+  - name: OddSingularVector.d21_primitive
+    file: Challenge/D21.lean
+  - name: OddSingularVector.d21_ne_zero
+    file: Challenge/D21.lean
+  - name: OddSingularVector.d21_unique
+    file: Challenge/D21.lean
+  - name: OddSingularVector.d21_hom
+    file: Challenge/D21.lean
+  - name: OddSingularVector.d21_off
+    file: Challenge/D21.lean
+  - name: OddSingularVector.d21_hom_off
+    file: Challenge/D21.lean
+  uses:
+  - def-d21
+  summary: '**草稿，待审，没有证明。** \(D(2,1;\alpha)\)（对每个 \(\alpha\in\mathbb C\) 陈述；\(\alpha\ne0,-1\) 时就是 \(D(2,1;\alpha)\)）、表 3 第一行的 Borel、\(\beta=\epsilon_1\pm\epsilon_2\pm\epsilon_3\)：定义 8.6 的向量 \(W(\lambda)v_\lambda^+\) 的权是 \(\lambda-\beta\)、处处非零；超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上被 \(\mathfrak n^+\) 零化并张成，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。'
+  notes: |
+    只有陈述（`Challenge/D21.lean`，7 条，没有 Solution，不进 comparator 配置）；陈述与[定义](#/item/def-d21)都是草稿，待 Fable 会话审查。纸面证明见本项目论文第 8 节（定理 8.1、8.5、8.8、8.9，命题 8.10）。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10
