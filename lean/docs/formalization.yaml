@@ -40,7 +40,7 @@ groups:
   summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 之外，三类根都没有奇异向量、Hom 为零，也已证并认证。另一个 Borel（\(\epsilon\) 在前，\(C\) 型的标准 Borel）的 \(\epsilon_p\pm\delta_q\)：链和公式、张成、\(\mathrm{Hom}=\mathbb C\)、超平面外为零，也已证并认证。
 - id: exceptional
   title: 本项目论文第 8 节：例外型
-  summary: '\(D(2,1;\alpha)\)（表 3 第一行的 Borel，单根 \(\epsilon_1-\epsilon_2-\epsilon_3,\ 2\epsilon_2,\ 2\epsilon_3\)）：定义 8.6 的向量的权是 \(\lambda-\beta\)、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成、\(\mathrm{Hom}=\mathbb C\)，超平面外为零，已证并通过 comparator。陈述对每个 \(\alpha\) 成立；\(\alpha\ne0,-1\) 时代数是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形（论文第 8 节只对 \(\alpha\ne0,-1\) 说话）。\(G(3)\)、\(F(4)\) 尚未写成 Lean。'
+  summary: '\(D(2,1;\alpha)\)（表 3 第一行的 Borel，单根 \(\epsilon_1-\epsilon_2-\epsilon_3,\ 2\epsilon_2,\ 2\epsilon_3\)）：定义 8.6 的向量的权是 \(\lambda-\beta\)、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成、\(\mathrm{Hom}=\mathbb C\)，超平面外为零，已证并通过 comparator。陈述对每个 \(\alpha\) 成立；\(\alpha\ne0,-1\) 时代数是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形（论文第 8 节只对 \(\alpha\ne0,-1\) 说话）。\(G(3)\)（表 3 第二行的 Borel）：可信定义与陈述的**草稿，待审，没有证明**；\(F(4)\) 尚未写成 Lean。'
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -1602,6 +1602,92 @@ items:
     **模型（`fockModelD`）。** 伴随表示把 \(D(2,1;\alpha)\) 放进 \(\mathfrak{gl}(9|8)\)（基按高度排序，Borel 上三角），把 `Model/` 的 Fock 模型限制过来；关系就是超雅可比恒等式 `adD_bracket`：结构常数是 \(\alpha\) 的一次式、整系数，每个雅可比分量是 \(\alpha\) 的至多二次的整系数多项式，由内核 `decide` 逐对核对（153 个定理，`D21/JacobiA`–`F`，由项目脚本 `scripts/exceptional/gen_d21_jacobi.py` 生成）。降生成元的算子与 \(\lambda\) 无关（`repD_low_indep`）。
 
     **独立与唯一（`WD_ne_zero_of`、`inv_unique_of`、`off_of`）。** \(M(\lambda)\) 里的关系 \(u\,v_\lambda=0\)（\(u\) 是降单项式的组合）在模型里对每个 \(\lambda'\) 都成立（`rel_model`、`low_transfer`）；对适当的 \(\lambda'\) 用升算子作用得到线性无关（`indep_pair1` 等）。由此 \(W(\lambda)v\ne0\)；被 \(E_1,E_2\) 零化的权 \(\lambda-\beta\) 向量对每个 \(\lambda\) 都是 \(W(\lambda)v\) 的倍数（论文定理 8.9(b) 的 \(\mathrm{Inv}_\beta\)）；超平面外再用 \(e_*\) 得零。
+- id: def-g3
+  title: 草稿：\(G(3)\) 的可信定义（表 3 第二行的 Borel）
+  paper: 论文之外（例外型 \(G(3)\)；本项目论文第 8 节）
+  group: exceptional
+  kind: definition
+  status: stated
+  lean:
+  - name: OddSingularVector.W7
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.GenG2
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.GenG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.matG2
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.bW7
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.psiG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.momG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.sl2V
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.RelG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.UG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.genG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.IsPosG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.cartG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.vermaIdealG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.VermaG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.hwvG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.IsPrimitiveG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.HasWeightG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.epsG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.rootG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.shiftG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.formG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.rhoG
+    file: OddSingularVector/Defs/G3.lean
+  - name: OddSingularVector.AtypicalG
+    file: OddSingularVector/Defs/G3.lean
+  uses:
+  - def-osp
+  summary: '**草稿，待审。** 偶部 \(G_2\oplus\mathfrak{sl}(2)\)，奇部 \(\mathbb C^7\otimes\mathbb C^2\)。\(G_2\) 由 14 个 \(7\times7\) 矩阵张成，用 `Defs/OSP.lean` 的 \(\mathfrak{so}(7)\) 矩阵写出（长根 \(T_{a,b}\)，短根 \(R^\pm_a\) 加 \(Q\)、\(P\)）；\(G_2\) 内的括号是矩阵的交换子，奇奇括号由迹型的矩映射给出：\([V_{p,d},V_{q,d''}]=3\psi(d,d'')\mu_7(p,q)-2B_7(p,q)\mu_2(d,d'')\)。不输入 \(G_2\) 的结构常数。包络代数 `UG`、Verma 模 `VermaG`、`IsPrimitiveG`、`HasWeightG`、超平面 `AtypicalG`（一般形式 \(2(\lambda+\rho,\beta)=(\beta,\beta)\)）。'
+  notes: |
+    **草稿**：可信定义在审查之前不能作为任何“已证”的依据；这里没有证明，也不进 comparator 配置。
+
+    **记号。** 同 `Defs/OSP.lean`（\(\mathfrak{so}(7)=\mathfrak{osp}(7|0)\)）：`some (false, a)` 的权是 \(\epsilon_{a+1}\)，`some (true, a)` 的权是 \(-\epsilon_{a+1}\)；\(\mathbb C^2\) 也是 `false` 为 \(+\)。Cartan 的基 \((K_0,K_1,H)\)：\(K_0,K_1\) 是 \(G_2\) 单根 \(\epsilon_1\)、\(\epsilon_2-\epsilon_1\) 的余根，\(H\) 属于 \(\delta\)；\(\lambda\) 是 \((\lambda(K_0),\lambda(K_1),\lambda(H))\)。\(\epsilon_1=(2,-1,0)\)，\(\epsilon_2=(-1,1,0)\)，\(\epsilon_3=(-1,0,0)\)，\(\delta=(0,0,1)\)。
+
+    **\(\rho\) 与超平面。** \(\rho=(1,1,-5/2)\)；形式 \((u,v)=2u_2v_2-2u_0v_0-3(u_0v_1+u_1v_0)-6u_1v_1\)（不变型诱导的型的 \(-2\) 倍）；奇正根 \(\delta+\mu\)，\(\mu\in\{0,\pm\epsilon_i\}\)，其中 \(\delta\) 非迷向，超平面写成一般形式 \(2(\lambda+\rho,\beta)=(\beta,\beta)\)，对 \(\delta\) 即 \(\lambda(H)=3\)。
+
+    **核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/g3_defs_check.py`（日志 `playground/g3-defs-check-1.log`）逐字转写：14 个矩阵线性无关、保持 \(B_7\)、对交换子封闭，不变 3-形式是一维的，其稳定子恰是它们的张成（14 维，即 \(G_2\)）；超雅可比恒等式对全部 29791 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \(c_{G_2}=-\tfrac32c_{\mathfrak{sl}_2}\)；不变型一维、非退化；根、正根、单根 \(\delta+\epsilon_3,\epsilon_1,\epsilon_2-\epsilon_1\)、\(\rho\)、七个超平面；与独立构造 `exc_algebras.G3`（3-形式的稳定子、解出的常数）在有理的换基下 961 个括号全部一致；Verma 模 1645 对（含 \(\beta=\delta\)）上，超平面上奇异向量一维、外面为零；错的 \(\rho\)、错的常数都被查出。
+- id: g3
+  title: 草稿：\(G(3)\) 的陈述（七个奇正根 \(\delta+\mu\)）
+  paper: 论文之外（例外型 \(G(3)\)；本项目论文定理 8.1）
+  group: exceptional
+  kind: theorem
+  status: stated
+  lean:
+  - name: OddSingularVector.g3_singular
+    file: Challenge/G3.lean
+  - name: OddSingularVector.g3_hom
+    file: Challenge/G3.lean
+  - name: OddSingularVector.g3_off
+    file: Challenge/G3.lean
+  - name: OddSingularVector.g3_hom_off
+    file: Challenge/G3.lean
+  uses:
+  - def-g3
+  summary: '**草稿，待审，没有证明。** \(G(3)\)、表 3 第二行的 Borel、七个奇正根 \(\beta=\delta+\mu\)（含非迷向的 \(\delta\)）：超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。'
+  notes: |
+    只有陈述（`Challenge/G3.lean`，4 条，没有 Solution，不进 comparator 配置）；陈述与[定义](#/item/def-g3)都是草稿，待 Fable 会话审查。不含定义 8.6 的显式公式（需要 \(G_2\) 的 Casimir；如需要，可另加）。纸面证明见本项目论文第 8 节。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10

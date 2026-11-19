@@ -122,6 +122,9 @@ which the `ε`'s come first and the roots `ε_p ± δ_q`, with the definitions i
 `Challenge/D21.lean` states the same kind of results for the exceptional Lie superalgebra
 `D(2,1;α)` with the Borel subalgebra of the first row of Table 3 of the paper of this repository and
 its four odd positive roots, with the definitions in `OddSingularVector/Defs/D21.lean`.
+`Challenge/G3.lean` is a **draft** (not proved, in no comparator configuration): Theorem 8.1 of
+the paper of this repository for `G(3)` and the Borel subalgebra of the second row of Table 3, with
+the definitions in `OddSingularVector/Defs/G3.lean`.
 `Challenge/OspOffHyperplane.lean` states that off the hyperplane `2 (λ + ρ, β) = (β, β)` every
 vector of weight `λ - β` annihilated by `n⁺` is zero, and every homomorphism `M(λ - β) → M(λ)` is
 zero, for `β = δ_s + ε_t`, `δ_s - ε_t` and (for `osp(2M+1|2N)`, every `M ≥ 0`) `δ_s`.
