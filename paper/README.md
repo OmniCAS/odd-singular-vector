@@ -61,11 +61,13 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
 - Status of each statement (Table 1 of the paper): for the Liu–Luo–Wang Borel subalgebra, the
   conjecture for `δ_s ± ε_t`, `Hom = ℂ` for `δ_s` (`ℓ ≥ 3`), the weight, `n⁺`-annihilation,
   exact zero set and spanning property of the chain-sum vector, and, on the hyperplane `l_t = 0`
-  where it vanishes, the same for its derivative along `β` (Proposition 6.4) are checked in Lean
-  (43 statements, 14 comparator configurations). So for `δ_s ± ε_t` every atypical weight has a
-  checked explicit spanning vector. The other Borel subalgebra, the vanishing off the hyperplane,
-  the uniqueness for `δ_s` in `osp(1|2n)`, and "`W/c₀` is a polynomial family" as stated are
-  proved in the paper only. The formal existence proof of the conjecture uses a limit argument,
+  where it vanishes, the same for its derivative along `β` (Proposition 6.4), and the vanishing
+  off the hyperplane for all three kinds of roots (Corollary 3.4, the classical central-character
+  argument; `δ_s` for every `ℓ` odd) are checked in Lean (49 statements, 15 comparator
+  configurations). So for `δ_s ± ε_t` the statement "a line on the hyperplane, zero off it" is
+  checked, and every atypical weight has a checked explicit spanning vector. The other Borel
+  subalgebra, the uniqueness for `δ_s` in `osp(1|2n)`, and "`W/c₀` is a polynomial family" as
+  stated are proved in the paper only. The formal existence proof of the conjecture uses a limit argument,
   not the formula.
 - Exceptional types (Section 8, proved in the paper only, not in Lean): the same statement for
   `D(2,1;α)` (`α ≠ 0, −1`), `G(3)` and `F(4)` with the Borel subalgebras of Table 2 (the distinguished
@@ -143,9 +145,9 @@ Literature:
 
 Formalization:
 
-11. Rerun the fourteen comparator configurations on Linux with the `landrun` sandbox at a tagged
-   commit; Section 9.2 now says that the runs were made on macOS without the sandbox, all fourteen
-   on the sources of `445ee55`.
+11. Rerun the fifteen comparator configurations on Linux with the `landrun` sandbox at a tagged
+   commit; Section 9.2 now says that the runs were made on macOS without the sandbox, thirteen on
+   the sources of `445ee55`, `osp-conjecture` on `9b42926`, `osp-off-hyperplane` on `446aa5c`.
 12. Make the Lean development public, with an archived snapshot; Section 9 gives the repository URL
    (currently private) and should also give the commit. Freeze the line counts of Section 9.5.
 
