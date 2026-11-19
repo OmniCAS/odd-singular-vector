@@ -32,8 +32,8 @@ Verma 模 \(M(\lambda)\)、奇异向量、“奇正根”、超平面 \(2(\lambd
 | \(\mathfrak{osp}(2m+1|2n)\) | \(\delta\) 在前（标准） | 1（\(m\ge1\) 时迷向；\(m=0\) 时是非迷向的 \(\delta_1\)） | Proposition 9、Conjecture 8，Lean |
 | \(\mathfrak{osp}(2m+1|2n)\)，\(m\ge1\) | \(\epsilon\) 在前 | 2（一个迷向，一个非迷向） | 没有结果 |
 | \(\mathfrak{osp}(2m|2n)\)，\(m\ge2\) | \(\delta\) 在前（标准） | 1 | Proposition 9、Conjecture 8，Lean |
-| \(\mathfrak{osp}(2m|2n)\)，\(m\ge2\) | \(\epsilon\) 在前 | 1 | 纸面证明 |
-| \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\epsilon\) 在前（标准） | 1 | 纸面证明 |
+| \(\mathfrak{osp}(2m|2n)\)，\(m\ge2\) | \(\epsilon\) 在前 | 1 | 纸面证明；Lean 里只有陈述草稿（待审，未证） |
+| \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\epsilon\) 在前（标准） | 1 | 纸面证明；Lean 里只有陈述草稿（待审，未证） |
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\delta\) 在前 | 2（\(\delta_1\pm\epsilon_1\)） | Lean |
 | \(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\) | 标准 | 1 | 纸面证明 |
 

@@ -1661,6 +1661,7 @@ body[data-route="paper"] .app {
 .status-p-certified { background: #dbeafe; color: #1d4ed8; }
 .status-p-proved { background: #dcfce7; color: #15803d; }
 .status-p-stated { background: #fef3c7; color: #b45309; }
+.status-p-draft { background: #fef3c7; color: #b45309; }
 .status-p-definition { background: #e0e7ff; color: #3730a3; }
 .status-p-not-formalized { background: #f3e8ff; color: #7e22ce; }
 .status-p-informal { background: #e7ecf3; color: #475569; }

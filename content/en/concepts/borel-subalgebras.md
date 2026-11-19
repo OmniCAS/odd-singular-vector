@@ -32,8 +32,8 @@ The Borel subalgebras used in this book (for the notation of \(\mathfrak{osp}\) 
 | \(\mathfrak{osp}(2m+1|2n)\) | \(\delta\) first (distinguished) | 1 (isotropic for \(m\ge1\); for \(m=0\) the non-isotropic \(\delta_1\)) | Proposition 9, Conjecture 8, Lean |
 | \(\mathfrak{osp}(2m+1|2n)\), \(m\ge1\) | \(\epsilon\) first | 2 (one isotropic, one not) | no result |
 | \(\mathfrak{osp}(2m|2n)\), \(m\ge2\) | \(\delta\) first (distinguished) | 1 | Proposition 9, Conjecture 8, Lean |
-| \(\mathfrak{osp}(2m|2n)\), \(m\ge2\) | \(\epsilon\) first | 1 | proof on paper |
-| \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\epsilon\) first (distinguished) | 1 | proof on paper |
+| \(\mathfrak{osp}(2m|2n)\), \(m\ge2\) | \(\epsilon\) first | 1 | proof on paper; in Lean only draft statements (not yet reviewed, not proved) |
+| \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\epsilon\) first (distinguished) | 1 | proof on paper; in Lean only draft statements (not yet reviewed, not proved) |
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\delta\) first | 2 (\(\delta_1\pm\epsilon_1\)) | Lean |
 | \(D(2,1;\alpha)\), \(G(3)\), \(F(4)\) | distinguished | 1 | proof on paper |
 

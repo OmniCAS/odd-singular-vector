@@ -73,7 +73,7 @@ W=F_{\bar\epsilon_1,(0)}F_{(0),\epsilon_1}F_{\epsilon_1,\delta_1}-2l_1\,F_{\bar\
 
 - **首项系数与除法.** 字母最多的 PBW 单项式（单根向量之积）在 \(W\) 里的系数记作 \(c_0\)。\(c_0=\pm1\)，只有一个例外：\(\mathfrak{osp}(2m|2n)\) 且 \(\beta=\delta_s+\epsilon_t\) 时 \(c_0=\pm2l_t\)。这时 \(W/(2l_t)\) 的系数仍是 \(\lambda\) 的多项式，而且对每个 \(\lambda\) 都不为零。Lean 里 \(l_t=0\) 上用的是导数 \(W'\)，不需要这个除法。Example 10 里除去的 \(-2l_1\) 就是这个 \(c_0\)（相差符号）。
 - **\(f_\beta\) 那一项.** 把 PBW 单项式的奇字母排在最右（SageMath 的实验与案例都用这个次序），非空的链都落在 \(U(\mathfrak n_0^-)F_{x_a,k_b}v_\lambda^+\) 里，所以 \(f_\beta v_\lambda^+\) 只来自空链，在 \(W\) 里的系数是 \(\prod_RA\prod_CB\)。除以 \(c_0\)，就是[猜测 C1](#/exp/fbeta-coefficient) 的乘积（相差一个常数）。换一种 PBW 次序，这个系数会变。
-- **\(\epsilon\) 在前的 Borel**（例如 \(\mathfrak{osp}(2|2n)\) 的 distinguished Borel）上的同类公式；纸面证明对 \(\mathfrak{osp}(2m|2n)\) 的这种 Borel 都成立。
+- **\(\epsilon\) 在前的 Borel**（例如 \(\mathfrak{osp}(2|2n)\) 的 distinguished Borel）上的同类公式；纸面证明对 \(\mathfrak{osp}(2m|2n)\) 的这种 Borel 都成立；Lean 里现在只有陈述草稿（待审，未证）。
 
 ## 证据与范围
 

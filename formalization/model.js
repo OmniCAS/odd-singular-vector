@@ -23,10 +23,11 @@ export const STATUS_LABEL = labelMap({
  * The status label of an item, in the three states the site keeps apart: proved and certified by
  * comparator; stated only; and (for planned items) not written in Lean — what is known about those
  * is only computed (content/computations.yaml). A definition is part of the trusted base, not a
- * result: it is labelled as such rather than "proved".
+ * result: it is labelled as such rather than "proved". A definition whose status is "stated" is a
+ * draft awaiting review, and is not called trusted.
  */
 export function statusLabel(item) {
-  if (item.kind === "definition") return tr("可信定义", "Trusted definition");
+  if (item.kind === "definition") return item.status === "stated" ? tr("定义草稿，待审", "Draft definition, not yet reviewed") : tr("可信定义", "Trusted definition");
   if (item.status === "proved" && certifiedTargets(item).length) return tr("已证并经 comparator 认证", "Proved, certified by comparator");
   if (item.status === "stated" && item.kind === "conjecture") return tr("猜想，只有陈述", "Conjecture, stated only");
   return STATUS_LABEL[item.status] ?? item.status;

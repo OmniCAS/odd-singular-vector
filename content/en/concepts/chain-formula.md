@@ -73,7 +73,7 @@ The following have a proof on paper (a proof draft by LeanProver, refereed by an
 
 - **The leading coefficient and the division.** Let \(c_0\) be the coefficient in \(W\) of the PBW monomial with the most letters (the product of the simple root vectors). Then \(c_0=\pm1\), with one exception: for \(\mathfrak{osp}(2m|2n)\) and \(\beta=\delta_s+\epsilon_t\), \(c_0=\pm2l_t\). In that case \(W/(2l_t)\) still has coefficients polynomial in \(\lambda\) and is non-zero for every \(\lambda\). In Lean the derivative \(W'\) is used on \(l_t=0\), and this division is not needed. The \(-2l_1\) removed in Example 10 is this \(c_0\) (up to sign).
 - **The \(f_\beta\) term.** Order the PBW monomials with the odd letter rightmost (the order of the SageMath experiments and cases). Every non-empty chain lies in \(U(\mathfrak n_0^-)F_{x_a,k_b}v_\lambda^+\), so \(f_\beta v_\lambda^+\) comes only from the empty chains, with coefficient \(\prod_RA\prod_CB\) in \(W\). Divided by \(c_0\), this is the product of [guess C1](#/exp/fbeta-coefficient) (up to a constant). In another PBW order this coefficient changes.
-- **The analogous formula for the Borel subalgebra with \(\epsilon\) first** (for example the distinguished Borel of \(\mathfrak{osp}(2|2n)\)); the proof on paper covers this Borel for every \(\mathfrak{osp}(2m|2n)\).
+- **The analogous formula for the Borel subalgebra with \(\epsilon\) first** (for example the distinguished Borel of \(\mathfrak{osp}(2|2n)\)); the proof on paper covers this Borel for every \(\mathfrak{osp}(2m|2n)\); in Lean there are so far only draft statements (not yet reviewed, not proved).
 
 ## Evidence and scope
 

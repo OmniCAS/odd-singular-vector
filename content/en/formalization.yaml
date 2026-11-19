@@ -278,6 +278,26 @@ items:
       **Homomorphisms (`hom_eq_zero_of_primitive`).** A homomorphism is determined by the image of the highest weight vector, and that image is a vector of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\).
 
       **Scope.** Only for the Borel subalgebra with \(\delta\) first. The paper's Conjecture 8 only says that \(\mathrm{Hom}=\mathbb C\) on the hyperplane; that it vanishes off the hyperplane is a classical fact (central characters), not a new result.
+  def-osp-eps:
+    title: 'Draft: trusted definitions for the Borel subalgebra with \(\epsilon\) first (Borel (II) of the paper in `paper/`)'
+    paper: 'not in the paper (another Borel subalgebra of \(\mathfrak{osp}(2M|2N)\); the distinguished one of type \(C\))'
+    summary: '**Draft, not yet reviewed.** The enveloping algebra is still \(U(\mathfrak{osp}(2M|2N))\) (`UO K false N M`); only the “positive” generators change: the order \(\epsilon_1\prec\dots\prec\epsilon_M\prec\delta_1\prec\dots\prec\delta_N\prec\bar\delta_N\prec\dots\prec\bar\epsilon_1\), with odd simple root \(\epsilon_M-\delta_1\). The Verma module `VermaE`, the highest weight vector `hwvE`, annihilated by \(\mathfrak n^+\) `IsPrimitiveE`, the hyperplanes `AtypicalPlusE` and `AtypicalMinusE`, and the chain-sum element `chainE`.'
+    notes: |-
+      **Draft**: until they are reviewed, these trusted definitions cannot support anything “proved”; there are no proofs here, and nothing is in a comparator configuration.
+
+      **Notation.** \(\epsilon_k\) is the vector \((0,N+k-1)\) (as in `Defs/OSP.lean`); **\(\delta_q\) is \((0,q-1)\)**, unlike the files for Borel (I) (where position \(p\) is \(\delta_{N-p}\)), so that the positions \(0<1<\dots<N-1\) of the \(\delta\)'s are the order \(\delta_1\prec\dots\prec\delta_N\) of (II). \(T_{a,b}\) is positive exactly when \((0,a)\) comes before \((0,b)\) (`ordE`); all \(P_{a,b}\) are positive and no \(Q_{a,b}\) is.
+
+      **\(\rho\) and the hyperplanes.** \(\rho=\sum_k(M-k-N)\epsilon_k+\sum_q(N+1-q)\delta_q\); for \(\beta=\epsilon_p+\delta_q\): \(a_p-b_q+M-2N-p+q-1=0\); for \(\beta=\epsilon_p-\delta_q\): \(a_p+b_q+M-p-q+1=0\) (\(\lambda=\sum a_p\epsilon_p+\sum b_q\delta_q\)).
+
+      **Chain sum.** As Definition 5.1 of the repository's paper (`paper/main.tex`) writes it for (II): \(A(x)=\ell(i_0)-\ell(x)\), \(\ell(\delta_q)=b_q+N+1-q\), \(\ell(\bar\delta_q)=-\ell(\delta_q)\); \(B(k)=a_p-a_k+(k-p)\).
+
+      **Checks (computed, not proved).** The script `scripts/eps_first_defs_check.py` in the project directory transcribes the definitions literally into Python and checks them, on the Verma module with its PBW basis, for every \(\mathfrak{osp}(2M|2N)\) with \(N+M\le5\) and every odd positive root: the positive generators span exactly the \(\mathfrak n^+\) of (II); the two linear forms are \((\lambda+\rho,\beta)\); on the hyperplane the singular vectors form a line and off it there are none; the chain-sum vector has the right weight, is annihilated by \(\mathfrak n^+\), spans, and its coefficient on the monomial of simple root vectors is \(\pm1\); three deliberately wrong versions of the definitions all fail.
+  eps-borel:
+    title: 'Draft: the statements for the Borel subalgebra with \(\epsilon\) first (\(\beta=\epsilon_p\pm\delta_q\))'
+    paper: 'not in the paper (Borel (II) of \(\mathfrak{osp}(2M|2N)\))'
+    summary: '**Draft, not yet reviewed, not proved.** \(\mathfrak{osp}(2M|2N)\), the Borel subalgebra with \(\epsilon\) first, \(\beta=\epsilon_p\pm\delta_q\): the chain-sum vector has weight \(\lambda-\beta\) and is never zero; on the hyperplane \(2(\lambda+\rho,\beta)=(\beta,\beta)\) it is annihilated by \(\mathfrak n^+\) and spans, and \(\mathrm{Hom}=\mathbb C\); off the hyperplane there is no singular vector and \(\mathrm{Hom}=0\). Modelled on the groups for \(\delta\) first ([chain-sum formula](#/item/chain-formula), [spanning](#/item/chain-unique), [off the hyperplane](#/item/off-hyperplane)).'
+    notes: |-
+      Statements only (`Challenge/OspEps.lean`, 14 of them, no Solution, not in a comparator configuration); the statements and the [definitions](#/item/def-osp-eps) are drafts awaiting review by the Fable session. The proof on paper is in Sections 2–6 of `paper/main.tex` (written for both Borel subalgebras together).
   chain-deriv:
     title: 'The explicit singular vector on \(l_t=0\): the derivative of the chain sum along \(\beta\)'
     paper: 'not in the paper (the roots \(\delta_s+\epsilon_t\) of Conjecture 8, \(\mathfrak{osp}(2M|2N)\))'

@@ -86,7 +86,7 @@ status:
       - borel: { zh: 'ε 在前（标准）', en: 'ε first (distinguished)' }
         roots: { zh: '\(\epsilon_1\pm\delta_q\)', en: '\(\epsilon_1\pm\delta_q\)' }
         dim:
-          - { state: paper }
+          - { state: paper, text: { zh: 'Lean 里只有陈述草稿（待审，未证）', en: 'in Lean only draft statements (not yet reviewed, not proved)' } }
           - { state: computed, text: { zh: 小秩, en: small ranks } }
         formula:
           - { state: paper, text: { zh: '链和公式', en: 'the chain-sum formula' } }
@@ -130,7 +130,7 @@ status:
       - borel: { zh: 'ε 在前（一个奇单根，不是标准的）', en: 'ε first (one odd simple root, not the distinguished one)' }
         roots: { zh: '\(\epsilon_p\pm\delta_q\)', en: '\(\epsilon_p\pm\delta_q\)' }
         dim:
-          - { state: paper }
+          - { state: paper, text: { zh: 'Lean 里只有陈述草稿（待审，未证）', en: 'in Lean only draft statements (not yet reviewed, not proved)' } }
           - { state: computed, text: { zh: 小秩, en: small ranks } }
         formula:
           - { state: paper, text: { zh: '链和公式', en: 'the chain-sum formula' } }

@@ -33,7 +33,7 @@ The parts are verified to different degrees (for the meaning of the states see t
 | --- | --- | --- | --- |
 | 1. \(\mathfrak{gl}(m|n)\) | classical argument, not in Lean | **certified** (Theorem 1) | **certified** (formula (7)) |
 | 2. \(\mathfrak{osp}(M|2n)\), “\(\delta\) first” | **certified** | **certified** | **certified** (chain sum; on \(l_t=0\) its derivative) |
-| 3. “\(\epsilon\) first” | **on paper** | **on paper**, **computed** in small ranks | **on paper** (chain sum) |
+| 3. “\(\epsilon\) first” (in Lean only draft statements, not yet reviewed, not proved) | **on paper** | **on paper**, **computed** in small ranks | **on paper** (chain sum) |
 | 4. exceptional types | **on paper** | **on paper**, **computed** | **on paper** (product of shifted Casimir elements) |
 
 What is “certified” is in the \(\mathfrak{gl}\) and \(\mathfrak{osp}\) groups of [the formalization](#/lean); what is “on paper” are proof drafts by LeanProver, refereed by another model instance and not checked by a human.
@@ -54,7 +54,7 @@ To turn the conjecture into a theorem one still needs:
 
 - Borel subalgebras with several odd simple roots: apart from \(\mathfrak{osp}(2|2n)\) “\(\delta\) first” there is no result; the present proofs rest on a grading given by one odd simple root, of depth at most 2, which these do not have.
 - The Borel subalgebra of depth 4 of \(F(4)\): computed only.
-- A human check of the proofs on paper; and, in Lean, the Borel subalgebra “\(\epsilon\) first”, the exceptional types, and the half of \(\mathfrak{gl}(m|n)\) off the hyperplane.
+- A human check of the proofs on paper; and, in Lean, the Borel subalgebra “\(\epsilon\) first” (so far only draft statements, not yet reviewed, not proved), the exceptional types, and the half of \(\mathfrak{gl}(m|n)\) off the hyperplane.
 
 Outside the conjecture: \(\mathfrak{sl}(n|n)\) and \(\mathfrak{psl}(n|n)\) (a degenerate form, or linearly dependent simple roots), and the strange and Cartan types (no non-degenerate even invariant form, so the question is not posed).
 

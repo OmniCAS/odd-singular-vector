@@ -33,7 +33,7 @@ V_\beta(\lambda)=\{v\in M(\lambda)_{\lambda-\beta}:\ \mathfrak n^+v=0\},
 | --- | --- | --- | --- |
 | 1. \(\mathfrak{gl}(m|n)\) | 经典论证，没有写成 Lean | **认证**（Theorem 1） | **认证**（公式 (7)） |
 | 2. \(\mathfrak{osp}(M|2n)\)，“\(\delta\) 在前” | **认证** | **认证** | **认证**（链和；\(l_t=0\) 上用导数） |
-| 3. “\(\epsilon\) 在前” | **纸面** | **纸面**，小秩**计算** | **纸面**（链和） |
+| 3. “\(\epsilon\) 在前”（Lean 里只有陈述草稿，待审，未证） | **纸面** | **纸面**，小秩**计算** | **纸面**（链和） |
 | 4. 例外型 | **纸面** | **纸面**，**计算** | **纸面**（移位 Casimir 之积） |
 
 “认证”的部分见[形式化](#/lean)的 \(\mathfrak{gl}\) 与 \(\mathfrak{osp}\) 两组条目；“纸面”的部分是 LeanProver 的证明稿，经另一个模型实例审稿，没有经过人审查。
@@ -54,7 +54,7 @@ V_\beta(\lambda)=\{v\in M(\lambda)_{\lambda-\beta}:\ \mathfrak n^+v=0\},
 
 - 有几个奇单根的 Borel：除了 \(\mathfrak{osp}(2|2n)\) 的“\(\delta\) 在前”，没有结果；现有证明靠“由一个奇单根给出、深度不超过 2 的分次”，对它们不适用。
 - \(F(4)\) 深度为 4 的 Borel：只有计算。
-- 纸面证明经人审查；写成 Lean 的还缺“\(\epsilon\) 在前”的 Borel、例外型，以及 \(\mathfrak{gl}(m|n)\) 超平面之外的那一半。
+- 纸面证明经人审查；写成 Lean 的还缺“\(\epsilon\) 在前”的 Borel（现在只有陈述草稿，待审，未证）、例外型，以及 \(\mathfrak{gl}(m|n)\) 超平面之外的那一半。
 
 不在猜想里的：\(\mathfrak{sl}(n|n)\)、\(\mathfrak{psl}(n|n)\)（型退化或单根线性相关），以及 strange 型与 Cartan 型（没有非退化的偶不变型，问题没有提法）。
 

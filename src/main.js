@@ -1060,7 +1060,7 @@ const formalizationConceptLean = new Set(formalization.conceptLean ?? []);
 /** The state of every declaration of the registry, by name without the namespace. */
 const leanDeclarations = new Map();
 for (const item of formalizationItems) for (const entry of item.lean ?? []) {
-  const state = item.kind === "definition" ? "definition"
+  const state = item.kind === "definition" ? (item.status === "stated" ? "draft" : "definition")
     : (item.certified ?? []).includes(entry.name) ? "certified"
     : item.status === "stated" ? "stated"
     : item.status === "proved" ? "proved" : "not-formalized";
@@ -1071,6 +1071,7 @@ const DECLARATION_STATE = {
   get stated() { return tr("只有陈述（未证）", "stated only, not proved"); },
   get proved() { return tr("已证明（不是单独的认证目标）", "proved (not a comparator target of its own)"); },
   get definition() { return tr("可信定义", "trusted definition"); },
+  get draft() { return tr("定义草稿，待审", "draft definition, not yet reviewed"); },
   get "not-formalized"() { return tr("未形式化", "not formalized"); },
 };
 
@@ -1144,7 +1145,7 @@ function formalizationEntry(entry) {
 
 /** How the site states the status of a formalization item outside the formalization pages. */
 function leanState(item) {
-  if (item.kind === "definition") return tr("可信定义", "trusted definition");
+  if (item.kind === "definition") return item.status === "stated" ? tr("定义草稿，待审", "draft definition, not yet reviewed") : tr("可信定义", "trusted definition");
   if (item.status === "stated" && item.kind === "conjecture") return tr("猜想，只有陈述", "conjecture, stated only");
   if (item.certified === true || item.certified?.length) return tr("已证并经 comparator 认证", "proved, certified by comparator");
   if (item.status === "stated") return tr("只有陈述（未证）", "stated only, not proved");
