@@ -217,7 +217,7 @@ items:
     notes: |-
       Proved and certified by comparator (`comparator/osp-chain.json`, nine targets). The formula is not in the paper; for \(\beta=\delta_s+\epsilon_t\) it gives the image of the homomorphism of [Conjecture 8](#/item/conj-8-plus) (where the formula does not vanish). The internal theorems (`chainO_plus`, `chainO_minus`, `chainO_zero`, `chainO_ne_zero`) hold over any field of characteristic zero.
 
-      **Where the vector vanishes**: see the [other item](#/item/chain-zero) (proved and certified). **Not written in Lean:** that for \(\mathfrak{osp}(2M|2N)\) and \(\beta=\delta_s+\epsilon_t\) the vector divided by \(2l_t\) is a polynomial family that never vanishes (a conclusion on paper); the other Borel subalgebra (\(\epsilon\) first, the standard Borel of type \(C\)) is now [an item of its own](#/item/eps-borel), proved and certified.
+      **Where the vector vanishes**: see the [other item](#/item/chain-zero) (proved and certified). **Not written in Lean:** that for \(\mathfrak{osp}(2M|2N)\) and \(\beta=\delta_s+\epsilon_t\) the vector divided by \(2l_t\) is a polynomial family that never vanishes (a conclusion on paper). For the other Borel subalgebra (\(\epsilon\) first, the standard Borel of type \(C\)) the chain-sum formula is proved and certified; see the [other item](#/item/eps-borel).
 
       **Literature.** The formula is not in the paper of Liu–Luo–Wang, but its \(\mathfrak g_0\) part is classical: the chain sum is the formula for the lowering operators of the Mickelsson–Zhelobenko algebras (Molev's survey arXiv:math/0211289, (2.16)–(2.17) and (3.8)), and the product of Casimir elements is the projection given by the characteristic identities. A limited search found no existing statement using it as the formula for the singular vectors of \(\mathfrak{osp}\) for the odd roots \(\delta_s+\epsilon_t\) (the closest is the result of Su–Zhang, arXiv:0911.0735, for \(\mathfrak{osp}(k|2)\)); this is no ground for calling it new.
 
@@ -249,7 +249,7 @@ items:
 
       **Spanning (`chainO_plus_unique`).** The chain-sum vector gives a homomorphism \(M(\lambda-\beta)\to M(\lambda)\), and by [uniqueness for both series](#/item/conj-8-plus) every other homomorphism is a multiple of it.
 
-      For “spanning” for the roots \(\delta_s-\epsilon_t\) and \(\delta_s\) see the [other item](#/item/chain-unique); for the explicit singular vector on \(l_t=0\) see [the derivative of the chain sum](#/item/chain-deriv). The other Borel subalgebra (\(\epsilon\) first) is [an item of its own](#/item/eps-borel), proved and certified.
+      For “spanning” for the roots \(\delta_s-\epsilon_t\) and \(\delta_s\) see the [other item](#/item/chain-unique); for the explicit singular vector on \(l_t=0\) see [the derivative of the chain sum](#/item/chain-deriv). For the other Borel subalgebra (\(\epsilon\) first) the chain-sum vector never vanishes; see the [other item](#/item/eps-borel) (proved and certified).
   chain-unique:
     title: 'The chain-sum vector spans: \(\delta_s-\epsilon_t\) and \(\delta_s\); Hom one-dimensional for the non-isotropic roots \(\delta_s\)'
     paper: 'not in the paper (the roots of Proposition 9, and the non-isotropic roots \(\delta_s\))'
@@ -301,7 +301,7 @@ items:
 
       **Weight (`chainE_plus_weight`).** For every \(\lambda\), in any module: \(F_{x,y}\) shifts the weight by \(\mathrm{wt}\,x-\mathrm{wt}\,y\), and the shifts cancel along the chain.
 
-      **Model.** The Fock model of the order (II) (the odd positions are those of the \(\delta\)'s and \(\bar\delta\)'s). On the vectors of \(\epsilon\)-degree \(\ge-1\) the map to the model is injective (`inj_ZsE`); this is `Lower`, `PBW`, `Graded` of \(\delta\) first rewritten. The difference: the leading coefficient of the long root \(Q_{a,a}\) is 2.
+      **Model.** The Fock model of the order (II) (the odd positions are those of the \(\delta\)'s and \(\bar\delta\)'s). The vectors of \(\epsilon\)-degree \(0\) and \(-1\) are \(\mathrm{Qu}(p)\,v\) and \(\sum_cf_c\,\mathrm{Qu}(p_c)\,v\) (`verma_deg_neg_oneE`); their images in the model are determined by their leading terms (`QuOE_vac_injective`); the vectors of positive degree are zero. So the map to the model is injective in \(\epsilon\)-degree \(\ge-1\) (`inj_ZsE`). This is `Lower`, `PBW`, `Graded` of \(\delta\) first rewritten; the difference: the leading coefficient of the long root \(Q_{a,a}\) is 2.
 
       **Annihilated by \(\mathfrak n^+\) (`chainE_primitive`).** The Casimir operators of the two blocks are triangular on \(F_{i,j}v\) (constants \(-4\) and \(-2\), `CasE_SeE_vac'`), with scalar differences \(-4A(x)\) and \(-2B(k)\) (`cspE_sub`). The product of the shifted Casimir operators applied to \(F_{i_0,\epsilon_p}v\) equals \((-4)^{|R|}(-2)^{|C|}\,\texttt{chainE}\,v\) (`WE_eq_chainE`), and by Cayley–Hamilton for the triangular systems it is annihilated by \(\mathfrak n_0^+\) for every \(\lambda\) (`ThetaE_WE_inner`); on the hyperplane, Lemma A (`lemmaAE`) gives annihilation by \(\mathfrak n^+\).
 
