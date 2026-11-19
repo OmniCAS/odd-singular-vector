@@ -61,7 +61,7 @@ and the trace form of `G_2` is non-degenerate, this combination is unique.
 ## Verma modules
 
 The positive generators (`IsPosG`) are the root vectors of the positive roots for the simple roots
-`δ + ε_3` (the root of `V (some (true, 2)) false`), `ε_1` (`S false 0`), `ε_2 - ε_1` (`L 1 0`): the
+`δ + ε_3` (the root of `V (some (false, 2)) false`), `ε_1` (`S false 0`), `ε_2 - ε_1` (`L 1 0`): the
 positive roots `ε_1, ε_2, -ε_3, ε_2 - ε_1, ε_1 - ε_3, ε_2 - ε_3` of `G_2`, `2δ` (`E`), and the
 seven odd roots `δ + μ`, `μ ∈ {0, ±ε_1, ±ε_2, ±ε_3}` (the `V p false`). The Cartan subalgebra has
 the basis `cartG = (K 0, K 1, H)`; a weight `λ` is the function `lam : Fin 3 → K` with
