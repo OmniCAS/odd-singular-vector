@@ -4,13 +4,14 @@ Updated 2026-11-19.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the thirteen configurations
-(37 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the fourteen configurations
+(43 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
 for the two series, and separately the existence, the uniqueness for each series, and the
 conjecture for `osp(2M+1|2N)`), and a chain-sum formula for the singular vectors of `osp`, which
 is not in the paper (9 statements), with the exact set where the vector it gives vanishes
-(5 statements) and uniqueness for the remaining roots (3 statements).
+(5 statements), uniqueness for the remaining roots (3 statements), and an explicit singular
+vector on the hyperplane where the chain-sum vector vanishes (6 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -41,12 +42,17 @@ is not in the paper (9 statements), with the exact set where the vector it gives
 | `chain_minus_unique` | `Challenge/OspChainUnique.lean` | `δ_s - ε_t`, `β`-atypical `λ`: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of the chain-sum vector |
 | `chain_zero_unique` | `Challenge/OspChainUnique.lean` | the root `δ_s` of `osp(2M+1|2N)`, `M ≥ 1`, and `2 (λ + ρ, β) = (β, β)`: the same |
 | `hom_delta` | `Challenge/OspChainUnique.lean` | the root `δ_s` of `osp(2M+1|2N)`, `M ≥ 1`, and `2 (λ + ρ, β) = (β, β)`: `Hom_g(M(λ - β), M(λ)) = ℂ` |
+| `dchain_plus_derivative` | `Challenge/OspChainDeriv.lean` | `δ_s + ε_t`, the two series, every `λ`: the element `dchainO` is the derivative of the chain-sum element along `β` (the chain-sum element at `λ + τ β` is a polynomial in `τ` whose coefficient of `τ` is `dchainO`) |
+| `dchain_plus_ne_zero` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, every `λ`: the vector `dchainO • v_λ⁺` is not zero |
+| `dchain_plus_weight`, `dchain_plus_primitive`, `dchain_plus_singular` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, `β`-atypical `λ` with `l_t = 0` (where the chain-sum vector vanishes): `dchainO • v_λ⁺` has weight `λ - β`, is annihilated by `n⁺`, is a singular vector |
+| `dchain_plus_unique` | `Challenge/OspChainDeriv.lean` | the same weights: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `dchainO • v_λ⁺` |
 
 The challenge statements are over `ℂ`. The proofs work over any field, except those of the
 uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `prop_9_hom`,
 `conjecture_8_plus_unique_odd`, `conjecture_8_plus_unique_even`) and of the other statements
 for `β = δ_s + ε_t` (`conjecture_8_plus_exists`, `conjecture_8_plus_odd`, `conjecture_8_plus`)
-and of the chain-sum formula (`chain_*`), which need characteristic zero.
+and of the chain-sum formula (`chain_*`, `dchain_*` except `dchain_plus_derivative`), which
+need characteristic zero.
 
 * `OddSingularVector/Singular.lean`: the vector is annihilated by `n⁺`, for any vector of weight
   `λ` annihilated by `n⁺` in any `U(gl(m|n))`-module. The sum over subsets is replaced by the

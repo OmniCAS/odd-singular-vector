@@ -37,7 +37,7 @@ groups:
   summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。
 - id: osp
   title: §2.4：\(\mathfrak{osp}\) 型
-  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量。
+  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -1118,7 +1118,7 @@ items:
 
     **张成（`chainO_plus_unique`）。** 链和向量给出同态 \(M(\lambda-\beta)\to M(\lambda)\)，由[两型的唯一性](#/item/conj-8-plus)，别的同态都是它的倍数。
 
-    根 \(\delta_s-\epsilon_t\) 与 \(\delta_s\) 的“张成”见[另一条](#/item/chain-unique)。**没有写成 Lean 的：** 另一种 Borel（\(\epsilon\) 在前）。
+    根 \(\delta_s-\epsilon_t\) 与 \(\delta_s\) 的“张成”见[另一条](#/item/chain-unique)；\(l_t=0\) 上的显式奇异向量见[链和的导数](#/item/chain-deriv)。**没有写成 Lean 的：** 另一种 Borel（\(\epsilon\) 在前）。
 - id: chain-unique
   title: 链和向量张成：\(\delta_s-\epsilon_t\) 与 \(\delta_s\)；非迷向根 \(\delta_s\) 的 Hom 一维
   paper: 论文之外（Proposition 9 的根，以及非迷向根 \(\delta_s\)）
@@ -1158,6 +1158,77 @@ items:
     **\(\delta_s\)（`chainO_zero_unique`、`hom_zero`）。** 权 \(\lambda-\delta_s\) 的向量的 \(\delta\)-次数是 \(-1\)，所以被 \(\mathfrak n^+\) 零化的向量来自一族多项式（`singFam_of_primitive_gen`）；[\(\mathfrak{osp}(2M+1|2N)\) 的唯一性](#/item/conj-8-plus-unique-b)对任意权成立，所以两族成比例。链和向量处处非零，给出非零同态。
 
     **限制。** \(M=0\)（即 \(\mathfrak{osp}(1|2N)\)）没有包括：那里的唯一性需要另外的首项分析。论文的 Conjecture 8 只谈迷向根，所以 \(\delta_s\) 这一条不在猜想的范围里。
+- id: chain-deriv
+  title: \(l_t=0\) 上的显式奇异向量：链和沿 \(\beta\) 的导数
+  paper: 论文之外（Conjecture 8 的根 \(\delta_s+\epsilon_t\)，\(\mathfrak{osp}(2M|2N)\)）
+  group: osp
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.dchain_plus_derivative
+  - OddSingularVector.dchain_plus_ne_zero
+  - OddSingularVector.dchain_plus_weight
+  - OddSingularVector.dchain_plus_primitive
+  - OddSingularVector.dchain_plus_singular
+  - OddSingularVector.dchain_plus_unique
+  lean:
+  - name: OddSingularVector.dchain_plus_singular
+    file: Challenge/OspChainDeriv.lean
+  - name: OddSingularVector.dchain_plus_derivative
+    file: Challenge/OspChainDeriv.lean
+  - name: OddSingularVector.dchain_plus_ne_zero
+    file: Challenge/OspChainDeriv.lean
+  - name: OddSingularVector.dchain_plus_weight
+    file: Challenge/OspChainDeriv.lean
+  - name: OddSingularVector.dchain_plus_primitive
+    file: Challenge/OspChainDeriv.lean
+  - name: OddSingularVector.dchain_plus_unique
+    file: Challenge/OspChainDeriv.lean
+  - name: OddSingularVector.dchainO
+    file: OddSingularVector/Defs/OSPChainDeriv.lean
+  - name: OddSingularVector.linePlus
+    file: OddSingularVector/Defs/OSPChainDeriv.lean
+  - name: OddSingularVector.line_deriv
+    file: OddSingularVector/OSP/ChainDeriv.lean
+  - name: OddSingularVector.line_coeff_zero
+    file: OddSingularVector/OSP/ChainDeriv.lean
+  - name: OddSingularVector.chainO_line_sum
+    file: OddSingularVector/OSP/ChainDeriv.lean
+  - name: OddSingularVector.chainCoefO_one
+    file: OddSingularVector/OSP/ChainDeriv.lean
+  - name: OddSingularVector.repO_chainMonoO_indep
+    file: OddSingularVector/OSP/ChainDeriv.lean
+  - name: OddSingularVector.model_line
+    file: OddSingularVector/OSP/ChainDeriv.lean
+  - name: OddSingularVector.dchainO_model
+    file: OddSingularVector/OSP/ChainDeriv.lean
+  - name: OddSingularVector.dchainO_model_ne_zero
+    file: OddSingularVector/OSP/ChainDeriv.lean
+  - name: OddSingularVector.dchainO_spec
+    file: OddSingularVector/OSP/ChainDeriv.lean
+  - name: OddSingularVector.dchainO_unique
+    file: OddSingularVector/OSP/ChainDeriv.lean
+  uses:
+  - chain-zero
+  - chain-formula
+  - def-osp-chain
+  - conj-8-plus-unique-d
+  summary: \(\mathfrak{osp}(2M|2N)\)、\(\beta=\delta_s+\epsilon_t\)、\(\lambda\) atypical 且 \(l_t=0\)（[链和向量恰好在这里为零](#/item/chain-zero)）：链和元素沿 \(\beta\) 的导数 `dchainO` 作用在最高权向量上，得到权为 \(\lambda-\beta\) 的奇异向量，并且每个这样的奇异向量都是它的倍数。连同[链和公式](#/item/chain-formula)，\(\mathfrak{osp}(2M|2N)\) 的每个 atypical 权上都有了显式的、张成的奇异向量。
+  notes: |
+    已证并通过 comparator（`comparator/osp-chain-deriv.json`，六个目标）。内部定理对任意特征零的域成立。
+
+    **定义（可信，`Defs/OSPChainDeriv.lean`）。** 直线 \(\lambda+\tau\beta\)（`linePlus`：在位置 \(p\)、\(q\) 各加 \(\tau\)）留在超平面 \((\lambda+\rho,\beta)=0\) 里。沿这条线，[链和公式](#/item/def-osp-chain)的标量变成 \(A(x)+\tau A'(x)\)、\(B(k)+\tau\)，其中 \(A'(x)=-2\)（\(x=(0,q)\)）或 \(-1\)（其余）。`dchainO` 是把每一项的标量乘积换成它对 \(\tau\) 的导数（乘积法则写开）：
+    \[\texttt{dchainO}=\sum_{I\subseteq R}\sum_{J\subseteq C}\Bigl(\sum_{y\in R\setminus I}A'(y)\!\!\prod_{x\in R\setminus I,\,x\ne y}\!\!A(x)\prod_{k\in C\setminus J}B(k)+\prod_{x\in R\setminus I}A(x)\sum_{l\in C\setminus J}\ \prod_{k\in C\setminus J,\,k\ne l}\!\!B(k)\Bigr)\cdot F\cdots F.\]
+
+    **它确实是导数（`dchain_plus_derivative`，两型）。** 存在包络代数里的元素 \(c_0,\dots,c_{n-1}\)，使得对每个 \(\tau\)：\(\texttt{chainO}(\lambda+\tau\beta)=\texttt{chainO}(\lambda)+\tau\,\texttt{dchainO}(\lambda)+\sum_k\tau^{k+2}c_k\)。这条把 `dchainO` 唯一确定下来，所以乘积法则的转写不需要另外信任。
+
+    **求导的论证（`line_deriv`、`dchainO_model`）。** 在[模型](#/item/prop-9-singular)里，降生成元的作用与权无关（`repO_chainMonoO_indep`），所以链和向量沿直线是 \(\tau\) 的多项式 \(w(\tau)=\sum_k\tau^k m_k\)，系数是固定的向量（`model_line`），\(m_1\) 是 `dchainO` 的向量；其余生成元的算子对权是仿射的：\(\Theta_{\lambda+\tau\beta}(X)=T_0+\tau T_1\)。“被 \(\mathfrak n^+\) 零化”对每个 \(\tau\) 成立：\((T_0+\tau T_1)\,w(\tau)=0\)。取 \(\tau\) 的一次项：\(T_0m_1+T_1m_0=0\)；在 \(l_t=0\) 上 \(m_0=0\)，所以 \(T_0m_1=0\)。权的方程同样处理。
+
+    **非零（`dchain_plus_ne_zero`，对每个权）。** [候选向量的首项](#/item/chain-zero)是非零常数乘 \(\ell(i_0)=-l_t\) 乘一个固定向量；\(\ell(i_0)\) 沿直线的斜率是 \(-1\)，所以 \(m_1\) 的首项是非零常数乘同一个向量。
+
+    **张成（`dchain_plus_unique`）。** 由 [\(\mathfrak{osp}(2M|2N)\) 的唯一性](#/item/conj-8-plus-unique-d)。
+
+    在 \(l_t\ne0\) 处 `dchainO` 的向量一般不是奇异向量；那里用链和向量本身。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10

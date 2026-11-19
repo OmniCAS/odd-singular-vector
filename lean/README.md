@@ -27,7 +27,9 @@ above was written before it and uses a limit instead): an explicit chain sum, no
 `2 (λ + ρ, β) = (β, β)`. Where it vanishes is also proved (5 statements): never for
 `osp(2M+1|2N)` and never for the roots `δ_s - ε_t`; for `osp(2M|2N)` and `δ_s + ε_t` exactly on
 the hyperplane `l_t = 0`; and where it is not zero it spans the singular vectors of weight
-`λ - β`. The formula is not in the paper; its `g_0` part is the classical lowering-operator
+`λ - β`. On `l_t = 0` the derivative of the chain sum along `β` is a singular vector and spans
+(6 statements), so that for `osp(2M|2N)` there is an explicit spanning singular vector at every
+`β`-atypical weight. The formula is not in the paper; its `g_0` part is the classical lowering-operator
 formula of the Mickelsson–Zhelobenko algebras. Conjecture 8 for the exceptional Lie superalgebras,
 Corollary 3 and the Kac modules are not written in Lean. See `STATUS.md`.
 
@@ -101,6 +103,9 @@ and the same for the weight, for non-vanishing, and for the roots `δ_s - ε_t` 
 `Challenge/OspChainZero.lean` states where the chain-sum vector vanishes and that it spans;
 `Challenge/OspChainUnique.lean` states that it spans for the roots `δ_s - ε_t` and `δ_s`, and that
 `Hom_g(M(λ - δ_s), M(λ)) = ℂ` for `osp(2M+1|2N)`, `M ≥ 1`.
+`Challenge/OspChainDeriv.lean` states that on `l_t = 0`, where the chain-sum vector for
+`osp(2M|2N)` and `δ_s + ε_t` vanishes, the derivative `dchainO` of the chain sum along `β` gives a
+singular vector that spans, and that `dchainO` is this derivative.
 
 ## What the definitions say
 
@@ -125,6 +130,7 @@ the paper at the top): the root vectors of Section 2.4 as matrices (`Gen`, `mat`
 algebra `UO K odd N M` of their span (`odd = false` is `osp(2M|2N)`, `odd = true` is
 `osp(2M+1|2N)`), its Verma modules, and the formula `SO`. The chain-sum formula `chainO` is in
 `OddSingularVector/Defs/OSPChain.lean` (about 150 lines, with the formula written out at the top).
+Its derivative `dchainO` along `δ_s + ε_t` is in `OddSingularVector/Defs/OSPChainDeriv.lean`.
 
 ## Layout
 
@@ -137,7 +143,7 @@ algebra `UO K odd N M` of their span (`odd = false` is `osp(2M|2N)`, `odd = true
 | `OddSingularVector/` | the development: `Basic.lean` (the relations, weights), `Recursion.lean` (formula (7) as a recursion), `Singular.lean` (the vector is annihilated by `n⁺`), `Examples.lean` (formula (7) for short intervals), `Span.lean` (the ordered monomials span), `Weight.lean` (weights of the monomials; the vectors of weight `λ - β` are combinations of chains) |
 | `OddSingularVector/Model/` | a model of the Verma module: `Fock.lean` (the super Fock space, for any parity sequence), `Super.lean` (formal super brackets), `Step.lean`, `Closure.lean`, `Induct.lean` (one row of the construction and the proof of the relations), `Stages.lean` (all rows), `Rep.lean` (the module, the map from `M(λ)`, non-vanishing), `Unique.lean` (uniqueness, homomorphisms) |
 | `OddSingularVector/OSP/` | `osp`: `Basic.lean` (relations of the enveloping algebra from identities between matrices), `Prop9.lean` (annihilated by `n⁺`, weight), `Model.lean` (a module with a highest weight vector, inside the model of `gl(V)`), `Restrict.lean`, `Intertwine.lean` (restriction to the model of `gl(N|M)`), `Existence.lean` (non-vanishing), `Unique.lean` (spanning, uniqueness, homomorphisms) |
-| `OddSingularVector/OSP/Chain*.lean` | the chain-sum formula: `ChainAbs.lean` (the chain sum of a triangular system of vectors, no `osp`), `ChainScalar.lean` (the Casimir scalars in closed form), `ChainModel.lean` (the Casimir candidate as a double sum over chains), `ChainFormula.lean` (the statements in the Verma module), `ChainTopAbs.lean`, `ChainTop.lean`, `ChainTopD.lean` (the top term of the chain-sum vector in the model), `ChainZero.lean` (where the vector vanishes; it spans), `ChainUnique.lean` (uniqueness for `δ_s - ε_t` and `δ_s`) |
+| `OddSingularVector/OSP/Chain*.lean` | the chain-sum formula: `ChainAbs.lean` (the chain sum of a triangular system of vectors, no `osp`), `ChainScalar.lean` (the Casimir scalars in closed form), `ChainModel.lean` (the Casimir candidate as a double sum over chains), `ChainFormula.lean` (the statements in the Verma module), `ChainTopAbs.lean`, `ChainTop.lean`, `ChainTopD.lean` (the top term of the chain-sum vector in the model), `ChainZero.lean` (where the vector vanishes; it spans), `ChainUnique.lean` (uniqueness for `δ_s - ε_t` and `δ_s`), `ChainDeriv.lean` (the derivative of the chain sum on `l_t = 0`) |
 | `scripts/check_statements.py`, `scripts/check_osp.py`, `scripts/superpbw.py` | numerical tests of the definitions and of the statements on small `gl(m|n)` and `osp` (not a proof) |
 | `scripts/comparator/` | acceptance check with `comparator` |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the items |

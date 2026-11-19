@@ -1,0 +1,18 @@
+{
+    "challenge_module": "Challenge.OspChainDeriv",
+    "solution_module": "Solution.OspChainDeriv",
+    "theorem_names": [
+        "OddSingularVector.dchain_plus_derivative",
+        "OddSingularVector.dchain_plus_ne_zero",
+        "OddSingularVector.dchain_plus_weight",
+        "OddSingularVector.dchain_plus_primitive",
+        "OddSingularVector.dchain_plus_singular",
+        "OddSingularVector.dchain_plus_unique"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}
