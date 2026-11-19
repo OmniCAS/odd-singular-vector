@@ -95,8 +95,9 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   error. Scripts: `projects/11-17-odd-singular-vector-formalization/playground/paper/su_zhang_*.py`
   in the workspace (outside this repository).
 - The unformalized arguments have been checked by a model reviewer and by exact computation, not by
-  a human referee (Section 9.6). In Section 8, the proofs of Lemma 8.3, Theorem 8.8 and
-  Proposition 8.10(c) were written after the model review and were not reviewed again.
+  a human referee (Section 9.6). Section 8 was reviewed twice by separate model instances; the
+  second review, given only the paper, found no ERROR and 3 GAP / 14 MINOR points, all addressed
+  (it also recomputed Lemma 8.4 and Proposition 8.10 for `F(4)` (i) in exact arithmetic).
 
 ## Open items before submission
 
@@ -112,7 +113,7 @@ Mathematics:
    (workspace project `projects/11-17-odd-singular-vector-formalization/`: `scripts/exceptional/`,
    `playground/referee2/`, `playground/paper/`); decide whether to add them, together with the
    script that tests `Defs/OSPChain.lean` (152 cases), to the repository.
-4. Section 8: a human check, in particular Lemma 8.4 (the `so(7)` spin case through `G_2`, which
+4. Section 8: a human check (two model reviews so far, no errors found), in particular Lemma 8.4 (the `so(7)` spin case through `G_2`, which
    uses Kostant's theorem that regular nilpotent elements are conjugate), Theorem 8.8 (the
    Cayley–Hamilton argument) and Proposition 8.10(c) (the two chains have equal constants because
    `e_{ε1−ε2}` and `e_{ε3}` commute; the computations had found the resulting hyperplanes). The
