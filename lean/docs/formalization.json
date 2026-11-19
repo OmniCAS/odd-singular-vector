@@ -28,7 +28,7 @@
     {
       "id": "osp",
       "title": "§2.4：\\(\\mathfrak{osp}\\) 型",
-      "summary": "\\(U(\\mathfrak{osp})\\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\\(\\beta=\\delta_s+\\epsilon_t\\) 的 Conjecture 8：对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \\(\\delta_s\\pm\\epsilon_t\\)、\\(\\delta_s\\) 统一）：它被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda-\\beta\\)、在超平面的一个非空开集上非零，已证并通过 comparator；它恰好在哪里为零还没有写成 Lean。"
+      "summary": "\\(U(\\mathfrak{osp})\\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\\(\\beta=\\delta_s+\\epsilon_t\\) 的 Conjecture 8：对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \\(\\delta_s\\pm\\epsilon_t\\)、\\(\\delta_s\\) 统一）：它被 \\(\\mathfrak n^+\\) 零化、权为 \\(\\lambda-\\beta\\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\\(\\mathfrak{osp}(2M+1|2N)\\) 处处非零，\\(\\mathfrak{osp}(2M|2N)\\) 的 \\(\\delta_s+\\epsilon_t\\) 恰在 \\(l_t=0\\) 上为零；非零处它张成全部奇异向量。"
     },
     {
       "id": "later",
@@ -1638,7 +1638,8 @@
         "conj-8-plus-exists",
         "conj-8-plus-b",
         "conj-8-plus",
-        "chain-formula"
+        "chain-formula",
+        "chain-zero"
       ]
     },
     {
@@ -1796,7 +1797,8 @@
       "summary": "对 \\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\) 和任意权 \\(\\lambda\\)（不要求 atypical），\\(M(\\lambda-\\beta)\\to M(\\lambda)\\) 的两个同态成比例：\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))\\) 至多一维。",
       "notes": "已证并通过 comparator（`comparator/osp-plus-unique.json`）。内部定理 `hom_unique_plus_D` 对任意特征零的域成立。框架与 [\\(\\mathfrak{osp}(2M+1|2N)\\) 的情形](#/item/conj-8-plus-unique-b)相同（\\(\\delta\\)-分次、首项符号、符号方程、一般元恒等式、列消元），最后几步（首项是由权决定的单项式 ⟹ 两个族成比例 ⟹ 两个同态成比例）抽成了对两型通用的 `singFam_unique_gen`、`hom_unique_of_singFam`。不同的地方有三处，都来自 \\(\\mathfrak{so}(2M)\\) 的一般元 \\(\\mathcal Y\\) 在中间两个位置 \\(\\epsilon_M\\)、\\(-\\epsilon_M\\) 之间没有元素（\\(2\\epsilon_M\\) 不是根）。\n\n**行消元（`row_elimD`，\\(M\\ge2\\)）。** 设 \\(a\\) 是符号矩阵的一列（\\(\\epsilon\\) 块的 \\(2M\\) 个分量）。\\(\\mathcal Ya=0\\) 从下往上给出 \\(a_{\\bar k}=0\\)（\\(k<M\\)），但中间两个分量只满足一条方程 \\(s\\,a_M-t\\,a_{\\bar M}=0\\)，\\(s,t\\) 是单根 \\(\\epsilon_{M-1}\\mp\\epsilon_M\\) 的变量。第二条方程来自另一个与 \\(\\mathcal Y\\) 交换的元 \\(e_1\\wedge\\zeta\\)，\\(\\zeta\\in\\ker\\mathcal Y\\)：导子的组合 \\(\\sum_xz_x\\,D_{E(\\epsilon_1+\\epsilon_x)}+w\\,D_{E(\\epsilon_1-\\epsilon_M)}\\) 在所有变量上为零（`DzD_X`、`DzD_of_X`），只要 \\(z,w\\) 满足一个三角方程组；这个方程组有解，最后一个分量是 \\(d\\,t\\)、\\(w=-d\\,s\\)，\\(d\\ne0\\) 是主元的乘积（`tri_solve`）。把它用在首行的符号上得到 \\(t\\,a_{\\bar M}+s\\,a_M=0\\)（`EqC`）。两条方程相加减，\\(2s\\,a_M=2t\\,a_{\\bar M}=0\\)（`mid_elimD`）。其余各行照常用主元消去。\n\n**不变量只含单根变量（`pderiv_eq_zero_of_invD`）。** 单根变量是 \\(X_{\\epsilon_i-\\epsilon_{i+1}}\\) 与 \\(X_{\\epsilon_{M-1}+\\epsilon_M}\\)。梯度矩阵按根的高度从高到低归纳；在 Dynkin 图的分叉处（根 \\(\\epsilon_x\\mp\\epsilon_M\\)，高度相同）一条方程含两个未知量，要与另外两条方程联立，三个未知量的系数行列式是 \\(2\\,s\\,t\\) 乘一个变量（`grad_fork`、`gradM_eq_zero_soD`）。\n\n**权。** 单根的权线性无关（`simple_exp_uniqueD`）：分叉处的两个单根由最后两个指标的方程分开。\n\n**\\(M=1\\)。** \\(\\mathfrak{so}(2)\\) 没有根向量，行消元不适用：位置 \\(T_{N,N-1}\\) 上的符号因权不对而为零，首项落在 \\(Q_{N-1,N}\\) 上（`hc_zero_D1`、`topData_D1`）。\n",
       "usedBy": [
-        "conj-8-plus"
+        "conj-8-plus",
+        "chain-zero"
       ]
     },
     {
@@ -2233,7 +2235,8 @@
       "summary": "链和公式用到的全部定义。空间 \\(V\\) 的基排成 \\((0,0)<\\dots<(0,r-1)<z<(1,r-1)<\\dots<(1,0)\\)；\\(F_{x,y}\\) 是矩阵为 \\(E_{x,y}-\\theta E_{\\bar y,\\bar x}\\) 的根向量，用[生成元](#/item/def-osp)写出；`chainO` 是对两条链的全部子集求和。",
       "notes": "这些定义连同 [\\(U(\\mathfrak{osp})\\) 与 Verma 模的定义](#/item/def-osp)是[链和公式的陈述](#/item/chain-formula)所依赖的全部内容。\n\n**根向量。** \\(F_{(0,a),(0,b)}=T_{a,b}\\)，\\(F_{(1,a),(1,b)}=\\sigma\\,T_{b,a}\\)，\\(F_{(0,a),(1,b)}=P_{a,b}\\)，\\(F_{(1,a),(0,b)}=Q_{a,b}\\)，\\(F_{(0,a),z}=R^+_a\\)，\\(F_{(1,a),z}=R^-_a\\)，\\(F_{z,(1,b)}=\\rho\\,R^+_b\\)，\\(F_{z,(0,b)}=-R^-_b\\)（`FO`）。\\(x\\) 排在 \\(y\\) 之前时 \\(F_{x,y}\\) 是正根向量。\n\n**两块。** 位置 \\(0,\\dots,N-1\\) 是 \\(\\delta\\)（\\(\\mathfrak{gl}(N)\\) 的标准表示）；位置 \\(N,\\dots,2r-N\\) 是权 \\(\\pm\\epsilon_k\\) 的向量，以及 `odd = true` 时权为 \\(0\\) 的 \\(z\\)（\\(\\mathfrak{so}\\) 的标准表示）。\n\n**公式。** 取一个 \\(\\delta\\) 的位置 \\(p\\) 和第二块里的向量 \\(i_0\\)；\\(F_{i_0,(0,p)}\\) 是奇负根 \\(-\\beta\\) 的根向量，\\(\\beta=\\delta_s-\\mathrm{wt}(i_0)\\)：\\(i_0=(1,q)\\) 给 \\(\\delta_s+\\epsilon_t\\)，\\(i_0=(0,q)\\) 给 \\(\\delta_s-\\epsilon_t\\)，\\(i_0=z\\) 给 \\(\\delta_s\\)。\\(R\\) 是第二块里排在 \\(i_0\\) 之前的位置（`rowsO`），\\(C\\) 是 \\(p\\) 之后的 \\(\\delta\\) 位置（`colsO`）。对 \\(I=\\{x_1>\\dots>x_a\\}\\subseteq R\\)、\\(J=\\{k_1<\\dots<k_b\\}\\subseteq C\\)（\\(x_0=i_0\\)，\\(k_0=p\\)），\n\\[\\texttt{chainO}=\\sum_{I\\subseteq R}\\sum_{J\\subseteq C}\\ \\prod_{x\\in R\\setminus I}A(x)\\prod_{k\\in C\\setminus J}B(k)\\cdot F_{x_0,x_1}\\cdots F_{x_{a-1},x_a}\\cdot F_{k_1,k_0}\\cdots F_{k_b,k_{b-1}}\\cdot F_{x_a,k_b}.\\]\n标量：\\(A(x)=\\ell(i_0)-\\ell(x)\\)，其中 \\(\\ell_{(0,a)}=\\lambda_a+\\rho_a\\)，\\(\\ell_{(1,a)}=-(\\lambda_a+\\rho_a)\\)，\\(\\ell_z=-\\tfrac12\\)，\\(\\rho_a=N+M-1-a\\)（`odd = true` 时再加 \\(\\tfrac12\\)）是 \\(\\mathfrak{so}\\) 的 \\(\\rho\\) 的坐标（`ellO`）；等价地 \\(A(x)=\\tfrac12\\bigl(|l+\\mathrm{wt}(i_0)|^2-|l+\\mathrm{wt}(x)|^2\\bigr)\\)。\\(B(k)=\\lambda_p-\\lambda_k+(k-p)\\)。\n\n**条件与权。** \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 对三类根分别是 `AtypicalPlus`、`Atypical`、`AtypicalZero`（\\(a_s+s-M-1=0\\)）；\\(\\lambda-\\beta\\) 分别是 `shiftPlus`、`shift`、`shiftZero`。\n\n定义的转写用程序核对过（不是证明）：`projects/…/scripts/lean_defs_check.py` 把这些定义逐字搬到 Python，在 \\(N+M\\le4\\) 的 152 个情形里确认向量被 \\(\\mathfrak n^+\\) 零化、权正确、与解线性方程组得到的奇异向量成比例。\n",
       "usedBy": [
-        "chain-formula"
+        "chain-formula",
+        "chain-zero"
       ]
     },
     {
@@ -2479,7 +2482,195 @@
         "conj-8-plus-unique-b"
       ],
       "summary": "对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\)（论文的 Borel）的三类奇正根 \\(\\delta_s+\\epsilon_t\\)、\\(\\delta_s-\\epsilon_t\\)、\\(\\delta_s\\)：[链和](#/item/def-osp-chain) \\(\\texttt{chainO}\\cdot v_\\lambda^+\\) 的权是 \\(\\lambda-\\beta\\)；\\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 时它被 \\(\\mathfrak n^+\\) 零化；公式里的一次式都不为零时它非零，是奇异向量。",
-      "notes": "已证并通过 comparator（`comparator/osp-chain.json`，九个目标）。公式不在论文里；对 \\(\\beta=\\delta_s+\\epsilon_t\\)，它给出 [Conjecture 8](#/item/conj-8-plus) 里那个同态的像（在公式非零处）。内部定理（`chainO_plus`、`chainO_minus`、`chainO_zero`、`chainO_ne_zero`）对任意特征零的域成立。\n\n**没有写成 Lean 的。** 向量恰好在哪里为零：纸面上的结论是 \\(\\mathfrak{osp}(2M+1|2N)\\) 处处非零；\\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\) 时恰在 \\(l_t=0\\) 上为零，除以 \\(2l_t\\) 之后处处非零。Lean 里只证了“公式里的一次式都不为零 ⟹ 非零”，这是超平面上的一个非空开集。另一种 Borel（\\(\\epsilon\\) 在前，\\(C\\) 型的标准 Borel）也没有写成 Lean。\n\n**证明的路线。** 记号沿用[存在性一条](#/item/conj-8-plus-exists)：\\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}\\)，\\(\\Omega'\\)、\\(\\Omega''\\) 是两块的 Casimir 算子，\\(c'_j\\)、\\(c''_i\\) 是它们的标量，候选向量 \\(w=\\prod_{k>p}(\\Omega'-c'_k)\\prod_{x<i_0}(\\Omega''-c''_x)\\,F_{i_0,p}\\,\\mathrm{vac}\\)（`wCas`），那里已经证明它对每个 \\(\\lambda\\) 被 \\(\\mathfrak n_0^+\\) 零化（`wCas_sing`）。\n\n**第一步：三角形式（`Cas_Se_vac'`、`Cas_Sd_vac'`）。** \\(\\Omega''F_{i,j}\\mathrm{vac}=c''_iF_{i,j}\\mathrm{vac}+4\\sum_{l<i}F_{i,l}F_{l,j}\\mathrm{vac}\\)，\\(\\Omega'F_{i,j}\\mathrm{vac}=c'_jF_{i,j}\\mathrm{vac}+2\\sum_{k>j}F_{k,j}F_{i,k}\\mathrm{vac}\\)。\n\n**第二步：抽象的链和引理（`chainSum_eq_aeval`）。** 设算子 \\(\\Omega\\) 在一组向量上是三角的：\\(\\Omega E_i=c_iE_i+\\kappa\\sum_{l<i}L_{i,l}E_l\\)，\\(L_{i,l}\\) 与 \\(\\Omega\\) 交换。则\n\\[\\prod_{x<i}(\\Omega-c_x)\\,E_i=\\sum_{I\\subseteq\\{x<i\\}}\\kappa^{|I|}\\prod_{x\\notin I}(c_i-c_x)\\cdot L_{i,x_1}L_{x_1,x_2}\\cdots E_{x_a}.\\]\n证明不取一般位置：对一般的参数 \\(\\gamma\\)，以 \\(\\gamma-c_x\\) 为系数的链和等于 \\(\\bigl(\\chi_i/(X-\\gamma)\\bigr)(\\Omega)E_i\\)（`chainSum_eq_aeval_divByMonic`，\\(\\chi_i=\\prod_{x\\le i}(X-c_x)\\)，对 \\(i\\) 归纳，用到 \\(\\chi_l(\\Omega)E_l=0\\)：`aeval_prod_mul_apply_eq_zero`），再取 \\(\\gamma=c_i\\)。\n\n**第三步：候选向量是链的双重和（`aeval_Pso_chain`、`aeval_Pgl_chain`、`wCas_eq_sum`、`wCas_eq_chainO`）。** 对 \\(\\mathfrak{so}\\) 一块（\\(\\kappa=4\\)）和 \\(\\mathfrak{gl}(N)\\) 一块（\\(\\kappa=2\\)，次序反过来）各用一次引理，再把 Casimir 标量之差换成显式的一次式（`cso_sub`：\\(c''_{i_0}-c''_x=4A(x)\\)；`cgl_sub`：\\(c'_p-c'_k=2B(k)\\)），得到 \\(w=4^{|R|}2^{|C|}\\cdot\\texttt{chainO}\\cdot\\mathrm{vac}\\)。\n\n**第四步：回到 Verma 模（`lemmaA_gen`、`chainO_mem_Zs`、`chainO_spec`）。** 链和向量的 \\(\\delta\\)-次数是 \\(-1\\)，那里 Verma 模到模型的映射是单射（`inj_Zs`）。引理 A 对任意权 \\(\\mu\\) 成立，只要 \\(\\lambda\\) 与 \\(\\mu\\) 的 Casimir 标量相等；三类根的这个条件分别由 `Hval_shiftPlus`、`Hval_shift`、`Hval_shiftZero` 化成 atypical 条件。非零性：候选向量模其余位置等于 \\(\\kappa(\\lambda)F_{i_0,p}\\mathrm{vac}\\)，\\(\\kappa=4^{|R|}2^{|C|}\\prod A\\prod B\\)（`chainO_ne_zero`）。\n",
+      "notes": "已证并通过 comparator（`comparator/osp-chain.json`，九个目标）。公式不在论文里；对 \\(\\beta=\\delta_s+\\epsilon_t\\)，它给出 [Conjecture 8](#/item/conj-8-plus) 里那个同态的像（在公式非零处）。内部定理（`chainO_plus`、`chainO_minus`、`chainO_zero`、`chainO_ne_zero`）对任意特征零的域成立。\n\n**向量在哪里为零**见[另一条](#/item/chain-zero)（已证并认证）。**没有写成 Lean 的：** \\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\) 时向量除以 \\(2l_t\\) 之后是处处非零的多项式族（纸面结论）；另一种 Borel（\\(\\epsilon\\) 在前，\\(C\\) 型的标准 Borel）。\n\n**文献。** 公式不在 Liu–Luo–Wang 的论文里，但其中 \\(\\mathfrak g_0\\) 的部分是经典的：链和是 Mickelsson–Zhelobenko 代数的降算子公式（Molev 的综述 arXiv:math/0211289，(2.16)–(2.17) 与 (3.8)），Casimir 乘积形式是特征恒等式给出的投影。把它用作 \\(\\mathfrak{osp}\\) 奇根 \\(\\delta_s+\\epsilon_t\\) 的奇异向量公式，在有限的检索里没有查到现成的陈述（最接近的是 Su–Zhang arXiv:0911.0735 对 \\(\\mathfrak{osp}(k|2)\\) 的结果），不能据此说它是新的。\n\n**证明的路线。** 记号沿用[存在性一条](#/item/conj-8-plus-exists)：\\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}\\)，\\(\\Omega'\\)、\\(\\Omega''\\) 是两块的 Casimir 算子，\\(c'_j\\)、\\(c''_i\\) 是它们的标量，候选向量 \\(w=\\prod_{k>p}(\\Omega'-c'_k)\\prod_{x<i_0}(\\Omega''-c''_x)\\,F_{i_0,p}\\,\\mathrm{vac}\\)（`wCas`），那里已经证明它对每个 \\(\\lambda\\) 被 \\(\\mathfrak n_0^+\\) 零化（`wCas_sing`）。\n\n**第一步：三角形式（`Cas_Se_vac'`、`Cas_Sd_vac'`）。** \\(\\Omega''F_{i,j}\\mathrm{vac}=c''_iF_{i,j}\\mathrm{vac}+4\\sum_{l<i}F_{i,l}F_{l,j}\\mathrm{vac}\\)，\\(\\Omega'F_{i,j}\\mathrm{vac}=c'_jF_{i,j}\\mathrm{vac}+2\\sum_{k>j}F_{k,j}F_{i,k}\\mathrm{vac}\\)。\n\n**第二步：抽象的链和引理（`chainSum_eq_aeval`）。** 设算子 \\(\\Omega\\) 在一组向量上是三角的：\\(\\Omega E_i=c_iE_i+\\kappa\\sum_{l<i}L_{i,l}E_l\\)，\\(L_{i,l}\\) 与 \\(\\Omega\\) 交换。则\n\\[\\prod_{x<i}(\\Omega-c_x)\\,E_i=\\sum_{I\\subseteq\\{x<i\\}}\\kappa^{|I|}\\prod_{x\\notin I}(c_i-c_x)\\cdot L_{i,x_1}L_{x_1,x_2}\\cdots E_{x_a}.\\]\n证明不取一般位置：对一般的参数 \\(\\gamma\\)，以 \\(\\gamma-c_x\\) 为系数的链和等于 \\(\\bigl(\\chi_i/(X-\\gamma)\\bigr)(\\Omega)E_i\\)（`chainSum_eq_aeval_divByMonic`，\\(\\chi_i=\\prod_{x\\le i}(X-c_x)\\)，对 \\(i\\) 归纳，用到 \\(\\chi_l(\\Omega)E_l=0\\)：`aeval_prod_mul_apply_eq_zero`），再取 \\(\\gamma=c_i\\)。\n\n**第三步：候选向量是链的双重和（`aeval_Pso_chain`、`aeval_Pgl_chain`、`wCas_eq_sum`、`wCas_eq_chainO`）。** 对 \\(\\mathfrak{so}\\) 一块（\\(\\kappa=4\\)）和 \\(\\mathfrak{gl}(N)\\) 一块（\\(\\kappa=2\\)，次序反过来）各用一次引理，再把 Casimir 标量之差换成显式的一次式（`cso_sub`：\\(c''_{i_0}-c''_x=4A(x)\\)；`cgl_sub`：\\(c'_p-c'_k=2B(k)\\)），得到 \\(w=4^{|R|}2^{|C|}\\cdot\\texttt{chainO}\\cdot\\mathrm{vac}\\)。\n\n**第四步：回到 Verma 模（`lemmaA_gen`、`chainO_mem_Zs`、`chainO_spec`）。** 链和向量的 \\(\\delta\\)-次数是 \\(-1\\)，那里 Verma 模到模型的映射是单射（`inj_Zs`）。引理 A 对任意权 \\(\\mu\\) 成立，只要 \\(\\lambda\\) 与 \\(\\mu\\) 的 Casimir 标量相等；三类根的这个条件分别由 `Hval_shiftPlus`、`Hval_shift`、`Hval_shiftZero` 化成 atypical 条件。非零性：候选向量模其余位置等于 \\(\\kappa(\\lambda)F_{i_0,p}\\mathrm{vac}\\)，\\(\\kappa=4^{|R|}2^{|C|}\\prod A\\prod B\\)（`chainO_ne_zero`）。\n",
+      "usedBy": [
+        "chain-zero"
+      ]
+    },
+    {
+      "id": "chain-zero",
+      "title": "链和向量在哪里为零；它张成全部奇异向量",
+      "paper": "论文之外（Conjecture 8 与 Proposition 9 的根，以及非迷向根 \\(\\delta_s\\)）",
+      "group": "osp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.chain_plus_ne_zero_odd",
+        "OddSingularVector.chain_plus_eq_zero_iff_even",
+        "OddSingularVector.chain_minus_ne_zero",
+        "OddSingularVector.chain_zero_ne_zero",
+        "OddSingularVector.chain_plus_unique"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.chain_plus_eq_zero_iff_even",
+          "file": "Challenge/OspChainZero.lean",
+          "line": 42,
+          "keyword": "theorem",
+          "doc": "**For `osp(2M|2N)` and `β = δ_s + ε_t` the chain-sum vector vanishes exactly on the hyperplane\n`λ_q + (N + M - 1 - q) = 0`.**",
+          "code": "theorem chain_plus_eq_zero_iff_even {N M : ℕ} (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) :\n    chainO false lam (some (true, q)) p • hwvO false lam = 0\n      ↔ lam q + ((N : ℂ) + (M : ℂ) - 1 - ((q : ℕ) : ℂ)) = 0"
+        },
+        {
+          "name": "OddSingularVector.chain_plus_ne_zero_odd",
+          "file": "Challenge/OspChainZero.lean",
+          "line": 35,
+          "keyword": "theorem",
+          "doc": "**For `osp(2M+1|2N)` and `β = δ_s + ε_t` the chain-sum vector is never zero.**",
+          "code": "theorem chain_plus_ne_zero_odd {N M : ℕ} (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) :\n    chainO true lam (some (true, q)) p • hwvO true lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.chain_minus_ne_zero",
+          "file": "Challenge/OspChainZero.lean",
+          "line": 49,
+          "keyword": "theorem",
+          "doc": "**For `β = δ_s - ε_t` the chain-sum vector is never zero.**",
+          "code": "theorem chain_minus_ne_zero {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) :\n    chainO odd lam (some (false, q)) p • hwvO odd lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.chain_zero_ne_zero",
+          "file": "Challenge/OspChainZero.lean",
+          "line": 55,
+          "keyword": "theorem",
+          "doc": "**For the root `β = δ_s` of `osp(2M+1|2N)` the chain-sum vector is never zero.**",
+          "code": "theorem chain_zero_ne_zero {N M : ℕ} (p : Idx N M) (hp : (p : ℕ) < N) (lam : Idx N M → ℂ) :\n    chainO true lam none p • hwvO true lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.chain_plus_unique",
+          "file": "Challenge/OspChainZero.lean",
+          "line": 62,
+          "keyword": "theorem",
+          "doc": "**The chain-sum vector for `β = δ_s + ε_t` spans.** For a `β`-atypical weight `λ`, and\n`λ_q + (N + M - 1 - q) ≠ 0` in the case of `osp(2M|2N)`, every vector of weight `λ - β` annihilated\nby `n⁺` is a scalar multiple of the chain-sum vector.",
+          "code": "theorem chain_plus_unique {N M : ℕ} (odd : Bool) (p q : Idx N M) (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : AtypicalPlus odd lam p q)\n    (hne : odd = true ∨ lam q + ((N : ℂ) + (M : ℂ) - 1 - ((q : ℕ) : ℂ)) ≠ 0)\n    (w : VermaO odd lam) (hw : IsPrimitiveO ℂ odd N M w)\n    (hwt : HasWeightO ℂ odd (shiftPlus lam p q) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (UO ℂ odd N M) c\n      • (chainO odd lam (some (true, q)) p • hwvO odd lam)"
+        },
+        {
+          "name": "OddSingularVector.wCas_top_B",
+          "file": "OddSingularVector/OSP/ChainTop.lean",
+          "line": 550,
+          "keyword": "theorem",
+          "doc": "**The top term of the candidate** when the positions of the block of the `ε`'s from the first\none up to `i₀` have no gap.",
+          "code": "theorem wCas_top_B (odd : Bool) (lam : Idx N M → K) {i₀ : IdxO N M} (hi : i₀ ∈ Se odd)\n    (hN : 0 < N) {m₀ : ℕ} (hm : m₀ < N)\n    (hB : ∀ k, N ≤ k → k ≤ posO i₀ → k ∈ SeN odd N M) :\n    wCas odd lam i₀ (some (false, glE hN m₀))\n        - ((4 : K) ^ (posO i₀ - N) * (2 : K) ^ m₀)\n          • ellM (FM K (Matrix.single (atO N) (some (false, glE hN 0)) 1))\n              (ftm (polyTop soX (polyTop (glX hN) 1 m₀) (posO i₀ - N)) 1)\n      ∈ Fle K (DV N M) 0 ((m₀ + (posO i₀ - N) : ℕ) : ℤ)"
+        },
+        {
+          "name": "OddSingularVector.wCas_ne_zero_B",
+          "file": "OddSingularVector/OSP/ChainTop.lean",
+          "line": 608,
+          "keyword": "theorem",
+          "doc": "In that case the candidate is not zero.",
+          "code": "theorem wCas_ne_zero_B [CharZero K] (odd : Bool) (lam : Idx N M → K) {i₀ : IdxO N M}\n    (hi : i₀ ∈ Se odd) (hN : 0 < N) {m₀ : ℕ} (hm : m₀ < N)\n    (hB : ∀ k, N ≤ k → k ≤ posO i₀ → k ∈ SeN odd N M) :\n    wCas odd lam i₀ (some (false, glE hN m₀)) ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.gl_top",
+          "file": "OddSingularVector/OSP/ChainTop.lean",
+          "line": 365,
+          "keyword": "theorem",
+          "doc": "**The top term of the product of the factors of `Cas Sd`** applied to\n`ThF x (0, glE m₀) vac`.",
+          "code": "theorem gl_top (odd : Bool) (lam : Idx N M → K) {x : IdxO N M} (hx : x ∈ Se odd)\n    (hN : 0 < N) {m₀ : ℕ} (hm : m₀ < N) :\n    Polynomial.aeval (Cas lam Sd)\n        (Pgl lam ((posV (some (false, glE hN m₀) : IdxO N M) : Idx (DV N M) 0) : ℕ))\n        (ThF lam x (some (false, glE hN m₀)) vac) ∈ Fle K (DV N M) 0 (1 + (m₀ : ℤ))\n      ∧ Polynomial.aeval (Cas lam Sd)\n          (Pgl lam ((posV (some (false, glE hN m₀) : IdxO N M) : Idx (DV N M) 0) : ℕ))\n          (ThF lam x (some (false, glE hN m₀)) vac)\n        - (2 : K) ^ m₀ • ellM (FM K (Matrix.single x (some (false, glE hN 0)) 1))\n            (ftm (polyTop (glX hN) 1 m₀) 1)\n        ∈ Fle K (DV N M) 0 (1 + (m₀ : ℤ) - 1)"
+        },
+        {
+          "name": "OddSingularVector.not_mem_Fle_of_top",
+          "file": "OddSingularVector/OSP/ChainTop.lean",
+          "line": 465,
+          "keyword": "theorem",
+          "doc": "A vector whose top term is `c • ellM Y (ftm Pt 1)`, with `Pt ≠ 0` homogeneous of degree `k` and\n`Y` with the entry `1` at an odd place, has degree exactly `k + 1`.",
+          "code": "theorem not_mem_Fle_of_top [CharZero K] {w : Fock K (DV N M) 0} {c : K} (hc : c ≠ 0)\n    {Y : Matrix (IdxO N M) (IdxO N M) K} {x₀ y₀ : IdxO N M}\n    (hodd : pv ((posV x₀, posV y₀) : Var (DV N M) 0) = true) (hY : Y x₀ y₀ = 1)\n    {Pt : MvPolynomial (BVar (DV N M) 0) K} {k : ℕ} (hPt : Pt.IsHomogeneous k) (hPt0 : Pt ≠ 0)\n    (h : w - c • ellM Y (ftm Pt 1) ∈ Fle K (DV N M) 0 (k : ℤ)) :\n    w ∉ Fle K (DV N M) 0 (k : ℤ)"
+        },
+        {
+          "name": "OddSingularVector.chainTop_ellM",
+          "file": "OddSingularVector/OSP/ChainTop.lean",
+          "line": 243,
+          "keyword": "theorem",
+          "doc": "The top vector of a chain whose letters are creation parts of matrices with even entries.",
+          "code": "theorem chainTop_ellM {ι : Type*} (L' : ι → ι → Op K (DV N M) 0) (f : ℕ → ι)\n    (X : ℕ → Matrix (IdxO N M) (IdxO N M) K) (n : ℕ)\n    (hX : ∀ k, k < n → ∀ i j, X k i j ≠ 0 → pvV i j = false)\n    (hL' : ∀ k, k < n → L' (f (k + 1)) (f k) = ellM (X k))\n    (Y : Matrix (IdxO N M) (IdxO N M) K) (c : K) (P₀ : MvPolynomial (BVar (DV N M) 0) K) :\n    ∀ k, k ≤ n → chainTop L' f (c • ellM Y (ftm P₀ 1)) k\n      = c • ellM Y (ftm (polyTop X P₀ k) 1)\n  | 0, _ => rfl\n  | k + 1, hk => by\n    rw [chainTop_succ, chainTop_ellM L' f X n hX hL' Y c P₀ k (by omega), hL' k (by omega),\n      map_smul, ellM_comm_even_apply (hX k (by omega)), ellM_ftm (hX k (by omega))]\n    rfl"
+        },
+        {
+          "name": "OddSingularVector.wCas_top_D",
+          "file": "OddSingularVector/OSP/ChainTopD.lean",
+          "line": 557,
+          "keyword": "theorem",
+          "doc": "**The top term of the candidate for `osp(2M|2N)` and `β = δ_s + ε_t`**: a non-zero constant\ntimes `ellO false lam i₀` times a fixed vector of degree `k + 1`, modulo degree `k`.",
+          "code": "theorem wCas_top_D [CharZero K] (hN : 0 < N) {m₀ : ℕ} (hm : m₀ < N) {q : Idx N M}\n    (hq : N ≤ (q : ℕ)) :\n    ∃ (c : K) (Y : Matrix (IdxO N M) (IdxO N M) K) (x₀ y₀ : IdxO N M)\n      (Pt : MvPolynomial (BVar (DV N M) 0) K) (k : ℕ),\n      c ≠ 0 ∧ pv ((posV x₀, posV y₀) : Var (DV N M) 0) = true ∧ Y x₀ y₀ = 1 ∧\n      Pt.IsHomogeneous k ∧ Pt ≠ 0 ∧\n      ∀ lam : Idx N M → K,\n        wCas false lam (some (true, q)) (some (false, glE hN m₀))\n          - (c * ellO false lam (some (true, q))) • ellM Y (ftm Pt 1)\n            ∈ Fle K (DV N M) 0 (k : ℤ)"
+        },
+        {
+          "name": "OddSingularVector.chainSum_fork",
+          "file": "OddSingularVector/OSP/ChainTopD.lean",
+          "line": 104,
+          "keyword": "theorem",
+          "doc": "**The top term of a chain sum through a fork.** The elements `f 0 < ⋯ < f (n+1) < b` are\nfollowed by `g 0 < ⋯ < g n₂`; `L b (f (n+1)) = 0`, and the two paths of top operators from `f n`\nto `g 0`, through `b` and through `f (n+1)`, agree. Then the chain sum that starts at `g n₂` is\n`κ ^ n₂` times the top vector along `g`, which starts from the top vector along `f` multiplied by\n`(γ - c b) + (γ - c (f (n+1)))`.",
+          "code": "theorem chainSum_fork {V : Type*} [AddCommGroup V] [Module K V] {ι : Type*} [LinearOrder ι]\n    (F : ℤ → Submodule K V) (hF : Monotone F)\n    (c : ι → K) (κ γ : K) (L L' : ι → ι → Module.End K V) (E : ι → V)\n    (Q : ι → Prop) (f : ℕ → ι) (n : ℕ) (d : ℤ) (t₀ : V) (b : ι) (g : ℕ → ι) (n₂ : ℕ)\n    (hf : ∀ j k, j < k → k ≤ n + 1 → f j < f k)\n    (hQ : ∀ k, k ≤ n + 1 → Q (f k)) (hb : Q b)\n    (hL : ∀ i x (e : ℤ) (u : V), u ∈ F e → L i x u ∈ F (e + 1))\n    (hL' : ∀ i x (e : ℤ) (u : V), u ∈ F e → L' i x u ∈ F (e + 1))\n    (hLL' : ∀ i x, Q i → Q x → x < i → ∀ (e : ℤ) (u : V), u ∈ F e → L i x u - L' i x u ∈ F e)\n    (h0 : ∀ i, Q i → E i ∈ F d) (ht₀ : t₀ ∈ F d) (h1 : E (f 0) - t₀ ∈ F (d - 1))\n    (hfb : f (n + 1) < b) (hzero : L b (f (n + 1)) = 0)\n    (hg : ∀ j k, j < k → k ≤ n₂ → g j < g k) (hQg : ∀ k, k ≤ n₂ → Q (g k)) (hbg : b < g 0)\n    (hfork : ∀ u : V,\n      L' (g 0) b (L' b (f n) u) = L' (g 0) (f (n + 1)) (L' (f (n + 1)) (f n) u)) :\n    chainSum c κ L E γ\n        (insert b ((Finset.range (n + 2)).image f) ∪ (Finset.range n₂).image g) (g n₂)\n      - κ ^ n₂ • chainTop L' g\n          (((γ - c b + (γ - c (f (n + 1)))) * κ ^ (n + 2))\n            • L' (g 0) (f (n + 1)) (chainTop L' f t₀ (n + 1))) n₂\n      ∈ F (d + n + 2 + n₂ - 1)"
+        },
+        {
+          "name": "OddSingularVector.ellM_so_fork",
+          "file": "OddSingularVector/OSP/ChainTopD.lean",
+          "line": 271,
+          "keyword": "theorem",
+          "doc": "**The two paths of the fork agree.** For opposite positions `a`, `a'` and `b`, `b'`, the top\noperators from `b` to `b'` through `a'` and through `a` are equal.",
+          "code": "theorem ellM_so_fork {odd : Bool} {a b a' b' : ℕ} (ha : a ∈ SeN odd N M) (hb : b ∈ SeN odd N M)\n    (hb' : b' ∈ SeN odd N M) (haa' : a + a' = 2 * (N + M)) (hbb' : b + b' = 2 * (N + M))\n    (u : Fock K (DV N M) 0) :\n    ellM (FM K (Matrix.single (atO b' : IdxO N M) (atO a') 1))\n        (ellM (FM K (Matrix.single (atO a' : IdxO N M) (atO b) 1)) u)\n      = ellM (FM K (Matrix.single (atO b' : IdxO N M) (atO a) 1))\n          (ellM (FM K (Matrix.single (atO a : IdxO N M) (atO b) 1)) u)"
+        },
+        {
+          "name": "OddSingularVector.chainSum_top",
+          "file": "OddSingularVector/OSP/ChainTopAbs.lean",
+          "line": 103,
+          "keyword": "theorem",
+          "doc": "**The top term of a chain sum.** `F` is an increasing filtration; the operators `L i (f k)`\nraise the degree by at most one and agree with `L'` up to operators that do not raise the degree.\nWhen the elements `f 0 < f 1 < ⋯` are added to `T₀` one at a time, the chain sum that starts at\n`f k` is `κ ^ k` times the top vector, modulo one degree less.",
+          "code": "theorem chainSum_top (F : ℤ → Submodule K V) (hF : Monotone F)\n    (c : ι → K) (κ γ : K) (L L' : ι → ι → Module.End K V) (E : ι → V)\n    (Q : ι → Prop) (T₀ : Finset ι) (f : ℕ → ι) (n : ℕ) (d : ℤ) (t₀ : V)\n    (hf : ∀ j k, j < k → k ≤ n → f j < f k)\n    (hQ : ∀ k, k ≤ n → Q (f k))\n    (hT₀ : ∀ x ∈ T₀, x < f 0)\n    (hL : ∀ i, Q i → ∀ k, k < n → ∀ (e : ℤ) (u : V), u ∈ F e → L i (f k) u ∈ F (e + 1))\n    (hL' : ∀ k, k < n → ∀ (e : ℤ) (u : V), u ∈ F e → L' (f (k + 1)) (f k) u ∈ F (e + 1))\n    (hLL' : ∀ k, k < n → ∀ (e : ℤ) (u : V), u ∈ F e →\n      L (f (k + 1)) (f k) u - L' (f (k + 1)) (f k) u ∈ F e)\n    (h0 : ∀ i, Q i → chainSum c κ L E γ T₀ i ∈ F d)\n    (ht₀ : t₀ ∈ F d)\n    (h1 : chainSum c κ L E γ T₀ (f 0) - t₀ ∈ F (d - 1)) :\n    ∀ k, k ≤ n →\n      (∀ i, Q i → chainSum c κ L E γ (T₀ ∪ (Finset.range k).image f) i ∈ F (d + k)) ∧\n      chainTop L' f t₀ k ∈ F (d + k) ∧\n      chainSum c κ L E γ (T₀ ∪ (Finset.range k).image f) (f k) - κ ^ k • chainTop L' f t₀ k\n        ∈ F (d + k - 1)"
+        },
+        {
+          "name": "OddSingularVector.chainSum_top_start",
+          "file": "OddSingularVector/OSP/ChainTopAbs.lean",
+          "line": 146,
+          "keyword": "theorem",
+          "doc": "The same for a chain sum that starts at any `i` compatible with the last element `f k`.",
+          "code": "theorem chainSum_top_start (F : ℤ → Submodule K V) (hF : Monotone F)\n    (c : ι → K) (κ γ : K) (L L' : ι → ι → Module.End K V) (E : ι → V)\n    (Q : ι → Prop) (T₀ : Finset ι) (f : ℕ → ι) (n : ℕ) (d : ℤ) (t₀ : V)\n    (hf : ∀ j k, j < k → k ≤ n → f j < f k)\n    (hQ : ∀ k, k ≤ n → Q (f k))\n    (hT₀ : ∀ x ∈ T₀, x < f 0)\n    (hL : ∀ i, Q i → ∀ k, k < n → ∀ (e : ℤ) (u : V), u ∈ F e → L i (f k) u ∈ F (e + 1))\n    (hL' : ∀ k, k < n → ∀ (e : ℤ) (u : V), u ∈ F e → L' (f (k + 1)) (f k) u ∈ F (e + 1))\n    (hLL' : ∀ k, k < n → ∀ (e : ℤ) (u : V), u ∈ F e →\n      L (f (k + 1)) (f k) u - L' (f (k + 1)) (f k) u ∈ F e)\n    (h0 : ∀ i, Q i → chainSum c κ L E γ T₀ i ∈ F d)\n    (ht₀ : t₀ ∈ F d)\n    (h1 : chainSum c κ L E γ T₀ (f 0) - t₀ ∈ F (d - 1))\n    {k : ℕ} (hk : k < n) {i : ι} (hi : Q i)\n    (hLi : ∀ (e : ℤ) (u : V), u ∈ F e → L i (f k) u - L' i (f k) u ∈ F e) :\n    chainSum c κ L E γ (T₀ ∪ (Finset.range (k + 1)).image f) i\n        - κ ^ (k + 1) • L' i (f k) (chainTop L' f t₀ k)\n      ∈ F (d + k)"
+        },
+        {
+          "name": "OddSingularVector.wCas_eq_zero_iff_D",
+          "file": "OddSingularVector/OSP/ChainZero.lean",
+          "line": 179,
+          "keyword": "theorem",
+          "doc": "**The candidate for `osp(2M|2N)` and `β = δ_s + ε_t` vanishes exactly on `l_t = 0`.**",
+          "code": "theorem wCas_eq_zero_iff_D [CharZero K] (hN : 0 < N) {m₀ : ℕ} {q : Idx N M}\n    (hq : N ≤ (q : ℕ)) (hD : TopD K hN m₀ q) (lam : Idx N M → K) :\n    wCas false lam (some (true, q)) (some (false, glE hN m₀)) = 0\n      ↔ ellO false lam (some (true, q)) = 0"
+        },
+        {
+          "name": "OddSingularVector.singFam_eq_zero_of_mem_Fle",
+          "file": "OddSingularVector/OSP/ChainZero.lean",
+          "line": 46,
+          "keyword": "theorem",
+          "doc": "A family whose vector has degree at most `k` is zero, if another family of the same relative\nweight has a vector of degree more than `k`.",
+          "code": "theorem singFam_eq_zero_of_mem_Fle [CharZero K] {odd : Bool} {lam lam' mu mu' : Idx N M → K}\n    {c₀ : LO odd N M} {Simple : Gen N M → Prop}\n    (D : TopData odd lam mu c₀ Simple) (D' : TopData odd lam' mu' c₀ Simple)\n    (hd : ∀ a, mu a - lam a = mu' a - lam' a)\n    {P P' : LO odd N M → MvPolynomial (LE odd N M) K}\n    (hs : IsSingFam odd lam mu P) (hs' : IsSingFam odd lam' mu' P') {k : ℕ}\n    (hW : Wof odd lam P ∈ Fle K (DV N M) 0 (k : ℤ))\n    (hW' : Wof odd lam' P' ∉ Fle K (DV N M) 0 (k : ℤ)) : P = 0"
+        },
+        {
+          "name": "OddSingularVector.chainO_smul_eq_zero_iff",
+          "file": "OddSingularVector/OSP/ChainZero.lean",
+          "line": 97,
+          "keyword": "theorem",
+          "doc": "The chain-sum vector of the Verma module vanishes exactly when the candidate does.",
+          "code": "theorem chainO_smul_eq_zero_iff [CharZero K] (odd : Bool) (lam : Idx N M → K) {i₀ : IdxO N M}\n    (hi : i₀ ∈ Se odd) {p : Idx N M} (hp : (p : ℕ) < N) :\n    chainO odd lam i₀ p • hwvO odd lam = 0 ↔ wCas odd lam i₀ (some (false, p)) = 0"
+        },
+        {
+          "name": "OddSingularVector.chainO_ne_zero_no_gap",
+          "file": "OddSingularVector/OSP/ChainZero.lean",
+          "line": 123,
+          "keyword": "theorem",
+          "doc": "**Without a gap before `i₀` the chain-sum vector never vanishes.**",
+          "code": "theorem chainO_ne_zero_no_gap [CharZero K] (odd : Bool) (lam : Idx N M → K) {i₀ : IdxO N M}\n    (hi : i₀ ∈ Se odd) {p : Idx N M} (hp : (p : ℕ) < N)\n    (hB : ∀ k, N ≤ k → k ≤ posO i₀ → k ∈ SeN odd N M) :\n    chainO odd lam i₀ p • hwvO odd lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.chainO_plus_unique",
+          "file": "OddSingularVector/OSP/ChainZero.lean",
+          "line": 253,
+          "keyword": "theorem",
+          "doc": "**Where the chain-sum vector for `β = δ_s + ε_t` is not zero, every vector of weight `λ - β`\nannihilated by `n⁺` is a multiple of it.**",
+          "code": "theorem chainO_plus_unique [CharZero K] (odd : Bool) (lam : Idx N M → K) {p q : Idx N M}\n    (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) (hat : AtypicalPlus odd lam p q)\n    (hne : chainO odd lam (some (true, q)) p • hwvO odd lam ≠ 0) (w : VermaO odd lam)\n    (hw : IsPrimitiveO K odd N M w) (hwt : HasWeightO K odd (shiftPlus lam p q) w) :\n    ∃ c : K, w = c • (chainO odd lam (some (true, q)) p • hwvO odd lam)"
+        }
+      ],
+      "uses": [
+        "chain-formula",
+        "def-osp-chain",
+        "conj-8-plus-unique-b",
+        "conj-8-plus-unique-d"
+      ],
+      "summary": "对每个权 \\(\\lambda\\)：[链和向量](#/item/chain-formula)在 \\(\\mathfrak{osp}(2M+1|2N)\\) 的三类根上、以及在两型的 \\(\\delta_s-\\epsilon_t\\) 上处处非零；在 \\(\\mathfrak{osp}(2M|2N)\\) 的 \\(\\delta_s+\\epsilon_t\\) 上恰好在 \\(l_t=\\lambda_q+(N+M-1-q)=0\\) 处为零。对 \\(\\delta_s+\\epsilon_t\\)、atypical 的 \\(\\lambda\\)，它非零时张成全部奇异向量。",
+      "notes": "已证并通过 comparator（`comparator/osp-chain-zero.json`，五个目标）。前四条不需要 atypical 条件。\\(l_t\\) 是 \\(\\lambda+\\rho\\) 在 \\(\\epsilon_t\\) 上的坐标，\\(\\rho\\) 取 \\(\\mathfrak{so}(2M)\\) 的。\n\n**首项。** 在[模型](#/item/prop-9-singular)里按产生算子的个数取首项。一条链的向量的次数是它的字母数，所以只有字母最多的链对最高次有贡献。链和是 Casimir 乘积（[上一条](#/item/chain-formula)的 `wCas_eq_chainO`），而抽象的链和满足递推：加入最大元 \\(m\\) 时，\\(G_{T\\cup\\{m\\}}(i)=(\\gamma-c_m)\\,G_T(i)+\\kappa\\,L_{i,m}\\,G_T(m)\\)。沿位置逐个加入并按次数滤过（`chainSum_top`），每一步只有“走最近的前一个位置”这一项留在最高次：最高次是 \\(\\kappa^{k}\\) 乘以沿相邻位置的产生部分之积。\n\n**没有缺口的情形（`wCas_top_B`、`wCas_ne_zero_B`）。** \\(\\mathfrak{so}(2M+1)\\) 的位置是连续的；\\(\\mathfrak{so}(2M)\\) 而 \\(i_0=\\epsilon_t\\) 时，\\(i_0\\) 之前的位置也是连续的。首项是 \\(4^{|R|}2^{|C|}\\) 乘以 \\(\\ell(X_{\\rm odd})\\bigl(\\prod\\text{一次多项式}\\bigr)\\)，那些一次多项式都不为零，奇字母的产生部分可以用对应的湮灭算子取出（`not_mem_Fle_of_top`），所以向量非零。\n\n**分叉（`wCas_top_D`、`chainSum_fork`、`ellM_so_fork`）。** \\(\\mathfrak{so}(2M)\\) 的位置在 \\(\\epsilon_M\\)、\\(\\bar\\epsilon_M\\) 之间没有零权位置，而 \\(F_{\\bar\\epsilon_M,\\epsilon_M}=0\\)。越过这两个位置时最高次有两项，系数是 \\((\\gamma-c_{\\epsilon_M})\\) 与 \\((\\gamma-c_{\\bar\\epsilon_M})\\)，两条链的首项多项式相等（镜像关系加交换性），合起来是 \\(8\\,\\ell(i_0)=-8\\,l_t\\) 乘同一个向量。所以首项是非零常数乘 \\(l_t\\) 乘一个固定的非零向量：\\(l_t\\ne0\\) 时向量非零。\n\n**\\(l_t=0\\) 时为零（`wCas_eq_zero_iff_D`、`singFam_eq_zero_of_mem_Fle`）。** 这时向量的次数比别处低一。而[唯一性](#/item/conj-8-plus-unique-d)说明：被 \\(\\mathfrak n_0^+\\) 零化的非零向量，首项次数由权决定，与 \\(\\lambda\\) 无关（`singFam_top_gen`）；在 \\(l_t\\ne0\\) 的权上这个次数已经达到，所以次数更低的只能是零。\n\n**张成（`chainO_plus_unique`）。** 链和向量给出同态 \\(M(\\lambda-\\beta)\\to M(\\lambda)\\)，由[两型的唯一性](#/item/conj-8-plus)，别的同态都是它的倍数。\n\n**没有写成 Lean 的。** 根 \\(\\delta_s\\)、\\(\\delta_s-\\epsilon_t\\) 的“张成”没有单独写（后者由 Proposition 9 的唯一性加上非零性可得）；另一种 Borel 没有写。\n",
       "usedBy": []
     },
     {
@@ -2690,9 +2881,9 @@
     }
   ],
   "source": {
-    "commit": "292c4fa7138472193a5b92190120ad0595301211",
-    "date": "2026-11-18",
-    "certifiedTargets": 29,
-    "leanLines": 20839
+    "commit": "039edd868938ee2b56501bcd91b5c3b1b166b2a4",
+    "date": "2026-11-19",
+    "certifiedTargets": 34,
+    "leanLines": 22547
   }
 }
