@@ -89,7 +89,7 @@ test("the three states: certified, stated only, and the rest", () => {
   for (const name of ["primitive_S_smul_hwv", "hasWeight_S_smul_hwv"]) assert.ok(certified.includes(name), name);
   for (const { item, entry } of statements.certified) {
     assert.equal(item.status, "proved");
-    assert.match(challengeConfig(item, entry.name), /^comparator\/[a-z]+(?:-[a-z]+)*\.json$/);
+    assert.match(challengeConfig(item, entry.name), /^comparator\/[a-z0-9]+(?:-[a-z0-9]+)*\.json$/);
   }
   for (const { item } of statements.stated) assert.deepEqual(certifiedTargets(item), []);
   assert.equal(statements.certified.length, data.source.certifiedTargets);
