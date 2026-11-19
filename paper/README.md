@@ -1,0 +1,124 @@
+# Paper
+
+*Odd singular vectors of Verma modules over the orthosymplectic Lie superalgebras.*
+
+A self-contained paper for mathematicians (arXiv math.RT, cross-list cs.LO) about the odd singular
+vectors of `osp(ℓ|2n)` and the Lean formalization in [`../lean`](../lean). It is separate from the
+website. Sections 1–7 are ordinary mathematics; everything about Lean is in Section 8 and
+Appendix A.
+
+Status: **draft.** `main.pdf` (19 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
+addresses and acknowledgements are left empty (see the comments in `main.tex`).
+
+## Files
+
+| File | Content |
+| --- | --- |
+| `main.tex` | the paper (`amsart`) |
+| `refs.bib` | bibliography (BibTeX, style `amsplain`) |
+| `main.pdf` | the compiled paper |
+
+## Building
+
+Any LaTeX engine with BibTeX works; the source uses only standard packages.
+
+Packages: `amsart` and `amsplain.bst` (from `amscls`), `amsmath`, `amssymb` (`amsfonts`),
+`amsthm`, `mathtools`, `enumitem`, `booktabs`, `longtable` and `array` (from `tools`),
+`geometry`, `hyperref` (with `url`), `iftex`; under pdfLaTeX also `fontenc`, `inputenc`,
+`lmodern`.
+
+**Tectonic** (the build used for `main.pdf`; a single executable which downloads the packages it
+needs on first run and runs BibTeX itself). From this directory:
+
+```bash
+~/.local/bin/tectonic main.tex
+```
+
+It writes `main.pdf` and nothing else (add `--keep-logs` for `main.log`, `main.blg`; do not
+commit those).
+
+**TinyTeX / TeX Live** (pdfLaTeX + BibTeX):
+
+```bash
+tlmgr install amscls mathtools enumitem booktabs geometry hyperref
+```
+
+```bash
+latexmk -pdf main.tex
+```
+
+or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflatex main`.
+
+## What the paper claims, and what it does not
+
+- Main theorem: for `osp(ℓ|2n)` with the Borel subalgebra of Liu–Luo–Wang (the `δ`'s first, any
+  `ℓ`) or, for `ℓ` even, the one with the `ε`'s first, and for every odd positive root `β` and every
+  weight `λ`: the singular vectors of weight `λ - β` form a line if `2(λ+ρ,β) = (β,β)` and are zero
+  otherwise. So Conjecture 8 of Liu–Luo–Wang holds for these Borel subalgebras of `osp`. It does
+  **not** claim the conjecture in general (exceptional Lie superalgebras, other Borel subalgebras,
+  `osp(2m+1|2n)` with the `ε`'s first are not treated).
+- Status of each statement (Table 1 of the paper): for the Liu–Luo–Wang Borel subalgebra, the
+  conjecture for `δ_s ± ε_t`, `Hom = ℂ` for `δ_s` (`ℓ ≥ 3`), and the weight, `n⁺`-annihilation,
+  exact zero set and spanning property of the chain-sum vector are checked in Lean (37 statements,
+  13 comparator configurations). The other Borel subalgebra, the vanishing off the hyperplane, the
+  uniqueness for `δ_s` in `osp(1|2n)`, and "`W/c₀` is a polynomial family" are proved in the paper
+  only. The formal existence proof of the conjecture uses a limit argument, not the formula.
+- The formula is **not** claimed to be new: its part inside `g_0` is the classical
+  lowering-operator formula of Mickelsson–Zhelobenko algebras (Molev's survey, (2.16)–(2.17),
+  (3.8); Mudrov–Stukopin), and the product-of-Casimirs form is the characteristic-identity
+  projection. The existence of the homomorphisms is Musson's. The paper claims only that, in a
+  limited search, it did not find the reduction (Proposition 3.3), the uniqueness theorem for all
+  odd roots and all weights (Theorem 4.2), the resulting formula for `δ_s + ε_t`, and the
+  normalisation `W = c₀ v`.
+- Su–Zhang (arXiv:0911.0735v2): their vector for `osp(2m+1|2)`, `δ + ε_1`, was implemented with
+  their root vectors; with the printed recursion (both readings of the undefined `λ_q`, `q < 0`)
+  it is not annihilated by `n⁺` in `osp(3|2)`, `osp(5|2)`, `osp(7|2)`. The paper cites them for the
+  shape of the vector only and says it could not reproduce the coefficients; it does not claim an
+  error. Scripts: `projects/11-17-odd-singular-vector-formalization/playground/paper/su_zhang_*.py`
+  in the workspace (outside this repository).
+- The unformalized arguments have been checked by a model reviewer and by exact computation, not by
+  a human referee (Section 8.6).
+
+## Open items before submission
+
+Mathematics:
+
+1. A human check of Sections 3–6. The parts that differ from the reviewed theory note are:
+   Lemma 4.1 (elementary proof of the Jordan type of regular nilpotents of `so(2m)`) and Steps 3–5
+   of Theorem 4.2 (now infinitesimal, without the unipotent group); Proposition 5.6 and
+   Theorem 5.9 (the parameter-`γ` proof and the Cayley–Hamilton argument, which replace a
+   genericity argument; both are formalized for the Borel subalgebra (I)).
+2. Section 7.1: the termwise translation between formula (7) of Liu–Luo–Wang and `W` is not done.
+3. Sections 7.2 and 7.4 rest on computations whose scripts live outside the repository (project
+   notes); decide whether to add them, together with the script that tests
+   `Defs/OSPChain.lean` (152 cases), to the repository.
+
+Literature:
+
+4. Su–Zhang, J. Algebra 357 (2012), 94–115: the journal version was not consulted and may differ
+   from arXiv v2; check it, and consider writing to the authors before posting.
+5. Not read: Khoroshkin (2004), Zhelobenko (1983), Tolstoy (1986, reduction superalgebras for
+   `osp(m|2n)`), Algethami–Mudrov (2023), Mudrov (2016), the original papers on lowering operators
+   (Nagel–Moshinsky, Pang–Hecht, Wong, Mickelsson, Bincer, Asherova–Smirnov–Tolstoy,
+   Bracken–Green, Gould); Hartwig (arXiv:2608.30245) only in part. The papers citing Liu–Luo–Wang
+   were not listed; MathSciNet and zbMATH were not searched. Repeat the search before submission.
+6. That Mudrov–Stukopin's Theorem 7.3 applies to `U(osp(ℓ|2n))` was checked only informally (the
+   paper does not use it).
+7. The master's thesis of Wang Zhihong (ECNU, 2022) is cited with a translated title; decide
+   whether to cite it and how.
+
+Formalization:
+
+8. Rerun the thirteen comparator configurations on Linux with the `landrun` sandbox at one tagged
+   commit; Section 8.2 now says that the runs were made on macOS without the sandbox, twelve at
+   `039edd8` and one at `999318a`.
+9. Make the Lean development public, with an archived snapshot; Section 8 gives the repository URL
+   (currently private) and should also give the commit. Freeze the line counts of Section 8.5.
+
+Policy (arXiv): generative AI tools are not listed as authors, and significant use must be
+reported (arXiv moderation policy). New submitters to mathematics need an endorsement unless they
+are authors of an earlier arXiv mathematics paper.
+
+Decisions for the authors: author list and addresses; acknowledgements; review of Section 8.6
+"How this work was produced" (a factual draft is in place).

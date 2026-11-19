@@ -1,0 +1,678 @@
+% Compile with pdflatex + bibtex (or latexmk -pdf, or tectonic); see README.md.
+\documentclass[11pt]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% Lean declarations and file names, printed verbatim. Used only in Section 8 and Appendix A.
+% (\url-style, so that long names can break at `_', `/' and `.')
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+% Remarks for the authors; remove before submission.
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\renewcommand{\epsilon}{\varepsilon}
+\newcommand{\C}{\mathbb C}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\bo}{\mathfrak b}
+\newcommand{\z}{\mathfrak z}
+\newcommand{\osp}{\mathfrak{osp}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\spn}{\mathfrak{sp}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\eb}[1]{\bar\varepsilon_{#1}}
+\newcommand{\db}[1]{\bar\delta_{#1}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\height}{\operatorname{ht}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Xin}{X_{\mathrm{in}}}
+\newcommand{\Vin}{V_{\mathrm{in}}}
+\newcommand{\nzp}{\n_0^+}
+\newcommand{\nzm}{\n_0^-}
+\newcommand{\Okk}{\Omega_{\kk}}
+\newcommand{\Ogl}{\Omega_{\gl}}
+
+\emergencystretch=2em
+
+\begin{document}
+
+\title[Odd singular vectors for orthosymplectic Lie superalgebras]{Odd singular vectors of Verma modules\\ over the orthosymplectic Lie superalgebras}
+
+% Authors and addresses: to be supplied (see README.md).
+\author{}
+
+\subjclass[2020]{Primary 17B10; Secondary 17B35, 03B35}
+\keywords{Lie superalgebra, orthosymplectic, Verma module, singular vector, \v{S}apovalov element, Casimir element, lowering operator, formalization, Lean}
+
+\begin{abstract}
+Let $\g=\osp(\ell|2n)$, with the Borel subalgebra used by Liu, Luo and Wang (the $\delta$'s first, $\ell$ arbitrary) or, for $\ell$ even, the one with the $\epsilon$'s first; except for $\ell=2$ in the first case, both have a single odd simple root. For every odd positive root $\beta$ and every weight $\lambda$ we show that the singular vectors of weight $\lambda-\beta$ in the Verma module $M(\lambda)$ form a space of dimension one if $2(\lambda+\rho,\beta)=(\beta,\beta)$, and are zero otherwise. For isotropic $\beta$ this gives $\Hom_\g(M(\lambda-\beta),M(\lambda))=\C$ whenever $(\lambda+\rho,\beta)=0$: this is the orthosymplectic case of a conjecture of Liu, Luo and Wang, who proved it for the roots $\delta_s-\epsilon_t$ and asked for a closed formula for the roots $\delta_s+\epsilon_t$. We give the singular vector as an explicit sum over pairs of chains of root vectors, with coefficients that are products of linear forms in $\lambda$, divided by $\pm1$ or, in one family of cases, by one linear form; the result is a polynomial family of vectors that vanishes nowhere, so that no limit argument is needed for existence. The part of the formula that lives in the even subalgebra $\g_0$ is the classical lowering-operator formula of Mickelsson--Zhelobenko algebras. What we add is a reduction showing that on the hyperplane above these vectors are annihilated by the whole nilradical, a uniqueness theorem valid for every weight, and the normalisation. For the Borel subalgebra of Liu, Luo and Wang, the main statements for the roots $\delta_s\pm\epsilon_t$ and the properties of the formula for all odd roots have been checked in the proof assistant Lean~4; we state exactly what has been checked.
+\end{abstract}
+
+\maketitle
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{The conjecture}
+Let $\g$ be a basic Lie superalgebra over $\C$, with a non-degenerate even invariant supersymmetric bilinear form $(\cdot,\cdot)$, a Cartan subalgebra $\h$ and a Borel subalgebra $\bo\supset\h$; let $\rho=\rho_0-\rho_1$ be the half sum of the even positive roots minus the half sum of the odd positive roots, and $M(\lambda)$ the Verma module of highest weight $\lambda\in\h^*$. For an odd positive root $\beta$ with $(\beta,\beta)=0$, a weight $\lambda$ is $\beta$-atypical if $(\lambda+\rho,\beta)=0$. In that case $\Hom_\g(M(\lambda-\beta),M(\lambda))\ne0$: as Liu, Luo and Wang point out \cite{LLW}, this follows from Musson's construction of \v{S}apovalov elements for isotropic roots \cite{Musson13,Musson17}, which concerns the distinguished and the anti-distinguished Borel subalgebras. For $\g=\gl(m|n)$, Liu, Luo and Wang \cite{LLW} found a closed formula for the singular vector of weight $\lambda-\beta$ and proved that it is unique up to a scalar, and they proposed:
+
+\begin{conjecture}[{\cite[Conjecture 8]{LLW}}]\label{conj:llw}
+Let $\g$ be a basic Lie superalgebra, $\beta$ an isotropic positive odd root and $\lambda$ a $\beta$-atypical weight. Then $\Hom_\g(M(\lambda-\beta),M(\lambda))=\C$.
+\end{conjecture}
+
+For $\g=\osp(2m|2n)$ and $\osp(2m+1|2n)$ they showed that their formula also gives the singular vector for the roots $\beta=\delta_s-\epsilon_t$ \cite[Proposition 9]{LLW}, so that the conjecture holds for these roots; for the other half of the isotropic roots, $\beta=\delta_s+\epsilon_t$, they computed one example, $\osp(6|2)$ and $\beta=\delta_1+\epsilon_1$ \cite[Example 10]{LLW}, and wrote that finding a closed formula in general remained a challenging and interesting problem.
+
+\subsection{Results}
+Throughout, $\g=\osp(\ell|2n)$ with $\ell=2m$ or $2m+1$, $n\ge1$, $\ell\ge1$. We use one of the following two Borel subalgebras (Section~\ref{sec:prelim}); they are given by their simple roots.
+\begin{enumerate}[label=(\Roman*)]
+\item\label{B1} $\delta_n-\delta_{n-1},\dots,\delta_2-\delta_1,\ \delta_1-\epsilon_1$, followed by the simple roots $\epsilon_1-\epsilon_2,\dots,\epsilon_{m-1}-\epsilon_m$ and $\epsilon_m$ (if $\ell=2m+1$) or $\epsilon_{m-1}+\epsilon_m$ (if $\ell=2m$, $m\ge2$) of $\so(\ell)$. For $\ell=1$ the last simple root is $\delta_1$; for $\ell=2$ the simple roots are $\delta_n-\delta_{n-1},\dots,\delta_2-\delta_1,\delta_1-\epsilon_1,\delta_1+\epsilon_1$. This is the Borel subalgebra of \cite[\S2.4]{LLW}.
+\item\label{B2} ($\ell=2m$.) $\epsilon_1-\epsilon_2,\dots,\epsilon_{m-1}-\epsilon_m,\ \epsilon_m-\delta_1,\ \delta_1-\delta_2,\dots,\delta_{n-1}-\delta_n,\ 2\delta_n$.
+\end{enumerate}
+Each has exactly one odd simple root, except \ref{B1} with $\ell=2$, which has two. The odd positive roots are $\delta_s\pm\epsilon_t$, and $\delta_s$ if $\ell$ is odd, for \ref{B1}; and $\epsilon_p\pm\delta_q$ for \ref{B2}. For an odd positive root $\beta$ and $\lambda\in\h^*$ let
+\[
+\Sing_\beta(\lambda)=\{w\in M(\lambda)\mid w\text{ has weight }\lambda-\beta\text{ and }\n^+w=0\}.
+\]
+Homomorphisms $M(\lambda-\beta)\to M(\lambda)$ correspond to the elements of $\Sing_\beta(\lambda)$ (Section~\ref{ss:verma}).
+
+\begin{theorem}\label{thm:main}
+Let $\g=\osp(\ell|2n)$ with the Borel subalgebra \ref{B1} or \ref{B2}, let $\beta$ be an odd positive root and $\lambda\in\h^*$.
+\begin{enumerate}[label=(\alph*)]
+\item If $2(\lambda+\rho,\beta)\ne(\beta,\beta)$, then $\Sing_\beta(\lambda)=0$.
+\item If $2(\lambda+\rho,\beta)=(\beta,\beta)$, then $\dim\Sing_\beta(\lambda)=1$.
+\end{enumerate}
+In particular, Conjecture~\ref{conj:llw} holds for $\osp(2m|2n)$ and $\osp(2m+1|2n)$ with the Borel subalgebra of \cite{LLW}, for all isotropic odd positive roots, and for $\osp(2m|2n)$ with the Borel subalgebra \ref{B2}.
+\end{theorem}
+
+The singular vector is explicit. We state the formula here for the case left open in \cite{LLW}: the Borel subalgebra \ref{B1} and $\beta=\delta_s+\epsilon_t$. Write $\lambda=\sum_ia_i\delta_i+\sum_kb_k\epsilon_k$ and put $l_k=b_k+\ell/2-k$. Order the standard basis of the natural representation $V=\C^{\ell|2n}$, indexed by the weights, as
+\begin{equation}\label{eq:order1}
+\delta_n\prec\dots\prec\delta_1\prec\epsilon_1\prec\dots\prec\epsilon_m\prec(0)\prec\eb m\prec\dots\prec\eb1\prec\db1\prec\dots\prec\db n,
+\end{equation}
+where $\bar x$ is the basis vector of weight $-\wt(x)$ and $(0)$ occurs only for $\ell$ odd; for basis vectors $x,y$ let $F(x,y)\in\g$ be the element with matrix $E_{xy}\mp E_{\bar y\bar x}$ (Section~\ref{ss:matrices}). Let $R$ be the set of basis vectors $x$ with $\epsilon_1\preceq x\prec\eb t$, and put
+\[
+A(\eb k)=l_k-l_t,\quad A(\epsilon_k)=-(l_t+l_k)\ (k\ne t),\quad A(\epsilon_t)=-2l_t,\quad A(0)=\tfrac12-l_t,
+\]
+and $B(j)=a_s-a_j+s-j$.
+Then
+\begin{multline}\label{eq:W-intro}
+W(\lambda)=\sum_{I\subseteq R}\ \sum_{K\subseteq\{1,\dots,s-1\}}\ \prod_{x\in R\setminus I}A(x)\prod_{j\notin K}B(j)\\
+\cdot F(x_0,x_1)\cdots F(x_{a-1},x_a)\,F(\delta_{j_1},\delta_{j_0})\cdots F(\delta_{j_b},\delta_{j_{b-1}})\,F(x_a,\delta_{j_b})\,v_\lambda ,
+\end{multline}
+where $I=\{x_1\succ\dots\succ x_a\}$, $x_0=\eb t$, $K=\{j_1>\dots>j_b\}$, $j_0=s$, the second product runs over $j\in\{1,\dots,s-1\}\setminus K$, and $v_\lambda$ is the highest weight vector. The vector $W(\lambda)$ is a sum over pairs of decreasing chains, one in $\so(\ell)$ and one in $\gl(n)$, joined by an odd root vector at the right; its coefficients are products of linear forms in $\lambda$ over the positions that the chains skip.
+
+\begin{theorem}\label{thm:formula}
+Let $\beta$ be an odd positive root for \ref{B1} or \ref{B2}, and let $W(\lambda)$ be the vector of Definition~\ref{def:W} (for \ref{B1} and $\beta=\delta_s+\epsilon_t$ it is \eqref{eq:W-intro}).
+\begin{enumerate}[label=(\alph*)]
+\item For every $\lambda$, $W(\lambda)$ has weight $\lambda-\beta$ and is annihilated by the positive part $\nzp$ of the even subalgebra $\g_0=\gl(r)\oplus\kk$ of Section~\ref{ss:grading}. If $2(\lambda+\rho,\beta)=(\beta,\beta)$, then $W(\lambda)\in\Sing_\beta(\lambda)$.
+\item Let $c_0(\lambda)$ be the coefficient in $W(\lambda)$ of the PBW monomial in the simple root vectors (Lemma~\ref{lem:m0}). Then $c_0=\pm2l_t$ for \ref{B1}, $\ell=2m$ and $\beta=\delta_s+\epsilon_t$, and $c_0=\pm1$ in all other cases. Moreover $W(\lambda)=0$ if and only if $c_0(\lambda)=0$.
+\item $W=c_0\,v$ for a unique family $v(\lambda)$ whose coefficients in a PBW basis are polynomials in $\lambda$; $v(\lambda)\ne0$ for every $\lambda$, and $\Sing_\beta(\lambda)=\C v(\lambda)$ whenever $2(\lambda+\rho,\beta)=(\beta,\beta)$.
+\end{enumerate}
+\end{theorem}
+
+For $\beta=\delta_s-\epsilon_t$ the vector $W(\lambda)$ is, on the hyperplane, the vector of \cite[Proposition 9]{LLW} up to sign, written in a different arrangement (Section~\ref{ss:llw7}); for $\osp(6|2)$ and $\beta=\delta_1+\epsilon_1$ the vector $v(\lambda)$ agrees with \cite[Example 10]{LLW} once two misprinted monomials there are corrected (a computation, Section~\ref{ss:ex10}).
+
+The proof has four parts: the structure of the part of $M(\lambda)$ of degree $-1$ for the grading defined by the outer block (Section~\ref{sec:reduction}); a Casimir argument which shows that a vector of weight $\lambda-\beta$ annihilated by $\nzp$ is annihilated by $\n^+$ exactly when $2(\lambda+\rho,\beta)=(\beta,\beta)$ (Proposition~\ref{prop:reduction}); a uniqueness theorem for the $\nzp$-invariant vectors, valid for every $\lambda$, whose proof reads the leading term of such a vector as an equivariant polynomial map on $\nzp$ and evaluates it at a regular nilpotent element (Theorem~\ref{thm:unique}); and the formula, obtained by expanding a product of shifted Casimir operators of $\gl(r)$ and $\kk$ (Proposition~\ref{prop:casimir-product}), whose expansion we prove for every $\lambda$ by a parameter trick rather than by a genericity argument (Proposition~\ref{prop:chain-gamma}). The existence half of Theorem~\ref{thm:main} then needs no limit argument.
+
+\subsection{What is proved where}\label{ss:status}
+Part of this work has been checked in the proof assistant Lean~4 \cite{Lean4} with the library Mathlib \cite{Mathlib}, from definitions which a reader can inspect (Section~\ref{sec:formal}). The formalization covers the Borel subalgebra \ref{B1} only. We use three labels: \emph{checked} (a statement accepted by \lean{comparator} \cite{Comparator}, hence verified by the Lean kernel), \emph{proved here} (an ordinary proof in this paper, not formalized), and \emph{computed} (exact rational computations in small ranks; these prove nothing). Table~\ref{tab:status} lists the status of the main statements.
+
+\begin{table}[ht]
+\caption{Status of the results. For \ref{B1} and $\beta=\delta_s-\epsilon_t$, Theorem~\ref{thm:main}(b) is \cite[Proposition 9]{LLW}, whose formalization is part of this work.}\label{tab:status}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}}
+\toprule
+Statement & Borel \ref{B1} & Borel \ref{B2} \\
+\midrule
+Theorem~\ref{thm:main}(a) & proved here & proved here \\
+Theorem~\ref{thm:main}(b), $\beta$ isotropic & checked & proved here \\
+Theorem~\ref{thm:main}(b), $\beta=\delta_s$ & checked for $\ell\ge3$; for $\ell=1$, existence checked, uniqueness proved here & --- \\
+$\dim\Hom_\g(M(\lambda-\beta),M(\lambda))\le1$ for every $\lambda$, $\beta=\delta_s+\epsilon_t$ & checked & proved here \\
+Theorem~\ref{thm:formula}(a) & checked & proved here \\
+Theorem~\ref{thm:formula}(b): where $W$ vanishes & checked & proved here \\
+Theorem~\ref{thm:formula}(c): $W$ spans $\Sing_\beta(\lambda)$ where $W\ne0$ & checked, except $\beta=\delta_s$ for $\ell=1$ (proved here) & proved here \\
+Theorem~\ref{thm:formula}(c): $W/c_0$ is a polynomial family & proved here & proved here \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The formal proofs follow Sections~\ref{sec:reduction}--\ref{sec:normal} in their main lines but differ in several steps (Section~\ref{ss:formal-diff}); in particular the formal existence proof of Conjecture~\ref{conj:llw} for $\delta_s+\epsilon_t$ uses a limit argument and not the formula. The arguments of Sections~\ref{sec:reduction}--\ref{sec:normal} that are not formalized, in particular everything about \ref{B2}, have been checked by exact computations in small ranks, but not by a referee.
+
+\subsection{Relation to earlier work}\label{ss:related}
+\emph{The formula inside $\g_0$ is classical.} Up to the factor $\prod A\prod B$, $W(\lambda)$ is the vector that the extremal projector of $\g_0=\gl(r)\oplus\kk$ produces from $f_\beta v_\lambda$, and its expansion as a sum over chains is the classical formula for the lowering operators of Mickelsson--Zhelobenko algebras: the formulas (2.16)--(2.17) for $\gl$ and (3.8) for the orthogonal and symplectic Lie algebras in Molev's survey \cite{Molev06} (see also \cite[(2.2)]{Molev99} for $\spn(2n)$; we refer to \cite{Molev06} for the original papers, which we have not consulted). The linear forms there are our $A$ and $B$, and in type $D$ the normalised operator omits one factor, which corresponds to the factor $2l_t$ of Theorem~\ref{thm:formula}(b). For an arbitrary module over an associative algebra containing $U(\g_0)$, the same vector is given by the Hasse-diagram formula of Mudrov and Stukopin \cite[Theorem 7.3, Proposition 8.1]{MudrovStukopin23}; they do not consider superalgebras, and that their hypotheses hold for $U(\osp(\ell|2n))\supset U([\g_0,\g_0])$ is our reading. The product-of-Casimirs form (Proposition~\ref{prop:casimir-product}) is the projection given by characteristic identities; for $\gl$ the identity ``projection $=$ lowering operator'' is \cite[Proposition 2.16]{Molev06}, where the results are attributed to Green and to Gould. For simple Lie algebras, \v{S}apovalov elements are known to be specialisations of such lowering operators \cite{Mudrov23}. Extremal projectors for contragredient Lie superalgebras are reviewed in \cite{Tolstoy10}; see also the recent \cite{Hartwig26}. These results are stated for Lie algebras, or for associative algebras containing $U(\g_0)$; carrying them over to the span of the $F(x,o_k)$ inside $U(\osp(\ell|2n))$ is a short specialisation, which our proofs do not use. We read only parts of \cite{MudrovStukopin23,Mudrov23,Tolstoy10,Hartwig26} and did not find in them the application to singular vectors of $\osp$ made here.
+
+\emph{Existence and earlier formulas for $\osp$.} The existence of the homomorphisms is due to Musson \cite{Musson13,Musson17}, who constructs \v{S}apovalov elements for isotropic roots with respect to the distinguished and anti-distinguished Borel subalgebras, with closed formulas in type $A$ \cite{Musson17,Musson22} and one orthosymplectic example, $\osp(2|4)$ and the root $\epsilon+\delta_1$ \cite[\S7]{Musson13}. Liu, Luo and Wang proved Conjecture~\ref{conj:llw} for $\osp$ and the roots $\delta_s-\epsilon_t$ with an explicit formula \cite[Proposition 9]{LLW}. For $\osp(k|2)$ and dominant integral weights, Su and Zhang \cite[proofs of Lemmas 3.13, 3.14]{SuZhang} write down vectors of the same kind in generalised Verma modules, for the roots $\delta-\epsilon_\ell$ and $\delta+\epsilon_1$; we compared their formula for $\delta+\epsilon_1$ with ours by computation and could not reproduce a highest weight vector from the coefficients as printed (Section~\ref{ss:suzhang}), so we cite \cite{SuZhang} for the shape of the vector, not for its coefficients. A master's thesis of Wang \cite{WangThesis} treats $\osp(2|2n)$ with the Borel subalgebra \ref{B2} and $\beta=\epsilon_1+\delta_1$: assuming that a singular vector exists, it shows that it is unique and determined by a combinatorial procedure; it gives no closed formula.
+
+\emph{What we add.} We have not found in the literature: the reduction of Proposition~\ref{prop:reduction}, which identifies the odd singular vectors of $\osp$ with the vectors given by the lowering operators of $\g_0$; the uniqueness theorem~\ref{thm:unique} for all odd roots and all weights (for the roots $\delta_s-\epsilon_t$, uniqueness of the singular vector on the hyperplane is in \cite{LLW}); the resulting closed formula for the roots $\delta_s+\epsilon_t$ (and for \ref{B2}); and the normalisation of Theorem~\ref{thm:formula}(b),(c). Our search was limited: besides the papers cited above we searched arXiv and the web for odd singular vectors, \v{S}apovalov elements and Mickelsson algebras of Lie superalgebras; we did not search MathSciNet or zbMATH, could not list the papers citing \cite{LLW}, and could not read several older papers on extremal projectors and reduction superalgebras for $\osp(m|2n)$. We make no claim of priority beyond this.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} fixes the matrix realisation, the two Borel subalgebras, the grading and the standard facts we use. Section~\ref{sec:reduction} describes the part of $M(\lambda)$ of degree $-1$ and proves the reduction to $\g_0$. Section~\ref{sec:unique} proves uniqueness. Section~\ref{sec:formula} defines $W(\lambda)$ and proves Theorem~\ref{thm:formula}(a); Section~\ref{sec:normal} proves Theorem~\ref{thm:formula}(b),(c) and Theorem~\ref{thm:main}. Section~\ref{sec:compare} compares the formula with known ones. Section~\ref{sec:formal} and Appendix~\ref{app:table} describe the formalization.
+
+%======================================================================
+\section{Preliminaries}\label{sec:prelim}
+%======================================================================
+
+\subsection{The matrix realisation}\label{ss:matrices}
+Let $V=V_{\bar0}\oplus V_{\bar1}$ with $\dim V_{\bar0}=\ell$, $\dim V_{\bar1}=2n$, and let $X$ be a homogeneous basis indexed by the weights: $X=\{\epsilon_k,\eb k\}_{k\le m}\cup\{0\}\cup\{\delta_i,\db i\}_{i\le n}$, where $0$ occurs only for $\ell$ odd, $\epsilon_k,\eb k,0$ span $V_{\bar0}$ and $\delta_i,\db i$ span $V_{\bar1}$. We write $|x|$ for the parity, $\wt(x)$ for the weight ($\wt(\eb k)=-\epsilon_k$, $\wt(0)=0$, and so on), and $x\mapsto\bar x$ for the involution of $X$ with $\wt(\bar x)=-\wt(x)$, $\bar0=0$. Fix an even non-degenerate supersymmetric form $\langle\cdot,\cdot\rangle$ on $V$ with $\langle x,y\rangle=0$ unless $y=\bar x$, and put $\eta_x=\langle x,\bar x\rangle\in\{\pm1\}$; supersymmetry means $\eta_x\eta_{\bar x}=(-1)^{|x|}$. The Lie superalgebra $\g=\osp(\ell|2n)$ consists of the $T\in\gl(V)$ with $\langle Tu,v\rangle+(-1)^{|T||u|}\langle u,Tv\rangle=0$. For $x,y\in X$ put
+\[
+\theta_{xy}=(-1)^{(|x|+|y|)|y|}\eta_x\eta_y,\qquad F(x,y)=E_{xy}-\theta_{xy}E_{\bar y\bar x}.
+\]
+Then $F(x,y)\in\g$ (a direct check), it has parity $|x|+|y|$ and weight $\wt(x)-\wt(y)$, and the $F(x,y)$ span $\g$. Directly from the formula for $\theta$:
+\begin{enumerate}[label=($\theta$\arabic*)]
+\item\label{th1} $\theta_{\bar y\bar x}=\theta_{xy}$; hence $F(\bar y,\bar x)=-\theta_{xy}F(x,y)$.
+\item\label{th2} $\theta_{xy}\theta_{yx}=1$ if $|x|=|y|$; and $\theta_{x\bar x}=(-1)^{|x|}$, so $F(x,\bar x)=0$ for $x$ even and $F(x,\bar x)=2E_{x\bar x}$ for $x$ odd.
+\item\label{th3} $\theta_{bj}=\theta_{bi}\theta_{ij}$ if $|b|=|i|$.
+\end{enumerate}
+The elements $h_x=F(x,x)=E_{xx}-E_{\bar x\bar x}$ ($x=\epsilon_k,\delta_i$) span a Cartan subalgebra $\h$. For $\lambda\in\h^*$ we write $\lambda=\sum_ia_i\delta_i+\sum_kb_k\epsilon_k$ with $a_i=\lambda(h_{\delta_i})$, $b_k=\lambda(h_{\epsilon_k})$, and more generally $\lambda_x=\lambda(h_x)$, so that $\lambda_{\bar x}=-\lambda_x$.
+
+\subsection{The two orders and the Borel subalgebras}\label{ss:orders}
+Order $X$ totally so that $\bar x$ is the mirror image of $x$, in one of the following two ways:
+\begin{align*}
+&\text{\ref{B1}}\quad \delta_n\prec\dots\prec\delta_1\prec\epsilon_1\prec\dots\prec\epsilon_m\prec(0)\prec\eb m\prec\dots\prec\eb1\prec\db1\prec\dots\prec\db n,\\
+&\text{\ref{B2}}\quad \epsilon_1\prec\dots\prec\epsilon_m\prec\delta_1\prec\dots\prec\delta_n\prec\db n\prec\dots\prec\db1\prec\eb m\prec\dots\prec\eb1\qquad(\ell=2m).
+\end{align*}
+Let $\n^+$ be spanned by the $F(x,y)$ with $x\prec y$, and $\n^-$ by those with $y\prec x$; then $\g=\n^-\oplus\h\oplus\n^+$, and the positive roots are those listed in Section~\ref{sec:intro}: for \ref{B1} they are the positive roots of \cite[\S2.4]{LLW}, namely $\delta_i\pm\delta_j$ ($i>j$), $2\delta_i$, $\delta_i\pm\epsilon_k$, $\epsilon_k\pm\epsilon_l$ ($k<l$), and $\delta_i$, $\epsilon_k$ if $\ell$ is odd. A root vector is a non-zero multiple of some $F(x,y)$; by \ref{th1}, $F(x,y)$ and $F(\bar y,\bar x)$ span the same line.
+
+We call the first block of the order (the $\delta_i$ for \ref{B1}, the $\epsilon_p$ for \ref{B2}) the \emph{outer} positions and write them $o_1\prec\dots\prec o_r$; thus $r=n$ and $o_k=\delta_{n+1-k}$ for \ref{B1}, and $r=m$, $o_k=\epsilon_k$ for \ref{B2}. The positions strictly between $o_r$ and $\bar o_r$ are the \emph{inner} positions; their set is $\Xin$, and $\Vin\subset V$ is the span of the corresponding basis vectors. We write $x_{\rm first}$ for the first inner position ($\epsilon_1$, or $0$ if $\ell=1$, for \ref{B1}; $\delta_1$ for \ref{B2}).
+
+\subsection{The grading}\label{ss:grading}
+Give the outer positions degree $1$, their mirror images degree $-1$, and the inner positions degree $0$, and let $F(x,y)$ have degree $\deg x-\deg y$. This is the grading by the eigenvalues of $\operatorname{ad}\sum_kh_{o_k}$, so it is compatible with weights:
+\[
+\g=\g_{-2}\oplus\g_{-1}\oplus\g_0\oplus\g_1\oplus\g_2,\qquad \g_0=\gl(r)\oplus\kk,
+\]
+where $\gl(r)$ is spanned by the $F(o_j,o_k)$ and acts on the span of the $o_k$ as $\gl_r$, and $\kk$ is spanned by the $F(x,y)$ with $x,y\in\Xin$ and acts on $\Vin$ as $\so(\ell)$ (for \ref{B1}) or $\spn(2n)$ (for \ref{B2}). The algebra $\g_0$ is even, $\g_{\pm2}$ are even and $\g_{\pm1}$ are odd. The space $\g_{-1}$ is spanned by the $F(x,o_k)$ with $x\in\Xin$; all its weights have multiplicity one, and
+\begin{equation}\label{eq:gminus1}
+\g_{-1}\cong\Vin\otimes(\C^r)^*,\qquad F(x,o_k)\mapsto e_x\otimes e_k^*,
+\end{equation}
+as $\g_0$-modules (by \eqref{eq:bracket-k} and \eqref{eq:bracket-gl} below). We have $\n^+=\nzp\oplus\g_1\oplus\g_2$ and $\n^-=\nzm\oplus\g_{-1}\oplus\g_{-2}$, where $\n_0^\pm=\n^\pm\cap\g_0$; $\bo_0^+=\h\oplus\nzp$ is a Borel subalgebra of $\g_0$. The simple roots of $\bo$ are the simple roots of $\g_0$ together with the odd simple root $\alpha_*=\wt(o_r)-\wt(x_{\rm first})$, except for \ref{B1} with $\ell=2$, where $\delta_1-\epsilon_1$ and $\delta_1+\epsilon_1$ are both simple. The odd positive roots are the roots of $\g_1$: they are $\beta=\wt(j_0)-\wt(i_0)$ with $j_0$ outer and $i_0\in\Xin$. Every odd positive root has degree $1$; so the odd simple root occurs exactly once in it.
+
+Two brackets will be used repeatedly. For $a,b,i\in\Xin$ and $j$ outer, by \ref{th2}, \ref{th3},
+\begin{equation}\label{eq:bracket-k}
+[F(b,a),F(i,j)]=\delta_{a,i}F(b,j)-\theta_{ba}\,\delta_{b,\bar i}\,F(\bar a,j),
+\end{equation}
+and for outer $o_j,o_k,o_{k'}$ and $i\in\Xin$,
+\begin{equation}\label{eq:bracket-gl}
+[F(o_j,o_k),F(i,o_{k'})]=-\delta_{j,k'}\,F(i,o_k).
+\end{equation}
+(Both are checked on matrices; in \eqref{eq:bracket-k} the term with $\delta_{a,i}$ uses $\theta_{bj}=\theta_{ba}\theta_{aj}$, and the other term uses $\theta_{\bar ia}\theta_{\bar aj}=\theta_{ij}$, which holds because $\eta_x\eta_{\bar x}$ is the same for all $x\in\Xin$.)
+
+\subsection{Forms, $\rho$ and Casimir elements}\label{ss:casimir}
+Let $(\cdot,\cdot)$ be the supertrace form of $\g$ and also the induced form on $\h^*$; for \ref{B1} it is (up to sign) the form $(\delta_i,\delta_j)=-\delta_{ij}$, $(\epsilon_k,\epsilon_l)=\delta_{kl}$ of \cite{LLW}. The conditions $2(\lambda+\rho,\beta)=(\beta,\beta)$ are homogeneous in the form, so its normalisation does not matter. For \ref{B1}, $\rho=\sum_i(i-\ell/2)\delta_i+\sum_k(\ell/2-k)\epsilon_k$, and the hyperplane $H_\beta=\{\lambda\mid 2(\lambda+\rho,\beta)=(\beta,\beta)\}$ is
+\begin{equation}\label{eq:hyperplanes}
+a_s+s-\tfrac\ell2=l_t\ (\beta=\delta_s+\epsilon_t),\qquad a_s+s-\tfrac\ell2=-l_t\ (\beta=\delta_s-\epsilon_t),\qquad a_s+s-\tfrac\ell2=\tfrac12\ (\beta=\delta_s),
+\end{equation}
+with $l_t=b_t+\ell/2-t$ as in Section~\ref{sec:intro}; the second is \cite[(2)]{LLW}, $a_s+b_t+s-t=0$.
+
+We use the following standard facts.
+\begin{enumerate}[label=(F\arabic*)]
+\item\label{F1} \emph{PBW theorem} \cite{CW12,Musson12}. For a totally ordered homogeneous basis of a Lie superalgebra $\mathfrak a$, the ordered monomials in which no odd basis element occurs twice form a basis of $U(\mathfrak a)$; those with at most $k$ letters form a basis of the $k$-th term $U_k(\mathfrak a)$ of the standard filtration.
+\item\label{F2} \emph{Casimir element} \cite{Kac77,Musson12}. Choose dual bases of $\h$ and root vectors $e_\alpha$, $e_{-\alpha}$ ($\alpha>0$) with $(e_\alpha,e_{-\alpha})=1$. The Casimir element of $(\cdot,\cdot)$ is central in $U(\g)$ and equals
+\[
+\Omega=\sum_ih_ih^i+2h_\rho+2\sum_{\alpha>0}e_{-\alpha}e_\alpha,
+\]
+where $h_\rho\in\h$ corresponds to $\rho=\rho_0-\rho_1$. (Moving $e_\alpha$ to the right in $(-1)^{|\alpha|}e_\alpha e_{-\alpha}$ produces $(-1)^{|\alpha|}h_\alpha$; these terms add up to $2h_\rho$.) Hence $\Omega$ acts on $M(\mu)$ by $c(\mu)=(\mu,\mu+2\rho)$, and
+\[
+c(\lambda)-c(\lambda-\beta)=2(\lambda+\rho,\beta)-(\beta,\beta).
+\]
+The same holds for the reductive Lie algebras $\gl(r)$ and $\kk$: we write $\Ogl$, $\Okk$ for their Casimir elements with respect to the trace form of $\C^r$ and the form $\frac12\operatorname{tr}_{\Vin}$, and $c_{\gl}$, $c_\kk$ for their eigenvalues. With these forms the coordinates $\wt(o_k)$ of $\gl(r)$ and the inner coordinates ($\epsilon_k$ for \ref{B1}, $\delta_q$ for \ref{B2}) are orthonormal; we write $|\cdot|$ for the corresponding norms, $\rho_\kk$ and $\rho_{\gl}$ for the half sums of positive roots, and $c_\kk(\mu)=|\mu+\rho_\kk|^2-|\rho_\kk|^2$, $c_{\gl}(\mu)=|\mu+\rho_{\gl}|^2-|\rho_{\gl}|^2$.
+\item\label{F3} \emph{Regular nilpotent elements} \cite{Kostant59}, see also \cite{CollingwoodMcGovern}. Let $\mathfrak r$ be a reductive Lie algebra with a Borel subalgebra $\h_{\mathfrak r}\oplus\n_{\mathfrak r}$. An element $Y\in\n_{\mathfrak r}$ whose coordinates on all simple root vectors are non-zero is regular nilpotent, and its centraliser in $\mathfrak r$ has dimension $\operatorname{rank}\mathfrak r$.
+\end{enumerate}
+
+\subsection{Verma modules and singular vectors}\label{ss:verma}
+The Verma module $M(\lambda)=U(\g)\otimes_{U(\h\oplus\n^+)}\C_\lambda$ has the highest weight vector $v_\lambda$, and $u\mapsto uv_\lambda$ is an isomorphism $U(\n^-)\to M(\lambda)$. A vector $w\in M(\lambda)$ of weight $\mu$ with $\n^+w=0$ defines, by the universal property, a homomorphism $M(\mu)\to M(\lambda)$, $v_\mu\mapsto w$ (even or odd according to the parity of $w$), and every homomorphism arises in this way. Hence $\Hom_\g(M(\lambda-\beta),M(\lambda))\cong\Sing_\beta(\lambda)$. We also put
+\[
+\Inv_\beta(\lambda)=\{w\in M(\lambda)\mid w\text{ has weight }\lambda-\beta\text{ and }\nzp w=0\}\supseteq\Sing_\beta(\lambda).
+\]
+$M(\lambda)$ is graded by the degree of Section~\ref{ss:grading}, $v_\lambda$ having degree $0$. We write $\lambda'$ and $\lambda''$ for the restrictions of $\lambda$ to the Cartan subalgebras of $\gl(r)$ and $\kk$.
+
+%======================================================================
+\section{The part of degree \texorpdfstring{$-1$}{-1} and the reduction to \texorpdfstring{$\g_0$}{g0}}\label{sec:reduction}
+%======================================================================
+
+\begin{proposition}\label{prop:degree}
+$M(\lambda)_k=0$ for $k>0$, $M(\lambda)_0=U(\nzm)v_\lambda$, and
+\[
+M(\lambda)_{-1}=\bigoplus_cf_c\,U(\nzm)v_\lambda=\bigoplus_cU(\nzm)\,f_cv_\lambda,
+\]
+where $c$ runs over the roots of $\g_{-1}$ and $f_c$ is a root vector of weight $c$. In the first decomposition each map $u\mapsto f_cuv_\lambda$, $u\in U(\nzm)$, is injective; in the second, each summand is a free $U(\nzm)$-module of rank one. All vectors of weight $\lambda-\beta$, $\beta$ an odd positive root, lie in $M(\lambda)_{-1}$.
+\end{proposition}
+
+\begin{proof}
+Apply \ref{F1} to $\n^-$ with a homogeneous basis consisting of root vectors, ordered so that the letters of $\g_{-1}$ come first (respectively last). An ordered monomial has degree $\le0$; it has degree $0$ if it contains no letter of $\g_{-1}\oplus\g_{-2}$, and degree $-1$ if it contains exactly one letter of $\g_{-1}$ and none of $\g_{-2}$. The last assertion holds because $\beta$ has degree $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:m0}
+Let $\beta$ be an odd positive root of height $h$. Among the PBW monomials of $U(\n^-)$ of weight $-\beta$ there is exactly one with $h$ letters, $m_0=\prod_\alpha f_\alpha^{n_\alpha}$, where $f_\alpha$ are fixed simple root vectors and $\beta=\sum_\alpha n_\alpha\alpha$; all others have fewer letters. Let $M_{<h}=U_{h-1}(\n^-)v_\lambda\cap M(\lambda)_{\lambda-\beta}$. Then $M(\lambda)_{\lambda-\beta}=\C m_0v_\lambda\oplus M_{<h}$, $M_{<h}$ does not depend on the order of the PBW basis, and every product of the $f_\alpha$, each taken $n_\alpha$ times, in any order, applied to $v_\lambda$, is congruent to $m_0v_\lambda$ modulo $M_{<h}$.
+\end{lemma}
+
+For $w\in M(\lambda)_{\lambda-\beta}$ we call the coefficient of $m_0v_\lambda$ in this decomposition the \emph{$m_0$-coefficient} $[w:m_0]$; it depends only on the normalisation of the $f_\alpha$.
+
+\begin{proof}
+A PBW monomial of weight $-\beta$ is a product of negative root vectors whose heights add up to $h$, so it has at most $h$ letters, with equality exactly when all letters are simple root vectors; their multiplicities are then the $n_\alpha$, because the simple roots are linearly independent. The odd simple root (for \ref{B1} with $\ell=2$: one of the two) occurs once since $\beta$ has degree $1$, so $m_0$ is a PBW monomial. By \ref{F1}, $M_{<h}$ is spanned by the PBW monomials with fewer than $h$ letters, so it has codimension one, and it does not depend on the order because $U_{h-1}(\n^-)$ does not. Interchanging two adjacent letters $x,y$ in a product of simple root vectors changes it by the product with $[x,y]$ in their place, which has one letter less; no sign appears, because at most one letter is odd.
+\end{proof}
+
+\begin{proposition}[Reduction to $\g_0$]\label{prop:reduction}
+Let $w\in\Inv_\beta(\lambda)$. If $2(\lambda+\rho,\beta)=(\beta,\beta)$, then $w\in\Sing_\beta(\lambda)$.
+\end{proposition}
+
+\begin{proof}
+By \ref{F2}, $\Omega$ acts on $M(\lambda)$ by $c(\lambda)$. Apply the normal form of $\Omega$ to $w$, which has weight $\lambda-\beta$: the Cartan part gives $c(\lambda-\beta)w$; $e_\alpha w=0$ for the positive roots $\alpha$ of $\g_0$ by assumption; and $e_\alpha w\in M(\lambda)_1=0$ for the roots of $\g_2$. The remaining positive roots are those of $\g_1$, so
+\[
+\big(2(\lambda+\rho,\beta)-(\beta,\beta)\big)\,w=2\sum_{\gamma\in\Delta(\g_1)}e_{-\gamma}\,(e_\gamma w).
+\]
+The left side is zero. On the right, $e_\gamma w\in M(\lambda)_0=U(\nzm)v_\lambda$, and the $e_{-\gamma}$, $\gamma\in\Delta(\g_1)$, are root vectors of the distinct roots of $\g_{-1}$. By the first decomposition of Proposition~\ref{prop:degree}, $e_\gamma w=0$ for every $\gamma$. Thus $w$ is annihilated by $\nzp$, $\g_1$ and $\g_2$.
+\end{proof}
+
+\begin{corollary}\label{cor:offH}
+If $2(\lambda+\rho,\beta)\ne(\beta,\beta)$, then $\Sing_\beta(\lambda)=0$. This is Theorem~\ref{thm:main}(a).
+\end{corollary}
+
+\begin{proof}
+A non-zero $w\in\Sing_\beta(\lambda)$ generates a highest weight module of highest weight $\lambda-\beta$, on which $\Omega$ acts by $c(\lambda-\beta)$; it also acts by $c(\lambda)$, since $w\in M(\lambda)$.
+\end{proof}
+
+So the problem is reduced to $\g_0$: one has to find the vectors of weight $\lambda-\beta$ in $M(\lambda)_{-1}\cong\g_{-1}\otimes U(\nzm)v_\lambda$ that are annihilated by $\nzp$.
+
+%======================================================================
+\section{Uniqueness}\label{sec:unique}
+%======================================================================
+
+\begin{lemma}\label{lem:kernels}
+Let $Y'\in\n_{\gl(r)}^+$ and $Y''\in\n_\kk^+$ have non-zero coordinates on all simple root vectors of $\gl(r)$ and of $\kk$.
+\begin{enumerate}[label=(\alph*)]
+\item The kernel of $Y'$ on $(\C^r)^*$ is $\C e_r^*$.
+\item If $\kk=\so(2m+1)$ ($m\ge0$) or $\spn(2n)$, the kernel of $Y''$ on $\Vin$ is $\C e_{x_{\rm first}}$.
+\item If $\kk=\so(2m)$ with $m\ge2$, there is $C\in\n_\kk^+$ with $[C,Y'']=0$ such that $\ker Y''\cap\ker C=\C e_{\epsilon_1}$ on $\Vin$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the ordered basis of $\Vin$, $Y''$ is strictly upper triangular. The only root vectors with a non-zero entry at a position $(x,y)$ are the multiples of $F(x,y)$; for two consecutive inner positions $x\prec y$, $\wt(x)-\wt(y)$ is a simple root, except for $(\epsilon_m,\eb m)$ when $\kk=\so(2m)$, where $F(\epsilon_m,\eb m)=0$. So the superdiagonal entries of $Y''$ are non-zero multiples of simple-root coordinates, except for that one entry, which is zero. The same holds for $Y'$ on $\C^r$, with no exception.
+
+(a) $Y'$ acts on $(\C^r)^*$ by $\varphi\mapsto-\varphi\circ Y'$. Since the superdiagonal of $Y'$ is non-zero, its image is the span of $e_1,\dots,e_{r-1}$, whose annihilator is $\C e_r^*$.
+
+(b) The superdiagonal is non-zero, so $Y''$ has rank $\dim\Vin-1$; and $Y''e_{x_{\rm first}}=0$.
+
+(c) The columns of $Y''$ other than the first and the one at $\eb m$ have their lowest non-zero entry on the superdiagonal, in distinct rows; so $\operatorname{rank}Y''\ge2m-2$. Since $Y''$ is skew for the symmetric form $\langle\cdot,\cdot\rangle$ on $V_{\bar0}=\Vin$, the form $(u,v)\mapsto\langle u,Y''v\rangle$ is alternating, so the rank of $Y''$ is even, and it is less than $2m$ since $Y''$ is nilpotent. Hence $\dim\ker Y''=2$. Next, $Y''^{\,2m-2}\ne0$. Indeed, its entry at $(\epsilon_1,\eb1)$ is a sum over paths $\epsilon_1=z_0\prec z_1\prec\dots\prec z_{2m-2}=\eb1$ such that each $\wt(z_{i-1})-\wt(z_i)$ is a positive root; these roots add up to $2\epsilon_1$, which has height $2m-2$, so they are simple. There are exactly two such paths, through $\epsilon_m$ and through $\eb m$, and they differ only in the two steps between $\epsilon_{m-1}$ and $\eb{m-1}$. Writing $y_{m-1},y_m$ for the coordinates of $Y''$ on $F(\epsilon_{m-1},\epsilon_m)$ and $F(\epsilon_{m-1},\eb m)$, these two steps contribute $-y_{m-1}y_m\theta_{\epsilon_{m-1}\eb m}$ and $-y_my_{m-1}\theta_{\epsilon_{m-1}\epsilon_m}$, which are equal by the definition of $\theta$, since $\eta_{\epsilon_m}\eta_{\eb m}=1$; the other steps are superdiagonal entries, so the entry is twice a product of non-zero numbers. Hence $Y''$ has Jordan type $(2m-1,1)$, and $\ker Y''\cap\operatorname{im}Y''$ is one-dimensional. It contains $e_{\epsilon_1}=Y''e_{\epsilon_2}/y$, where $y\ne0$ is the superdiagonal entry at $(\epsilon_1,\epsilon_2)$. Since $\operatorname{im}Y''=(\ker Y'')^\perp$, the restriction of $\langle\cdot,\cdot\rangle$ to $\ker Y''$ has radical $\C e_{\epsilon_1}$; choose $\zeta\in\ker Y''$ with $\langle e_{\epsilon_1},\zeta\rangle=0$ and $\langle\zeta,\zeta\rangle\ne0$. Let $C=e_{\epsilon_1}\wedge\zeta\colon u\mapsto\langle\zeta,u\rangle e_{\epsilon_1}-\langle e_{\epsilon_1},u\rangle\zeta$. Then $C\in\so(\Vin)$ and $[Y'',C]=(Y''e_{\epsilon_1})\wedge\zeta+e_{\epsilon_1}\wedge(Y''\zeta)=0$. The element $e_{\epsilon_1}\wedge e_x$ has weight $\epsilon_1+\wt(x)$, which is a positive root for $x\ne\epsilon_1,\eb1$; and $\zeta$ has no component on $e_{\eb1}$ because $\langle e_{\epsilon_1},\zeta\rangle=0$. So $C\in\n_\kk^+$. Finally $C(ae_{\epsilon_1}+b\zeta)=b\langle\zeta,\zeta\rangle e_{\epsilon_1}$, so $\ker Y''\cap\ker C=\C e_{\epsilon_1}$.
+\end{proof}
+
+\begin{theorem}\label{thm:unique}
+Let $\beta$ be an odd positive root for \ref{B1} or \ref{B2}. For every $\lambda\in\h^*$, $\dim\Inv_\beta(\lambda)\le1$, and every non-zero $w\in\Inv_\beta(\lambda)$ has $[w:m_0]\ne0$.
+\end{theorem}
+
+No condition on $\lambda$ is needed. Together with Proposition~\ref{prop:reduction} this gives $\dim\Sing_\beta(\lambda)\le1$ for every $\lambda$.
+
+\begin{proof}
+\emph{Step 1: the symbol.} Let $0\ne w\in\Inv_\beta(\lambda)$. By Proposition~\ref{prop:degree}, $w=\sum_cf_cu_cv_\lambda$ with unique $u_c\in U(\nzm)$. Filter $M_0=U(\nzm)v_\lambda$ by $F_k=U_k(\nzm)v_\lambda=U_k(\g_0)v_\lambda$; by \ref{F1} for $\g_0$, $\gr M_0\cong S(\g_0)/S(\g_0)\bo_0^+\cong S(\g_0/\bo_0^+)$. Let $d$ be the largest degree of the $u_c$, and let the \emph{symbol} of $w$ be
+\[
+\sigma(w)=\sum_cf_c\otimes(u_cv_\lambda\bmod F_{d-1})\in\g_{-1}\otimes S^d(\g_0/\bo_0^+);
+\]
+it is non-zero.
+
+\emph{Step 2: invariance.} Let $E\in\nzp$. Then $Ef_cu_cv_\lambda=[E,f_c]u_cv_\lambda+f_cE(u_cv_\lambda)$, with $[E,f_c]\in\g_{-1}$. The operator $E$ preserves each $F_k$ and acts on $\gr M_0$ by the adjoint action on $S(\g_0)/S(\g_0)\bo_0^+$. So the components of $Ew$ in the first decomposition of Proposition~\ref{prop:degree} lie in $F_d$, and their classes modulo $F_{d-1}$ form $E\cdot\sigma(w)$, the action of $E$ on the tensor product. As $Ew=0$, we get $E\cdot\sigma(w)=0$.
+
+\emph{Step 3: an equivariant polynomial map.} The sum of the trace forms of Section~\ref{ss:casimir} is a non-degenerate invariant form $(\cdot,\cdot)_0$ on $\g_0$ for which $(\bo_0^+)^\perp=\nzp$. Thus $u\mapsto(u,\cdot)_0$ identifies $\g_0/\bo_0^+$ with $(\nzp)^*$, $S(\g_0/\bo_0^+)$ with the polynomial functions on $\nzp$, and $\sigma(w)$ with a polynomial map $\Phi\colon\nzp\to\g_{-1}$, homogeneous of degree $d$. Since $([X,u],Y)_0=-(u,[X,Y])_0$, an element $X\in\nzp$ acts on polynomial functions by $(X\cdot P)(Y)=-dP_Y([X,Y])$. Hence Step 2 says
+\begin{equation}\label{eq:equivariant}
+[X,\Phi(Y)]=d\Phi_Y([X,Y])\qquad(X,Y\in\nzp).
+\end{equation}
+
+\emph{Step 4: values at regular elements.} Let $Y=Y'+Y''\in\nzp$ ($Y'\in\gl(r)$, $Y''\in\kk$) have non-zero coordinates on all simple root vectors of $\g_0$. If $X\in\nzp$ commutes with $Y$, then $[X,\Phi(Y)]=0$ by \eqref{eq:equivariant}. We apply this to $X=Y'$ and $X=Y''$, which commute with $Y$, and, if $\kk=\so(2m)$ with $m\ge2$, to the element $C$ of Lemma~\ref{lem:kernels}(c). In the identification \eqref{eq:gminus1}, Lemma~\ref{lem:kernels} gives $\Phi(Y)\in\C e_{x_{\rm first}}\otimes e_r^*=\C f_*$, where $f_*=F(x_{\rm first},o_r)$ is the root vector of the odd simple root $\alpha_*$. If $\kk=\so(2)$ (\ref{B1}, $\ell=2$) we argue with weights instead: $\nzm\subset\gl(n)$ has $\kk$-weight $0$, so the $\kk$-weight of $\sigma(w)$ is that of $f_\beta$, and $\Phi(Y)\in\C e_{i_0}\otimes e_r^*$, where $\wt(i_0)$ is the $\kk$-weight of $-\beta$; in this case we put $f_*=F(i_0,o_r)$ and $\alpha_*=\wt(o_r)-\wt(i_0)$, which is a simple root. Since such $Y$ are Zariski dense in $\nzp$, $\Phi=P\,f_*$ for a polynomial $P$ on $\nzp$.
+
+\emph{Step 5: $P$ depends only on the simple-root coordinates.} The vector $f_*$ is annihilated by $\nzp$, since $e_{x_{\rm first}}$ (resp.\ $e_{i_0}$ when $\kk=\so(2)$) is annihilated by $\n_\kk^+$ and $e_r^*$ by $\n_{\gl(r)}^+$. So \eqref{eq:equivariant} gives $dP_Y([X,Y])=0$ for all $X,Y\in\nzp$. For $Y$ as in Step 4, $Y$ is regular nilpotent in $\g_0$ by \ref{F3}; its centraliser in $\nzp$ meets the centre of $\g_0$ trivially, so it has dimension at most $\operatorname{rank}\g_0-\dim\z(\g_0)$, the number of simple roots of $\g_0$. Hence $\dim[\nzp,Y]\ge\dim\nzp-\#\{\text{simple roots}\}=\dim[\nzp,\nzp]$, and since $[\nzp,Y]\subseteq[\nzp,\nzp]$, equality holds. So $dP_Y$ vanishes on $[\nzp,\nzp]$, which is spanned by the root vectors of the non-simple positive roots: the partial derivatives of $P$ in the non-simple coordinates vanish at all such $Y$, hence everywhere. Thus $P$ is a polynomial in the coordinates $x_\alpha$ on the simple root vectors $e_\alpha$ of $\g_0$.
+
+\emph{Step 6: weights.} The coordinate $x_\alpha$ is the image of $f_\alpha/(e_\alpha,f_\alpha)_0$ and has weight $-\alpha$; $\sigma(w)$ has weight $-\beta$ and $f_*$ has weight $-\alpha_*$. Since the simple roots are linearly independent, $P=c\prod_\alpha x_\alpha^{n_\alpha}$ with $c\ne0$ and $\sum_\alpha n_\alpha\alpha=\beta-\alpha_*$; in particular $d=\height\beta-1$. Returning to $w$: the $u_c$ with $f_c\ne f_*$ lie in $U_{d-1}(\nzm)$, and $u_*\equiv c'\prod_\alpha f_\alpha^{n_\alpha}$ modulo $U_{d-1}(\nzm)$, with $c'\ne0$. So $w\equiv c'f_*\prod_\alpha f_\alpha^{n_\alpha}v_\lambda$ modulo $M_{<h}$, and by Lemma~\ref{lem:m0}, $[w:m_0]\ne0$.
+
+\emph{Step 7.} If $w,w'\in\Inv_\beta(\lambda)$ are non-zero, then $w'-([w':m_0]/[w:m_0])\,w\in\Inv_\beta(\lambda)$ has $m_0$-coefficient $0$, so it is zero by Step 6.
+\end{proof}
+
+\begin{remark}
+For $\gl(m|n)$ the analogous statement is part of \cite[Theorem 1]{LLW}, proved there by comparing coefficients. In our setting the only new feature is $\kk=\so(2m)$, whose regular nilpotent elements have two Jordan blocks on $\Vin$; the extra centralising element $C$ of Lemma~\ref{lem:kernels}(c) takes care of the second block.
+\end{remark}
+
+%======================================================================
+\section{The chain-sum formula}\label{sec:formula}
+%======================================================================
+
+\subsection{The vector \texorpdfstring{$W(\lambda)$}{W(lambda)}}\label{ss:W}
+Fix an odd positive root $\beta=\wt(j_0)-\wt(i_0)$ with $j_0=o_p$ outer and $i_0\in\Xin$, put $\nu=\wt(i_0)$, and let $f_\beta=F(i_0,j_0)$, a root vector of weight $-\beta$. Let
+\[
+R=\{x\in\Xin\mid x\prec i_0\},\qquad C=\{o_k\mid k>p\}.
+\]
+Let $l=\lambda''+\rho_\kk$, a vector in the inner coordinates; $l=\sum_kl_k\epsilon_k$ with $l_k=b_k+\ell/2-k$ for \ref{B1}, and $l=\sum_ql_q\delta_q$ with $l_q=b_q+n+1-q$, where $b_q=\lambda(h_{\delta_q})$, for \ref{B2}. Define linear forms in $\lambda$:
+\[
+A(x)=\tfrac12\big(|l+\nu|^2-|l+\wt(x)|^2\big)\quad(x\in R),\qquad B(o_k)=\lambda_{o_p}-\lambda_{o_k}+(k-p)\quad(o_k\in C).
+\]
+
+\begin{definition}\label{def:W}
+For $I\subseteq R$ write $I=\{x_1\succ x_2\succ\dots\succ x_a\}$ and $x_0=i_0$; for $K\subseteq C$ write $K=\{k_1\prec\dots\prec k_b\}$ and $k_0=j_0$. Put
+\begin{multline*}
+W(\lambda)=\sum_{I\subseteq R}\sum_{K\subseteq C}\ \prod_{x\in R\setminus I}A(x)\prod_{k\in C\setminus K}B(k)\\
+\cdot F(x_0,x_1)\cdots F(x_{a-1},x_a)\cdot F(k_1,k_0)\cdots F(k_b,k_{b-1})\cdot F(x_a,k_b)\,v_\lambda .
+\end{multline*}
+\end{definition}
+
+The factors $F(x_{i-1},x_i)$ are root vectors of negative roots of $\kk$ (or zero, when $x_i=\bar x_{i-1}$ and $\kk=\so(\ell)$), the $F(k_i,k_{i-1})$ of negative roots of $\gl(r)$, and $F(x_a,k_b)$ lies in $\g_{-1}$; the two chains commute with each other. The coefficients of $W(\lambda)$ in a fixed PBW basis are polynomials in $\lambda$.
+
+\begin{example}\label{ex:A}
+For \ref{B1}, $\beta=\delta_s+\epsilon_t$ means $i_0=\eb t$, $\nu=-\epsilon_t$, $j_0=\delta_s$, $p=n+1-s$, and $C=\{\delta_{s-1},\dots,\delta_1\}$; then $A$ and $B(\delta_j)=a_s-a_j+s-j$ are as in Section~\ref{sec:intro}, and Definition~\ref{def:W} becomes \eqref{eq:W-intro}. For $\beta=\delta_s-\epsilon_t$, $R=\{\epsilon_1,\dots,\epsilon_{t-1}\}$ and $A(\epsilon_k)=l_t-l_k=b_t-b_k+k-t$. For $\beta=\delta_s$ ($\ell$ odd), $R=\{\epsilon_1,\dots,\epsilon_m\}$ and $A(\epsilon_k)=-l_k-\frac12$. For \ref{B2} and $\beta=\epsilon_p+\delta_q$ ($i_0=\db q$): $A(\db k)=l_k-l_q$ ($k>q$), $A(\delta_k)=-(l_q+l_k)$ ($k\ne q$), $A(\delta_q)=-2l_q$, and $B(\epsilon_k)=\lambda(h_{\epsilon_p})-\lambda(h_{\epsilon_k})+k-p$.
+\end{example}
+
+\begin{example}\label{ex:osp32}
+$\g=\osp(3|2)$ with \ref{B1}, $\beta=\delta_1+\epsilon_1$. Here $R=\{\epsilon_1,0\}$, $C=\emptyset$, $l_1=b_1+\frac12$, $A(\epsilon_1)=-(2b_1+1)$, $A(0)=-b_1$, and the chain through $\epsilon_1$ alone vanishes because $F(\eb1,\epsilon_1)=0$. So
+\[
+W(\lambda)=F(\eb1,0)F(0,\epsilon_1)F(\epsilon_1,\delta_1)v_\lambda-(2b_1+1)F(\eb1,0)F(0,\delta_1)v_\lambda+b_1(2b_1+1)F(\eb1,\delta_1)v_\lambda ,
+\]
+which is a singular vector when $a_1=b_1+1$, by Theorem~\ref{thm:formula}. Its $m_0$-coefficient is $\pm1$ ($F(\eb1,0)$ and $F(0,\epsilon_1)$ are both root vectors of $-\epsilon_1$).
+\end{example}
+
+\subsection{The two Casimir operators on \texorpdfstring{$\g_{-1}v_\lambda$}{g\_{-1} v}}
+
+\begin{lemma}\label{lem:triangular}
+For $i\in\Xin$ and $j$ outer,
+\begin{align}
+\Okk\,F(i,j)v_\lambda&=c_\kk(\lambda''+\wt(i))\,F(i,j)v_\lambda+2\sum_{l\in\Xin,\ l\prec i}F(i,l)F(l,j)v_\lambda,\tag{T1}\label{eq:T1}\\
+\Ogl\,F(i,o_k)v_\lambda&=c_{\gl}(\lambda'-\wt(o_k))\,F(i,o_k)v_\lambda-2\sum_{k'>k}F(o_{k'},o_k)F(i,o_{k'})v_\lambda.\tag{T2}\label{eq:T2}
+\end{align}
+Moreover, for $x\in R$ and $o_k\in C$,
+\begin{equation}\label{eq:differences}
+c_\kk(\lambda''+\nu)-c_\kk(\lambda''+\wt(x))=2A(x),\qquad c_{\gl}(\lambda'-\wt(o_p))-c_{\gl}(\lambda'-\wt(o_k))=-2B(o_k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \ref{F2} for $\kk$, $\Okk=\sum h_ih^i+2h_{\rho_\kk}+2\sum_{\alpha>0}f_\alpha e_\alpha$ with $(e_\alpha,f_\alpha)=1$. The Cartan part acts on $F(i,j)v_\lambda$, whose $\kk$-weight is $\lambda''+\wt(i)$, by $c_\kk(\lambda''+\wt(i))$. For the rest, note that for $a\ne\bar b$ in $\Xin$ we have $\frac12\operatorname{tr}_{\Vin}(F(a,b)F(b,a))=1$ by \ref{th2}, and that the position pairs $(b,a)$ and $(\bar a,\bar b)$ give the same root and, by \ref{th1}, the same product $F(a,b)F(b,a)$; for $a=\bar b$ (long roots of $\spn(2n)$) there is one pair and $\frac12\operatorname{tr}(F(\bar b,b)F(b,\bar b))=2$. Hence
+\[
+2\sum_{\alpha>0}f_\alpha e_\alpha=\sum_{b\prec a}F(a,b)F(b,a)\qquad(a,b\in\Xin).
+\]
+Since $F(b,a)v_\lambda=0$ for $b\prec a$, we get $F(b,a)F(i,j)v_\lambda=[F(b,a),F(i,j)]v_\lambda$, and by \eqref{eq:bracket-k} the sum becomes
+\[
+\sum_{b\prec i}F(i,b)F(b,j)v_\lambda-\sum_{\bar i\prec a}\theta_{\bar ia}F(a,\bar i)F(\bar a,j)v_\lambda.
+\]
+In the second sum put $l=\bar a$, so that $l\prec i$; by \ref{th1}, $F(a,\bar i)=F(\bar l,\bar i)=-\theta_{il}F(i,l)$, and $\theta_{\bar i\bar l}\theta_{il}=\theta_{li}\theta_{il}=1$ by \ref{th1}, \ref{th2}. So the second sum equals the first, which gives \eqref{eq:T1}. (For $\kk=\so(\ell)$ the terms with $l=\bar i$ vanish; for $\spn(2n)$ the term $l=\bar i$ occurs once in each sum.) For \eqref{eq:T2}, $2\sum_{\alpha>0}f_\alpha e_\alpha=2\sum_{j<k}F(o_k,o_j)F(o_j,o_k)$ for the trace form of $\C^r$, the $\gl(r)$-weight of $F(i,o_k)v_\lambda$ is $\lambda'-\wt(o_k)$, and \eqref{eq:bracket-gl} gives the sum. For \eqref{eq:differences}: $c_\kk(\lambda''+\mu)=|l+\mu|^2-|\rho_\kk|^2$, and with $\rho_{\gl}=\sum_k(\frac{r+1}2-k)\wt(o_k)$ the second difference is $2\big((\lambda_{o_k}+\frac{r+1}2-k)-(\lambda_{o_p}+\frac{r+1}2-p)\big)=-2B(o_k)$.
+\end{proof}
+
+\subsection{Triangular systems}\label{ss:triangular}
+The following two statements are pure linear algebra. Let $\Omega$ be an endomorphism of a vector space $U$, let $(S,\prec)$ be a finite totally ordered set, and let $E_i\in U$ ($i\in S$), $c_i,\kappa\in\C$, and endomorphisms $L_{il}$ commuting with $\Omega$ satisfy
+\begin{equation}\label{eq:triangular}
+\Omega E_i=c_iE_i+\kappa\sum_{l\prec i}L_{il}E_l\qquad(i\in S).
+\end{equation}
+Put $\chi_i(X)=\prod_{x\preceq i}(X-c_x)$. For a finite set $T\subseteq S$, $i\in S$ and $\gamma\in\C$, define the \emph{chain sum}
+\[
+\Sigma_\gamma(T,i)=\sum_{I\subseteq T}\kappa^{|I|}\prod_{x\in T\setminus I}(\gamma-c_x)\cdot L_{ix_1}L_{x_1x_2}\cdots L_{x_{a-1}x_a}E_{x_a},\qquad I=\{x_1\succ\dots\succ x_a\},
+\]
+where the term of $I=\emptyset$ is $\prod_{x\in T}(\gamma-c_x)E_i$. Sorting the non-empty $I$ by their largest element gives the recursion
+\begin{equation}\label{eq:chain-recursion}
+\Sigma_\gamma(T,i)=\prod_{x\in T}(\gamma-c_x)\,E_i+\kappa\sum_{l\in T}\ \prod_{x\in T,\ x\succ l}(\gamma-c_x)\cdot L_{il}\,\Sigma_\gamma(T_{\prec l},l),
+\end{equation}
+where $T_{\prec l}=\{x\in T\mid x\prec l\}$.
+
+\begin{lemma}[Cayley--Hamilton]\label{lem:CH}
+$\chi_i(\Omega)E_i=0$ for every $i\in S$.
+\end{lemma}
+
+\begin{proof}
+By induction along $S$. Let $P=\prod_{x\prec i}(X-c_x)$. By \eqref{eq:triangular} and since the $L_{il}$ commute with $\Omega$, $\chi_i(\Omega)E_i=P(\Omega)(\Omega-c_i)E_i=\kappa\sum_{l\prec i}L_{il}P(\Omega)E_l$, and for $l\prec i$, $\chi_l$ divides $P$, so $P(\Omega)E_l=0$ by induction.
+\end{proof}
+
+For a polynomial $f$ and $\gamma\in\C$ let $f\,/\!/\,\gamma$ be the quotient of $f$ by $X-\gamma$, so that $f=(X-\gamma)(f/\!/\gamma)+f(\gamma)$. From $fg=(X-\gamma)(f/\!/\gamma)g+f(\gamma)\big((X-\gamma)(g/\!/\gamma)+g(\gamma)\big)$ we get
+\begin{equation}\label{eq:quotient}
+(fg)/\!/\gamma=(f/\!/\gamma)\,g+f(\gamma)\,(g/\!/\gamma).
+\end{equation}
+
+\begin{proposition}\label{prop:chain-gamma}
+For every $\gamma\in\C$ and $i\in S$,
+\[
+\Sigma_\gamma(S_{\prec i},i)=(\chi_i/\!/\gamma)(\Omega)\,E_i .
+\]
+In particular, for $\gamma=c_i$:
+\[
+\prod_{x\prec i}(\Omega-c_x)\,E_i=\sum_{I\subseteq S_{\prec i}}\kappa^{|I|}\prod_{x\in S_{\prec i}\setminus I}(c_i-c_x)\cdot L_{ix_1}\cdots L_{x_{a-1}x_a}E_{x_a}.
+\]
+\end{proposition}
+
+\begin{proof}
+By induction along $S$. Let $P=\prod_{x\prec i}(X-c_x)$, so $\chi_i=P\cdot(X-c_i)$ and, by \eqref{eq:quotient}, $\chi_i/\!/\gamma=(P/\!/\gamma)(X-c_i)+P(\gamma)$. Applying this to $E_i$ and using \eqref{eq:triangular},
+\[
+(\chi_i/\!/\gamma)(\Omega)E_i=P(\gamma)E_i+\kappa\sum_{l\prec i}L_{il}\,(P/\!/\gamma)(\Omega)E_l .
+\]
+For $l\prec i$ write $P=Q_l\,\chi_l$ with $Q_l=\prod_{l\prec x\prec i}(X-c_x)$. By \eqref{eq:quotient}, $P/\!/\gamma=(Q_l/\!/\gamma)\chi_l+Q_l(\gamma)(\chi_l/\!/\gamma)$; the first term kills $E_l$ by Lemma~\ref{lem:CH}, so by induction $(P/\!/\gamma)(\Omega)E_l=Q_l(\gamma)\,\Sigma_\gamma(S_{\prec l},l)$. Since $P(\gamma)=\prod_{x\prec i}(\gamma-c_x)$ and $Q_l(\gamma)=\prod_{l\prec x\prec i}(\gamma-c_x)$, the result is the right side of \eqref{eq:chain-recursion} for $T=S_{\prec i}$. For $\gamma=c_i$, $\chi_i/\!/c_i=P$.
+\end{proof}
+
+\begin{remark}
+A more direct route to Proposition~\ref{prop:casimir-product} below is to prove the identity for generic $\lambda$, where the $c_x$ are distinct, by comparing joint eigenvectors, and to extend it by continuity. The parameter $\gamma$ avoids genericity altogether; this is also the form in which the statement is formalized (Section~\ref{sec:formal}).
+\end{remark}
+
+\subsection{The Casimir product and the proof of Theorem~\ref{thm:formula}(a)}
+
+\begin{proposition}\label{prop:casimir-product}
+For every $\lambda\in\h^*$,
+\[
+\prod_{x\in R}\big(\Okk-c_\kk(\lambda''+\wt(x))\big)\prod_{o_k\in C}\big(\Ogl-c_{\gl}(\lambda'-\wt(o_k))\big)\,f_\beta v_\lambda=2^{|R|}(-2)^{|C|}\,W(\lambda).
+\]
+\end{proposition}
+
+\begin{proof}
+First the $\gl(r)$ factor. Apply Proposition~\ref{prop:chain-gamma} to $\Omega=\Ogl$, $S=\{o_k\mid k\ge p\}$ with the reversed order, $E_{o_k}=F(i_0,o_k)v_\lambda$, $\kappa=-2$, and $L_{o_ko_{k'}}$ the left multiplication by $F(o_{k'},o_k)$, which commutes with $\Ogl$; \eqref{eq:T2} is \eqref{eq:triangular}. With \eqref{eq:differences}, $\kappa^{|K|}\prod_{C\setminus K}(c_p-c_k)=(-2)^{|C|}\prod_{C\setminus K}B(k)$, so
+\[
+\prod_{o_k\in C}\big(\Ogl-c_{\gl}(\lambda'-\wt(o_k))\big)f_\beta v_\lambda=(-2)^{|C|}\sum_{K\subseteq C}\prod_{k\in C\setminus K}B(k)\cdot u_K\,F(i_0,k_b)v_\lambda,
+\]
+with $u_K=F(k_1,k_0)\cdots F(k_b,k_{b-1})\in U(\gl(r))$. Next fix $K$ and apply Proposition~\ref{prop:chain-gamma} to $\Omega=\Okk$, $S=\{x\in\Xin\mid x\preceq i_0\}$, $E_x=F(x,k_b)v_\lambda$, $\kappa=2$, and $L_{xy}$ the left multiplication by $F(x,y)$, using \eqref{eq:T1}; the eigenvalue $c_\kk(\lambda''+\wt(x))$ does not depend on $k_b$, and $\kappa^{|I|}\prod_{R\setminus I}(c_{i_0}-c_x)=2^{|R|}\prod_{R\setminus I}A(x)$. Since $\Okk$ and the $F(x,y)$, $x,y\in\Xin$, commute with $u_K$, the product of the $\kk$-factors applied to $u_KF(i_0,k_b)v_\lambda$ is $u_K$ times the $\kk$-chain sum. Collecting terms gives the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:W-invariant}
+For every $\lambda$, $W(\lambda)\in\Inv_\beta(\lambda)$. If $2(\lambda+\rho,\beta)=(\beta,\beta)$, then $W(\lambda)\in\Sing_\beta(\lambda)$. This is Theorem~\ref{thm:formula}(a).
+\end{theorem}
+
+\begin{proof}
+$W(\lambda)$ has weight $\lambda-\beta$. Let $Q=\prod_{x\in R}(\Okk-c_x)\prod_{o_k\in C}(\Ogl-c_k)$ be the product of Proposition~\ref{prop:casimir-product}; it commutes with $\g_0$. Let $E$ be a positive root vector of $\g_0$. If $E=F(b,a)\in\kk$ ($b\prec a$), then by \eqref{eq:bracket-k}, $Ef_\beta v_\lambda=[E,f_\beta]v_\lambda$ is a combination of vectors $F(x,j_0)v_\lambda$ with $x\prec i_0$, that is $x\in R$; by Lemma~\ref{lem:CH}, applied as in the proof of Proposition~\ref{prop:casimir-product}, $\prod_{x'\preceq x}(\Okk-c_{x'})$ kills $F(x,j_0)v_\lambda$, and this product divides the $\kk$-part of $Q$. If $E=F(o_j,o_k)$ ($j<k$), then by \eqref{eq:bracket-gl}, $Ef_\beta v_\lambda$ is a multiple of $F(i_0,o_k)v_\lambda$ with $k>p$, which is killed by the $\gl(r)$-part of $Q$ for the same reason. Hence $EQf_\beta v_\lambda=QEf_\beta v_\lambda=0$, and by Proposition~\ref{prop:casimir-product}, $EW(\lambda)=0$. The second assertion follows from Proposition~\ref{prop:reduction}.
+\end{proof}
+
+%======================================================================
+\section{Normalisation, and the proof of the main theorems}\label{sec:normal}
+%======================================================================
+
+Fix simple root vectors as in Lemma~\ref{lem:m0}, chosen among the $F(x,y)$; every $F(x,y)$ of a simple root is then $\pm$ the chosen one, by \ref{th1}. Let $c_0(\lambda)=[W(\lambda):m_0]$.
+
+\begin{proposition}\label{prop:c0}
+$c_0=\pm2l_t$ if $\kk=\so(2m)$ (\ref{B1}, $\ell=2m$) and $\beta=\delta_s+\epsilon_t$, and $c_0=\pm1$ otherwise; the signs do not depend on $\lambda$.
+\end{proposition}
+
+\begin{proof}
+The monomial of the chain $(I,K)$ has $|I|+|K|+1$ letters, which are negative root vectors (or zero) of total weight $-\beta$. By Lemma~\ref{lem:m0} it contributes to $c_0$ only if it has $h=\height\beta$ letters, all of them simple root vectors, and then it contributes its coefficient times $\pm1$. The $\gl(r)$-letters are simple only for steps $o_k\to o_{k+1}$, and the odd letter $F(x_a,k_b)$ is simple only if $k_b=o_r$; so $K=C$, whose coefficient is $1$. The $\kk$-chain must start at $i_0$, move by simple steps and end at a position $x_a$ for which $\wt(o_r)-\wt(x_a)$ is a simple root.
+
+If $\kk=\so(2m+1)$ or $\spn(2n)$, the inner positions differ by simple roots exactly when they are adjacent, and $x_a=x_{\rm first}$; so the only such chain visits every position of $R$, and $c_0=\pm1$. The same holds for $\kk=\so(2m)$ when $i_0=\epsilon_t$ ($R=\{\epsilon_1,\dots,\epsilon_{t-1}\}$). For $\kk=\so(2)$, $\Xin=\{\epsilon_1,\eb1\}$ has no root vectors between its positions ($F(\eb1,\epsilon_1)=0$), so the $\kk$-chain is empty and $x_a=i_0$: for $i_0=\epsilon_1$, $R=\emptyset$ and $c_0=\pm1$; for $i_0=\eb1$, $R=\{\epsilon_1\}$, the chain skips $\epsilon_1$, and $c_0=\pm A(\epsilon_1)=\mp2l_1$.
+
+Let $\kk=\so(2m)$, $m\ge2$, and $i_0=\eb t$. The simple steps are $\eb k\to\eb{k+1}$ and $\epsilon_{k+1}\to\epsilon_k$ ($k<m$), and $\eb m\to\epsilon_{m-1}$, $\eb{m-1}\to\epsilon_m$; the step $\eb m\to\epsilon_m$ has the root vector $F(\eb m,\epsilon_m)=0$. If $t=m$, every chain from $\eb m$ to $\epsilon_1$ by simple steps skips $\epsilon_m$, and there is exactly one; so $c_0=\pm A(\epsilon_m)=\mp2l_m$. If $t<m$, there are exactly two such chains, one skipping $\epsilon_m$ and one skipping $\eb m$. Their monomials differ only in two consecutive letters:
+\[
+F(\eb{m-1},\eb m)F(\eb m,\epsilon_{m-1})\qquad\text{and}\qquad F(\eb{m-1},\epsilon_m)F(\epsilon_m,\epsilon_{m-1}).
+\]
+By \ref{th1} the second product equals $\theta\theta'\,F(\eb m,\epsilon_{m-1})F(\eb{m-1},\eb m)$ with $\theta\theta'=\theta_{\eb m\epsilon_{m-1}}\theta_{\eb{m-1}\eb m}=\eta_{\epsilon_{m-1}}\eta_{\eb{m-1}}=1$, and the two factors commute, because $-2\epsilon_{m-1}$ is not a root. So the two monomials are equal, and
+\[
+c_0=\pm\big(A(\epsilon_m)+A(\eb m)\big)=\pm\big(-(l_t+l_m)+(l_m-l_t)\big)=\mp2l_t.\qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:normal}
+\begin{enumerate}[label=(\alph*)]
+\item $W(\lambda)=0$ if and only if $c_0(\lambda)=0$. So $W$ vanishes nowhere, except for \ref{B1}, $\ell=2m$ and $\beta=\delta_s+\epsilon_t$, where it vanishes exactly on the hyperplane $l_t=0$.
+\item There is a unique family $v(\lambda)$ with coefficients polynomial in $\lambda$ such that $W=c_0\,v$. It satisfies $[v(\lambda):m_0]=1$, so $v(\lambda)\ne0$; $v(\lambda)\in\Inv_\beta(\lambda)$ for every $\lambda$; and $v(\lambda)\in\Sing_\beta(\lambda)$ whenever $2(\lambda+\rho,\beta)=(\beta,\beta)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) If $c_0(\lambda)=0$, then $W(\lambda)\in\Inv_\beta(\lambda)$ (Theorem~\ref{thm:W-invariant}) has $m_0$-coefficient $0$, so $W(\lambda)=0$ by Theorem~\ref{thm:unique}. The converse is clear.
+
+(b) If $c_0=\pm1$ there is nothing to prove. Let $c_0=\pm2l_t$. By (a), every coefficient of $W$ in a fixed PBW basis is a polynomial vanishing on the hyperplane $l_t=0$, hence divisible by $l_t$; put $v=W/c_0$. For $E\in\nzp$, $c_0\,Ev=EW=0$ as polynomials, so $Ev=0$. For $e\in\g_1$, $c_0\,ev=eW$ vanishes on $H_\beta$ by Theorem~\ref{thm:W-invariant}, and $c_0$ does not vanish identically on $H_\beta$ (by \eqref{eq:hyperplanes}, $H_\beta$ is not the hyperplane $l_t=0$); so $ev=0$ on $H_\beta$. Since $\n^+$ is generated by $\nzp$ and $\g_1$, $v(\lambda)\in\Sing_\beta(\lambda)$ on $H_\beta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:formula}]
+Theorem~\ref{thm:main}(a) is Corollary~\ref{cor:offH}. For (b), $0\ne v(\lambda)\in\Sing_\beta(\lambda)$ by Theorem~\ref{thm:normal}(b), and $\dim\Sing_\beta(\lambda)\le\dim\Inv_\beta(\lambda)\le1$ by Theorem~\ref{thm:unique}. Theorem~\ref{thm:formula} is Theorem~\ref{thm:W-invariant}, Proposition~\ref{prop:c0} and Theorem~\ref{thm:normal}.
+\end{proof}
+
+\begin{remark}
+On the hyperplane $l_t=0$ (for \ref{B1}, $\ell=2m$, $\beta=\delta_s+\epsilon_t$) the chain sum $W(\lambda)$ is zero and the singular vector is $v(\lambda)$; there $H_\beta$ gives $a_s+s-m=0$ as well. The existence of a non-zero singular vector on all of $H_\beta$ therefore needs the division by $c_0$, but no limit argument.
+\end{remark}
+
+%======================================================================
+\section{Comparison with known formulas}\label{sec:compare}
+%======================================================================
+
+\subsection{The roots \texorpdfstring{$\delta_s-\epsilon_t$}{delta\_s - epsilon\_t}}\label{ss:llw7}
+For \ref{B1} and $\beta=\delta_s-\epsilon_t$, $R=\{\epsilon_1,\dots,\epsilon_{t-1}\}$ with $A(\epsilon_k)=b_t-b_k-(t-k)$, which are the scalars $c_r$ of \cite[(3)--(4)]{LLW} at the $\epsilon$-positions; at the $\delta$-positions \cite{LLW} has $a_s-a_j+(s-j-1)=B(\delta_j)-1$. The element $S_{-\beta}$ of \cite[(7)]{LLW} is a sum over single chains through the $\delta$'s and the $\epsilon$'s with the odd letter in the middle, while $W$ uses two chains with the odd letter at the right; so the two expressions are not termwise equal. On $H_\beta$ they give the same vector up to sign: both are singular vectors ($S_{-\beta}v_\lambda$ by \cite[Proposition 9]{LLW}, which is a checked statement), both have $m_0$-coefficient $\pm1$, and $\dim\Sing_\beta(\lambda)=1$. We have not worked out a termwise translation.
+
+\subsection{Example 10 of \texorpdfstring{\cite{LLW}}{LLW}}\label{ss:ex10}
+For $\osp(6|2)$ and $\beta=\delta_1+\epsilon_1$, \cite[Example 10]{LLW} prints a singular vector with $15$ terms, obtained by direct computation. Two of its monomials do not have weight $-\beta$: the third and the sixth should read $e_{-\epsilon_3-\epsilon_2}e_{\epsilon_3-\epsilon_1}e_{\epsilon_2-\epsilon_1}e_{\epsilon_1-\delta}$ and $e_{-\epsilon_3-\epsilon_1}e_{\epsilon_3-\epsilon_1}e_{\epsilon_1-\delta}$. With these corrections the $15$ printed coefficients coincide with those of the solution of the linear system, and $W=c_0v$ with $c_0=\pm2(b_1+2)$ (computed in exact arithmetic). The last coefficient also follows from the next subsection.
+
+\subsection{The coefficient of \texorpdfstring{$f_\beta v_\lambda$}{f\_beta v}}
+Use a PBW order in which the letters of $\g_{-1}$ come last, so that a PBW basis of $M(\lambda)_{-1}$ consists of the vectors $u\,f_cv_\lambda$, $u$ an ordered monomial of $\nzm$ (Proposition~\ref{prop:degree}). The monomial of the chain $(I,K)$ lies in the summand $U(\nzm)F(x_a,k_b)v_\lambda$, and $(x_a,k_b)=(i_0,j_0)$ only for $I=K=\emptyset$. Hence the coefficient of $f_\beta v_\lambda$ is $\prod_{x\in R}A(x)\prod_{k\in C}B(k)$ in $W$, and this product divided by $c_0$ in $v$. For $\osp(6|2)$, $\beta=\delta_1+\epsilon_1$ this gives $\pm(b_1-b_2+1)(b_1+b_2+3)(b_1-b_3+2)(b_1+b_3+2)$, the last coefficient of \cite[Example 10]{LLW}. The statement depends on the PBW order: with the letters of $\g_{-1}$ first, the coefficient of $f_\beta v_\lambda$ in $W$ is, for $\osp(3|2)$ and $\beta=\delta_1+\epsilon_1$, $(2l_1-1)(l_1-1)$ rather than $A(\epsilon_1)A(0)=l_1(2l_1-1)$. Only the $m_0$-coefficient is independent of the order (Lemma~\ref{lem:m0}). The other coefficients in a PBW basis are in general not products of linear forms, since a PBW monomial can receive contributions from several chains.
+
+\subsection{Su and Zhang}\label{ss:suzhang}
+We used the arXiv version (v2) of \cite{SuZhang}; we have not consulted the journal version. In the proof of \cite[Lemma 3.14]{SuZhang}, written for $\osp(2m+1|2)$ with the Borel subalgebra \ref{B1} and the root $\gamma=\delta+\epsilon_1$, Su and Zhang give a vector $\sum_Sc_Sf_Sv_\lambda$ in a generalised Verma module, where $S$ runs over admissible subsets of the cut points of a chain of root vectors with the odd one at the left, and the $c_S$ are defined recursively as products of linear forms; the weights are dominant integral, and the verification is said to be the same as in their Lemma 3.13. We implemented this formula, with the root vectors of \cite[Notation 2.1]{SuZhang}, in $M(\lambda)$ for weights deep in the dominant chamber (there the relevant weight spaces of $M(\lambda)$ and of the generalised Verma module coincide), for $\osp(3|2)$, $\osp(5|2)$ and $\osp(7|2)$. With the recursion as printed, and with either reading of the index $\lambda_q$ for $q<0$, which is not defined in the text, the vector is not annihilated by $\n^+$; we also found no other reading that works for $\osp(5|2)$. For $\osp(3|2)$ there are three chains, and the singular vector has the coefficients $1$, $-(2\lambda_1-1)$, $-\lambda_1(2\lambda_1-1)$ in their chain basis (with our choice of signs of the root vectors), against the printed $1$, $-1$, $-(\lambda_1+1)$; the ratio of the last two coefficients, $\lambda_1$ against $\lambda_1+1$, does not depend on the normalisation of the root vectors. We do not know whether this is a matter of conventions that we have not reconstructed; in any case we do not rely on \cite{SuZhang} for the coefficients.
+
+\subsection{The Borel subalgebra \ref{B2} for \texorpdfstring{$\osp(2|2n)$}{osp(2|2n)}}
+For $\ell=2$ and \ref{B2}, $\g_0=\gl(1)\oplus\spn(2n)$, $C=\emptyset$, and for $\beta=\epsilon_1+\delta_1$ the set $R$ consists of the $2n-1$ inner positions before $\db1$, with $A(\db j)=l_j-l_1$, $A(\delta_j)=-(l_1+l_j)$ ($j\ge2$), $A(\delta_1)=-2l_1$ and $c_0=\pm1$. So $W(\lambda)$ is a sum over all $2^{2n-1}$ subsets of the cut points of the path $\delta_1\prec\dots\prec\delta_n\prec\db n\prec\dots\prec\db1$, with coefficients the products of the linear forms at the points that are not cut; it has the shape of the symplectic lowering operators of \cite[(2.2)]{Molev99}. In \cite{WangThesis} the same cut points are the cuts of partition graphs, and the solution is computed there by a combinatorial procedure, assuming existence; the dimensions of the weight spaces $M(\lambda)_{\lambda-\beta}$ are $2,7,25,90$ for $n=1,2,3,4$ there, which agrees with our computations.
+
+%======================================================================
+\section{The formalization}\label{sec:formal}
+%======================================================================
+
+This section is for readers who want to check what has been verified. The Lean development is in the directory \lean{lean/} of the repository \url{https://github.com/OmniCAS/odd-singular-vector} (currently private). It uses Lean~4 and Mathlib, both at version \texttt{v4.35.0}. It formalizes the paper \cite{LLW} (Theorem~1, Example~2 and Proposition~9) and, for $\osp$ with the Borel subalgebra \ref{B1}, the statements listed in Section~\ref{ss:status}.
+
+\subsection{What has to be trusted}
+The development separates statements from proofs: the statements are in \lean{lean/Challenge/}, the definitions they use in \lean{lean/OddSingularVector/Defs/}, and these directories import nothing else from the repository (checked by a script). For the statements about $\osp$ a reader has to read three files: \lean{Defs/GL.lean} ($170$ lines), \lean{Defs/OSP.lean} ($259$ lines) and \lean{Defs/OSPChain.lean} ($148$ lines). They define:
+\begin{itemize}
+\item the root vectors of $\osp(2m|2n)$ and $\osp(2m+1|2n)$ as explicit matrices (\lean{Gen}, \lean{mat}), and the enveloping algebra \lean{UO} of their span: the free algebra on the generators modulo every linear relation among the matrices and the relations $xy-(-1)^{|x||y|}yx=[x,y]$, where the super bracket is computed with the matrices. No structure constant is typed in. For $\osp(2m|2n)$ the matrices are those printed in \cite[\S2.4]{LLW}, with one sign corrected: with the printed sign of $e_{\delta_i-\delta_j}$ the matrices do not span a Lie superalgebra;
+\item the Verma module \lean{VermaO} as the quotient of \lean{UO} by the left ideal generated by the positive root vectors and the elements $h-\lambda(h)$, with its highest weight vector \lean{hwvO}; ``annihilated by $\n^+$'' (\lean{IsPrimitiveO}) and ``has weight $\mu$'' (\lean{HasWeightO});
+\item the atypicality conditions \eqref{eq:hyperplanes} (\lean{Atypical}, \lean{AtypicalPlus}, \lean{AtypicalZero}) and the weights $\lambda-\beta$;
+\item the element \lean{chainO} of Definition~\ref{def:W} for the three kinds of roots of \ref{B1}, with the root vectors $F(x,y)$ written in terms of the generators (\lean{FO}), the order \eqref{eq:order1} (\lean{posO}, \lean{atO}), and the linear forms $A$, $B$ (through \lean{ellO}).
+\end{itemize}
+Homomorphisms are $U$-linear maps, without a parity condition. The statements are over $\C$; the proofs work over any field of characteristic zero.
+
+\subsection{How the statements are checked}
+Each file \lean{Challenge/X.lean} contains statements with the placeholder proof \lean{sorry}; the file \lean{Solution/X.lean} contains the same statements with proofs that import the development. The tool \lean{comparator} \cite{Comparator} checks, for each such pair, that the solution states exactly the theorems of the challenge, that the proofs use no axioms beyond \lean{propext}, \lean{Quot.sound} and \lean{Classical.choice}, and that the exported proofs are accepted by the Lean kernel. There are thirteen pairs, with $37$ statements in all (Appendix~\ref{app:table}). Twelve of them were accepted on the sources of commit \texttt{039edd8} of the repository, and the thirteenth (\lean{osp-chain-unique}) on those of commit \texttt{999318a}, which adds files and changes none of the files on which the other twelve depend. The runs were made on macOS, where the sandbox \lean{landrun} used by \lean{comparator} is not available; there the same checks run without a sandbox, which is adequate for checking one's own files.
+
+Before and after changes to the definitions, scripts transcribe them into exact rational arithmetic and evaluate the statements on small cases (all $\osp(\ell|2n)$ with $n+m\le4$ for the formula, $152$ cases), and check that deliberately wrong variants fail. This tests the statements; it proves nothing.
+
+\subsection{How the formal proofs differ from Sections~\ref{sec:reduction}--\ref{sec:normal}}\label{ss:formal-diff}
+\begin{itemize}
+\item \emph{PBW.} The PBW theorem \ref{F1} is not available for \lean{UO}. Instead, the development constructs a module of polynomials in the even variables tensor an exterior algebra in the odd ones (a Fock space for $\gl(V)$ with any parity sequence, restricted to $\osp$), with a highest weight vector of weight $\lambda$; the map from $M(\lambda)$ to it is shown to be injective in degree $-1$, which is the part of Proposition~\ref{prop:degree} that is used.
+\item \emph{Reduction.} Proposition~\ref{prop:reduction} is proved as in Section~\ref{sec:reduction}, with a Casimir operator normalised differently (\lean{lemmaA}, \lean{lemmaA_gen}).
+\item \emph{Uniqueness.} The proof of Theorem~\ref{thm:unique} for $\beta=\delta_s+\epsilon_t$ follows the same idea in matrix form: the symbols satisfy differential equations, the generic element of $\nzp$ commutes with the matrix of symbols, and row elimination leaves one invariant polynomial, which involves only simple-root variables. For $\so(2m)$ the element $C$ of Lemma~\ref{lem:kernels}(c) appears as a combination of derivations that vanishes identically. The same argument gives uniqueness for the root $\delta_s$ when $\ell\ge3$. For $\beta=\delta_s-\epsilon_t$, uniqueness is reduced to the theorem of \cite{LLW} for $\gl(n|m)\subset\osp$.
+\item \emph{Existence in Conjecture~\ref{conj:llw}.} The checked statement \lean{conjecture_8_plus_exists} is proved without the formula: along the line $\lambda+\tau\beta$ the Casimir candidate is non-zero for all but finitely many $\tau$, and a linear system with non-zero solutions for infinitely many values of an affine parameter has one for every value.
+\item \emph{The formula.} Lemma~\ref{lem:CH} and Proposition~\ref{prop:chain-gamma} are formalized as stated, independently of $\osp$ (\lean{aeval_prod_mul_apply_eq_zero}, \lean{chainSum_eq_aeval_divByMonic}, \lean{chainSum_eq_aeval}); Proposition~\ref{prop:casimir-product} is \lean{wCas_eq_chainO}, with constants $4^{|R|}2^{|C|}$.
+\item \emph{Where $W$ vanishes.} Instead of the $m_0$-coefficient, the development computes the term of top degree of the image of $W(\lambda)$ in the Fock space, filtering the chain sums by degree; for $\so(2m)$ and $\delta_s+\epsilon_t$ the two chains of Proposition~\ref{prop:c0} reappear and their coefficients add up to a multiple of $l_t$. On $l_t=0$ the vector is shown to be zero by the uniqueness argument, as in Theorem~\ref{thm:normal}(a).
+\end{itemize}
+
+\subsection{What is not formalized}
+\begin{itemize}
+\item Everything about the Borel subalgebra \ref{B2}.
+\item Theorem~\ref{thm:main}(a) as a statement (the reduction is formalized), and the uniqueness for the root $\delta_s$ of $\osp(1|2n)$.
+\item Theorem~\ref{thm:normal}(b): that $W/c_0$ is a polynomial family.
+\item Section~\ref{sec:compare}, Corollary~3, Section~2.3 (Kac modules) and Example~10 of \cite{LLW}, and Conjecture~\ref{conj:llw} for the exceptional Lie superalgebras.
+\end{itemize}
+
+\subsection{Organization and size}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}r}
+\toprule
+Directory of \lean{lean/} & Content & Lines \\
+\midrule
+\lean{Challenge/} & the $37$ statements & 633 \\
+\lean{OddSingularVector/Defs/} & trusted definitions & 577 \\
+\lean{OddSingularVector/} (top level) & \cite{LLW}, Theorem 1 and Example 2 & 1307 \\
+\lean{OddSingularVector/Model/} & the Fock-space model & 2712 \\
+\lean{OddSingularVector/OSP/} & $\osp$: Proposition 9 of \cite{LLW}, Sections~\ref{sec:reduction}--\ref{sec:normal} & 18031 \\
+\lean{Solution/} & the proofs of the statements & 484 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The whole development has about $23{,}800$ lines.
+
+\subsection{How this work was produced}
+The Lean development and the text of this paper were written with the help of AI coding agents (Claude models of Anthropic, used through Claude Code), working on the authors' instructions. Every statement listed in Appendix~\ref{app:table} as checked has been accepted by \lean{comparator}, so its proof has been checked by the Lean kernel independently of how it was produced; the trusted definitions were compared with the text of \cite{LLW} and tested by computation. The arguments of Sections~\ref{sec:reduction}--\ref{sec:normal} that are not formalized were reviewed step by step by a separate instance of the model, which also recomputed them numerically in small cases, and they were checked by exact computations in small ranks (for all odd roots of both Borel subalgebras with $n+m\le5$); they have not been checked by a human referee. The authors take responsibility for the whole content.
+
+% Acknowledgements: to be supplied (see README.md).
+
+%======================================================================
+\appendix
+\section{Results and their formal counterparts}\label{app:table}
+%======================================================================
+
+All Lean names are in the namespace \lean{OddSingularVector}. ``Checked'' means that the statement is among the $37$ statements accepted by \lean{comparator}; other names are theorems of the development. All formal statements concern the Borel subalgebra \ref{B1}; \lean{odd = true} is $\osp(2m+1|2n)$ and \lean{odd = false} is $\osp(2m|2n)$.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}}
+\toprule
+Result & Lean \\
+\midrule
+\endhead
+Proposition~\ref{prop:degree} & degree $-1$: \lean{verma_deg_neg_one}; injectivity through the model (Section~\ref{ss:formal-diff}) \\
+Proposition~\ref{prop:reduction} & \lean{lemmaA} ($\delta_s+\epsilon_t$), \lean{lemmaA_gen} \\
+Theorem~\ref{thm:unique} & for $\delta_s+\epsilon_t$, and for $\delta_s$ with $\ell\ge3$: \lean{singFam_top_gen}, \lean{singFam_unique_gen}, used in \lean{hom_unique_plus_B}, \lean{hom_unique_plus_D} and \lean{chainO_zero_unique}; checked consequences: \lean{conjecture_8_plus_unique_odd}, \lean{conjecture_8_plus_unique_even}, \lean{chain_zero_unique} \\
+Lemma~\ref{lem:triangular} & \lean{Cas_Se_vac'}, \lean{Cas_Sd_vac'}; \eqref{eq:differences}: \lean{cso_sub}, \lean{cgl_sub} \\
+Lemma~\ref{lem:CH}, Proposition~\ref{prop:chain-gamma} & \lean{aeval_prod_mul_apply_eq_zero}, \lean{chainSum_eq_aeval_divByMonic}, \lean{chainSum_eq_aeval}, \lean{chainSum_eq_aeval_gt} \\
+Proposition~\ref{prop:casimir-product} & \lean{wCas_eq_chainO} \\
+Theorem~\ref{thm:W-invariant} & \lean{wCas_sing}, \lean{chainO_spec}; checked: \lean{chain_plus_weight}, \lean{chain_plus_primitive}, \lean{chain_minus_weight}, \lean{chain_minus_primitive}, \lean{chain_zero_weight}, \lean{chain_zero_primitive} \\
+Proposition~\ref{prop:c0}, Theorem~\ref{thm:normal}(a) & by the top degree in the model: \lean{chainSum_top}, \lean{wCas_top_B}, \lean{wCas_top_D}, \lean{wCas_eq_zero_iff_D}; checked: \lean{chain_plus_ne_zero_odd}, \lean{chain_plus_eq_zero_iff_even}, \lean{chain_minus_ne_zero}, \lean{chain_zero_ne_zero}, and \lean{chain_plus_singular}, \lean{chain_minus_singular}, \lean{chain_zero_singular} (non-vanishing where no $A(x)$, $B(k)$ vanishes) \\
+Theorem~\ref{thm:normal}(b) & not formalized \\
+Theorem~\ref{thm:main}(b) & checked: \lean{prop_9_hom} ($\delta_s-\epsilon_t$), \lean{conjecture_8_plus} ($\delta_s+\epsilon_t$), \lean{hom_delta} ($\delta_s$, $\ell\ge3$); that the formula spans: \lean{chain_plus_unique}, \lean{chain_minus_unique}, \lean{chain_zero_unique} \\
+Theorem~\ref{thm:main}(a); Borel \ref{B2}; uniqueness for $\delta_s$ and $\ell=1$ & not formalized \\
+\bottomrule
+\end{longtable}
+
+\subsection*{The 37 checked statements}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}}
+\toprule
+Configuration & Statements \\
+\midrule
+\endhead
+\lean{singular} (2) & \cite[Theorem 1]{LLW}, $\gl(m|n)$: \lean{primitive_S_smul_hwv}, \lean{hasWeight_S_smul_hwv} \\
+\lean{existence} (2) & \lean{hwv_ne_zero}, \lean{theorem_1_singular} \\
+\lean{main} (2) & \lean{theorem_1_unique}, \lean{theorem_1_hom} \\
+\lean{examples} (3) & \cite[Example 2]{LLW}: \lean{example_2_1}, \lean{example_2_2}, \lean{example_2_3} \\
+\lean{osp} (2) & \cite[Proposition 9]{LLW}: \lean{prop_9_primitive}, \lean{prop_9_weight} \\
+\lean{osp-existence} (2) & \lean{hwvO_ne_zero}, \lean{prop_9_singular} \\
+\lean{osp-unique} (2) & \lean{prop_9_unique}, \lean{prop_9_hom} \\
+\lean{osp-plus-unique} (2) & $\delta_s+\epsilon_t$, every $\lambda$, $\dim\Hom\le1$: \lean{conjecture_8_plus_unique_odd}, \lean{conjecture_8_plus_unique_even} \\
+\lean{osp-plus} (2) & \lean{conjecture_8_plus_exists}, \lean{conjecture_8_plus_odd} \\
+\lean{osp-conjecture} (1) & Conjecture~\ref{conj:llw} for $\osp$ and $\delta_s+\epsilon_t$: \lean{conjecture_8_plus} \\
+\lean{osp-chain} (9) & \lean{chain_plus_weight}, \lean{chain_plus_primitive}, \lean{chain_plus_singular}, \lean{chain_minus_weight}, \lean{chain_minus_primitive}, \lean{chain_minus_singular}, \lean{chain_zero_weight}, \lean{chain_zero_primitive}, \lean{chain_zero_singular} \\
+\lean{osp-chain-zero} (5) & \lean{chain_plus_ne_zero_odd}, \lean{chain_plus_eq_zero_iff_even}, \lean{chain_minus_ne_zero}, \lean{chain_zero_ne_zero}, \lean{chain_plus_unique} \\
+\lean{osp-chain-unique} (3) & \lean{chain_minus_unique}, \lean{chain_zero_unique} ($\ell\ge3$), \lean{hom_delta} ($\beta=\delta_s$, $\ell\ge3$) \\
+\bottomrule
+\end{longtable}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
