@@ -1,5 +1,12 @@
 import "katex/dist/katex.min.css";
 import "./styles.css";
+import { setupComments } from "./comments.js";
+
+const renderComments = setupComments({
+  host: document.querySelector('#site-comments'),
+  api: import.meta.env.VITE_CHATCOMMENT_API,
+  site: import.meta.env.VITE_CHATCOMMENT_SITE,
+});
 
 import {
   ancestors,
@@ -1675,6 +1682,8 @@ function render() {
               ? (route.arg ? pageOfChapter(route.arg)?.title : introPage.title) ?? tr("正文", "Text")
             : { list: tr("概念检索", "Concepts"), results: tr("结论总表", "Results"), graph: tr("依赖图", "Dependency graph"), papers: tr("文献", "Papers") }[name] ?? null;
   document.title = title ? `${title} · ${siteName()}` : tr(`${siteName()} · 概念、校对与形式化`, `${siteName()} · concepts, proofreading and formalization`);
+  void renderComments(location.hash, lang);
+  document.querySelector('#comments-jump').textContent = tr('留言', 'Comments');
   // `#/computations?at=<id>` (and `#/experiments?at=<id>`) opens the page at that entry.
   const at = name === "computations" || name === "experiments" ? route.params.get("at") : null;
   const hit = at ? document.getElementById(`${name === "computations" ? "comp" : "exp"}-${at}`) : null;

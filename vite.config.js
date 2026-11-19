@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { defineConfig } from "vite";
 
+import { getCommentPages } from "./scripts/comment-pages.mjs";
 import { PAPER_ID, siteIndex } from "./formalization/model.js";
 
 const siteRoot = fileURLToPath(new URL(".", import.meta.url));
@@ -46,7 +47,10 @@ export default defineConfig({
   root: siteRoot,
   base: "./",
   clearScreen: false,
-  plugins: [formalizationEnabled && formalizationIndex()].filter(Boolean),
+  plugins: [formalizationEnabled && formalizationIndex(), {
+    name: 'comment-page-manifest',
+    generateBundle() { this.emitFile({type:'asset',fileName:'comment-pages.json',source:JSON.stringify(getCommentPages(siteRoot),null,2)}); },
+  }].filter(Boolean),
   define: {
     __FORMALIZATION__: JSON.stringify(formalizationEnabled),
   },
