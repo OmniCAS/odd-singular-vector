@@ -159,6 +159,7 @@ status:
           - { state: paper, text: { zh: '\(m=0\)：唯一', en: '\(m=0\): uniqueness' } }
         formula:
           - { state: certified, text: { zh: '链和公式', en: 'the chain-sum formula' }, href: '#/c/chain-formula', lean: [chain-formula] }
+          - { state: literature, text: { zh: 'Sale 2017：存在与一个公式（那里没有确定维数是否为 1）', en: 'Sale 2017: existence and a formula (whether the dimension is 1 is not settled there)' } }
         zeros:
           - { state: certified, text: { zh: '处处不为零', en: 'nowhere zero' }, href: '#/c/chain-formula', lean: [chain-zero] }
       - borel: { zh: 'ε 在前（两个奇单根）', en: 'ε first (two odd simple roots)' }
@@ -254,6 +255,7 @@ status:
         formula:
           - { state: paper, text: { zh: '\(G_2\) 的移位 Casimir 之积', en: 'a product of shifted Casimir elements of \(G_2\)' } }
           - { state: computed }
+          - { state: literature, text: { zh: '非迷向根 \(\delta\)：Sale 2017 给出存在与一个公式', en: 'the non-isotropic root \(\delta\): existence and a formula in Sale 2017' } }
         zeros:
           - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
           - { state: computed }

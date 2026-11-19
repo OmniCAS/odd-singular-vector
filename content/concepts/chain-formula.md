@@ -90,6 +90,8 @@ W=F_{\bar\epsilon_1,(0)}F_{(0),\epsilon_1}F_{\epsilon_1,\delta_1}-2l_1\,F_{\bar\
 
 在一次有限的检索里，没有查到把这个向量认作 \(\mathfrak{osp}\) 的 \(\delta_s+\epsilon_t\) 奇异向量的一般陈述。最接近的是 Su–Zhang（[arXiv:0911.0735](https://arxiv.org/abs/0911.0735)，\(\mathfrak{osp}(k|2)\) 的广义 Verma 模）：在一个引理的证明里写出了 \(\mathfrak{osp}(2m+1|2)\)、\(\delta+\epsilon_1\) 的同类向量，它的系数还没有和这里逐项对上。
 
+非迷向的根 \(\delta_s\)（\(\mathfrak{osp}(2m+1|2n)\)，标准 Borel）另有 Sale 2017（[arXiv:1710.09966](https://arxiv.org/abs/1710.09966)）：那里已经给出奇异向量的存在与一个显式公式，没有确定 Hom 的维数是否为 1。这里认证的一维性（\(m\ge1\)）不在那里；两个公式没有逐项比较。
+
 ## 在论文中的作用
 
 论文 §2.4 只对 \(\delta_s-\epsilon_t\) 给出公式（Proposition 9），对 \(\delta_s+\epsilon_t\) 只有 Example 10，并把一般的闭公式留作问题。链和公式给出 \(\mathfrak{osp}\) 的这两类根（以及 \(\delta_s\)）的奇异向量的统一写法；对 \(\delta_s+\epsilon_t\)，它就是 Conjecture 8 里那个唯一的奇异向量（\(\mathfrak{osp}(2m|2n)\) 在 \(l_t=0\) 上换成它沿 \(\beta\) 的导数）。

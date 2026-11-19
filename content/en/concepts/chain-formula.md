@@ -90,6 +90,8 @@ The formula is not in the paper of Liu–Luo–Wang: after Proposition 9 the pap
 
 A limited search found no general statement identifying this vector as the singular vector of \(\mathfrak{osp}\) for \(\delta_s+\epsilon_t\). The closest is Su–Zhang ([arXiv:0911.0735](https://arxiv.org/abs/0911.0735), generalised Verma modules of \(\mathfrak{osp}(k|2)\)): inside the proof of a lemma they write a vector of the same kind for \(\mathfrak{osp}(2m+1|2)\) and \(\delta+\epsilon_1\); its coefficients have not yet been matched with the ones here term by term.
 
+For the non-isotropic roots \(\delta_s\) (\(\mathfrak{osp}(2m+1|2n)\), distinguished Borel) there is also Sale 2017 ([arXiv:1710.09966](https://arxiv.org/abs/1710.09966)): it already gives existence and an explicit formula for the singular vector, without settling whether the space of homomorphisms is one-dimensional. The one-dimensionality certified here (\(m\ge1\)) is not there; the two formulas have not been compared term by term.
+
 ## Role in the paper
 
 §2.4 of the paper gives a formula only for \(\delta_s-\epsilon_t\) (Proposition 9), for \(\delta_s+\epsilon_t\) only Example 10, and it leaves the general closed formula as a problem. The chain-sum formula writes the singular vectors for both kinds of roots of \(\mathfrak{osp}\) (and for \(\delta_s\)) in one way; for \(\delta_s+\epsilon_t\) it is the unique singular vector of Conjecture 8 (for \(\mathfrak{osp}(2m|2n)\) on \(l_t=0\), replaced by its derivative along \(\beta\)).

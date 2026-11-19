@@ -268,7 +268,7 @@ concepts:
     status: lean-certified
     summary: "对 osp(2m+1|2n) 与 osp(2m|2n) 的三类奇正根 δ_s+ε_t、δ_s−ε_t、δ_s，同一个链和 W 给出奇异向量：每一项是沿两条链的根向量之积，系数是一次式之积。Lean 证明并经 comparator 认证：权为 λ−β，在超平面上被 n⁺ 零化并张成全部奇异向量（δ_s 要求 m ≥ 1）；它只在 osp(2m|2n) 的 δ_s+ε_t、l_t = 0 处为零，那里它沿 β 的导数给出奇异向量。g₀ 的部分是经典的降算子公式。"
     deps: [osp, singular-vector, atypical]
-    sources: ["LeanProver 形式化：Defs/OSPChain.lean", "LLW 2019 §2.4", "Molev, arXiv:math/0211289, (2.16)–(2.17), (3.8)", "Su–Zhang, arXiv:0911.0735"]
+    sources: ["LeanProver 形式化：Defs/OSPChain.lean", "LLW 2019 §2.4", "Molev, arXiv:math/0211289, (2.16)–(2.17), (3.8)", "Su–Zhang, arXiv:0911.0735", "Sale 2017"]
 
   # ---------------------------------------------------------------- L6
   - id: formula-checks
