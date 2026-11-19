@@ -1593,7 +1593,7 @@ items:
   - def-d21
   summary: '\(D(2,1;\alpha)\)（对每个 \(\alpha\in\mathbb C\) 陈述；\(\alpha\ne0,-1\) 时就是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 是附带情形）、表 3 第一行的 Borel、\(\beta=\epsilon_1\pm\epsilon_2\pm\epsilon_3\)：定义 8.6 的向量 \(W(\lambda)v_\lambda^+\) 的权是 \(\lambda-\beta\)、处处非零；超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上被 \(\mathfrak n^+\) 零化并张成，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。'
   notes: |
-    已证并通过 comparator（`comparator/exceptional-d.json`，7 个目标）。内部定理对任意特征零的域、任意 \(\alpha\) 成立。证明在 `OddSingularVector/D21/`（18 个文件、约 4100 行），不用抽象框架，也不用 Casimir 论证（\(\alpha=0,-1\) 时不变型退化）。
+    已证并通过 comparator（`comparator/d21.json`，7 个目标）。内部定理对任意特征零的域、任意 \(\alpha\) 成立。证明在 `OddSingularVector/D21/`（18 个文件、约 4100 行），不用抽象框架，也不用 Casimir 论证（\(\alpha=0,-1\) 时不变型退化）。
 
     **权与零化（`WD_weight`、`WD_primitive`）。** 在包络代数里直接算：\(W(\lambda)v\) 展开成至多四个向量 \(F_1^aF_2^bV(t)v\)（`W_tt` 等）；\(E_0,E_1,E_2\) 对每个 \(\lambda\) 零化它（`E_WD`：\(E_i\) 与另一个因子交换，\(E_i\) 作用在自己的因子上得零）；奇单根向量 \(e_*=V(+,-,-)\) 把它送到 \(-2^k\)·（`AtypicalD` 的左边）·\(F_1^{[s_1]}F_2^{[s_2]}v\)（`estar_W_tt` 等，用到 \(c_0+c_1+c_2=0\)）；其余奇正根向量是 \([E_i,\cdot]\) 的像。
 
