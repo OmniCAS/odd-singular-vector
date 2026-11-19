@@ -1,14 +1,15 @@
 # Status
 
-Updated 2026-11-18.
+Updated 2026-11-19.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the ten configurations
-(20 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
-(6 statements), and Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the eleven configurations
+(29 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+(6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
 for the two series, and separately the existence, the uniqueness for each series, and the
-conjecture for `osp(2M+1|2N)`).
+conjecture for `osp(2M+1|2N)`), and a chain-sum formula for the singular vectors of `osp`, which
+is not in the paper (9 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -30,12 +31,15 @@ conjecture for `osp(2M+1|2N)`).
 | `conjecture_8_plus_exists` | `Challenge/OspPlus.lean` | Conjecture 8, existence half, for `osp(2M+1|2N)` and `osp(2M|2N)` and `β = δ_s + ε_t`: for a `β`-atypical `λ` there is a non-zero homomorphism `M(λ - β) → M(λ)` |
 | `conjecture_8_plus_odd` | `Challenge/OspPlus.lean` | Conjecture 8 for `osp(2M+1|2N)` and `β = δ_s + ε_t`: for a `β`-atypical `λ`, `Hom_g(M(λ - β), M(λ)) = ℂ` |
 | `conjecture_8_plus` | `Challenge/OspConjecture.lean` | Conjecture 8 for `osp(2M+1|2N)` and `osp(2M|2N)` and `β = δ_s + ε_t`: for a `β`-atypical `λ`, `Hom_g(M(λ - β), M(λ)) = ℂ` |
+| `chain_plus_weight`, `chain_minus_weight`, `chain_zero_weight` | `Challenge/OspChain.lean` | not in the paper: for `β = δ_s + ε_t`, `δ_s - ε_t`, and `δ_s` (`osp(2M+1|2N)`), the chain-sum vector `chainO • v_λ⁺` has weight `λ - β` (for every `λ`) |
+| `chain_plus_primitive`, `chain_minus_primitive`, `chain_zero_primitive` | `Challenge/OspChain.lean` | not in the paper: if `2 (λ + ρ, β) = (β, β)`, the chain-sum vector is annihilated by `n⁺` |
+| `chain_plus_singular`, `chain_minus_singular`, `chain_zero_singular` | `Challenge/OspChain.lean` | not in the paper: if moreover no linear form of the formula vanishes at `λ`, the chain-sum vector is a singular vector (not zero) |
 
 The challenge statements are over `ℂ`. The proofs work over any field, except those of the
 uniqueness statements (`theorem_1_unique`, `theorem_1_hom`, `prop_9_unique`, `prop_9_hom`,
 `conjecture_8_plus_unique_odd`, `conjecture_8_plus_unique_even`) and of the other statements
-for `β = δ_s + ε_t` (`conjecture_8_plus_exists`, `conjecture_8_plus_odd`, `conjecture_8_plus`),
-which need characteristic zero.
+for `β = δ_s + ε_t` (`conjecture_8_plus_exists`, `conjecture_8_plus_odd`, `conjecture_8_plus`)
+and of the chain-sum formula (`chain_*`), which need characteristic zero.
 
 * `OddSingularVector/Singular.lean`: the vector is annihilated by `n⁺`, for any vector of weight
   `λ` annihilated by `n⁺` in any `U(gl(m|n))`-module. The sum over subsets is replaced by the
@@ -118,6 +122,28 @@ which need characteristic zero.
   a linear system that has a non-zero solution for infinitely many `τ` has one for every `τ`,
   in particular at `τ = 0`. No formula for the vector is obtained.
 
+* `OddSingularVector/Defs/OSPChain.lean` and `OddSingularVector/OSP/` (`ChainAbs`, `ChainScalar`,
+  `ChainModel`, `ChainFormula`): a formula for the vector. For a position `p` of a `δ` and a
+  vector `i₀` of the block of the `ε`'s, `chainO` is the sum over the subsets `I` of the positions
+  of that block before `i₀` and `J` of the positions of the `δ`'s after `p` of
+  `∏_{x ∉ I} A(x) ∏_{k ∉ J} B(k)` times the product of the root vectors along the two chains
+  (`F x y` is the root vector with matrix `E_{x,y} - θ E_{ȳ,x̄}`); `A`, `B` are linear forms in
+  `λ`. The three choices of `i₀` give the roots `δ_s + ε_t`, `δ_s - ε_t` and `δ_s`.
+  (1) `ChainAbs.lean` (no `osp`): if `Ω E_i = c_i E_i + κ ∑_{l < i} L_{i,l} E_l` and the `L_{i,l}`
+  commute with `Ω`, then `∏_{x < i} (Ω - c_x) E_i` is the sum over the chains below `i` with the
+  coefficients `κ^{|I|} ∏_{x ∉ I} (c_i - c_x)`. The proof uses a parameter `γ` in place of `c_i`
+  (the chain sum is `(χ_i / (X - γ))(Ω) E_i`) and no genericity.
+  (2) `ChainModel.lean`: the two Casimir operators in triangular form (the constants are `4` and
+  `2`), and the lemma applied to each block: the candidate `wCas` of the existence proof is a
+  double sum over chains. `ChainScalar.lean`: the differences of the Casimir scalars are `4 A(x)`
+  and `2 B(k)`; the Casimir scalar of `osp` for the weights `λ - (δ_s - ε_t)` and `λ - δ_s`.
+  (3) `ChainFormula.lean`: `wCas = 4^{|R|} 2^{|C|} · chainO · vac`; Lemma A for any weight `μ`
+  with the Casimir scalar of `λ`; the chain-sum vector of the Verma module has degree `-1`, where
+  the map to the model is injective, so it has weight `λ - β` and is annihilated by `n⁺` on the
+  hyperplane. It is not zero when no `A(x)`, `B(k)` vanishes (the product is the scalar `κ`).
+  The exact set where the vector vanishes is not proved here: on paper, it never vanishes for
+  `osp(2M+1|2N)`, and for `osp(2M|2N)` and `δ_s + ε_t` it vanishes exactly on `l_t = 0`.
+
 ## Stated, not proved
 
 Nothing: every statement of the files of `Challenge/` is proved, and every file of `Challenge/`
@@ -137,10 +163,17 @@ even supersymmetric bilinear form; for `osp(2M|2N)` they are the root vectors pr
 with one sign corrected) and the statements (Proposition 9 including non-vanishing and uniqueness,
 30 cases; Conjecture 8 for `δ_s + ε_t` at 10 random points).
 
+The definitions of `OddSingularVector/Defs/OSPChain.lean` were transcribed literally into a script
+of the project notes (outside this repository) and tested in the same way: 152 cases with
+`N + M ≤ 4`, including `osp(1|2N)`, for the three kinds of roots.
+
 ## Not written in Lean
 
 Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
-the exceptional Lie superalgebras.
+the exceptional Lie superalgebras. For the chain-sum formula: the exact set where the vector
+vanishes (the coefficient of the product of the simple root vectors), the statement that it spans
+the singular vectors for the root `δ_s` (uniqueness is proved in Lean only for `δ_s ± ε_t`), and
+the other Borel subalgebra of `osp(2M|2N)` (`ε` first, the distinguished one for type `C`).
 
 ## Differences from the paper
 

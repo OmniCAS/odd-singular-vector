@@ -1,0 +1,21 @@
+{
+    "challenge_module": "Challenge.OspChain",
+    "solution_module": "Solution.OspChain",
+    "theorem_names": [
+        "OddSingularVector.chain_plus_weight",
+        "OddSingularVector.chain_plus_primitive",
+        "OddSingularVector.chain_plus_singular",
+        "OddSingularVector.chain_minus_weight",
+        "OddSingularVector.chain_minus_primitive",
+        "OddSingularVector.chain_minus_singular",
+        "OddSingularVector.chain_zero_weight",
+        "OddSingularVector.chain_zero_primitive",
+        "OddSingularVector.chain_zero_singular"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

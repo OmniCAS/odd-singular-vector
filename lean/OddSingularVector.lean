@@ -49,3 +49,8 @@ import OddSingularVector.OSP.RowD
 import OddSingularVector.OSP.GradientD
 import OddSingularVector.OSP.UniqueGen
 import OddSingularVector.OSP.UniqueD
+import OddSingularVector.Defs.OSPChain
+import OddSingularVector.OSP.ChainAbs
+import OddSingularVector.OSP.ChainScalar
+import OddSingularVector.OSP.ChainModel
+import OddSingularVector.OSP.ChainFormula

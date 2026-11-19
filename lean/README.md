@@ -20,9 +20,13 @@ the vector given by the same formula is the unique singular vector of weight `λ
 `Hom_g(M(λ - β), M(λ))` is one-dimensional. For the roots `δ_s + ε_t` of `osp` (the two series):
 for a `β`-atypical weight `λ`, `Hom_g(M(λ - β), M(λ)) = ℂ`; separately, a non-zero homomorphism
 `M(λ - β) → M(λ)` exists for a `β`-atypical weight, and for every weight `λ` the space
-`Hom_g(M(λ - β), M(λ))` has dimension at most one. The proof gives no formula for the singular
-vector. Conjecture 8 for the exceptional Lie superalgebras, Corollary 3 and the Kac modules are
-not written in Lean. See `STATUS.md`.
+`Hom_g(M(λ - β), M(λ))` has dimension at most one. The proof of these statements gives no formula
+for the singular vector. A formula is stated and proved separately (9 statements, checked by
+comparator): an explicit chain sum, not in the paper, for the roots `δ_s + ε_t`, `δ_s - ε_t` and
+`δ_s` of `osp`; the vector it gives has weight `λ - β`, is annihilated by `n⁺` on the hyperplane
+`2 (λ + ρ, β) = (β, β)`, and is not zero when no linear form of the formula vanishes. The exact
+set where it vanishes is not written in Lean. Conjecture 8 for the exceptional Lie superalgebras,
+Corollary 3 and the Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement
 
@@ -78,8 +82,19 @@ theorem OddSingularVector.prop_9_primitive {N M : ℕ} (odd : Bool) (p q : Idx N
 ```
 
 and `prop_9_weight`; `Challenge/OspExistence.lean` states `hwvO_ne_zero` and `prop_9_singular`;
-`Challenge/OspUnique.lean` states `prop_9_unique` and `prop_9_hom`. `Challenge/OspConjecture.lean`
-states the open `conjecture_8_plus`, which is not proved.
+`Challenge/OspUnique.lean` states `prop_9_unique` and `prop_9_hom`. `Challenge/OspPlusUnique.lean`,
+`Challenge/OspPlus.lean` and `Challenge/OspConjecture.lean` state Conjecture 8 for the roots
+`δ_s + ε_t` of `osp` (`conjecture_8_plus`: `Hom_g(M(λ - β), M(λ)) = ℂ`).
+
+`Challenge/OspChain.lean` states the chain-sum formula, for instance
+
+```lean
+theorem OddSingularVector.chain_plus_primitive {N M : ℕ} (odd : Bool) (p q : Idx N M)
+    (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) (lam : Idx N M → ℂ) (hlam : AtypicalPlus odd lam p q) :
+    IsPrimitiveO ℂ odd N M (chainO odd lam (some (true, q)) p • hwvO odd lam)
+```
+
+and the same for the weight, for non-vanishing, and for the roots `δ_s - ε_t` and `δ_s`.
 
 ## What the definitions say
 
@@ -102,19 +117,21 @@ Everything the statements depend on is in `OddSingularVector/Defs/GL.lean` (abou
 For `osp` everything is in `OddSingularVector/Defs/OSP.lean` (about 260 lines, with a dictionary to
 the paper at the top): the root vectors of Section 2.4 as matrices (`Gen`, `mat`), the enveloping
 algebra `UO K odd N M` of their span (`odd = false` is `osp(2M|2N)`, `odd = true` is
-`osp(2M+1|2N)`), its Verma modules, and the formula `SO`.
+`osp(2M+1|2N)`), its Verma modules, and the formula `SO`. The chain-sum formula `chainO` is in
+`OddSingularVector/Defs/OSPChain.lean` (about 150 lines, with the formula written out at the top).
 
 ## Layout
 
 | Path | Content |
 | --- | --- |
 | `Challenge/` | the statements, with `sorry` (trusted) |
-| `Solution/` | the same statements, proved (`Singular.lean`, `Existence.lean`, `Main.lean`, `Examples.lean`, `Osp.lean`, `OspExistence.lean`, `OspUnique.lean`; there is no solution for `Challenge/OspConjecture.lean`) |
+| `Solution/` | the same statements, proved (one file for each file of `Challenge/`) |
 | `comparator/` | one comparator configuration for each pair `Challenge/X.lean`, `Solution/X.lean` |
 | `OddSingularVector/Defs/` | the trusted definitions |
 | `OddSingularVector/` | the development: `Basic.lean` (the relations, weights), `Recursion.lean` (formula (7) as a recursion), `Singular.lean` (the vector is annihilated by `n⁺`), `Examples.lean` (formula (7) for short intervals), `Span.lean` (the ordered monomials span), `Weight.lean` (weights of the monomials; the vectors of weight `λ - β` are combinations of chains) |
 | `OddSingularVector/Model/` | a model of the Verma module: `Fock.lean` (the super Fock space, for any parity sequence), `Super.lean` (formal super brackets), `Step.lean`, `Closure.lean`, `Induct.lean` (one row of the construction and the proof of the relations), `Stages.lean` (all rows), `Rep.lean` (the module, the map from `M(λ)`, non-vanishing), `Unique.lean` (uniqueness, homomorphisms) |
 | `OddSingularVector/OSP/` | `osp`: `Basic.lean` (relations of the enveloping algebra from identities between matrices), `Prop9.lean` (annihilated by `n⁺`, weight), `Model.lean` (a module with a highest weight vector, inside the model of `gl(V)`), `Restrict.lean`, `Intertwine.lean` (restriction to the model of `gl(N|M)`), `Existence.lean` (non-vanishing), `Unique.lean` (spanning, uniqueness, homomorphisms) |
+| `OddSingularVector/OSP/Chain*.lean` | the chain-sum formula: `ChainAbs.lean` (the chain sum of a triangular system of vectors, no `osp`), `ChainScalar.lean` (the Casimir scalars in closed form), `ChainModel.lean` (the Casimir candidate as a double sum over chains), `ChainFormula.lean` (the statements in the Verma module) |
 | `scripts/check_statements.py`, `scripts/check_osp.py`, `scripts/superpbw.py` | numerical tests of the definitions and of the statements on small `gl(m|n)` and `osp` (not a proof) |
 | `scripts/comparator/` | acceptance check with `comparator` |
 | `docs/formalization.yaml`, `docs/formalization.json` | registry of the items |

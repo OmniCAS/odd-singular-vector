@@ -37,7 +37,7 @@ groups:
   summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。
 - id: osp
   title: §2.4：\(\mathfrak{osp}\) 型
-  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）；证明没有给出奇异向量的公式。
+  summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)、在超平面的一个非空开集上非零，已证并通过 comparator；它恰好在哪里为零还没有写成 Lean。
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -902,9 +902,148 @@ items:
   notes: |
     已证并通过 comparator（`comparator/osp-conjecture.json`）。这是论文 Conjecture 8 限制到 \(\mathfrak{osp}\)（标准 Borel）与另一半 isotropic 奇正根的情形（\(\beta=\delta_s-\epsilon_t\) 的情形是 Proposition 9，[已证](#/item/prop-9-unique)）；两个系列写在一条陈述里（`odd` 是参数）。由[存在性](#/item/conj-8-plus-exists)与两个系列的唯一性（[\(\mathfrak{osp}(2M+1|2N)\)](#/item/conj-8-plus-unique-b)、[\(\mathfrak{osp}(2M|2N)\)](#/item/conj-8-plus-unique-d)）合起来得到。
 
-    范围与限制：认证的是 Lean 里的这条陈述，它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），与 Proposition 9 用的是同一套。证明没有给出奇异向量的公式；论文说这一类根没有现成的公式，只给了 \(\mathfrak{osp}(6|2)\) 的一个例子（Example 10）。同态的存在本来是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）。例外型李超代数的 Conjecture 8 没有写成 Lean。
+    范围与限制：认证的是 Lean 里的这条陈述，它与论文的对应依赖于[定义](#/item/def-osp)（根向量的矩阵、Verma 模、atypical 条件），与 Proposition 9 用的是同一套。这条定理的证明没有给出奇异向量的公式（公式另见[链和公式](#/item/chain-formula)）；论文说这一类根没有现成的公式，只给了 \(\mathfrak{osp}(6|2)\) 的一个例子（Example 10）。同态的存在本来是已知的（Musson 的 Šapovalov 元，arXiv:1311.0570）。例外型李超代数的 Conjecture 8 没有写成 Lean。
 
     此前算出来的（不是证明，现在只作对照）：对 \(\mathfrak{osp}(M|2n)\)，\(M|2n\) 从 \(2|2\) 到 \(8|2\)、\(6|4\)、\(4|6\) 的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元，见探索报告第 7 节）；`scripts/check_osp.py` 用本仓库的定义在 \(N+M\le3\) 的随机点上重算了 10 例。
+- id: def-osp-chain
+  title: 链和公式的可信定义：根向量 \(F_{x,y}\)、位置的次序、`chainO`
+  paper: 论文之外（沿用 §2.4 的记号）
+  group: osp
+  kind: definition
+  status: proved
+  lean:
+  - name: OddSingularVector.chainO
+    file: OddSingularVector/Defs/OSPChain.lean
+  - name: OddSingularVector.FO
+    file: OddSingularVector/Defs/OSPChain.lean
+  - name: OddSingularVector.ellO
+    file: OddSingularVector/Defs/OSPChain.lean
+  - name: OddSingularVector.posO
+    file: OddSingularVector/Defs/OSPChain.lean
+  - name: OddSingularVector.atO
+    file: OddSingularVector/Defs/OSPChain.lean
+  - name: OddSingularVector.rowsO
+    file: OddSingularVector/Defs/OSPChain.lean
+  - name: OddSingularVector.colsO
+    file: OddSingularVector/Defs/OSPChain.lean
+  - name: OddSingularVector.chainDownO
+    file: OddSingularVector/Defs/OSPChain.lean
+  - name: OddSingularVector.chainUpO
+    file: OddSingularVector/Defs/OSPChain.lean
+  - name: OddSingularVector.AtypicalZero
+    file: OddSingularVector/Defs/OSPChain.lean
+  - name: OddSingularVector.shiftZero
+    file: OddSingularVector/Defs/OSPChain.lean
+  uses:
+  - def-osp
+  summary: 链和公式用到的全部定义。空间 \(V\) 的基排成 \((0,0)<\dots<(0,r-1)<z<(1,r-1)<\dots<(1,0)\)；\(F_{x,y}\) 是矩阵为 \(E_{x,y}-\theta E_{\bar y,\bar x}\) 的根向量，用[生成元](#/item/def-osp)写出；`chainO` 是对两条链的全部子集求和。
+  notes: |
+    这些定义连同 [\(U(\mathfrak{osp})\) 与 Verma 模的定义](#/item/def-osp)是[链和公式的陈述](#/item/chain-formula)所依赖的全部内容。
+
+    **根向量。** \(F_{(0,a),(0,b)}=T_{a,b}\)，\(F_{(1,a),(1,b)}=\sigma\,T_{b,a}\)，\(F_{(0,a),(1,b)}=P_{a,b}\)，\(F_{(1,a),(0,b)}=Q_{a,b}\)，\(F_{(0,a),z}=R^+_a\)，\(F_{(1,a),z}=R^-_a\)，\(F_{z,(1,b)}=\rho\,R^+_b\)，\(F_{z,(0,b)}=-R^-_b\)（`FO`）。\(x\) 排在 \(y\) 之前时 \(F_{x,y}\) 是正根向量。
+
+    **两块。** 位置 \(0,\dots,N-1\) 是 \(\delta\)（\(\mathfrak{gl}(N)\) 的标准表示）；位置 \(N,\dots,2r-N\) 是权 \(\pm\epsilon_k\) 的向量，以及 `odd = true` 时权为 \(0\) 的 \(z\)（\(\mathfrak{so}\) 的标准表示）。
+
+    **公式。** 取一个 \(\delta\) 的位置 \(p\) 和第二块里的向量 \(i_0\)；\(F_{i_0,(0,p)}\) 是奇负根 \(-\beta\) 的根向量，\(\beta=\delta_s-\mathrm{wt}(i_0)\)：\(i_0=(1,q)\) 给 \(\delta_s+\epsilon_t\)，\(i_0=(0,q)\) 给 \(\delta_s-\epsilon_t\)，\(i_0=z\) 给 \(\delta_s\)。\(R\) 是第二块里排在 \(i_0\) 之前的位置（`rowsO`），\(C\) 是 \(p\) 之后的 \(\delta\) 位置（`colsO`）。对 \(I=\{x_1>\dots>x_a\}\subseteq R\)、\(J=\{k_1<\dots<k_b\}\subseteq C\)（\(x_0=i_0\)，\(k_0=p\)），
+    \[\texttt{chainO}=\sum_{I\subseteq R}\sum_{J\subseteq C}\ \prod_{x\in R\setminus I}A(x)\prod_{k\in C\setminus J}B(k)\cdot F_{x_0,x_1}\cdots F_{x_{a-1},x_a}\cdot F_{k_1,k_0}\cdots F_{k_b,k_{b-1}}\cdot F_{x_a,k_b}.\]
+    标量：\(A(x)=\ell(i_0)-\ell(x)\)，其中 \(\ell_{(0,a)}=\lambda_a+\rho_a\)，\(\ell_{(1,a)}=-(\lambda_a+\rho_a)\)，\(\ell_z=-\tfrac12\)，\(\rho_a=N+M-1-a\)（`odd = true` 时再加 \(\tfrac12\)）是 \(\mathfrak{so}\) 的 \(\rho\) 的坐标（`ellO`）；等价地 \(A(x)=\tfrac12\bigl(|l+\mathrm{wt}(i_0)|^2-|l+\mathrm{wt}(x)|^2\bigr)\)。\(B(k)=\lambda_p-\lambda_k+(k-p)\)。
+
+    **条件与权。** \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 对三类根分别是 `AtypicalPlus`、`Atypical`、`AtypicalZero`（\(a_s+s-M-1=0\)）；\(\lambda-\beta\) 分别是 `shiftPlus`、`shift`、`shiftZero`。
+
+    定义的转写用程序核对过（不是证明）：`projects/…/scripts/lean_defs_check.py` 把这些定义逐字搬到 Python，在 \(N+M\le4\) 的 152 个情形里确认向量被 \(\mathfrak n^+\) 零化、权正确、与解线性方程组得到的奇异向量成比例。
+- id: chain-formula
+  title: 链和公式给出 \(\mathfrak{osp}\) 的奇奇异向量：\(\beta=\delta_s\pm\epsilon_t\) 与 \(\delta_s\)
+  paper: 论文之外（Conjecture 8 与 Proposition 9 的根，以及非迷向根 \(\delta_s\)）
+  group: osp
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.chain_plus_weight
+  - OddSingularVector.chain_plus_primitive
+  - OddSingularVector.chain_plus_singular
+  - OddSingularVector.chain_minus_weight
+  - OddSingularVector.chain_minus_primitive
+  - OddSingularVector.chain_minus_singular
+  - OddSingularVector.chain_zero_weight
+  - OddSingularVector.chain_zero_primitive
+  - OddSingularVector.chain_zero_singular
+  lean:
+  - name: OddSingularVector.chain_plus_primitive
+    file: Challenge/OspChain.lean
+  - name: OddSingularVector.chain_plus_weight
+    file: Challenge/OspChain.lean
+  - name: OddSingularVector.chain_plus_singular
+    file: Challenge/OspChain.lean
+  - name: OddSingularVector.chain_minus_primitive
+    file: Challenge/OspChain.lean
+  - name: OddSingularVector.chain_minus_weight
+    file: Challenge/OspChain.lean
+  - name: OddSingularVector.chain_minus_singular
+    file: Challenge/OspChain.lean
+  - name: OddSingularVector.chain_zero_primitive
+    file: Challenge/OspChain.lean
+  - name: OddSingularVector.chain_zero_weight
+    file: Challenge/OspChain.lean
+  - name: OddSingularVector.chain_zero_singular
+    file: Challenge/OspChain.lean
+  - name: OddSingularVector.chainO_spec
+    file: OddSingularVector/OSP/ChainFormula.lean
+  - name: OddSingularVector.chainO_ne_zero
+    file: OddSingularVector/OSP/ChainFormula.lean
+  - name: OddSingularVector.wCas_eq_chainO
+    file: OddSingularVector/OSP/ChainFormula.lean
+  - name: OddSingularVector.lemmaA_gen
+    file: OddSingularVector/OSP/ChainFormula.lean
+  - name: OddSingularVector.chainO_mem_Zs
+    file: OddSingularVector/OSP/ChainFormula.lean
+  - name: OddSingularVector.wCas_eq_sum
+    file: OddSingularVector/OSP/ChainModel.lean
+  - name: OddSingularVector.aeval_Pso_chain
+    file: OddSingularVector/OSP/ChainModel.lean
+  - name: OddSingularVector.aeval_Pgl_chain
+    file: OddSingularVector/OSP/ChainModel.lean
+  - name: OddSingularVector.Cas_Se_vac'
+    file: OddSingularVector/OSP/ChainModel.lean
+  - name: OddSingularVector.Cas_Sd_vac'
+    file: OddSingularVector/OSP/ChainModel.lean
+  - name: OddSingularVector.repO_FO
+    file: OddSingularVector/OSP/ChainModel.lean
+  - name: OddSingularVector.chainSum_eq_aeval
+    file: OddSingularVector/OSP/ChainAbs.lean
+  - name: OddSingularVector.chainSum_eq_aeval_divByMonic
+    file: OddSingularVector/OSP/ChainAbs.lean
+  - name: OddSingularVector.aeval_prod_mul_apply_eq_zero
+    file: OddSingularVector/OSP/ChainAbs.lean
+  - name: OddSingularVector.cso_sub
+    file: OddSingularVector/OSP/ChainScalar.lean
+  - name: OddSingularVector.cgl_sub
+    file: OddSingularVector/OSP/ChainScalar.lean
+  - name: OddSingularVector.Hval_shift
+    file: OddSingularVector/OSP/ChainScalar.lean
+  - name: OddSingularVector.Hval_shiftZero
+    file: OddSingularVector/OSP/ChainScalar.lean
+  uses:
+  - def-osp-chain
+  - def-osp
+  - conj-8-plus-exists
+  - conj-8-plus-unique-b
+  summary: 对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\)（论文的 Borel）的三类奇正根 \(\delta_s+\epsilon_t\)、\(\delta_s-\epsilon_t\)、\(\delta_s\)：[链和](#/item/def-osp-chain) \(\texttt{chainO}\cdot v_\lambda^+\) 的权是 \(\lambda-\beta\)；\(2(\lambda+\rho,\beta)=(\beta,\beta)\) 时它被 \(\mathfrak n^+\) 零化；公式里的一次式都不为零时它非零，是奇异向量。
+  notes: |
+    已证并通过 comparator（`comparator/osp-chain.json`，九个目标）。公式不在论文里；对 \(\beta=\delta_s+\epsilon_t\)，它给出 [Conjecture 8](#/item/conj-8-plus) 里那个同态的像（在公式非零处）。内部定理（`chainO_plus`、`chainO_minus`、`chainO_zero`、`chainO_ne_zero`）对任意特征零的域成立。
+
+    **没有写成 Lean 的。** 向量恰好在哪里为零：纸面上的结论是 \(\mathfrak{osp}(2M+1|2N)\) 处处非零；\(\mathfrak{osp}(2M|2N)\)、\(\beta=\delta_s+\epsilon_t\) 时恰在 \(l_t=0\) 上为零，除以 \(2l_t\) 之后处处非零。Lean 里只证了“公式里的一次式都不为零 ⟹ 非零”，这是超平面上的一个非空开集。另一种 Borel（\(\epsilon\) 在前，\(C\) 型的标准 Borel）也没有写成 Lean。
+
+    **证明的路线。** 记号沿用[存在性一条](#/item/conj-8-plus-exists)：\(\mathfrak g_0=\mathfrak{gl}(N)\oplus\mathfrak{so}\)，\(\Omega'\)、\(\Omega''\) 是两块的 Casimir 算子，\(c'_j\)、\(c''_i\) 是它们的标量，候选向量 \(w=\prod_{k>p}(\Omega'-c'_k)\prod_{x<i_0}(\Omega''-c''_x)\,F_{i_0,p}\,\mathrm{vac}\)（`wCas`），那里已经证明它对每个 \(\lambda\) 被 \(\mathfrak n_0^+\) 零化（`wCas_sing`）。
+
+    **第一步：三角形式（`Cas_Se_vac'`、`Cas_Sd_vac'`）。** \(\Omega''F_{i,j}\mathrm{vac}=c''_iF_{i,j}\mathrm{vac}+4\sum_{l<i}F_{i,l}F_{l,j}\mathrm{vac}\)，\(\Omega'F_{i,j}\mathrm{vac}=c'_jF_{i,j}\mathrm{vac}+2\sum_{k>j}F_{k,j}F_{i,k}\mathrm{vac}\)。
+
+    **第二步：抽象的链和引理（`chainSum_eq_aeval`）。** 设算子 \(\Omega\) 在一组向量上是三角的：\(\Omega E_i=c_iE_i+\kappa\sum_{l<i}L_{i,l}E_l\)，\(L_{i,l}\) 与 \(\Omega\) 交换。则
+    \[\prod_{x<i}(\Omega-c_x)\,E_i=\sum_{I\subseteq\{x<i\}}\kappa^{|I|}\prod_{x\notin I}(c_i-c_x)\cdot L_{i,x_1}L_{x_1,x_2}\cdots E_{x_a}.\]
+    证明不取一般位置：对一般的参数 \(\gamma\)，以 \(\gamma-c_x\) 为系数的链和等于 \(\bigl(\chi_i/(X-\gamma)\bigr)(\Omega)E_i\)（`chainSum_eq_aeval_divByMonic`，\(\chi_i=\prod_{x\le i}(X-c_x)\)，对 \(i\) 归纳，用到 \(\chi_l(\Omega)E_l=0\)：`aeval_prod_mul_apply_eq_zero`），再取 \(\gamma=c_i\)。
+
+    **第三步：候选向量是链的双重和（`aeval_Pso_chain`、`aeval_Pgl_chain`、`wCas_eq_sum`、`wCas_eq_chainO`）。** 对 \(\mathfrak{so}\) 一块（\(\kappa=4\)）和 \(\mathfrak{gl}(N)\) 一块（\(\kappa=2\)，次序反过来）各用一次引理，再把 Casimir 标量之差换成显式的一次式（`cso_sub`：\(c''_{i_0}-c''_x=4A(x)\)；`cgl_sub`：\(c'_p-c'_k=2B(k)\)），得到 \(w=4^{|R|}2^{|C|}\cdot\texttt{chainO}\cdot\mathrm{vac}\)。
+
+    **第四步：回到 Verma 模（`lemmaA_gen`、`chainO_mem_Zs`、`chainO_spec`）。** 链和向量的 \(\delta\)-次数是 \(-1\)，那里 Verma 模到模型的映射是单射（`inj_Zs`）。引理 A 对任意权 \(\mu\) 成立，只要 \(\lambda\) 与 \(\mu\) 的 Casimir 标量相等；三类根的这个条件分别由 `Hval_shiftPlus`、`Hval_shift`、`Hval_shiftZero` 化成 atypical 条件。非零性：候选向量模其余位置等于 \(\kappa(\lambda)F_{i_0,p}\mathrm{vac}\)，\(\kappa=4^{|R|}2^{|C|}\prod A\prod B\)（`chainO_ne_zero`）。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10
