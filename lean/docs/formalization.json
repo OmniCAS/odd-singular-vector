@@ -33,7 +33,7 @@
     {
       "id": "exceptional",
       "title": "本项目论文第 8 节：例外型",
-      "summary": "\\(D(2,1;\\alpha)\\)（表 3 第一行的 Borel，单根 \\(\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3\\)）：定义 8.6 的向量的权是 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零，已证并通过 comparator。陈述对每个 \\(\\alpha\\) 成立；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时代数不单，是附带情形（论文第 8 节只对 \\(\\alpha\\ne0,-1\\) 说话）。\\(G(3)\\)（表 3 第二行的 Borel，单根 \\(\\delta+\\epsilon_3,\\ \\epsilon_1,\\ \\epsilon_2-\\epsilon_1\\)）：七个奇正根 \\(\\delta+\\mu\\)（含非迷向的 \\(\\delta\\)），超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零、\\(\\mathrm{Hom}=0\\)，已证并通过 comparator。\\(F(4)\\) 尚未写成 Lean。"
+      "summary": "\\(D(2,1;\\alpha)\\)（表 3 第一行的 Borel，单根 \\(\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3\\)）：定义 8.6 的向量的权是 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零，已证并通过 comparator。陈述对每个 \\(\\alpha\\) 成立；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时代数不单，是附带情形（论文第 8 节只对 \\(\\alpha\\ne0,-1\\) 说话）。\\(G(3)\\)（表 3 第二行的 Borel，单根 \\(\\delta+\\epsilon_3,\\ \\epsilon_1,\\ \\epsilon_2-\\epsilon_1\\)）：七个奇正根 \\(\\delta+\\mu\\)（含非迷向的 \\(\\delta\\)），超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零、\\(\\mathrm{Hom}=0\\)，已证并通过 comparator。\\(F(4)\\)（表 3 第 (i) 行，即区分 Borel）：可信定义与陈述的草稿，**待审，尚未证明**。"
     },
     {
       "id": "later",
@@ -1072,7 +1072,8 @@
         "off-hyperplane",
         "def-osp-eps",
         "eps-borel",
-        "def-g3"
+        "def-g3",
+        "def-f4"
       ]
     },
     {
@@ -4351,6 +4352,312 @@
       "usedBy": []
     },
     {
+      "id": "def-f4",
+      "title": "\\(F(4)\\) 的可信定义（表 3 第 (i) 行，区分 Borel）",
+      "paper": "论文之外（例外型 \\(F(4)\\)；本项目论文第 8 节）",
+      "group": "exceptional",
+      "kind": "definition",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.W7F",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 93,
+          "keyword": "abbrev",
+          "doc": "The basis of `ℂ⁷`, as for `so(7) = osp(7|0)` in `Defs/OSP.lean`.",
+          "code": "abbrev W7F : Type"
+        },
+        {
+          "name": "OddSingularVector.SpinF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 96,
+          "keyword": "abbrev",
+          "doc": "The basis of the spin module `Λ(ℂ³)`: `s a = true` when `e_a` is a factor.",
+          "code": "abbrev SpinF : Type"
+        },
+        {
+          "name": "OddSingularVector.GenB7",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 99,
+          "keyword": "inductive",
+          "doc": "The basis of `so(7)`: `T a b`, `P a b` and `Q a b` for `a < b`, `Rp a`, `Rm a`.",
+          "code": "inductive GenB7 : Type\n  | T (a b : Idx 0 3)\n  | P (a b : Idx 0 3) (h : a < b)\n  | Q (a b : Idx 0 3) (h : a < b)\n  | Rp (a : Idx 0 3)\n  | Rm (a : Idx 0 3)"
+        },
+        {
+          "name": "OddSingularVector.GenF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 107,
+          "keyword": "inductive",
+          "doc": "The basis of `F(4)`: `so(7)`, the `sl(2)` of `δ`, and the odd vectors `V s d = s ⊗ v_d`.",
+          "code": "inductive GenF : Type\n  | G (x : GenB7)\n  | E\n  | F\n  | H\n  | V (s : SpinF) (d : Bool)"
+        },
+        {
+          "name": "OddSingularVector.matB7",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 121,
+          "keyword": "def",
+          "doc": "The matrix of a basis element of `so(7)`, acting on `ℂ⁷`: the matrices of `Defs/OSP.lean`.",
+          "code": "def matB7 : GenB7 → Matrix W7F W7F K\n  | .T a b => mat K true (.T a b)\n  | .P a b _ => mat K true (.P a b)\n  | .Q a b _ => mat K true (.Q a b)\n  | .Rp a => mat K true (.Rp a)\n  | .Rm a => mat K true (.Rm a)"
+        },
+        {
+          "name": "OddSingularVector.wedgeB7",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 129,
+          "keyword": "def",
+          "doc": "The two basis vectors `u`, `v` with `matB7 x = u ∧ v`.",
+          "code": "def wedgeB7 : GenB7 → W7F × W7F\n  | .T a b => (some (false, a), some (true, b))\n  | .P a b _ => (some (false, a), some (false, b))\n  | .Q a b _ => (some (true, a), some (true, b))\n  | .Rp a => (some (false, a), none)\n  | .Rm a => (some (true, a), none)"
+        },
+        {
+          "name": "OddSingularVector.bW7F",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 137,
+          "keyword": "def",
+          "doc": "The `so(7)`-invariant symmetric form on `ℂ⁷`.",
+          "code": "def bW7F : W7F → W7F → K\n  | some (b, a), some (b', a') => if a = a' ∧ b ≠ b' then 1 else 0\n  | none, none => 1\n  | _, _ => 0"
+        },
+        {
+          "name": "OddSingularVector.creF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 144,
+          "keyword": "def",
+          "doc": "The creation operator `c_a⁺` on `Λ(ℂ³)`: `s ↦ (-1)^{#{b < a | s b}} (s ∪ {a})` if `a ∉ s`,\n`s ↦ 0` if `a ∈ s`.",
+          "code": "def creF (a : Idx 0 3) : Matrix SpinF SpinF K"
+        },
+        {
+          "name": "OddSingularVector.parF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 150,
+          "keyword": "def",
+          "doc": "The parity `(-1)^{|s|}` on `Λ(ℂ³)`.",
+          "code": "def parF : Matrix SpinF SpinF K"
+        },
+        {
+          "name": "OddSingularVector.gamF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 154,
+          "keyword": "def",
+          "doc": "The Clifford matrices: `γ(e_a) = 2 c_a⁺`, `γ(e_{-a}) = c_a`, `γ(e_0) = (-1)^{|s|}`.",
+          "code": "def gamF : W7F → Matrix SpinF SpinF K\n  | some (false, a) => (2 : K) • creF K a\n  | some (true, a) => (creF K a).transpose\n  | none => parF K"
+        },
+        {
+          "name": "OddSingularVector.spinF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 160,
+          "keyword": "def",
+          "doc": "The spin representation: `σ(u ∧ v) = ¼ [γ(u), γ(v)]`.",
+          "code": "def spinF (x : GenB7) : Matrix SpinF SpinF K"
+        },
+        {
+          "name": "OddSingularVector.omF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 166,
+          "keyword": "def",
+          "doc": "The `so(7)`-invariant symmetric form on the spin module: `ω(s, t) = (-1)^{s 0 + s 2}` if `t`\nis the complement of `s`, `0` otherwise.",
+          "code": "def omF (s t : SpinF) : K"
+        },
+        {
+          "name": "OddSingularVector.psiF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 170,
+          "keyword": "def",
+          "doc": "The symplectic form on `ℂ²`: `ψ(v₊, v₋) = 1`, `ψ(v₋, v₊) = -1` (`false` is `v₊`).",
+          "code": "def psiF : Bool → Bool → K\n  | false, true => 1\n  | true, false => -1\n  | _, _ => 0"
+        },
+        {
+          "name": "OddSingularVector.momF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 191,
+          "keyword": "def",
+          "doc": "The moment map of `sl(2)` for the trace form: `μ₂(+,+) = -E`, `μ₂(-,-) = F`,\n`μ₂(+,-) = μ₂(-,+) = ½ H`.",
+          "code": "def momF : Bool → Bool → FreeAlgebra K GenF\n  | false, false => -ιF K .E\n  | true, true => ιF K .F\n  | _, _ => (2 : K)⁻¹ • ιF K .H"
+        },
+        {
+          "name": "OddSingularVector.sl2VF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 197,
+          "keyword": "def",
+          "doc": "`[A, V s d]` for `A` in `sl(2)`: the action on the second factor.",
+          "code": "def sl2VF : GenF → Bool → SpinF → FreeAlgebra K GenF\n  | .E, d, s => if d then ιF K (.V s false) else 0\n  | .F, d, s => if d then 0 else ιF K (.V s true)\n  | .H, d, s => sgnF K d • ιF K (.V s d)\n  | _, _, _ => 0"
+        },
+        {
+          "name": "OddSingularVector.RelF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 213,
+          "keyword": "inductive",
+          "doc": "The defining relations of `U(F(4))`: `x y - (-1)^{|x||y|} y x = [x, y]`.",
+          "code": "inductive RelF : FreeAlgebra K GenF → FreeAlgebra K GenF → Prop\n  /-- `[x, y]` in `so(7)`: the commutator of the matrices, written in the basis. -/\n  | b7 (x y : GenB7) (c : GenB7 →₀ K) :\n      matB7 K x * matB7 K y - matB7 K y * matB7 K x\n        = Finsupp.linearCombination K (matB7 K) c →\n      RelF (ιF K (.G x) * ιF K (.G y) - ιF K (.G y) * ιF K (.G x))\n        (Finsupp.linearCombination K (fun z => ιF K (.G z)) c)\n  /-- `[so(7), sl(2)] = 0`. -/\n  | b7sl2 (x : GenB7) (A : GenF) (hA : A = .E ∨ A = .F ∨ A = .H) :\n      RelF (ιF K (.G x) * ιF K A - ιF K A * ιF K (.G x)) 0\n  /-- `sl(2)`: `[H, E] = 2E`, `[H, F] = -2F`, `[E, F] = H`. -/\n  | hE : RelF (ιF K .H * ιF K .E - ιF K .E * ιF K .H) ((2 : K) • ιF K .E)\n  | hF : RelF (ιF K .H * ιF K .F - ιF K .F * ιF K .H) ((-2 : K) • ιF K .F)\n  | eF : RelF (ιF K .E * ιF K .F - ιF K .F * ιF K .E) (ιF K .H)\n  /-- `[X, V s d] = (σ(X) s) ⊗ v_d` for `X` in `so(7)`. -/\n  | b7V (x : GenB7) (s : SpinF) (d : Bool) :\n      RelF (ιF K (.G x) * ιF K (.V s d) - ιF K (.V s d) * ιF K (.G x))\n        (∑ t, spinF K x t s • ιF K (.V t d))\n  /-- `[A, V s d] = s ⊗ (A v_d)` for `A` in `sl(2)`. -/\n  | sl2V (A : GenF) (hA : A = .E ∨ A = .F ∨ A = .H) (s : SpinF) (d : Bool) :\n      RelF (ιF K A * ιF K (.V s d) - ιF K (.V s d) * ιF K A) (sl2VF K A d s)\n  /-- `[V s d, V t d'] = 4 ψ(d, d') μ₇(s, t) - 3 ω(s, t) μ₂(d, d')`, where\n  `μ₇(s, t) = ∑ c_z z` is characterised by `tr(X μ₇(s, t)) = ω(σ(X) s, t)` for `X ∈ so(7)`. -/\n  | VV (s t : SpinF) (d d' : Bool) (c : GenB7 →₀ K) :\n      (∀ y : GenB7, Matrix.trace (matB7 K y * Finsupp.linearCombination K (matB7 K) c)\n        = ∑ r, spinF K y r s * omF K r t) →\n      RelF (ιF K (.V s d) * ιF K (.V t d') + ιF K (.V t d') * ιF K (.V s d))\n        ((4 * psiF K d d') • Finsupp.linearCombination K (fun z => ιF K (.G z)) c\n          - (3 * omF K s t) • momF K d d')"
+        },
+        {
+          "name": "OddSingularVector.UF4",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 245,
+          "keyword": "def",
+          "doc": "The universal enveloping algebra of `F(4)`.",
+          "code": "def UF4 : Type u"
+        },
+        {
+          "name": "OddSingularVector.genF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 253,
+          "keyword": "def",
+          "doc": "A basis element, as an element of the enveloping algebra.",
+          "code": "def genF (x : GenF) : UF4 K"
+        },
+        {
+          "name": "OddSingularVector.IsPosF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 265,
+          "keyword": "def",
+          "doc": "The positive generators: the positive root vectors of `so(7)` (`T a b` with `a < b`, `P a b`,\n`Rp a`), `E` (`δ`), and the `V s false` (`½(δ ± ε_1 ± ε_2 ± ε_3)`).",
+          "code": "def IsPosF : GenF → Prop\n  | .G (.T a b) => a < b\n  | .G (.P _ _ _) => True\n  | .G (.Q _ _ _) => False\n  | .G (.Rp _) => True\n  | .G (.Rm _) => False\n  | .E => True\n  | .F => False\n  | .H => False\n  | .V _ d => d = false"
+        },
+        {
+          "name": "OddSingularVector.cartF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 277,
+          "keyword": "def",
+          "doc": "The basis `(T 0 0, T 1 1, T 2 2, H)` of the Cartan subalgebra.",
+          "code": "def cartF : Fin 4 → GenF"
+        },
+        {
+          "name": "OddSingularVector.vermaIdealF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 281,
+          "keyword": "def",
+          "doc": "The left ideal generated by the positive generators and by the `cartF i - λ(cartF i)`.",
+          "code": "def vermaIdealF (lam : Fin 4 → K) : Submodule (UF4 K) (UF4 K)"
+        },
+        {
+          "name": "OddSingularVector.VermaF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 287,
+          "keyword": "abbrev",
+          "doc": "The Verma module `M(λ)` of `F(4)`.",
+          "code": "abbrev VermaF (lam : Fin 4 → K) : Type u"
+        },
+        {
+          "name": "OddSingularVector.hwvF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 290,
+          "keyword": "def",
+          "doc": "The highest weight vector of `M(λ)`.",
+          "code": "def hwvF (lam : Fin 4 → K) : VermaF lam"
+        },
+        {
+          "name": "OddSingularVector.IsPrimitiveF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 295,
+          "keyword": "def",
+          "doc": "`v` is annihilated by `n⁺`: by all the positive generators.",
+          "code": "def IsPrimitiveF (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.HasWeightF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 299,
+          "keyword": "def",
+          "doc": "`v` has weight `μ`: `cartF i` acts on `v` by `μ i`.",
+          "code": "def HasWeightF (mu : Fin 4 → K) (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.rootF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 313,
+          "keyword": "def",
+          "doc": "The odd positive root `β = ½(δ + ∑ ±ε_{a+1})` of `V s false` (`+` for `s a = true`), in\ncoordinates: `(±½, ±½, ±½, 1)`.",
+          "code": "def rootF (s : SpinF) : Fin 4 → K"
+        },
+        {
+          "name": "OddSingularVector.shiftF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 317,
+          "keyword": "def",
+          "doc": "The weight `λ - β`.",
+          "code": "def shiftF (lam : Fin 4 → K) (s : SpinF) : Fin 4 → K"
+        },
+        {
+          "name": "OddSingularVector.formF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 322,
+          "keyword": "def",
+          "doc": "The form on weights induced by the invariant form (up to a non-zero factor):\n`(ε_i, ε_j) = δ_{ij}`, `(δ, δ) = -3`.",
+          "code": "def formF (u v : Fin 4 → K) : K"
+        },
+        {
+          "name": "OddSingularVector.rhoF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 327,
+          "keyword": "def",
+          "doc": "`ρ = ρ_{so(7)} - (3/2) δ`, in coordinates.",
+          "code": "def rhoF : Fin 4 → K"
+        },
+        {
+          "name": "OddSingularVector.AtypicalF",
+          "file": "OddSingularVector/Defs/F4.lean",
+          "line": 330,
+          "keyword": "def",
+          "doc": "`2 (λ + ρ, β) = (β, β)` for the odd root `β` of `V s false`.",
+          "code": "def AtypicalF (lam : Fin 4 → K) (s : SpinF) : Prop"
+        }
+      ],
+      "uses": [
+        "def-osp"
+      ],
+      "summary": "**草稿，待审，尚未证明。** 偶部 \\(\\mathfrak{so}(7)\\oplus\\mathfrak{sl}(2)\\)，奇部 \\(S\\otimes\\mathbb C^2\\)，\\(S=\\Lambda(\\mathbb C^3)\\) 是 \\(\\mathfrak{so}(7)\\) 的旋量模。\\(\\mathfrak{so}(7)\\) 用 `Defs/OSP.lean` 的 21 个矩阵（每个是两个基向量的楔积 \\(u\\wedge v\\)）；旋量表示由 Clifford 矩阵 \\(\\gamma(e_a)=2c_a^+,\\ \\gamma(e_{-a})=c_a,\\ \\gamma(e_0)=(-1)^{|s|}\\) 给出：\\(\\sigma(u\\wedge v)=\\tfrac14[\\gamma(u),\\gamma(v)]\\)；\\(S\\) 上的不变对称型 \\(\\omega\\)；奇奇括号由迹型的矩映射给出：\\([V_{s,d},V_{t,d'}]=4\\psi(d,d')\\mu_7(s,t)-3\\,\\omega(s,t)\\mu_2(d,d')\\)。包络代数 `UF4`、Verma 模 `VermaF`、`IsPrimitiveF`、`HasWeightF`、超平面 `AtypicalF`（一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)）。",
+      "notes": "草稿（2026-11-19），等 Fable 会话审；尚无证明，不进 comparator 配置。只写了区分 Borel（表 3 第 (i) 行）；第 (ii) 行的 Borel（偶部 \\(\\mathfrak{sl}(2)\\oplus\\mathfrak{so}(5)\\)）是同一个代数的另一组正根，可在审过之后另加。\n\n**记号。** 同 `Defs/OSP.lean`（\\(\\mathfrak{so}(7)=\\mathfrak{osp}(7|0)\\)）：`some (false, a)` 的权是 \\(\\epsilon_{a+1}\\)，`some (true, a)` 的权是 \\(-\\epsilon_{a+1}\\)；\\(\\mathbb C^2\\) 也是 `false` 为 \\(+\\)。旋量模的基 `s : Fin 3 → Bool`（`s a = true`：\\(e_a\\) 是因子），权 \\(\\tfrac12\\sum_a\\pm\\epsilon_{a+1}\\)。Cartan 的基 \\((T_{00},T_{11},T_{22},H)\\)；\\(\\lambda\\) 是 \\((\\lambda(T_{00}),\\lambda(T_{11}),\\lambda(T_{22}),\\lambda(H))\\)，\\(\\epsilon_{a+1}\\) 是第 \\(a\\) 个单位向量，\\(\\delta=(0,0,0,2)\\)。\n\n**\\(\\rho\\) 与超平面。** 单根 \\(\\tfrac12(\\delta-\\epsilon_1-\\epsilon_2-\\epsilon_3),\\ \\epsilon_1-\\epsilon_2,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3\\)；\\(\\rho=(5/2,3/2,1/2,-3)\\)；形式 \\((u,v)=4(u_0v_0+u_1v_1+u_2v_2)-3u_3v_3\\)（即 \\((\\epsilon_i,\\epsilon_j)=\\delta_{ij}\\)、\\((\\delta,\\delta)=-3\\)，乘 4）；八个奇正根 \\(\\tfrac12(\\delta\\pm\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3)\\) 都迷向。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/f4_defs_check.py`（日志 `playground/f4/f4-defs-check-1.log`）逐字转写：21 个矩阵线性无关、保持 \\(B_7\\)、封闭，都是所写的楔积；Clifford 关系；`spinF` 是表示；\\(S\\) 上的不变型是一维的，由对称的 `omF` 张成；超雅可比恒等式对全部 64000 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \\(c_{B}=-\\tfrac43c_{\\mathfrak{sl}_2}\\)（Lean 里 \\(4,-3\\)）；不变型一维、非退化，`formF` 与它成比例；根、18 个正根、单根、\\(\\rho\\)、八个超平面；与独立构造 `exc_algebras.F4`（Clifford 乘积、解出的常数）在有理的换基下 1600 个括号全部一致；Verma 模 1080 对（350 对在超平面上）上，超平面上奇异向量一维、外面为零（权空间维数 1、2、4、7、8、14、26、42）；错的 \\(\\rho\\)、错的常数都被查出。另外用 Lean 的 `#eval` 在 \\(\\mathbb Q\\) 上算出 `spinF`（72 个非零元素）、`omF`、`rootF`，与 Python 的转写逐项相同。\n",
+      "usedBy": [
+        "f4"
+      ]
+    },
+    {
+      "id": "f4",
+      "title": "\\(F(4)\\) 的陈述（区分 Borel，八个奇正根 \\(\\tfrac12(\\delta\\pm\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3)\\)）",
+      "paper": "论文之外（例外型 \\(F(4)\\)；本项目论文定理 8.1）",
+      "group": "exceptional",
+      "kind": "theorem",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.f4_singular",
+          "file": "Challenge/F4.lean",
+          "line": 28,
+          "keyword": "theorem",
+          "doc": "**On the hyperplane the singular vectors of weight `λ - β` form a line.**",
+          "code": "theorem f4_singular (s : SpinF) (lam : Fin 4 → ℂ) (hlam : AtypicalF lam s) :\n    ∃ w : VermaF lam, w ≠ 0 ∧ IsPrimitiveF ℂ w ∧ HasWeightF (shiftF lam s) w ∧\n      ∀ w' : VermaF lam, IsPrimitiveF ℂ w' → HasWeightF (shiftF lam s) w' →\n        ∃ c : ℂ, w' = algebraMap ℂ (UF4 ℂ) c • w"
+        },
+        {
+          "name": "OddSingularVector.f4_hom",
+          "file": "Challenge/F4.lean",
+          "line": 35,
+          "keyword": "theorem",
+          "doc": "**`Hom_g(M(λ - β), M(λ)) = ℂ` on the hyperplane.**",
+          "code": "theorem f4_hom (s : SpinF) (lam : Fin 4 → ℂ) (hlam : AtypicalF lam s) :\n    ∃ f : VermaF (shiftF lam s) →ₗ[UF4 ℂ] VermaF lam, f ≠ 0 ∧\n      ∀ g : VermaF (shiftF lam s) →ₗ[UF4 ℂ] VermaF lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (UF4 ℂ) c • f x"
+        },
+        {
+          "name": "OddSingularVector.f4_off",
+          "file": "Challenge/F4.lean",
+          "line": 42,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane there is no non-zero vector of weight `λ - β` annihilated by `n⁺`.",
+          "code": "theorem f4_off (s : SpinF) (lam : Fin 4 → ℂ) (hlam : ¬ AtypicalF lam s) (w : VermaF lam)\n    (hw : IsPrimitiveF ℂ w) (hwt : HasWeightF (shiftF lam s) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.f4_hom_off",
+          "file": "Challenge/F4.lean",
+          "line": 47,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane `Hom_g(M(λ - β), M(λ)) = 0`.",
+          "code": "theorem f4_hom_off (s : SpinF) (lam : Fin 4 → ℂ) (hlam : ¬ AtypicalF lam s)\n    (f : VermaF (shiftF lam s) →ₗ[UF4 ℂ] VermaF lam) : f = 0"
+        }
+      ],
+      "uses": [
+        "def-f4"
+      ],
+      "summary": "**草稿，待审，尚未证明。** \\(F(4)\\)、区分 Borel（表 3 第 (i) 行）、八个奇正根 \\(\\beta=\\tfrac12(\\delta\\pm\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3)\\)：超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
+      "notes": "只有陈述（`Challenge/F4.lean`，4 条，没有 Solution，不进 comparator 配置），与 \\(G(3)\\) 的形式相同；等 Fable 会话审。不含定义 8.6 的显式公式（其中三个根上它在一个超平面上为零，命题 8.10(c)）。纸面证明见本项目论文第 8 节。\n",
+      "usedBy": []
+    },
+    {
       "id": "plan-later",
       "title": "Corollary 3、Theorem 5、Example 10",
       "paper": "Corollary 3，Lemma 4，Theorem 5，Example 10",
@@ -4558,9 +4865,9 @@
     }
   ],
   "source": {
-    "commit": "7da30939f87d557424566e588a4a169d381ef182",
+    "commit": "37cb4e07b68b23710732bf20a550331e88c0e4c4",
     "date": "2026-11-19",
     "certifiedTargets": 76,
-    "leanLines": 49598
+    "leanLines": 49934
   }
 }
