@@ -7,7 +7,7 @@ vectors of `osp(ℓ|2n)`, of the exceptional Lie superalgebras `D(2,1;α)`, `G(3
 and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–8
 are ordinary mathematics; everything about Lean is in Section 9 and Appendix A.
 
-Status: **draft.** `main.pdf` (32 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+Status: **draft.** `main.pdf` (33 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
 build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
 addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -67,7 +67,7 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   subalgebra (II) of `osp(2m|2n)` (the `ε`'s first) and `β = ε_p ± δ_q`: the weight of the
   chain-sum vector, `n⁺`-annihilation on the hyperplane, that it never vanishes, that it spans,
   `Hom = ℂ` on the hyperplane and `Hom = 0` off it are checked (`osp-eps`, 14 statements). For
-  `D(2,1;α)` see the next item. In all 72 statements, 18 comparator configurations. So for both Borel subalgebras and all odd roots the
+  `D(2,1;α)` and `G(3)` see the next item. In all 76 statements, 19 comparator configurations. So for both Borel subalgebras and all odd roots the
   statement "a line on the hyperplane, zero off it" is checked, with a checked explicit spanning
   vector at every atypical weight for the isotropic roots. Proved in the paper only: "`W/c₀` is a
   polynomial family" as stated (for (II), the value `c₀ = ±1`), and `n₀⁺`-annihilation off the
@@ -84,9 +84,17 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   `α` (for `α = 0, −1` the algebra is not simple, a side case that Section 8 does not consider); the
   Lean `W` uses trace-form Casimirs and is a non-zero multiple of the paper's for `α ≠ 0, −1`. The
   formal proof is a direct computation (weight spaces of dimension ≤ 4, a model in `gl(9|8)`), not
-  the argument of Section 8. Not in Lean: `G(3)`, `F(4)`, the general framework, and the two other
-  `D(2,1;α)` Borel subalgebras (an isomorphism `D(2,1;α) ≅ D(2,1;α')` carries them to the checked
-  case; that transfer is on paper only). One of the three `F(4)` Borel subalgebras with
+  the argument of Section 8. Checked in Lean (`g3`, 4 statements): `G(3)` with the distinguished
+  Borel subalgebra (second row of Table 3), Theorem 8.1 for all seven odd positive roots, the
+  non-isotropic `δ` included (a line on the hyperplane and `Hom = ℂ`, zero and `Hom = 0` off it);
+  for `δ` this answers Sale's question on `dim Hom`. Also a direct computation (bracket table from
+  the relations, a model in `gl(17|14)`, PBW in `δ`-degrees 0 and −1, per-root certificates checked
+  by Lean on weight spaces of dimension 10, 18, 1, 4, 2, 27, 7), not the argument of Section 8; the
+  `W` of Definition 8.6 and Proposition 8.10 are not formalized for `G(3)`. Not in Lean: `F(4)`
+  (a draft of definitions and statements, `Defs/F4.lean`, `Challenge/F4.lean`, is in the
+  repository, not reviewed, not proved, in no configuration), the general framework, and the two
+  other `D(2,1;α)` Borel subalgebras (an isomorphism `D(2,1;α) ≅ D(2,1;α')` carries them to the
+  checked case; that transfer is on paper only). One of the three `F(4)` Borel subalgebras with
   one odd simple root (grading of depth 4) is **not** covered, nor are Borel subalgebras with several
   odd simple roots. Computational checks (exact arithmetic) cover all rows of Table 3 (the second
   `F(4)` Borel subalgebra with a run an order of magnitude smaller than the others). Literature: `D(2|1;ζ)` is Cheng–Wang (as stated in LLW); for
@@ -112,7 +120,10 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   in the workspace (outside this repository).
 - The trusted definitions for (II) (`Defs/OSPEps.lean`, not in Liu–Luo–Wang) were reviewed against
   Sections 2 and 5 of the paper by a separate model instance before the proofs were written, and
-  tested by exact computation (`osp(2m|2n)`, `m, n ≥ 1`, `n + m ≤ 5`).
+  tested by exact computation (`osp(2m|2n)`, `m, n ≥ 1`, `n + m ≤ 5`). The same for `D(2,1;α)`
+  (`Defs/D21.lean`) and `G(3)` (`Defs/G3.lean`, reviewed against Section 8, also transcribed
+  independently by the reviewer; tests: super Jacobi on 29791 triples, agreement with the structure
+  constants of Section 8.4, 1645 (root, weight) pairs).
 - The unformalized arguments have been checked by a model reviewer and by exact computation, not by
   a human referee (Section 9.6). Section 8 was reviewed twice by separate model instances; the
   second review, given only the paper, found no ERROR and 3 GAP / 14 MINOR points, all addressed
@@ -132,8 +143,9 @@ Mathematics:
    (workspace project `projects/11-17-odd-singular-vector-formalization/`: `scripts/exceptional/`,
    `playground/referee2/`, `playground/paper/`); decide whether to add them, together with the
    script that tests `Defs/OSPChain.lean` (152 cases), to the repository.
-4. Section 8: a human check (two model reviews so far, no errors found; `D(2,1;α)` with its
-   distinguished Borel subalgebra is now also checked in Lean by another argument), in particular Lemma 8.4 (the `so(7)` spin case through `G_2`, which
+4. Section 8: a human check (two model reviews so far, no errors found; Theorem 8.1 for `D(2,1;α)`
+   and `G(3)` with their distinguished Borel subalgebras is now also checked in Lean by another
+   argument), in particular Lemma 8.4 (the `so(7)` spin case through `G_2`, which
    uses Kostant's theorem that regular nilpotent elements are conjugate), Theorem 8.8 (the
    Cayley–Hamilton argument) and Proposition 8.10(c) (the two chains have equal constants because
    `e_{ε1−ε2}` and `e_{ε3}` commute; the computations had found the resulting hyperplanes). The
@@ -163,10 +175,10 @@ Literature:
 
 Formalization:
 
-11. Rerun the eighteen comparator configurations on Linux with the `landrun` sandbox at a tagged
+11. Rerun the nineteen comparator configurations on Linux with the `landrun` sandbox at a tagged
    commit; Section 9.2 now says that the runs were made on macOS without the sandbox, thirteen on
    the sources of `445ee55`, `osp-conjecture` on `9b42926`, `osp-off-hyperplane` on `446aa5c`,
-   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`.
+   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`, `g3` on `8920e9d`.
 12. Make the Lean development public, with an archived snapshot; Section 9 gives the repository URL
    (currently private) and should also give the commit. Freeze the line counts of Section 9.5.
 
