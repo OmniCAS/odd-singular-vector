@@ -7,7 +7,7 @@ vectors of `osp(ℓ|2n)`, of the exceptional Lie superalgebras `D(2,1;α)`, `G(3
 and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–8
 are ordinary mathematics; everything about Lean is in Section 9 and Appendix A.
 
-Status: **draft.** `main.pdf` (35 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+Status: **draft.** `main.pdf` (36 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
 build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
 addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -148,15 +148,19 @@ Mathematics:
 3. Sections 7.2, 7.4 and 8.4 rest on computations whose scripts live outside the repository
    (workspace project `projects/11-17-odd-singular-vector-formalization/`: `scripts/exceptional/`,
    `playground/referee2/`, `playground/paper/`); decide whether to add them, together with the
-   script that tests `Defs/OSPChain.lean` (152 cases), to the repository.
+   script that tests `Defs/OSPChain.lean` (152 cases), to the repository. The second, independent
+   implementation of Section 8.4 (SageMath, λ symbolic, all 43 odd positive roots of the seven
+   Borel subalgebras) is already in the repository, in `computations/exceptional/`.
 4. Section 8: a human check (two model reviews so far, no errors found; Theorem 8.1 for `D(2,1;α)`,
    `G(3)` and `F(4)` with their distinguished Borel subalgebras is now also checked in Lean by
    another argument), in particular Lemma 8.4 (the `so(7)` spin case through `G_2`, which
    uses Kostant's theorem that regular nilpotent elements are conjugate), Theorem 8.8 (the
    Cayley–Hamilton argument) and Proposition 8.10(c) (the two chains have equal constants because
    `e_{ε1−ε2}` and `e_{ε3}` commute; the computations had found the resulting hyperplanes). The
-   second `F(4)` Borel subalgebra was tested on 2923 (root, weight) pairs only; a larger run would
-   match the other rows.
+   first implementation tested the second `F(4)` Borel subalgebra on 2923 (root, weight) pairs
+   only; the second implementation computes it, like every other row, with λ symbolic (Theorem 8.1
+   for every λ, `W` equal to the chain sum, `c` a non-zero constant). These are computations, not
+   proofs.
 
 Literature:
 
