@@ -1,0 +1,16 @@
+{
+    "challenge_module": "Challenge.G3",
+    "solution_module": "Solution.G3",
+    "theorem_names": [
+        "OddSingularVector.g3_singular",
+        "OddSingularVector.g3_hom",
+        "OddSingularVector.g3_off",
+        "OddSingularVector.g3_hom_off"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

@@ -38,8 +38,11 @@ hyperplane there is no singular vector. The formula is not in the paper; its `g_
 formula of the Mickelsson–Zhelobenko algebras. For the exceptional Lie superalgebra `D(2,1;α)`
 with the Borel subalgebra of the first row of Table 3 of the paper of this repository, the same
 results hold for its four odd positive roots (7 statements; stated for every `α`, which is
-`D(2,1;α)` for `α ≠ 0, -1`). Conjecture 8 for `G(3)` and `F(4)`, Corollary 3 and the Kac modules
-are not written in Lean. See `STATUS.md`.
+`D(2,1;α)` for `α ≠ 0, -1`). For `G(3)` with the Borel subalgebra of the second row of Table 3,
+on the hyperplane `2 (λ + ρ, β) = (β, β)` the singular vectors of weight `λ - β` form a line and
+`Hom = ℂ`, and off it there is none and `Hom = 0`, for its seven odd positive roots `δ + μ`,
+including the non-isotropic root `δ` (4 statements). Conjecture 8 for `F(4)`, Corollary 3 and the
+Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement
 
@@ -122,7 +125,7 @@ which the `ε`'s come first and the roots `ε_p ± δ_q`, with the definitions i
 `Challenge/D21.lean` states the same kind of results for the exceptional Lie superalgebra
 `D(2,1;α)` with the Borel subalgebra of the first row of Table 3 of the paper of this repository and
 its four odd positive roots, with the definitions in `OddSingularVector/Defs/D21.lean`.
-`Challenge/G3.lean` (reviewed, **not proved yet**, in no comparator configuration) states Theorem 8.1 of
+`Challenge/G3.lean` states Theorem 8.1 of
 the paper of this repository for `G(3)` and the Borel subalgebra of the second row of Table 3, with
 the definitions in `OddSingularVector/Defs/G3.lean`.
 `Challenge/OspOffHyperplane.lean` states that off the hyperplane `2 (λ + ρ, β) = (β, β)` every
@@ -159,6 +162,9 @@ The definitions for `D(2,1;α)` (a basis and its brackets, written once: `sl(2)�
 `ℂ² ⊗ ℂ² ⊗ ℂ²` and the odd-odd brackets with the constants `-(1 + α)`, `1`, `α`; the enveloping
 algebra, the Verma module, the hyperplanes and the vector of Definition 8.6) are in
 `OddSingularVector/Defs/D21.lean`, which uses no other file of `Defs/`.
+The definitions for `G(3)` (`G_2` as 14 matrices of `so(7)` written with the matrices of
+`Defs/OSP.lean`, the odd-odd brackets by the moment maps of the trace forms, the enveloping
+algebra, the Verma module and the hyperplanes) are in `OddSingularVector/Defs/G3.lean`.
 
 ## Layout
 
