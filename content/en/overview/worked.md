@@ -24,7 +24,7 @@ python3 scripts/worked/render.py
 
 ## Not done
 
-- No worked examples for the Borel subalgebra with \(\epsilon\) first (for example \(\epsilon_1+\delta_1\) in \(\mathfrak{osp}(2|4)\)) or for the exceptional types (for example the product of Casimir elements for \(G(3)\)). The general results for the former are certified in Lean; among the latter \(D(2,1;\alpha)\) is certified in Lean, and \(G(3)\), \(F(4)\) have proofs on paper only; see [the state of each type](#/classification).
+- No worked examples for the Borel subalgebra with \(\epsilon\) first (for example \(\epsilon_1+\delta_1\) in \(\mathfrak{osp}(2|4)\)) or for the exceptional types (for example the product of Casimir elements for \(G(3)\)). The general results for the former are certified in Lean; among the latter \(D(2,1;\alpha)\) is certified in Lean, \(G(3)\) is certified except for the product formula, which has a proof on paper only, and \(F(4)\) has proofs on paper only; see [the state of each type](#/classification).
 - Of the non-isotropic roots only \(\delta_1\) in \(\mathfrak{osp}(3|2)\) was done; \(\mathfrak{osp}(1|4)\) was not (the program on the SageMath side needs \(M\ge1\)). The general result for \(M=0\) is certified in Lean: `chain_zero_unique_all` {{lean:chain_zero_unique_all}}, `hom_delta_all` {{lean:hom_delta_all}}.
 - The system is solved only with a symbolic parameter on the hyperplane and at one concrete weight; “no solution off the hyperplane” is checked at one point only.
 - The reordering into PBW normal form shows only the merged result and the superbracket of every pair of letters out of order, not each step.

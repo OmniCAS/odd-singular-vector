@@ -156,8 +156,7 @@ status:
       - borel: { zh: '标准（唯一一个只有一个奇单根的 Borel）', en: 'distinguished (the only Borel with one odd simple root)' }
         roots: { zh: '7 个：6 个迷向，\(\delta\) 非迷向', en: '7: six isotropic, \(\delta\) not isotropic' }
         dim:
-          - { state: paper }
-          - { state: computed }
+          - { state: certified, text: { zh: '\(\mathrm{Hom}=\mathbb C\)，七个根全部（含 \(\delta\)）', en: '\(\mathrm{Hom}=\mathbb C\), for all seven roots (including \(\delta\))' }, lean: [g3] }
         formula:
           - { state: paper, text: { zh: '\(G_2\) 的移位 Casimir 之积', en: 'a product of shifted Casimir elements of \(G_2\)' } }
           - { state: computed }

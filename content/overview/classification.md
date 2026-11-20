@@ -35,11 +35,12 @@ V_\beta(\lambda)=\{v\in M(\lambda)_{\lambda-\beta}:\ \mathfrak n^+v=0\},
 | 2. \(\mathfrak{osp}(M|2n)\)，“\(\delta\) 在前” | **认证** | **认证** | **认证**（链和；\(l_t=0\) 上用导数） |
 | 3. \(\mathfrak{osp}(2m|2n)\)，“\(\epsilon\) 在前” | **认证** | **认证** | **认证**（链和，处处非零） |
 | 4. \(D(2,1;\alpha)\) | **认证** | **认证** | **认证**（\(\mathfrak{sl}(2)\) 的移位 Casimir 之积，处处非零） |
-| 4. \(G(3)\)、\(F(4)\) | **纸面** | **纸面**，**计算** | **纸面**（移位 Casimir 之积） |
+| 4. \(G(3)\) | **认证** | **认证** | **纸面**（\(G_2\) 的移位 Casimir 之积） |
+| 4. \(F(4)\) | **纸面** | **纸面**，**计算** | **纸面**（移位 Casimir 之积） |
 
 “认证”的部分见[形式化](#/lean)的 \(\mathfrak{gl}\)、\(\mathfrak{osp}\) 与例外型各组条目；“纸面”的部分是 LeanProver 的证明稿，经另一个模型实例审稿，没有经过人审查。
 
-**推论.** 每个 basic 型（A 型取 \(\mathfrak{gl}(m|n)\)），在它的标准 Borel 下，对每个奇正根，二分成立，超平面上有显式的张成向量。其中 \(B(m|n)\)（包括 \(B(0|n)=\mathfrak{osp}(1|2n)\)）、\(C(n+1)\) 与 \(D(m|n)\) 两半都已认证；A 型超平面上的一半已认证，另一半是经典论证；例外型里 \(D(2,1;\alpha)\) 两半都已认证，\(G(3)\)、\(F(4)\) 只有纸面证明。
+**推论.** 每个 basic 型（A 型取 \(\mathfrak{gl}(m|n)\)），在它的标准 Borel 下，对每个奇正根，二分成立，超平面上有显式的张成向量。其中 \(B(m|n)\)（包括 \(B(0|n)=\mathfrak{osp}(1|2n)\)）、\(C(n+1)\) 与 \(D(m|n)\) 两半都已认证；A 型超平面上的一半已认证，另一半是经典论证；例外型里 \(D(2,1;\alpha)\) 与 \(G(3)\) 两半都已认证（\(G(3)\) 的显式张成向量只有纸面证明），\(F(4)\) 只有纸面证明。
 
 这是因为每个 basic 型的标准 Borel 都在定理的情形里：A 型是情形 1，\(B\)、\(D\) 型是情形 2，\(C\) 型是情形 3，例外型是情形 4。
 
@@ -55,7 +56,7 @@ V_\beta(\lambda)=\{v\in M(\lambda)_{\lambda-\beta}:\ \mathfrak n^+v=0\},
 
 - 有几个奇单根的 Borel：除了 \(\mathfrak{osp}(2|2n)\) 的“\(\delta\) 在前”，没有结果；现有证明靠“由一个奇单根给出、深度不超过 2 的分次”，对它们不适用。
 - \(F(4)\) 深度为 4 的 Borel：只有计算。
-- 纸面证明经人审查；写成 Lean 的还缺 \(G(3)\)、\(F(4)\)，以及 \(\mathfrak{gl}(m|n)\) 超平面之外的那一半。
+- 纸面证明经人审查；写成 Lean 的还缺 \(F(4)\)、\(G(3)\) 的显式张成向量，以及 \(\mathfrak{gl}(m|n)\) 超平面之外的那一半。
 
 不在猜想里的：\(\mathfrak{sl}(n|n)\)、\(\mathfrak{psl}(n|n)\)（型退化或单根线性相关），以及 strange 型与 Cartan 型（没有非退化的偶不变型，问题没有提法）。
 
@@ -69,19 +70,19 @@ V_\beta(\lambda)=\{v\in M(\lambda)_{\lambda-\beta}:\ \mathfrak n^+v=0\},
 
 ## 逐格的现状
 
-行按型分组，每一行是一个 Borel 与一类奇正根。三列分别问：在超平面上，奇异向量是否恰好一维；有没有显式公式；公式在哪里为零，为零处用什么代替。认证的标签链接到本书相应的一节，“◆ Lean”链接到形式化登记表的条目。超平面之外为零不单列：“\(\delta\) 在前”与“\(\epsilon\) 在前”的 \(\mathfrak{osp}\) 以及 \(D(2,1;\alpha)\) 已认证（登记表的[超平面之外没有奇异向量](#/lean/item/off-hyperplane)、[\(\epsilon\) 在前的 Borel](#/lean/item/eps-borel)与[\(D(2,1;\alpha)\)](#/lean/item/d21)三条），其余是经典论证。
+行按型分组，每一行是一个 Borel 与一类奇正根。三列分别问：在超平面上，奇异向量是否恰好一维；有没有显式公式；公式在哪里为零，为零处用什么代替。认证的标签链接到本书相应的一节，“◆ Lean”链接到形式化登记表的条目。超平面之外为零不单列：“\(\delta\) 在前”与“\(\epsilon\) 在前”的 \(\mathfrak{osp}\) 、\(D(2,1;\alpha)\) 与 \(G(3)\) 已认证（登记表的[超平面之外没有奇异向量](#/lean/item/off-hyperplane)、[\(\epsilon\) 在前的 Borel](#/lean/item/eps-borel)、[\(D(2,1;\alpha)\)](#/lean/item/d21)与[\(G(3)\)](#/lean/item/g3)四条），其余是经典论证。
 
 {{classification:status}}
 
 ## 怎么读这张表
 
-- **认证的范围**：\(\mathfrak{gl}(m|n)\) 的标准 Borel；\(\mathfrak{osp}\) 的“\(\delta\) 在前”的 Borel；\(\mathfrak{osp}(2m|2n)\) 的“\(\epsilon\) 在前”的 Borel（包括 \(C(n+1)\) 的标准 Borel）。\(\mathfrak{osp}\) 的 Lean 陈述对一般的 \(M\)、\(N\) 成立（\(\mathfrak{osp}(2M|2N)\) 与 \(\mathfrak{osp}(2M+1|2N)\)），不是小秩；它们与论文的对应依赖 [[osp]] 的可信定义（“\(\epsilon\) 在前”另有一组可信定义，见[登记表](#/lean/item/def-osp-eps)）。\(D(2,1;\alpha)\) 认证的是标准 Borel 与它的全部四个奇正根 \(\epsilon_1\pm\epsilon_2\pm\epsilon_3\)：Lean 陈述对每个 \(\alpha\) 成立，\(\alpha\ne0,-1\) 时代数就是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形；可信定义见[登记表](#/lean/item/def-d21)。
-- **纸面的范围**：\(G(3)\)、\(F(4)\) 上由一个奇单根给出、分次深度不超过 2 的 Borel（\(F(4)\) 有两个这样的 Borel）；\(D(2,1;\alpha)\) 另两个只有一个奇单根的 Borel 由参数的对称换到标准 Borel，这一步是纸面的，没有写成 Lean。
+- **认证的范围**：\(\mathfrak{gl}(m|n)\) 的标准 Borel；\(\mathfrak{osp}\) 的“\(\delta\) 在前”的 Borel；\(\mathfrak{osp}(2m|2n)\) 的“\(\epsilon\) 在前”的 Borel（包括 \(C(n+1)\) 的标准 Borel）。\(\mathfrak{osp}\) 的 Lean 陈述对一般的 \(M\)、\(N\) 成立（\(\mathfrak{osp}(2M|2N)\) 与 \(\mathfrak{osp}(2M+1|2N)\)），不是小秩；它们与论文的对应依赖 [[osp]] 的可信定义（“\(\epsilon\) 在前”另有一组可信定义，见[登记表](#/lean/item/def-osp-eps)）。\(D(2,1;\alpha)\) 认证的是标准 Borel 与它的全部四个奇正根 \(\epsilon_1\pm\epsilon_2\pm\epsilon_3\)：Lean 陈述对每个 \(\alpha\) 成立，\(\alpha\ne0,-1\) 时代数就是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形；可信定义见[登记表](#/lean/item/def-d21)。\(G(3)\) 认证的是标准 Borel（单根 \(\delta+\epsilon_3,\ \epsilon_1,\ \epsilon_2-\epsilon_1\)）与全部七个奇正根 \(\delta+\mu\)（\(\mu\in\{0,\pm\epsilon_i\}\)），包括非迷向的 \(\delta\)：超平面上恰好一维、\(\mathrm{Hom}=\mathbb C\)，超平面之外为零；Lean 陈述只说维数，不含显式公式；可信定义见[登记表](#/lean/item/def-g3)。
+- **纸面的范围**：\(F(4)\) 上由一个奇单根给出、分次深度不超过 2 的两个 Borel；\(G(3)\) 的显式张成向量（\(G_2\) 的移位 Casimir 之积）与它处处不为零；\(D(2,1;\alpha)\) 另两个只有一个奇单根的 Borel 由参数的对称换到标准 Borel，这一步是纸面的，没有写成 Lean。
 - **计算的规模**：例外型的精确计算，\(D(2,1;\alpha)\) 取 7 个 \(\alpha\) 值，共 53201 个 (根, 权)；\(G(3)\) 13170 个；\(F(4)\) 的标准 Borel 60271 个，另两个 Borel 各 2923 个；没有发现反例。
 - **同态的存在**（\(\beta\) 迷向时）本来已知：Musson 的 Šapovalov 元（Musson 2017，见 [[conjecture-8]]）。非迷向的根，即 \(\mathfrak{osp}(2m+1|2n)\) 的 \(\delta_s\) 与 \(G(3)\) 的 \(\delta\)，Sale 2017（arXiv:1710.09966）已经给出奇异向量的存在与显式公式，那里没有确定 Hom 的维数是否为 1；那个公式与链和公式没有逐项比较。表里各型的内容是唯一性（对每个 \(\lambda\)，维数不超过 1）、显式公式和它的零点。
 - **链和公式不是新公式**：它在 \(\mathfrak g_0\) 上的部分是经典的 Mickelsson–Zhelobenko 降算子公式（见 [[chain-formula]] 的“文献”一节）。
-- **不能说论文的 Conjecture 8 已经完全证明**：\(G(3)\)、\(F(4)\) 只有纸面证明与计算，没有写成 Lean，也没有经人审查；有几个奇单根的 Borel 没有覆盖（\(\mathfrak{osp}(2|2n)\) 的“\(\delta\) 在前”除外）。
-- **例外型的结果不当作新结果**：\(D(2,1;\alpha)\) 的唯一性，LLW 写明已由 Cheng–Wang 2017 的 Lemma 2.3 得到，现在的 Lean 证明是已知结果的形式化；Cheng–Wang 2018（arXiv:1804.06951）在引言第 1.5 小节说，\(G(3)\) 与奇反射相应的奇异向量公式当时未知；之后关于 \(G(3)\) 的文献，以及 \(F(4)\) 的文献，没有做系统的检索。
+- **不能说论文的 Conjecture 8 已经完全证明**：\(F(4)\) 只有纸面证明与计算，没有写成 Lean，也没有经人审查；有几个奇单根的 Borel 没有覆盖（\(\mathfrak{osp}(2|2n)\) 的“\(\delta\) 在前”除外）。
+- **例外型的结果不当作新结果**：\(D(2,1;\alpha)\) 的唯一性，LLW 写明已由 Cheng–Wang 2017 的 Lemma 2.3 得到，现在的 Lean 证明是已知结果的形式化；\(G(3)\) 的 Lean 证明给出唯一性与超平面之外为零（同态的存在见上面“同态的存在”一条）；Cheng–Wang 2018（arXiv:1804.06951）在引言第 1.5 小节说，\(G(3)\) 与奇反射相应的奇异向量公式当时未知；之后关于 \(G(3)\) 的文献，以及 \(F(4)\) 的文献，没有做系统的检索。
 
 ## 出处
 

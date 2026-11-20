@@ -36,7 +36,8 @@ Verma 模 \(M(\lambda)\)、奇异向量、“奇正根”、超平面 \(2(\lambd
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\epsilon\) 在前（标准） | 1 | \(\mathrm{Hom}=\mathbb C\) 与链和公式，Lean |
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\delta\) 在前 | 2（\(\delta_1\pm\epsilon_1\)） | Lean |
 | \(D(2,1;\alpha)\) | 标准 | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean |
-| \(G(3)\)、\(F(4)\) | 标准 | 1 | 纸面证明 |
+| \(G(3)\) | 标准 | 1 | \(\mathrm{Hom}=\mathbb C\)，Lean；显式公式是纸面证明 |
+| \(F(4)\) | 标准 | 1 | 纸面证明 |
 
 \(\mathfrak{osp}\) 的“\(\delta\) 在前”指向量表示的基按 \(\delta\) 那一块在前、\(\epsilon\) 那一块在后排序，正根向量是上三角的；“\(\epsilon\) 在前”反过来。\(\mathfrak{gl}(m|n)\) 的根见 [[roots-rho]]。
 

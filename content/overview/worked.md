@@ -24,7 +24,7 @@ python3 scripts/worked/render.py
 
 ## 没有做的
 
-- \(\epsilon\) 在前的 Borel（例如 \(\mathfrak{osp}(2|4)\) 的 \(\epsilon_1+\delta_1\)）与例外型（例如 \(G(3)\) 的 Casimir 乘积公式）没有做演算。前者的一般结论已在 Lean 里认证；后者里 \(D(2,1;\alpha)\) 已在 Lean 里认证，\(G(3)\)、\(F(4)\) 只有纸面证明，见[各型的现状](#/classification)。
+- \(\epsilon\) 在前的 Borel（例如 \(\mathfrak{osp}(2|4)\) 的 \(\epsilon_1+\delta_1\)）与例外型（例如 \(G(3)\) 的 Casimir 乘积公式）没有做演算。前者的一般结论已在 Lean 里认证；后者里 \(D(2,1;\alpha)\) 已在 Lean 里认证，\(G(3)\) 的 \(\mathrm{Hom}=\mathbb C\) 已认证、Casimir 乘积公式只有纸面证明，\(F(4)\) 只有纸面证明，见[各型的现状](#/classification)。
 - 非迷向根只做了 \(\mathfrak{osp}(3|2)\) 的 \(\delta_1\)；\(\mathfrak{osp}(1|4)\) 没有做（SageMath 一侧的程序要求 \(M\ge1\)）。\(M=0\) 的一般结论已在 Lean 里认证：`chain_zero_unique_all` {{lean:chain_zero_unique_all}}、`hom_delta_all` {{lean:hom_delta_all}}。
 - 方程组只在“超平面上的符号参数”和一个具体的权上解；“离开超平面解空间为零”只在一个点上核对。
 - 重排成 PBW 正规形式只列出合并后的结果，以及字母里次序颠倒的每一对的超括号，没有逐步写出。

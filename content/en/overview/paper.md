@@ -78,4 +78,4 @@ Page numbers are pages of the arXiv v1 PDF. In the [paper reader](#/paper/llw-20
 2. Read Eqs. (3)–(7) of §2.2 and Example 2. Compare with the coefficient table for \(\mathfrak{gl}(3|2)\) in [[formula-checks]] and see the shape "multiplicative in the missing positions".
 3. Read the proof of Theorem 1. The three computations for singularity can be checked term by term by hand. In the uniqueness part, watch the PBW basis it assumes.
 4. The Kac module of §2.3 can be read on its own; look at the example in Remark 7 first.
-5. When reading Conjecture 8 in §2.4, compare the page [[conjecture-8]]: both kinds of roots of \(\mathfrak{osp}\) are proved in Lean, and of the exceptional types only \(D(2,1;\alpha)\) is written; [[osp-elimination]] and [[symbol-criterion]] are the earlier computations and the idea of the uniqueness proof.
+5. When reading Conjecture 8 in §2.4, compare the page [[conjecture-8]]: both kinds of roots of \(\mathfrak{osp}\) are proved in Lean, and of the exceptional types \(D(2,1;\alpha)\) and \(G(3)\) are written; [[osp-elimination]] and [[symbol-criterion]] are the earlier computations and the idea of the uniqueness proof.
