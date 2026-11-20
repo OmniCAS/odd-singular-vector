@@ -169,10 +169,9 @@ status:
     title: { zh: '\(F(4)\)', en: '\(F(4)\)' }
     rows:
       - borel: { zh: '标准（\([\mathfrak g_0,\mathfrak g_0]=\mathfrak{so}(7)\)）', en: 'distinguished (\([\mathfrak g_0,\mathfrak g_0]=\mathfrak{so}(7)\))' }
-        roots: { zh: '8 个', en: '8' }
+        roots: { zh: '8 个 \(\tfrac12(\delta\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3)\)，全部迷向', en: '8, \(\tfrac12(\delta\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3)\), all isotropic' }
         dim:
-          - { state: paper }
-          - { state: computed }
+          - { state: certified, text: { zh: '\(\mathrm{Hom}=\mathbb C\)，八个根全部', en: '\(\mathrm{Hom}=\mathbb C\), for all eight roots' }, lean: [f4] }
         formula:
           - { state: paper, text: { zh: '\(\mathfrak{so}(7)\) 的移位 Casimir 之积', en: 'a product of shifted Casimir elements of \(\mathfrak{so}(7)\)' } }
           - { state: computed }

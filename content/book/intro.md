@@ -7,7 +7,7 @@
 - **Theorem 1**：闭公式 \(S_{-\beta}=\sum_Jd_JE_J\) 给出 \(M(\lambda)\) 里权为 \(\lambda-\beta\) 的奇异向量 \(S_{-\beta}v_\lambda^+\)，相差标量唯一，因而 \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)（[第 6 章](#/book/theorem-1)）。
 - **Theorem 5**：\(\lambda\) 与 \(\lambda-\beta\) 都是支配整权时，这个向量下降为 Kac 模 \(K(\lambda)\) 里相差标量唯一的奇异向量（[第 7 章](#/book/kac-modules)）。
 - **\(\mathfrak{osp}\)**：对 \(\beta=\delta_s-\epsilon_t\)，同一个公式成立（Proposition 9）；对 \(\beta=\delta_s+\epsilon_t\)，论文给出一个例子（Example 10），并对一般的 basic 李超代数提出 Conjecture 8（[第 8 章](#/book/osp)）。
-- **各型**：把全书的结论按李超代数的分类收拢，得到一条定理：对每个 basic 型（A 型取 \(\mathfrak{gl}(m|n)\)）的标准 Borel 和每个奇正根 \(\beta\)，\(M(\lambda)\) 里权为 \(\lambda-\beta\) 的奇异向量在超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上恰好构成一维、有显式的张成向量，超平面之外没有。其中 \(B\)、\(C\)、\(D\) 型与例外型 \(D(2,1;\alpha)\) 已在 Lean 里认证，\(G(3)\) 除显式的张成向量（纸面证明）外已认证，A 型超平面上的一半已认证、超平面之外是经典论证，\(F(4)\) 只有纸面证明；对任意 Borel 的同一结论是一条猜想（[第 9 章](#/classification)）。
+- **各型**：把全书的结论按李超代数的分类收拢，得到一条定理：对每个 basic 型（A 型取 \(\mathfrak{gl}(m|n)\)）的标准 Borel 和每个奇正根 \(\beta\)，\(M(\lambda)\) 里权为 \(\lambda-\beta\) 的奇异向量在超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上恰好构成一维、有显式的张成向量，超平面之外没有。其中 \(B\)、\(C\)、\(D\) 型与例外型 \(D(2,1;\alpha)\) 已在 Lean 里认证，\(G(3)\)、\(F(4)\) 除显式的张成向量（纸面证明）外已认证，A 型超平面上的一半已认证、超平面之外是经典论证；对任意 Borel 的同一结论是一条猜想（[第 9 章](#/classification)）。
 
 ## 核验到什么程度
 
@@ -17,7 +17,7 @@
 - **论文证明、没有写成 Lean 的**：Corollary 3（其中的“唯一”只在模去一个左理想时成立）、Kac 模与 Theorem 5、Example 10。
 - **算出来的**：公式在小情形上的核对、勘误的依据、Kac 模的支配条件、\(\mathfrak{osp}\) 小秩情形的消元与 SageMath 实验。都是精确计算，不是证明。
 
-例外型李超代数里，\(D(2,1;\alpha)\) 与 \(G(3)\) 的标准 Borel 已在 Lean 里认证（\(G(3)\) 认证的是 \(\mathrm{Hom}=\mathbb C\)，显式公式只有纸面证明）；\(F(4)\) 的 Conjecture 8 没有写成 Lean，只有纸面证明（没有经人审查）与计算核对，所以不能说论文的 Conjecture 8 已经完全证明，它也没有全部形式化。按型、Borel 与根的种类列出的现状见[李超代数的分类与各型的现状](#/classification)（第 9 章）。逐条的状态见[形式化](#/lean)；怎样读 Lean 陈述见[附录 A](#/lean-reading)；论文原文可以与 Lean 条目逐条并排阅读（[原文阅读器](#/paper/llw-2019?side=lean)）。
+例外型李超代数 \(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\) 的标准 Borel 都已在 Lean 里认证（\(G(3)\)、\(F(4)\) 认证的是 \(\mathrm{Hom}=\mathbb C\)，显式公式只有纸面证明），所以在标准 Borel 下，论文的 Conjecture 8 对每个 basic 型都已认证。论文没有限定 Borel，而有几个奇单根的 Borel 大多没有结果，所以不能说论文的 Conjecture 8 已经完全证明，它也没有全部形式化。按型、Borel 与根的种类列出的现状见[李超代数的分类与各型的现状](#/classification)（第 9 章）。逐条的状态见[形式化](#/lean)；怎样读 Lean 陈述见[附录 A](#/lean-reading)；论文原文可以与 Lean 条目逐条并排阅读（[原文阅读器](#/paper/llw-2019?side=lean)）。
 
 ## 本书的结构
 
