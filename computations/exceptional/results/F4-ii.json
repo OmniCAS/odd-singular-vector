@@ -1,0 +1,922 @@
+{
+ "case": "F4-ii",
+ "algebra": "F(4)",
+ "dim": 40,
+ "rank": 4,
+ "base_field": "Rational Field",
+ "simple_roots": [
+  "(-d + e1 - e2 - e3)/2",
+  "d",
+  "e2 - e3",
+  "e3"
+ ],
+ "simple_roots_latex": [
+  "\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})",
+  "\\delta",
+  "\\epsilon_{2} - \\epsilon_{3}",
+  "\\epsilon_{3}"
+ ],
+ "coordinates": [
+  "l0",
+  "l1",
+  "l2",
+  "l3"
+ ],
+ "jacobi_failures": 0,
+ "invariant_forms_dim": 1,
+ "rho": [
+  "1/2",
+  "3/2",
+  "1/2",
+  "1"
+ ],
+ "grading_G1": true,
+ "grading_G2": true,
+ "max_degree": 2,
+ "g0_ideals": [
+  [
+   "\\epsilon_{2} - \\epsilon_{3}",
+   "\\epsilon_{2} + \\epsilon_{3}",
+   "\\epsilon_{2}",
+   "\\epsilon_{3}"
+  ],
+  [
+   "\\delta"
+  ]
+ ],
+ "casimir_values": [
+  {
+   "text": "1/2*(l1^2 + l2^2 + 3*l1 + l2)",
+   "latex": "\\frac{1}{2}\\, (l_{1}^{2} + l_{2}^{2} + 3 l_{1} + l_{2})"
+  },
+  {
+   "text": "1/8*l3*(l3 + 2)",
+   "latex": "\\frac{1}{8}\\, l_{3} (l_{3} + 2)"
+  }
+ ],
+ "g_minus1_weights": [
+  "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+  "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+  "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})",
+  "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})",
+  "\\tfrac{1}{2}(\\delta - \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})",
+  "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})",
+  "\\tfrac{1}{2}(\\delta - \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})",
+  "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})"
+ ],
+ "seconds": 0.57,
+ "roots": [
+  {
+   "beta": [
+    "1/2",
+    "-1/2",
+    "-1/2",
+    "-1"
+   ],
+   "beta_text": "(-d + e1 - e2 - e3)/2",
+   "beta_latex": "\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})",
+   "degree": 1,
+   "generator": "V(100,-)",
+   "f_beta": "V(011,+)",
+   "hyperplane": {
+    "text": "l0 - l1 - l2 + 3/2*l3",
+    "latex": "l_{0} - l_{1} - l_{2} + \\frac{3}{2} l_{3}",
+    "beta_isotropic": true,
+    "solved": "l3 = -2/3*l0 + 2/3*l1 + 2/3*l2"
+   },
+   "weight_space_dim": 1,
+   "pbw_words_latex": [
+    "f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}"
+   ],
+   "inv_symbol_criterion": true,
+   "m0_latex": "f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+   "top_degree_words": 1,
+   "inv_family_found": true,
+   "inv_family": [
+    {
+     "word_latex": "f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "1",
+     "latex": "1"
+    }
+   ],
+   "estar_w_divisible_by_h": true,
+   "quotient_has_nonzero_constant": true,
+   "every_lambda_statement": true,
+   "sing_symbol_criterion": true,
+   "sing_family_on_H": true,
+   "sing_on_H_equals_inv_on_H": true,
+   "point": {
+    "lambda": [
+     "-1",
+     "9",
+     "5",
+     "10"
+    ],
+    "kernel_dim": 1,
+    "off_H_lambda": [
+     "-1",
+     "9",
+     "5",
+     "11"
+    ],
+    "off_H_kernel_dim": 0,
+    "matrix_size": [
+     1,
+     1
+    ]
+   },
+   "U_i": [
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})"
+    ],
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})"
+    ]
+   ],
+   "casimir_factors": 0,
+   "chains": 1,
+   "chains_total": 1,
+   "casimir_equals_chains": true,
+   "c": {
+    "text": "1",
+    "latex": "1"
+   },
+   "c_constant": true,
+   "W_equals_c_w": true,
+   "seconds": 0.0
+  },
+  {
+   "beta": [
+    "1/2",
+    "-1/2",
+    "-1/2",
+    "1"
+   ],
+   "beta_text": "(d + e1 - e2 - e3)/2",
+   "beta_latex": "\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})",
+   "degree": 1,
+   "generator": "V(100,+)",
+   "f_beta": "V(011,-)",
+   "hyperplane": {
+    "text": "l0 - l1 - l2 - 3/2*l3 - 3",
+    "latex": "l_{0} - l_{1} - l_{2} - \\frac{3}{2} l_{3} - 3",
+    "beta_isotropic": true,
+    "solved": "l3 = 2/3*l0 - 2/3*l1 - 2/3*l2 - 2"
+   },
+   "weight_space_dim": 2,
+   "pbw_words_latex": [
+    "f_{\\delta} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}"
+   ],
+   "inv_symbol_criterion": true,
+   "m0_latex": "f_{\\delta} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+   "top_degree_words": 1,
+   "inv_family_found": true,
+   "inv_family": [
+    {
+     "word_latex": "f_{\\delta} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "1",
+     "latex": "1"
+    },
+    {
+     "word_latex": "f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-(l3 + 1)",
+     "latex": "-(l_{3} + 1)"
+    }
+   ],
+   "estar_w_divisible_by_h": true,
+   "quotient_has_nonzero_constant": true,
+   "every_lambda_statement": true,
+   "sing_symbol_criterion": true,
+   "sing_family_on_H": true,
+   "sing_on_H_equals_inv_on_H": true,
+   "point": {
+    "lambda": [
+     "0",
+     "-9",
+     "6",
+     "0"
+    ],
+    "kernel_dim": 1,
+    "off_H_lambda": [
+     "0",
+     "-9",
+     "6",
+     "1"
+    ],
+    "off_H_kernel_dim": 0,
+    "matrix_size": [
+     2,
+     2
+    ]
+   },
+   "U_i": [
+    [
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})"
+    ],
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})"
+    ]
+   ],
+   "casimir_factors": 1,
+   "chains": 2,
+   "chains_total": 2,
+   "casimir_equals_chains": true,
+   "c": {
+    "text": "1/2",
+    "latex": "\\frac{1}{2}"
+   },
+   "c_constant": true,
+   "W_equals_c_w": true,
+   "seconds": 0.01
+  },
+  {
+   "beta": [
+    "1/2",
+    "-1/2",
+    "1/2",
+    "-1"
+   ],
+   "beta_text": "(-d + e1 - e2 + e3)/2",
+   "beta_latex": "\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})",
+   "degree": 1,
+   "generator": "V(101,-)",
+   "f_beta": "V(010,+)",
+   "hyperplane": {
+    "text": "l0 - l1 + l2 + 3/2*l3 + 1",
+    "latex": "l_{0} - l_{1} + l_{2} + \\frac{3}{2} l_{3} + 1",
+    "beta_isotropic": true,
+    "solved": "l3 = -2/3*l0 + 2/3*l1 - 2/3*l2 - 2/3"
+   },
+   "weight_space_dim": 2,
+   "pbw_words_latex": [
+    "f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}"
+   ],
+   "inv_symbol_criterion": true,
+   "m0_latex": "f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+   "top_degree_words": 1,
+   "inv_family_found": true,
+   "inv_family": [
+    {
+     "word_latex": "f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "1",
+     "latex": "1"
+    },
+    {
+     "word_latex": "f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "1/2*(2*l2 + 1)",
+     "latex": "\\frac{1}{2}\\, (2 l_{2} + 1)"
+    }
+   ],
+   "estar_w_divisible_by_h": true,
+   "quotient_has_nonzero_constant": true,
+   "every_lambda_statement": true,
+   "sing_symbol_criterion": true,
+   "sing_family_on_H": true,
+   "sing_on_H_equals_inv_on_H": true,
+   "point": {
+    "lambda": [
+     "-3",
+     "-8",
+     "-9",
+     "2"
+    ],
+    "kernel_dim": 1,
+    "off_H_lambda": [
+     "-3",
+     "-8",
+     "-9",
+     "3"
+    ],
+    "off_H_kernel_dim": 0,
+    "matrix_size": [
+     2,
+     2
+    ]
+   },
+   "U_i": [
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})"
+    ],
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})"
+    ]
+   ],
+   "casimir_factors": 1,
+   "chains": 2,
+   "chains_total": 2,
+   "casimir_equals_chains": true,
+   "c": {
+    "text": "-1",
+    "latex": "-1"
+   },
+   "c_constant": true,
+   "W_equals_c_w": true,
+   "seconds": 0.01
+  },
+  {
+   "beta": [
+    "1/2",
+    "-1/2",
+    "1/2",
+    "1"
+   ],
+   "beta_text": "(d + e1 - e2 + e3)/2",
+   "beta_latex": "\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})",
+   "degree": 1,
+   "generator": "V(101,+)",
+   "f_beta": "V(010,-)",
+   "hyperplane": {
+    "text": "l0 - l1 + l2 - 3/2*l3 - 2",
+    "latex": "l_{0} - l_{1} + l_{2} - \\frac{3}{2} l_{3} - 2",
+    "beta_isotropic": true,
+    "solved": "l3 = 2/3*l0 - 2/3*l1 + 2/3*l2 - 4/3"
+   },
+   "weight_space_dim": 4,
+   "pbw_words_latex": [
+    "f_{\\delta} f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\delta} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}"
+   ],
+   "inv_symbol_criterion": true,
+   "m0_latex": "f_{\\delta} f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+   "top_degree_words": 1,
+   "inv_family_found": true,
+   "inv_family": [
+    {
+     "word_latex": "f_{\\delta} f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "1",
+     "latex": "1"
+    },
+    {
+     "word_latex": "f_{\\delta} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "1/2*(2*l2 + 1)",
+     "latex": "\\frac{1}{2}\\, (2 l_{2} + 1)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-(l3 + 1)",
+     "latex": "-(l_{3} + 1)"
+    },
+    {
+     "word_latex": "f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "-1/2*(2*l2 + 1)*(l3 + 1)",
+     "latex": "-\\frac{1}{2}\\, (2 l_{2} + 1) (l_{3} + 1)"
+    }
+   ],
+   "estar_w_divisible_by_h": true,
+   "quotient_has_nonzero_constant": true,
+   "every_lambda_statement": true,
+   "sing_symbol_criterion": true,
+   "sing_family_on_H": true,
+   "sing_on_H_equals_inv_on_H": true,
+   "point": {
+    "lambda": [
+     "-2",
+     "6",
+     "-8",
+     "-12"
+    ],
+    "kernel_dim": 1,
+    "off_H_lambda": [
+     "-2",
+     "6",
+     "-8",
+     "-11"
+    ],
+    "off_H_kernel_dim": 0,
+    "matrix_size": [
+     5,
+     4
+    ]
+   },
+   "U_i": [
+    [
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})"
+    ],
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})",
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})"
+    ]
+   ],
+   "casimir_factors": 2,
+   "chains": 4,
+   "chains_total": 4,
+   "casimir_equals_chains": true,
+   "c": {
+    "text": "-1/2",
+    "latex": "-\\frac{1}{2}"
+   },
+   "c_constant": true,
+   "W_equals_c_w": true,
+   "seconds": 0.01
+  },
+  {
+   "beta": [
+    "1/2",
+    "1/2",
+    "-1/2",
+    "-1"
+   ],
+   "beta_text": "(-d + e1 + e2 - e3)/2",
+   "beta_latex": "\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})",
+   "degree": 1,
+   "generator": "V(110,-)",
+   "f_beta": "V(001,+)",
+   "hyperplane": {
+    "text": "l0 + l1 - l2 + 3/2*l3 + 3",
+    "latex": "l_{0} + l_{1} - l_{2} + \\frac{3}{2} l_{3} + 3",
+    "beta_isotropic": true,
+    "solved": "l3 = -2/3*l0 - 2/3*l1 + 2/3*l2 - 2"
+   },
+   "weight_space_dim": 4,
+   "pbw_words_latex": [
+    "f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}"
+   ],
+   "inv_symbol_criterion": true,
+   "m0_latex": "f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+   "top_degree_words": 1,
+   "inv_family_found": true,
+   "inv_family": [
+    {
+     "word_latex": "f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "1",
+     "latex": "1"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "1/2*(2*l1 + 3)",
+     "latex": "\\frac{1}{2}\\, (2 l_{1} + 3)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "l1 - l2",
+     "latex": "l_{1} - l_{2}"
+    },
+    {
+     "word_latex": "f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-1/2*(2*l1 + 3)*(l1 - l2 + 1)",
+     "latex": "-\\frac{1}{2}\\, (2 l_{1} + 3) (l_{1} - l_{2} + 1)"
+    }
+   ],
+   "estar_w_divisible_by_h": true,
+   "quotient_has_nonzero_constant": true,
+   "every_lambda_statement": true,
+   "sing_symbol_criterion": true,
+   "sing_family_on_H": true,
+   "sing_on_H_equals_inv_on_H": true,
+   "point": {
+    "lambda": [
+     "0",
+     "-8",
+     "-2",
+     "2"
+    ],
+    "kernel_dim": 1,
+    "off_H_lambda": [
+     "0",
+     "-8",
+     "-2",
+     "3"
+    ],
+    "off_H_kernel_dim": 0,
+    "matrix_size": [
+     5,
+     4
+    ]
+   },
+   "U_i": [
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})",
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})"
+    ],
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})"
+    ]
+   ],
+   "casimir_factors": 2,
+   "chains": 4,
+   "chains_total": 4,
+   "casimir_equals_chains": true,
+   "c": {
+    "text": "-1",
+    "latex": "-1"
+   },
+   "c_constant": true,
+   "W_equals_c_w": true,
+   "seconds": 0.02
+  },
+  {
+   "beta": [
+    "1/2",
+    "1/2",
+    "-1/2",
+    "1"
+   ],
+   "beta_text": "(d + e1 + e2 - e3)/2",
+   "beta_latex": "\\tfrac{1}{2}(\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})",
+   "degree": 1,
+   "generator": "V(110,+)",
+   "f_beta": "V(001,-)",
+   "hyperplane": {
+    "text": "l0 + l1 - l2 - 3/2*l3",
+    "latex": "l_{0} + l_{1} - l_{2} - \\frac{3}{2} l_{3}",
+    "beta_isotropic": true,
+    "solved": "l3 = 2/3*l0 + 2/3*l1 - 2/3*l2"
+   },
+   "weight_space_dim": 8,
+   "pbw_words_latex": [
+    "f_{\\delta} f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\delta} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\delta} f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\delta} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}"
+   ],
+   "inv_symbol_criterion": true,
+   "m0_latex": "f_{\\delta} f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+   "top_degree_words": 1,
+   "inv_family_found": true,
+   "inv_family": [
+    {
+     "word_latex": "f_{\\delta} f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "1",
+     "latex": "1"
+    },
+    {
+     "word_latex": "f_{\\delta} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "1/2*(2*l1 + 3)",
+     "latex": "\\frac{1}{2}\\, (2 l_{1} + 3)"
+    },
+    {
+     "word_latex": "f_{\\delta} f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "l1 - l2",
+     "latex": "l_{1} - l_{2}"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-(l3 + 1)",
+     "latex": "-(l_{3} + 1)"
+    },
+    {
+     "word_latex": "f_{\\delta} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-1/2*(2*l1 + 3)*(l1 - l2 + 1)",
+     "latex": "-\\frac{1}{2}\\, (2 l_{1} + 3) (l_{1} - l_{2} + 1)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "-1/2*(2*l1 + 3)*(l3 + 1)",
+     "latex": "-\\frac{1}{2}\\, (2 l_{1} + 3) (l_{3} + 1)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-(l1 - l2)*(l3 + 1)",
+     "latex": "-(l_{1} - l_{2}) (l_{3} + 1)"
+    },
+    {
+     "word_latex": "f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "1/2*(2*l1 + 3)*(l1 - l2 + 1)*(l3 + 1)",
+     "latex": "\\frac{1}{2}\\, (2 l_{1} + 3) (l_{1} - l_{2} + 1) (l_{3} + 1)"
+    }
+   ],
+   "estar_w_divisible_by_h": true,
+   "quotient_has_nonzero_constant": true,
+   "every_lambda_statement": true,
+   "sing_symbol_criterion": true,
+   "sing_family_on_H": true,
+   "sing_on_H_equals_inv_on_H": true,
+   "point": {
+    "lambda": [
+     "-4",
+     "4",
+     "3",
+     "-2"
+    ],
+    "kernel_dim": 1,
+    "off_H_lambda": [
+     "-4",
+     "4",
+     "3",
+     "-1"
+    ],
+    "off_H_kernel_dim": 0,
+    "matrix_size": [
+     12,
+     8
+    ]
+   },
+   "U_i": [
+    [
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})",
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})"
+    ],
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})",
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})"
+    ]
+   ],
+   "casimir_factors": 3,
+   "chains": 8,
+   "chains_total": 8,
+   "casimir_equals_chains": true,
+   "c": {
+    "text": "-1/2",
+    "latex": "-\\frac{1}{2}"
+   },
+   "c_constant": true,
+   "W_equals_c_w": true,
+   "seconds": 0.04
+  },
+  {
+   "beta": [
+    "1/2",
+    "1/2",
+    "1/2",
+    "-1"
+   ],
+   "beta_text": "(-d + e1 + e2 + e3)/2",
+   "beta_latex": "\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+   "degree": 1,
+   "generator": "V(111,-)",
+   "f_beta": "V(000,+)",
+   "hyperplane": {
+    "text": "l0 + l1 + l2 + 3/2*l3 + 4",
+    "latex": "l_{0} + l_{1} + l_{2} + \\frac{3}{2} l_{3} + 4",
+    "beta_isotropic": true,
+    "solved": "l3 = -2/3*l0 - 2/3*l1 - 2/3*l2 - 8/3"
+   },
+   "weight_space_dim": 7,
+   "pbw_words_latex": [
+    "f_{\\epsilon_{3}}^{2} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\epsilon_{3}} f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\epsilon_{2} + \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})}"
+   ],
+   "inv_symbol_criterion": true,
+   "m0_latex": "f_{\\epsilon_{3}}^{2} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+   "top_degree_words": 1,
+   "inv_family_found": true,
+   "inv_family": [
+    {
+     "word_latex": "f_{\\epsilon_{3}}^{2} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "1",
+     "latex": "1"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "l1 + l2 + 2",
+     "latex": "l_{1} + l_{2} + 2"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{3}} f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "l1 - l2",
+     "latex": "l_{1} - l_{2}"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-1/2*(2*l1 + 3)*(l1 + l2 + 2)",
+     "latex": "-\\frac{1}{2}\\, (2 l_{1} + 3) (l_{1} + l_{2} + 2)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "-1/2*(2*l2 + 1)*(l1 + l2 + 2)",
+     "latex": "-\\frac{1}{2}\\, (2 l_{2} + 1) (l_{1} + l_{2} + 2)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{2} + \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-(2*l2 + 1)*(l1 + 1)",
+     "latex": "-(2 l_{2} + 1) (l_{1} + 1)"
+    },
+    {
+     "word_latex": "f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "-1/4*(2*l1 + 3)*(2*l2 + 1)*(l1 + l2 + 2)",
+     "latex": "-\\frac{1}{4}\\, (2 l_{1} + 3) (2 l_{2} + 1) (l_{1} + l_{2} + 2)"
+    }
+   ],
+   "estar_w_divisible_by_h": true,
+   "quotient_has_nonzero_constant": true,
+   "every_lambda_statement": true,
+   "sing_symbol_criterion": true,
+   "sing_family_on_H": true,
+   "sing_on_H_equals_inv_on_H": true,
+   "point": {
+    "lambda": [
+     "6",
+     "9",
+     "-1",
+     "-12"
+    ],
+    "kernel_dim": 1,
+    "off_H_lambda": [
+     "6",
+     "9",
+     "-1",
+     "-11"
+    ],
+    "off_H_kernel_dim": 0,
+    "matrix_size": [
+     9,
+     7
+    ]
+   },
+   "U_i": [
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})",
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})",
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})"
+    ],
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})"
+    ]
+   ],
+   "casimir_factors": 3,
+   "chains": 8,
+   "chains_total": 8,
+   "casimir_equals_chains": true,
+   "c": {
+    "text": "1",
+    "latex": "1"
+   },
+   "c_constant": true,
+   "W_equals_c_w": true,
+   "seconds": 0.04
+  },
+  {
+   "beta": [
+    "1/2",
+    "1/2",
+    "1/2",
+    "1"
+   ],
+   "beta_text": "(d + e1 + e2 + e3)/2",
+   "beta_latex": "\\tfrac{1}{2}(\\delta + \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+   "degree": 1,
+   "generator": "V(111,+)",
+   "f_beta": "V(000,-)",
+   "hyperplane": {
+    "text": "l0 + l1 + l2 - 3/2*l3 + 1",
+    "latex": "l_{0} + l_{1} + l_{2} - \\frac{3}{2} l_{3} + 1",
+    "beta_isotropic": true,
+    "solved": "l3 = 2/3*l0 + 2/3*l1 + 2/3*l2 + 2/3"
+   },
+   "weight_space_dim": 14,
+   "pbw_words_latex": [
+    "f_{\\delta} f_{\\epsilon_{3}}^{2} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\delta} f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\delta} f_{\\epsilon_{3}} f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\epsilon_{3}}^{2} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\delta} f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\delta} f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\delta} f_{\\epsilon_{2} + \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\epsilon_{3}} f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\delta} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+    "f_{\\epsilon_{2} + \\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+    "f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})}"
+   ],
+   "inv_symbol_criterion": true,
+   "m0_latex": "f_{\\delta} f_{\\epsilon_{3}}^{2} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+   "top_degree_words": 1,
+   "inv_family_found": true,
+   "inv_family": [
+    {
+     "word_latex": "f_{\\delta} f_{\\epsilon_{3}}^{2} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "1",
+     "latex": "1"
+    },
+    {
+     "word_latex": "f_{\\delta} f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "l1 + l2 + 2",
+     "latex": "l_{1} + l_{2} + 2"
+    },
+    {
+     "word_latex": "f_{\\delta} f_{\\epsilon_{3}} f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "l1 - l2",
+     "latex": "l_{1} - l_{2}"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{3}}^{2} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-(l3 + 1)",
+     "latex": "-(l_{3} + 1)"
+    },
+    {
+     "word_latex": "f_{\\delta} f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-1/2*(2*l1 + 3)*(l1 + l2 + 2)",
+     "latex": "-\\frac{1}{2}\\, (2 l_{1} + 3) (l_{1} + l_{2} + 2)"
+    },
+    {
+     "word_latex": "f_{\\delta} f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "-1/2*(2*l2 + 1)*(l1 + l2 + 2)",
+     "latex": "-\\frac{1}{2}\\, (2 l_{2} + 1) (l_{1} + l_{2} + 2)"
+    },
+    {
+     "word_latex": "f_{\\delta} f_{\\epsilon_{2} + \\epsilon_{3}} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-(2*l2 + 1)*(l1 + 1)",
+     "latex": "-(2 l_{2} + 1) (l_{1} + 1)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{3}} f_{\\epsilon_{2} - \\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "-(l1 + l2 + 2)*(l3 + 1)",
+     "latex": "-(l_{1} + l_{2} + 2) (l_{3} + 1)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{3}} f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "-(l1 - l2)*(l3 + 1)",
+     "latex": "-(l_{1} - l_{2}) (l_{3} + 1)"
+    },
+    {
+     "word_latex": "f_{\\delta} f_{\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "-1/4*(2*l1 + 3)*(2*l2 + 1)*(l1 + l2 + 2)",
+     "latex": "-\\frac{1}{4}\\, (2 l_{1} + 3) (2 l_{2} + 1) (l_{1} + l_{2} + 2)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "1/2*(2*l1 + 3)*(l1 + l2 + 2)*(l3 + 1)",
+     "latex": "\\frac{1}{2}\\, (2 l_{1} + 3) (l_{1} + l_{2} + 2) (l_{3} + 1)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{2}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "1/2*(2*l2 + 1)*(l1 + l2 + 2)*(l3 + 1)",
+     "latex": "\\frac{1}{2}\\, (2 l_{2} + 1) (l_{1} + l_{2} + 2) (l_{3} + 1)"
+    },
+    {
+     "word_latex": "f_{\\epsilon_{2} + \\epsilon_{3}} f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})}",
+     "text": "(2*l2 + 1)*(l1 + 1)*(l3 + 1)",
+     "latex": "(2 l_{2} + 1) (l_{1} + 1) (l_{3} + 1)"
+    },
+    {
+     "word_latex": "f_{\\tfrac{1}{2}(\\delta + \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})}",
+     "text": "1/4*(2*l1 + 3)*(2*l2 + 1)*(l1 + l2 + 2)*(l3 + 1)",
+     "latex": "\\frac{1}{4}\\, (2 l_{1} + 3) (2 l_{2} + 1) (l_{1} + l_{2} + 2) (l_{3} + 1)"
+    }
+   ],
+   "estar_w_divisible_by_h": true,
+   "quotient_has_nonzero_constant": true,
+   "every_lambda_statement": true,
+   "sing_symbol_criterion": true,
+   "sing_family_on_H": true,
+   "sing_on_H_equals_inv_on_H": true,
+   "point": {
+    "lambda": [
+     "6",
+     "-4",
+     "6",
+     "6"
+    ],
+    "kernel_dim": 1,
+    "off_H_lambda": [
+     "6",
+     "-4",
+     "6",
+     "7"
+    ],
+    "off_H_kernel_dim": 0,
+    "matrix_size": [
+     22,
+     14
+    ]
+   },
+   "U_i": [
+    [
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})",
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})",
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})"
+    ],
+    [
+     "\\tfrac{1}{2}(\\delta - \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})",
+     "\\tfrac{1}{2}(-\\delta - \\epsilon_{1} - \\epsilon_{2} - \\epsilon_{3})"
+    ]
+   ],
+   "casimir_factors": 4,
+   "chains": 16,
+   "chains_total": 16,
+   "casimir_equals_chains": true,
+   "c": {
+    "text": "1/2",
+    "latex": "\\frac{1}{2}"
+   },
+   "c_constant": true,
+   "W_equals_c_w": true,
+   "seconds": 0.04
+  }
+ ]
+}

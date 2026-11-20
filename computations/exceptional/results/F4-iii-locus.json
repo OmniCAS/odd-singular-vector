@@ -1,0 +1,70 @@
+[
+ {
+  "beta": "(-d + e1 + e2 + e3)/2",
+  "beta_latex": "\\tfrac{1}{2}(-\\delta + \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+  "words": 16,
+  "equations": 28,
+  "hyperplane": "l3 = -2/3*l0 - 2/3*l1 - 2/3*l2 - 2",
+  "generic_rank": 15,
+  "generic_nullity_on_H": 1,
+  "minors_used": 30,
+  "minor_degrees": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "ideal_of_minors_is_unit": true,
+  "groebner_basis": [
+   "1"
+  ],
+  "seconds": 0.2,
+  "full_minors_divisible_by_h": true,
+  "full_minors_used": 17,
+  "refinement_rounds": 1,
+  "h_multiplicity_in_minors": [
+   1
+  ],
+  "off_H_full_rank_certified": true
+ },
+ {
+  "beta": "(d + e1 + e2 + e3)/2",
+  "beta_latex": "\\tfrac{1}{2}(\\delta + \\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3})",
+  "words": 31,
+  "equations": 55,
+  "hyperplane": "l3 = 2/3*l0 + 2/3*l1 + 2/3*l2",
+  "generic_rank": 30,
+  "generic_nullity_on_H": 1,
+  "minors_used": 58,
+  "minor_degrees": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "ideal_of_minors_is_unit": true,
+  "groebner_basis": [
+   "1"
+  ],
+  "seconds": 6.0,
+  "full_minors_divisible_by_h": true,
+  "full_minors_used": 18,
+  "refinement_rounds": 1,
+  "h_multiplicity_in_minors": [
+   1
+  ],
+  "off_H_full_rank_certified": true
+ }
+]

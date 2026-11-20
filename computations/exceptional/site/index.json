@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d21-e1pe2pe3",
+  "algebra_latex": "D(2,1;\\alpha)",
+  "beta_latex": "\\epsilon_{1} + \\epsilon_{2} + \\epsilon_{3}",
+  "chains": 4,
+  "weight_space_dim": 4,
+  "c_latex": "1",
+  "agree": true
+ },
+ {
+  "id": "g3-d",
+  "algebra_latex": "G(3)",
+  "beta_latex": "\\delta",
+  "chains": 8,
+  "weight_space_dim": 7,
+  "c_latex": "-\\frac{4}{9}",
+  "agree": true
+ },
+ {
+  "id": "f4i-dme1pe2me3",
+  "algebra_latex": "F(4)",
+  "beta_latex": "\\tfrac{1}{2}(\\delta - \\epsilon_{1} + \\epsilon_{2} - \\epsilon_{3})",
+  "chains": 4,
+  "weight_space_dim": 4,
+  "c_latex": "-1",
+  "agree": true
+ },
+ {
+  "id": "f4i-dpe1me2pe3",
+  "algebra_latex": "F(4)",
+  "beta_latex": "\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})",
+  "chains": 20,
+  "weight_space_dim": 14,
+  "c_latex": "-\\frac{1}{2}\\, (2 l_{0} - 2 l_{1} + 2 l_{2} + 3)",
+  "agree": true
+ },
+ {
+  "id": "f4ii-dpe1me2pe3",
+  "algebra_latex": "F(4)",
+  "beta_latex": "\\tfrac{1}{2}(\\delta + \\epsilon_{1} - \\epsilon_{2} + \\epsilon_{3})",
+  "chains": 4,
+  "weight_space_dim": 4,
+  "c_latex": "-\\frac{1}{2}",
+  "agree": true
+ }
+]
