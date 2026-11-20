@@ -45,7 +45,7 @@ uv pip install --python .venv/bin/python passagemath-singular==10.8.14 passagema
 Do not install `passagemath-symbolics` into the same environment: with it, some multivariate computations in
 libsingular crashed on this machine.
 
-Measured on macOS arm64 (2026-11-19): `run.py` 5.5 s for all 7 cases and 47 roots, `f4iii_locus.py` 7.8 s,
+Measured on macOS arm64 (2026-11-19): `run.py` 5.5 s for all 7 cases and 43 roots, `f4iii_locus.py` 7.8 s,
 `worked.py` 4.9 s, each with at most 200 MB of memory. The largest system has 42 unknowns (F(4) (i),
 β = ½(δ+ε₁+ε₂+ε₃)). Nothing is large, so no system of equations is exported for later: every one is solved
 here.

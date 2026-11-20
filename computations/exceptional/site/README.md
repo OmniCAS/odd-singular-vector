@@ -6,7 +6,7 @@ the site's `node_modules/katex`). The chain-sum formula is the classical lowerin
 
 | File | Content |
 | --- | --- |
-| `experiment.json` | One record, fields as `content/sage/experiments/*.json`: `id` (`exceptional-singular-vectors`), `title`, `question`, `method`, `scale`, `result`, `outcome` (`confirmed`), `reproduce`, `generated_at`, `rows` (one per case and odd positive root, 47 rows), `f4_iii_degree3` (the two roots of F(4) (iii) in degree 3) |
+| `experiment.json` | One record, fields as `content/sage/experiments/*.json`: `id` (`exceptional-singular-vectors`), `title`, `question`, `method`, `scale`, `result`, `outcome` (`confirmed`), `reproduce`, `generated_at`, `rows` (one per case and odd positive root, 43 rows), `f4_iii_degree3` (the two roots of F(4) (iii) in degree 3) |
 | `index.json` | The five worked displays |
 | `<id>.json` | One worked display (below) |
 
