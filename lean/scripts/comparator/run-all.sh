@@ -18,10 +18,11 @@
 #   comparator/osp-eps.json          osp(2M|2N), Borel subalgebra with the eps's first, roots eps_p +- delta_q: weight, primitive, not zero, spans, Hom = C, zero off the hyperplane
 #   comparator/d21.json              D(2,1;alpha), Borel subalgebra of Table 3, roots eps_1 +- eps_2 +- eps_3: weight, primitive, not zero, spans, Hom = C, zero off the hyperplane
 #   comparator/g3.json               G(3), Borel subalgebra of Table 3, the seven odd positive roots delta + mu: singular vectors form a line on 2 (lam + rho, beta) = (beta, beta), Hom = C, zero and Hom = 0 off it
+#   comparator/f4.json               F(4), distinguished Borel subalgebra (row (i) of Table 3), the eight odd positive roots (delta +- eps_1 +- eps_2 +- eps_3)/2: singular vectors form a line on the hyperplane, Hom = C, zero and Hom = 0 off it
 #   comparator/osp-off-hyperplane.json  off the hyperplane 2 (lam + rho, beta) = (beta, beta): no singular vector of weight lam - beta, Hom = 0; roots delta_s +- eps_t and delta_s
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json comparator/osp-unique.json comparator/osp-plus-unique.json comparator/osp-plus.json comparator/osp-conjecture.json comparator/osp-chain.json comparator/osp-chain-zero.json comparator/osp-chain-unique.json comparator/osp-chain-deriv.json comparator/osp-off-hyperplane.json comparator/osp-chain-unique-all.json comparator/osp-eps.json comparator/d21.json comparator/g3.json; do
+for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json comparator/osp-unique.json comparator/osp-plus-unique.json comparator/osp-plus.json comparator/osp-conjecture.json comparator/osp-chain.json comparator/osp-chain-zero.json comparator/osp-chain-unique.json comparator/osp-chain-deriv.json comparator/osp-off-hyperplane.json comparator/osp-chain-unique-all.json comparator/osp-eps.json comparator/d21.json comparator/g3.json comparator/f4.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done
