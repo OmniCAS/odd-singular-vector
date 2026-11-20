@@ -75,7 +75,7 @@ function siteNav() {
       { route: "computations", href: "#/computations", label: tr("计算核对", "Computed checks"), hint: tr("公式的验证、从小情形猜公式、osp 型的消元：算出来的，不是证明", "Checking the formula, guessing it from small cases, elimination for osp: computed, not proved") },
       { route: "experiments", href: "#/experiments", label: tr("SageMath 实验", "SageMath experiments"), hint: tr("Conjecture 8 推到 401 个情形、公式与 Example 10 的重算、猜测 C1", "Conjecture 8 in 401 cases, the formula and Example 10 recomputed, conjecture C1") },
       { route: "cases", href: "#/cases", label: tr("案例", "Cases"), hint: tr("28 个 osp 奇异向量的逐项数据", "The singular vectors of 28 cases of osp, term by term") },
-      { route: "worked", href: "#/worked", label: tr("公式演算", "Worked examples"), hint: tr("链和公式代入 6 个例子，逐步算到 c₀·v，与 SageMath 直接求解对比", "The chain-sum formula in 6 examples, step by step down to c₀·v, against the direct solution in SageMath") },
+      { route: "worked", href: "#/worked", label: tr("公式演算", "Worked examples"), hint: tr("osp 的链和公式代入 6 个例子、例外型的 Casimir 乘积代入 5 个例子，逐步算到 c·v，与直接求解对比；例外型全部 43 个奇正根的表", "The chain-sum formula in 6 examples for osp and the Casimir product in 5 for the exceptional types, step by step down to c·v, against the direct solution; a table of all 43 odd positive roots of the exceptional types") },
     ] },
     { id: "concepts", label: tr("概念", "Concepts"), items: [
       { route: "list", href: "#/list", label: tr("概念检索", "Browse concepts"), hint: tr("按层级、类型、状态筛选全部概念", "All concepts, filtered by layer, kind and status") },
@@ -192,9 +192,9 @@ const OVERVIEW_DOCS = {
     file: "worked",
     get crumb() { return tr("公式演算", "Worked examples"); },
     get title() { return tr("公式演算：链和公式与直接求解的对比", "Worked examples: the chain-sum formula against the direct solution"); },
-    get subtitle() { return tr("6 个例子，逐步写成 W = … = c₀·v，再与 SageMath 直接解出的奇异向量对比；全部是算出来的演示，不是证明", "6 examples written out step by step as W = … = c₀·v and compared with the singular vector SageMath solves for directly; all computed demonstrations, not proofs"); },
+    get subtitle() { return tr("osp 的 6 个例子与例外型的 5 个例子，逐步写成 W = … = c·v，再与直接解出的奇异向量对比；另有例外型全部 43 个奇正根的表；全部是算出来的，不是证明", "6 examples for osp and 5 for the exceptional types, written out step by step as W = … = c·v and compared with the singular vector solved for directly, and a table of all 43 odd positive roots of the exceptional types; all computed, not proved"); },
     get other() { return [["experiments", tr("SageMath 实验", "SageMath experiments")], ["cases", tr("案例", "Cases")], ["classification", tr("各型的现状", "The state of each type")]]; },
-    concepts: ["chain-formula", "conjecture-8", "proposition-9", "example-10", "osp", "singular-vector"],
+    concepts: ["chain-formula", "conjecture-8", "proposition-9", "example-10", "osp", "singular-vector", "borel-subalgebras", "superalgebra-classification"],
   },
   cases: {
     file: "cases",

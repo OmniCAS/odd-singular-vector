@@ -3950,3 +3950,15 @@ h1 .book-num {
 .worked-vec {
   font-variant-numeric: tabular-nums;
 }
+
+/* The table of all odd positive roots of the exceptional types (#/worked): one header row per case,
+   which may wrap (the simple roots are long). */
+.worked-table tr.worked-group th {
+  white-space: normal;
+  font-weight: 600;
+}
+
+.worked-table tr.worked-group th small {
+  color: var(--muted);
+  font-weight: 400;
+}

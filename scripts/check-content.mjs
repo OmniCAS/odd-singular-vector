@@ -275,6 +275,63 @@ for (const file of ["book/intro.md", "en/book/intro.md"]) {
   }
   walk("worked/index", index);
   if (formulas < 100) warn(`content/worked: only ${formulas} formulas found`);
+
+  // The exceptional types (computations/exceptional/site/, read by src/worked.js; the texts under
+  // `exceptional` and `cases` of the two worked.yaml): every example has its file, its texts in both
+  // languages, and the case its file names; every case of the experiment has a label in both
+  // languages; every LaTeX string renders; every file is marked computed.
+  const excDir = path.join(root, "computations", "exceptional", "site");
+  const excIndex = JSON.parse(fs.readFileSync(path.join(excDir, "index.json"), "utf8"));
+  const excExperiment = JSON.parse(fs.readFileSync(path.join(excDir, "experiment.json"), "utf8"));
+  const zhAll = yaml.load(fs.readFileSync(path.join(contentDir, "worked.yaml"), "utf8"));
+  const enAll = yaml.load(fs.readFileSync(path.join(contentDir, "en", "worked.yaml"), "utf8"));
+  const zhExc = zhAll.exceptional ?? [], enExc = enAll.exceptional ?? {};
+  const zhCases = zhAll.cases ?? [], enCases = enAll.cases ?? {};
+  const excIds = new Set(excIndex.map((entry) => entry.id));
+  const zhExcIds = new Set(zhExc.map((entry) => entry.id));
+  for (const id of excIds) {
+    if (!zhExcIds.has(id)) err(`worked.yaml: no text for exceptional example ${id}`);
+    if (!enExc[id]) err(`en/worked.yaml: no text for exceptional example ${id}`);
+  }
+  for (const id of zhExcIds) if (!excIds.has(id)) err(`worked.yaml: ${id} is not in computations/exceptional/site/index.json`);
+  for (const id of Object.keys(enExc)) if (!excIds.has(id)) err(`en/worked.yaml: ${id} is not in computations/exceptional/site/index.json`);
+  for (const id of [...ids].filter((id) => excIds.has(id))) err(`worked: example id ${id} is used twice`);
+  const english = (where, value) => {
+    text(where, value);
+    if (/[一-鿿]/.test(String(value ?? "").replace(/\\\([\s\S]*?\\\)/g, ""))) err(`${where}: Chinese in the English text`);
+  };
+  for (const entry of zhExc) {
+    for (const key of ["note", "coordinates", "status"]) text(`worked.yaml exceptional ${entry.id}.${key}`, entry[key]);
+    (entry.extras ?? []).forEach((line, i) => text(`worked.yaml exceptional ${entry.id}.extras[${i}]`, line));
+    if (!entry.algebra) err(`worked.yaml exceptional ${entry.id}: no algebra`);
+    try { katex.renderToString(entry.borel_latex ?? "", { throwOnError: true, strict: "ignore" }); }
+    catch (e) { err(`worked.yaml exceptional ${entry.id}.borel_latex: KaTeX error: ${e.message.split("\n")[0]}`); }
+    const file = path.join(excDir, `${entry.id}.json`);
+    if (fs.existsSync(file) && JSON.parse(fs.readFileSync(file, "utf8")).case !== entry.case) err(`worked.yaml exceptional ${entry.id}: case ${entry.case} is not the case of its data`);
+  }
+  for (const [id, entry] of Object.entries(enExc)) {
+    for (const key of ["note", "coordinates", "status"]) english(`en/worked.yaml exceptional ${id}.${key}`, entry[key]);
+    (entry.extras ?? []).forEach((line, i) => english(`en/worked.yaml exceptional ${id}.extras[${i}]`, line));
+  }
+  const caseIds = new Set(zhCases.map((entry) => entry.id));
+  for (const row of excExperiment.rows ?? []) if (!caseIds.has(row.case)) err(`worked.yaml cases: no label for case ${row.case}`);
+  for (const entry of zhCases) {
+    text(`worked.yaml cases ${entry.id}.label`, entry.label);
+    if (!enCases[entry.id]) err(`en/worked.yaml cases: no label for ${entry.id}`);
+    else english(`en/worked.yaml cases ${entry.id}.label`, enCases[entry.id].label);
+    try { katex.renderToString(entry.simple_roots_latex ?? "", { throwOnError: true, strict: "ignore" }); }
+    catch (e) { err(`worked.yaml cases ${entry.id}.simple_roots_latex: KaTeX error: ${e.message.split("\n")[0]}`); }
+    if (!(excExperiment.rows ?? []).some((row) => row.case === entry.id)) err(`worked.yaml cases: ${entry.id} has no rows in the experiment`);
+  }
+  for (const id of excIds) {
+    const file = path.join(excDir, `${id}.json`);
+    if (!fs.existsSync(file)) { err(`computations/exceptional/site/${id}.json is missing`); continue; }
+    const data = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (data.status !== "computed") err(`computations/exceptional/site/${id}.json: status must be "computed"`);
+    walk(`exceptional/${id}`, data);
+  }
+  walk("exceptional/index", excIndex);
+  walk("exceptional/experiment", excExperiment);
 }
 
 for (const w of warnings) console.log(`warn: ${w}`);

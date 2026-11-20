@@ -29,3 +29,80 @@ examples:
   - id: osp3-2-d1
     note: "非迷向根 \\(\\delta_1\\)：超平面是 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)；\\(c_0=-1\\)。"
     extras: []
+
+# The exceptional types (#/worked, #/worked/<id> as well; src/worked.js). The data are in the
+# repository's computations/exceptional/site/ (made by computations/exceptional/worked.py, read
+# from there, not copied; its README.md lists the fields). One entry per example of its index.json,
+# numbered after the six above. Everything here is COMPUTED, not proved.
+#   case:        the case of computations/exceptional (D21, G3, F4-i, F4-ii, …)
+#   algebra:     plain text for the page title
+#   borel_latex: LaTeX put after the algebra in the title ("" for the only Borel of the data)
+#   coordinates: what l_i is, and f_γ
+#   status:      what is certified in Lean, what is on paper (Markdown, links allowed)
+exceptional:
+  - id: d21-e1pe2pe3
+    case: D21
+    algebra: "D(2,1;α)"
+    borel_latex: ""
+    note: "\\(\\alpha\\) 是未定元；\\([\\mathfrak g_0,\\mathfrak g_0]=\\mathfrak{sl}(2)\\oplus\\mathfrak{sl}(2)\\) 有两个单理想，所以 \\(W\\) 是链对之和；\\(c=1\\)。"
+    extras: []
+    coordinates: "\\(l_i=\\lambda(H_i)\\)（\\(i=0,1,2\\)，\\(H_i\\) 属于 \\(\\epsilon_{i+1}\\) 的那个 \\(\\mathfrak{sl}(2)\\)），与 Lean 的可信定义是同一套坐标；\\(f_\\gamma\\) 是权为 \\(-\\gamma\\) 的奇基向量。"
+    status: "一般的结论（对每个 \\(\\alpha\\)，连同两个 \\(\\mathfrak{sl}(2)\\) 的移位 Casimir 之积的公式）已在 Lean 里认证，见登记表的 [\\(D(2,1;\\alpha)\\)](#/lean/item/d21)；这一页是另一套程序的精确计算，不是那个证明。"
+  - id: g3-d
+    case: G3
+    algebra: "G(3)"
+    borel_latex: ""
+    note: "非迷向的奇根 \\(\\delta\\)（\\(2\\delta\\) 是根）；只有一个单理想 \\(G_2\\)；\\(c=-\\tfrac49\\)。"
+    extras: []
+    coordinates: "\\(l_0=\\lambda(K_0)\\)，\\(l_1=\\lambda(K_1)\\)，\\(l_2=\\lambda(H)\\)，与 Lean 的可信定义是同一套坐标；\\(f_\\gamma\\) 是权为 \\(-\\gamma\\) 的基向量。"
+    status: "\\(\\mathrm{Hom}=\\mathbb C\\) 与超平面之外为零已在 Lean 里认证，见登记表的 [\\(G(3)\\)](#/lean/item/g3)；Lean 陈述不含公式。\\(W\\) 的公式只有纸面证明，这一页是计算。"
+  - id: f4i-dme1pe2me3
+    case: F4-i
+    algebra: "F(4) (i)"
+    borel_latex: "\\ (\\mathrm{i})"
+    note: "标准 Borel，\\([\\mathfrak g_0,\\mathfrak g_0]=\\mathfrak{so}(7)\\)；\\(c=-1\\)，非零常数。"
+    extras: []
+    coordinates: "\\(l_a=\\lambda(T_{aa})\\)（\\(\\epsilon_{a+1}\\) 的系数，\\(a=0,1,2\\)），\\(l_3=\\lambda(H)\\)，与 Lean 的可信定义是同一套坐标；\\(f_\\gamma\\) 是权为 \\(-\\gamma\\) 的基向量。"
+    status: "\\(\\mathrm{Hom}=\\mathbb C\\) 与超平面之外为零已在 Lean 里认证，见登记表的 [\\(F(4)\\)](#/lean/item/f4)；Lean 陈述不含公式。\\(W\\) 的公式只有纸面证明，这一页是计算。"
+  - id: f4i-dpe1me2pe3
+    case: F4-i
+    algebra: "F(4) (i)"
+    borel_latex: "\\ (\\mathrm{i})"
+    note: "标准 Borel 里 \\(c\\) 不是常数的三个根之一：\\(c=K\\,(\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)\\) 在一张超平面上为零，那里改用沿 \\(\\beta\\) 的导数。"
+    extras:
+      - "\\(c=0\\) 上：\\(W=0\\)，\\(\\partial_\\beta W=K(\\bar\\beta,\\bar\\beta)\\,v\\)，\\(K=-2\\)"
+    coordinates: "\\(l_a=\\lambda(T_{aa})\\)（\\(\\epsilon_{a+1}\\) 的系数，\\(a=0,1,2\\)），\\(l_3=\\lambda(H)\\)，与 Lean 的可信定义是同一套坐标；\\(f_\\gamma\\) 是权为 \\(-\\gamma\\) 的基向量；\\(\\bar\\beta\\) 是 \\(\\beta\\) 在 \\(\\mathfrak{so}(7)\\) 的 Cartan 子代数上的限制，\\(\\rho_{\\mathfrak{so}(7)}=\\tfrac52\\epsilon_1+\\tfrac32\\epsilon_2+\\tfrac12\\epsilon_3\\)。"
+    status: "\\(\\mathrm{Hom}=\\mathbb C\\) 与超平面之外为零已在 Lean 里认证，见登记表的 [\\(F(4)\\)](#/lean/item/f4)；Lean 陈述不含公式。\\(W\\) 的公式、它在哪里为零、那里的导数，只有纸面证明，这一页是计算。"
+  - id: f4ii-dpe1me2pe3
+    case: F4-ii
+    algebra: "F(4) (ii)"
+    borel_latex: "\\ (\\mathrm{ii})"
+    note: "第二个只有一个奇单根的 Borel，\\([\\mathfrak g_0,\\mathfrak g_0]=\\mathfrak{sl}(2)\\oplus\\mathfrak{so}(5)\\)：链对之和；\\(c=-\\tfrac12\\)。"
+    extras: []
+    coordinates: "与 \\(F(4)\\) (i) 相同（同一个代数，换了正根）：\\(l_a=\\lambda(T_{aa})\\)，\\(l_3=\\lambda(H)\\)；\\(f_\\gamma\\) 是权为 \\(-\\gamma\\) 的基向量。"
+    status: "这个 Borel 没有写成 Lean；二分与公式都只有纸面证明，这一页是计算。"
+
+# The seven cases of the table of all odd positive roots on #/worked, in the order of the table
+# (`label` Markdown, `simple_roots_latex` with the odd simple root first).
+cases:
+  - id: D21
+    label: "\\(D(2,1;\\alpha)\\)，标准 Borel"
+    simple_roots_latex: "\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3"
+  - id: D21-b2
+    label: "\\(D(2,1;\\alpha)\\)，另一个只有一个奇单根的 Borel"
+    simple_roots_latex: "-\\epsilon_1+\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_3,\\ 2\\epsilon_1"
+  - id: D21-b3
+    label: "\\(D(2,1;\\alpha)\\)，第三个只有一个奇单根的 Borel"
+    simple_roots_latex: "-\\epsilon_1-\\epsilon_2+\\epsilon_3,\\ 2\\epsilon_1,\\ 2\\epsilon_2"
+  - id: G3
+    label: "\\(G(3)\\)，标准 Borel"
+    simple_roots_latex: "\\delta+\\epsilon_3,\\ \\epsilon_1,\\ \\epsilon_2-\\epsilon_1"
+  - id: F4-i
+    label: "\\(F(4)\\) (i)，标准 Borel，\\(\\mathfrak{so}(7)\\)"
+    simple_roots_latex: "\\tfrac12(\\delta-\\epsilon_1-\\epsilon_2-\\epsilon_3),\\ \\epsilon_1-\\epsilon_2,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3"
+  - id: F4-ii
+    label: "\\(F(4)\\) (ii)，\\(\\mathfrak{sl}(2)\\oplus\\mathfrak{so}(5)\\)"
+    simple_roots_latex: "\\tfrac12(\\epsilon_1-\\epsilon_2-\\epsilon_3-\\delta),\\ \\delta,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3"
+  - id: F4-iii
+    label: "\\(F(4)\\) (iii)，\\(\\mathfrak{sl}(2)\\oplus\\mathfrak{sl}(3)\\)，分次深度 4，没有公式"
+    simple_roots_latex: "\\tfrac12(-\\epsilon_1+\\epsilon_2+\\epsilon_3-\\delta),\\ \\delta,\\ \\epsilon_1-\\epsilon_2,\\ \\epsilon_2-\\epsilon_3"

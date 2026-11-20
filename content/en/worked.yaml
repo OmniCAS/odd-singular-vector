@@ -22,3 +22,48 @@ examples:
   osp3-2-d1:
     note: "The non-isotropic root \\(\\delta_1\\): the hyperplane is \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\); \\(c_0=-1\\)."
     extras: []
+
+# The exceptional types (content/worked.yaml has the Chinese texts and the comments).
+exceptional:
+  d21-e1pe2pe3:
+    note: "\\(\\alpha\\) is an indeterminate; \\([\\mathfrak g_0,\\mathfrak g_0]=\\mathfrak{sl}(2)\\oplus\\mathfrak{sl}(2)\\) has two simple ideals, so \\(W\\) is a sum over pairs of chains; \\(c=1\\)."
+    extras: []
+    coordinates: "\\(l_i=\\lambda(H_i)\\) (\\(i=0,1,2\\), with \\(H_i\\) in the copy of \\(\\mathfrak{sl}(2)\\) of \\(\\epsilon_{i+1}\\)), the coordinates of the trusted Lean definitions; \\(f_\\gamma\\) is the odd basis vector of weight \\(-\\gamma\\)."
+    status: "The general statement (for every \\(\\alpha\\), together with the formula as a product of shifted Casimir elements of the two copies of \\(\\mathfrak{sl}(2)\\)) is certified in Lean: see [\\(D(2,1;\\alpha)\\)](#/lean/item/d21) in the registry. This page is an exact computation by a separate program, not that proof."
+  g3-d:
+    note: "The non-isotropic odd root \\(\\delta\\) (\\(2\\delta\\) is a root); a single simple ideal \\(G_2\\); \\(c=-\\tfrac49\\)."
+    extras: []
+    coordinates: "\\(l_0=\\lambda(K_0)\\), \\(l_1=\\lambda(K_1)\\), \\(l_2=\\lambda(H)\\), the coordinates of the trusted Lean definitions; \\(f_\\gamma\\) is the basis vector of weight \\(-\\gamma\\)."
+    status: "\\(\\mathrm{Hom}=\\mathbb C\\) and zero off the hyperplane are certified in Lean: see [\\(G(3)\\)](#/lean/item/g3) in the registry; the Lean statements contain no formula. The formula \\(W\\) has a proof on paper only; this page is a computation."
+  f4i-dme1pe2me3:
+    note: "The distinguished Borel subalgebra, \\([\\mathfrak g_0,\\mathfrak g_0]=\\mathfrak{so}(7)\\); \\(c=-1\\), a non-zero constant."
+    extras: []
+    coordinates: "\\(l_a=\\lambda(T_{aa})\\) (the coefficient of \\(\\epsilon_{a+1}\\), \\(a=0,1,2\\)), \\(l_3=\\lambda(H)\\), the coordinates of the trusted Lean definitions; \\(f_\\gamma\\) is the basis vector of weight \\(-\\gamma\\)."
+    status: "\\(\\mathrm{Hom}=\\mathbb C\\) and zero off the hyperplane are certified in Lean: see [\\(F(4)\\)](#/lean/item/f4) in the registry; the Lean statements contain no formula. The formula \\(W\\) has a proof on paper only; this page is a computation."
+  f4i-dpe1me2pe3:
+    note: "One of the three roots of the distinguished Borel subalgebra for which \\(c\\) is not constant: \\(c=K\\,(\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)\\) vanishes on a hyperplane, and there the derivative along \\(\\beta\\) is used instead."
+    extras:
+      - "On \\(c=0\\): \\(W=0\\), \\(\\partial_\\beta W=K(\\bar\\beta,\\bar\\beta)\\,v\\), \\(K=-2\\)"
+    coordinates: "\\(l_a=\\lambda(T_{aa})\\) (the coefficient of \\(\\epsilon_{a+1}\\), \\(a=0,1,2\\)), \\(l_3=\\lambda(H)\\), the coordinates of the trusted Lean definitions; \\(f_\\gamma\\) is the basis vector of weight \\(-\\gamma\\); \\(\\bar\\beta\\) is the restriction of \\(\\beta\\) to the Cartan subalgebra of \\(\\mathfrak{so}(7)\\), and \\(\\rho_{\\mathfrak{so}(7)}=\\tfrac52\\epsilon_1+\\tfrac32\\epsilon_2+\\tfrac12\\epsilon_3\\)."
+    status: "\\(\\mathrm{Hom}=\\mathbb C\\) and zero off the hyperplane are certified in Lean: see [\\(F(4)\\)](#/lean/item/f4) in the registry; the Lean statements contain no formula. The formula \\(W\\), where it vanishes and the derivative there have proofs on paper only; this page is a computation."
+  f4ii-dpe1me2pe3:
+    note: "The second Borel subalgebra with one odd simple root, \\([\\mathfrak g_0,\\mathfrak g_0]=\\mathfrak{sl}(2)\\oplus\\mathfrak{so}(5)\\): a sum over pairs of chains; \\(c=-\\tfrac12\\)."
+    extras: []
+    coordinates: "As for \\(F(4)\\) (i) (the same algebra with other positive roots): \\(l_a=\\lambda(T_{aa})\\), \\(l_3=\\lambda(H)\\); \\(f_\\gamma\\) is the basis vector of weight \\(-\\gamma\\)."
+    status: "This Borel subalgebra is not written in Lean; the dichotomy and the formula have proofs on paper only, and this page is a computation."
+
+cases:
+  D21:
+    label: "\\(D(2,1;\\alpha)\\), distinguished Borel subalgebra"
+  D21-b2:
+    label: "\\(D(2,1;\\alpha)\\), another Borel subalgebra with one odd simple root"
+  D21-b3:
+    label: "\\(D(2,1;\\alpha)\\), the third Borel subalgebra with one odd simple root"
+  G3:
+    label: "\\(G(3)\\), distinguished Borel subalgebra"
+  F4-i:
+    label: "\\(F(4)\\) (i), distinguished Borel subalgebra, \\(\\mathfrak{so}(7)\\)"
+  F4-ii:
+    label: "\\(F(4)\\) (ii), \\(\\mathfrak{sl}(2)\\oplus\\mathfrak{so}(5)\\)"
+  F4-iii:
+    label: "\\(F(4)\\) (iii), \\(\\mathfrak{sl}(2)\\oplus\\mathfrak{sl}(3)\\), grading of depth 4, no formula"
