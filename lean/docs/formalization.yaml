@@ -40,7 +40,7 @@ groups:
   summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 之外，三类根都没有奇异向量、Hom 为零，也已证并认证。另一个 Borel（\(\epsilon\) 在前，\(C\) 型的标准 Borel）的 \(\epsilon_p\pm\delta_q\)：链和公式、张成、\(\mathrm{Hom}=\mathbb C\)、超平面外为零，也已证并认证。
 - id: exceptional
   title: 本项目论文第 8 节：例外型
-  summary: '\(D(2,1;\alpha)\)（表 3 第一行的 Borel，单根 \(\epsilon_1-\epsilon_2-\epsilon_3,\ 2\epsilon_2,\ 2\epsilon_3\)）：定义 8.6 的向量的权是 \(\lambda-\beta\)、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成、\(\mathrm{Hom}=\mathbb C\)，超平面外为零，已证并通过 comparator。陈述对每个 \(\alpha\) 成立；\(\alpha\ne0,-1\) 时代数是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形（论文第 8 节只对 \(\alpha\ne0,-1\) 说话）。\(G(3)\)（表 3 第二行的 Borel，单根 \(\delta+\epsilon_3,\ \epsilon_1,\ \epsilon_2-\epsilon_1\)）：七个奇正根 \(\delta+\mu\)（含非迷向的 \(\delta\)），超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)，已证并通过 comparator。\(F(4)\) 尚未写成 Lean。'
+  summary: '\(D(2,1;\alpha)\)（表 3 第一行的 Borel，单根 \(\epsilon_1-\epsilon_2-\epsilon_3,\ 2\epsilon_2,\ 2\epsilon_3\)）：定义 8.6 的向量的权是 \(\lambda-\beta\)、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成、\(\mathrm{Hom}=\mathbb C\)，超平面外为零，已证并通过 comparator。陈述对每个 \(\alpha\) 成立；\(\alpha\ne0,-1\) 时代数是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形（论文第 8 节只对 \(\alpha\ne0,-1\) 说话）。\(G(3)\)（表 3 第二行的 Borel，单根 \(\delta+\epsilon_3,\ \epsilon_1,\ \epsilon_2-\epsilon_1\)）：七个奇正根 \(\delta+\mu\)（含非迷向的 \(\delta\)），超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)，已证并通过 comparator。\(F(4)\)（表 3 第 (i) 行，即区分 Borel）：可信定义与陈述的草稿，**待审，尚未证明**。'
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -1731,6 +1731,104 @@ items:
     **逐根的证书（`CertR0`–`CertR6`、`MainR0`–`MainR6`）。** 权空间 \(\lambda-\beta\) 的维数：\(\delta+\epsilon_1,\delta+\epsilon_2,\delta+\epsilon_3\) 是 10、18、1，\(\delta-\epsilon_1,\delta-\epsilon_2,\delta-\epsilon_3\) 是 4、2、27，\(\delta\) 是 7。对每个根：\(E_1,E_2\)（\(G_2\) 的单根向量）与奇单根向量 \(e_*\) 在基上的作用，用 236 条括号引理正规排序；向量 \(W(\lambda)v\)（系数是 \(\lambda\) 的多项式，有一个系数是 1）对每个 \(\lambda\) 被 \(E_1,E_2\) 零化，且 \(e_*W(\lambda)v=(2(\lambda+\rho,\beta)-(\beta,\beta))\,U(\lambda)v\)，\(U(\lambda)v\) 有一个非零常数系数；\(E_1,E_2\) 的方程组有常数非零的 \((N-1)\) 阶子式，所以被 \(E_1,E_2\) 零化的权 \(\lambda-\beta\) 向量都是 \(W(\lambda)v\) 的倍数（`linear_combination` 消元，论文定理 8.9(b) 的 \(\mathrm{Inv}_\beta\)）。正生成元由 \(E_1,E_2,e_*\) 的括号生成（`primG_of_simple`）。权空间只含所列的字：指数满足的整数线性方程用 `omega` 分情形。
 
     **组装。** 超平面上 \(W(\lambda)v\ne0\)（线性无关）、被 \(\mathfrak n^+\) 零化，并张成；超平面外由唯一性与 \(e_*\) 得零；\(\mathrm{Hom}\) 由 Verma 模的泛性质（`homG_eq_of_span`、`hom_eq_zero_of_primitiveG`）。
+- id: def-f4
+  title: \(F(4)\) 的可信定义（表 3 第 (i) 行，区分 Borel）
+  paper: 论文之外（例外型 \(F(4)\)；本项目论文第 8 节）
+  group: exceptional
+  kind: definition
+  status: stated
+  lean:
+  - name: OddSingularVector.W7F
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.SpinF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.GenB7
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.GenF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.matB7
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.wedgeB7
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.bW7F
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.creF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.parF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.gamF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.spinF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.omF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.psiF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.momF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.sl2VF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.RelF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.UF4
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.genF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.IsPosF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.cartF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.vermaIdealF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.VermaF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.hwvF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.IsPrimitiveF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.HasWeightF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.rootF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.shiftF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.formF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.rhoF
+    file: OddSingularVector/Defs/F4.lean
+  - name: OddSingularVector.AtypicalF
+    file: OddSingularVector/Defs/F4.lean
+  uses:
+  - def-osp
+  summary: '**草稿，待审，尚未证明。** 偶部 \(\mathfrak{so}(7)\oplus\mathfrak{sl}(2)\)，奇部 \(S\otimes\mathbb C^2\)，\(S=\Lambda(\mathbb C^3)\) 是 \(\mathfrak{so}(7)\) 的旋量模。\(\mathfrak{so}(7)\) 用 `Defs/OSP.lean` 的 21 个矩阵（每个是两个基向量的楔积 \(u\wedge v\)）；旋量表示由 Clifford 矩阵 \(\gamma(e_a)=2c_a^+,\ \gamma(e_{-a})=c_a,\ \gamma(e_0)=(-1)^{|s|}\) 给出：\(\sigma(u\wedge v)=\tfrac14[\gamma(u),\gamma(v)]\)；\(S\) 上的不变对称型 \(\omega\)；奇奇括号由迹型的矩映射给出：\([V_{s,d},V_{t,d''}]=4\psi(d,d'')\mu_7(s,t)-3\,\omega(s,t)\mu_2(d,d'')\)。包络代数 `UF4`、Verma 模 `VermaF`、`IsPrimitiveF`、`HasWeightF`、超平面 `AtypicalF`（一般形式 \(2(\lambda+\rho,\beta)=(\beta,\beta)\)）。'
+  notes: |
+    草稿（2026-11-19），等 Fable 会话审；尚无证明，不进 comparator 配置。只写了区分 Borel（表 3 第 (i) 行）；第 (ii) 行的 Borel（偶部 \(\mathfrak{sl}(2)\oplus\mathfrak{so}(5)\)）是同一个代数的另一组正根，可在审过之后另加。
+
+    **记号。** 同 `Defs/OSP.lean`（\(\mathfrak{so}(7)=\mathfrak{osp}(7|0)\)）：`some (false, a)` 的权是 \(\epsilon_{a+1}\)，`some (true, a)` 的权是 \(-\epsilon_{a+1}\)；\(\mathbb C^2\) 也是 `false` 为 \(+\)。旋量模的基 `s : Fin 3 → Bool`（`s a = true`：\(e_a\) 是因子），权 \(\tfrac12\sum_a\pm\epsilon_{a+1}\)。Cartan 的基 \((T_{00},T_{11},T_{22},H)\)；\(\lambda\) 是 \((\lambda(T_{00}),\lambda(T_{11}),\lambda(T_{22}),\lambda(H))\)，\(\epsilon_{a+1}\) 是第 \(a\) 个单位向量，\(\delta=(0,0,0,2)\)。
+
+    **\(\rho\) 与超平面。** 单根 \(\tfrac12(\delta-\epsilon_1-\epsilon_2-\epsilon_3),\ \epsilon_1-\epsilon_2,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)；\(\rho=(5/2,3/2,1/2,-3)\)；形式 \((u,v)=4(u_0v_0+u_1v_1+u_2v_2)-3u_3v_3\)（即 \((\epsilon_i,\epsilon_j)=\delta_{ij}\)、\((\delta,\delta)=-3\)，乘 4）；八个奇正根 \(\tfrac12(\delta\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3)\) 都迷向。
+
+    **核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/f4_defs_check.py`（日志 `playground/f4/f4-defs-check-1.log`）逐字转写：21 个矩阵线性无关、保持 \(B_7\)、封闭，都是所写的楔积；Clifford 关系；`spinF` 是表示；\(S\) 上的不变型是一维的，由对称的 `omF` 张成；超雅可比恒等式对全部 64000 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \(c_{B}=-\tfrac43c_{\mathfrak{sl}_2}\)（Lean 里 \(4,-3\)）；不变型一维、非退化，`formF` 与它成比例；根、18 个正根、单根、\(\rho\)、八个超平面；与独立构造 `exc_algebras.F4`（Clifford 乘积、解出的常数）在有理的换基下 1600 个括号全部一致；Verma 模 1080 对（350 对在超平面上）上，超平面上奇异向量一维、外面为零（权空间维数 1、2、4、7、8、14、26、42）；错的 \(\rho\)、错的常数都被查出。另外用 Lean 的 `#eval` 在 \(\mathbb Q\) 上算出 `spinF`（72 个非零元素）、`omF`、`rootF`，与 Python 的转写逐项相同。
+- id: f4
+  title: \(F(4)\) 的陈述（区分 Borel，八个奇正根 \(\tfrac12(\delta\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3)\)）
+  paper: 论文之外（例外型 \(F(4)\)；本项目论文定理 8.1）
+  group: exceptional
+  kind: theorem
+  status: stated
+  lean:
+  - name: OddSingularVector.f4_singular
+    file: Challenge/F4.lean
+  - name: OddSingularVector.f4_hom
+    file: Challenge/F4.lean
+  - name: OddSingularVector.f4_off
+    file: Challenge/F4.lean
+  - name: OddSingularVector.f4_hom_off
+    file: Challenge/F4.lean
+  uses:
+  - def-f4
+  summary: '**草稿，待审，尚未证明。** \(F(4)\)、区分 Borel（表 3 第 (i) 行）、八个奇正根 \(\beta=\tfrac12(\delta\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3)\)：超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。'
+  notes: |
+    只有陈述（`Challenge/F4.lean`，4 条，没有 Solution，不进 comparator 配置），与 \(G(3)\) 的形式相同；等 Fable 会话审。不含定义 8.6 的显式公式（其中三个根上它在一个超平面上为零，命题 8.10(c)）。纸面证明见本项目论文第 8 节。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10
