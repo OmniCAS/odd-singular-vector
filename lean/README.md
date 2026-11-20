@@ -43,7 +43,9 @@ on the hyperplane `2 (λ + ρ, β) = (β, β)` the singular vectors of weight `�
 `Hom = ℂ`, and off it there is none and `Hom = 0`, for its seven odd positive roots `δ + μ`,
 including the non-isotropic root `δ` (4 statements). For `F(4)` with its distinguished Borel
 subalgebra (row (i) of Table 3) the same holds for its eight odd positive roots
-`½(δ ± ε_1 ± ε_2 ± ε_3)` (4 statements). Corollary 3 and the Kac modules are not written in Lean. See `STATUS.md`.
+`½(δ ± ε_1 ± ε_2 ± ε_3)` (4 statements). Corollary 3 and the Kac modules are not written in Lean, nor are the half off the hyperplane for
+`gl(m|n)`, the two other Borel subalgebras of `D(2,1;α)` and the explicit vectors for `G(3)` and
+`F(4)`. See `STATUS.md`.
 
 ## Main statement
 

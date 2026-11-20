@@ -347,6 +347,15 @@ the exceptional Lie superalgebra `F(4)` with the second Borel subalgebra of Tabl
 proved, above). For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
 the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes.
 
+Also not written in Lean: for `gl(m|n)`, the half of the dichotomy off the hyperplane (no non-zero
+vector of weight `λ - β` annihilated by `n⁺` when `λ` is not `β`-atypical; the usual Casimir
+argument); for `D(2,1;α)`, the two other Borel subalgebras with one odd simple root (Section 8 of
+the paper of this repository treats them with the same proof; by the isomorphisms
+`D(2,1;α) ≅ D(2,1;α')` they are the first row of Table 3 for other values of `α`, but that
+identification is not formalized); for `G(3)` and `F(4)`, the explicit vector of Definition 8.6 (a product of
+shifted Casimir elements of `G_2`, respectively `so(7)`) and Proposition 8.10 (where it vanishes):
+the statements `g3_*` and `f4_*` above give the dimensions only.
+
 ## Differences from the paper
 
 * The Verma module is defined as a quotient of `U(gl(m|n))` by a left ideal, not as an induced
