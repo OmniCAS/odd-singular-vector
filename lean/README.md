@@ -42,7 +42,7 @@ results hold for its four odd positive roots (7 statements; stated for every `α
 on the hyperplane `2 (λ + ρ, β) = (β, β)` the singular vectors of weight `λ - β` form a line and
 `Hom = ℂ`, and off it there is none and `Hom = 0`, for its seven odd positive roots `δ + μ`,
 including the non-isotropic root `δ` (4 statements). For `F(4)` the definitions and statements
-are a draft under review (not proved); Corollary 3 and the Kac modules are not written in Lean. See `STATUS.md`.
+are reviewed (not proved yet); Corollary 3 and the Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement
 
@@ -128,7 +128,7 @@ its four odd positive roots, with the definitions in `OddSingularVector/Defs/D21
 `Challenge/G3.lean` states Theorem 8.1 of
 the paper of this repository for `G(3)` and the Borel subalgebra of the second row of Table 3, with
 the definitions in `OddSingularVector/Defs/G3.lean`.
-`Challenge/F4.lean` is a **draft** (not reviewed, not proved, in no comparator configuration):
+`Challenge/F4.lean` (reviewed, **not proved yet**, in no comparator configuration) states
 Theorem 8.1 of the paper of this repository for `F(4)` and its distinguished Borel subalgebra (row
 (i) of Table 3), with the definitions in `OddSingularVector/Defs/F4.lean`.
 `Challenge/OspOffHyperplane.lean` states that off the hyperplane `2 (λ + ρ, β) = (β, β)` every

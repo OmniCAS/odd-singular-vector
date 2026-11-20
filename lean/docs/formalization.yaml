@@ -40,7 +40,7 @@ groups:
   summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 之外，三类根都没有奇异向量、Hom 为零，也已证并认证。另一个 Borel（\(\epsilon\) 在前，\(C\) 型的标准 Borel）的 \(\epsilon_p\pm\delta_q\)：链和公式、张成、\(\mathrm{Hom}=\mathbb C\)、超平面外为零，也已证并认证。
 - id: exceptional
   title: 本项目论文第 8 节：例外型
-  summary: '\(D(2,1;\alpha)\)（表 3 第一行的 Borel，单根 \(\epsilon_1-\epsilon_2-\epsilon_3,\ 2\epsilon_2,\ 2\epsilon_3\)）：定义 8.6 的向量的权是 \(\lambda-\beta\)、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成、\(\mathrm{Hom}=\mathbb C\)，超平面外为零，已证并通过 comparator。陈述对每个 \(\alpha\) 成立；\(\alpha\ne0,-1\) 时代数是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形（论文第 8 节只对 \(\alpha\ne0,-1\) 说话）。\(G(3)\)（表 3 第二行的 Borel，单根 \(\delta+\epsilon_3,\ \epsilon_1,\ \epsilon_2-\epsilon_1\)）：七个奇正根 \(\delta+\mu\)（含非迷向的 \(\delta\)），超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)，已证并通过 comparator。\(F(4)\)（表 3 第 (i) 行，即区分 Borel）：可信定义与陈述的草稿，**待审，尚未证明**。'
+  summary: '\(D(2,1;\alpha)\)（表 3 第一行的 Borel，单根 \(\epsilon_1-\epsilon_2-\epsilon_3,\ 2\epsilon_2,\ 2\epsilon_3\)）：定义 8.6 的向量的权是 \(\lambda-\beta\)、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成、\(\mathrm{Hom}=\mathbb C\)，超平面外为零，已证并通过 comparator。陈述对每个 \(\alpha\) 成立；\(\alpha\ne0,-1\) 时代数是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形（论文第 8 节只对 \(\alpha\ne0,-1\) 说话）。\(G(3)\)（表 3 第二行的 Borel，单根 \(\delta+\epsilon_3,\ \epsilon_1,\ \epsilon_2-\epsilon_1\)）：七个奇正根 \(\delta+\mu\)（含非迷向的 \(\delta\)），超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)，已证并通过 comparator。\(F(4)\)（表 3 第 (i) 行，即区分 Borel）：可信定义与陈述已审，**尚未证明**。'
 - id: later
   title: 之后的内容
   summary: Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。
@@ -1800,9 +1800,9 @@ items:
     file: OddSingularVector/Defs/F4.lean
   uses:
   - def-osp
-  summary: '**草稿，待审，尚未证明。** 偶部 \(\mathfrak{so}(7)\oplus\mathfrak{sl}(2)\)，奇部 \(S\otimes\mathbb C^2\)，\(S=\Lambda(\mathbb C^3)\) 是 \(\mathfrak{so}(7)\) 的旋量模。\(\mathfrak{so}(7)\) 用 `Defs/OSP.lean` 的 21 个矩阵（每个是两个基向量的楔积 \(u\wedge v\)）；旋量表示由 Clifford 矩阵 \(\gamma(e_a)=2c_a^+,\ \gamma(e_{-a})=c_a,\ \gamma(e_0)=(-1)^{|s|}\) 给出：\(\sigma(u\wedge v)=\tfrac14[\gamma(u),\gamma(v)]\)；\(S\) 上的不变对称型 \(\omega\)；奇奇括号由迹型的矩映射给出：\([V_{s,d},V_{t,d''}]=4\psi(d,d'')\mu_7(s,t)-3\,\omega(s,t)\mu_2(d,d'')\)。包络代数 `UF4`、Verma 模 `VermaF`、`IsPrimitiveF`、`HasWeightF`、超平面 `AtypicalF`（一般形式 \(2(\lambda+\rho,\beta)=(\beta,\beta)\)）。'
+  summary: '**已审，尚未证明。** 偶部 \(\mathfrak{so}(7)\oplus\mathfrak{sl}(2)\)，奇部 \(S\otimes\mathbb C^2\)，\(S=\Lambda(\mathbb C^3)\) 是 \(\mathfrak{so}(7)\) 的旋量模。\(\mathfrak{so}(7)\) 用 `Defs/OSP.lean` 的 21 个矩阵（每个是两个基向量的楔积 \(u\wedge v\)）；旋量表示由 Clifford 矩阵 \(\gamma(e_a)=2c_a^+,\ \gamma(e_{-a})=c_a,\ \gamma(e_0)=(-1)^{|s|}\) 给出：\(\sigma(u\wedge v)=\tfrac14[\gamma(u),\gamma(v)]\)；\(S\) 上的不变对称型 \(\omega\)；奇奇括号由迹型的矩映射给出：\([V_{s,d},V_{t,d''}]=4\psi(d,d'')\mu_7(s,t)-3\,\omega(s,t)\mu_2(d,d'')\)。包络代数 `UF4`、Verma 模 `VermaF`、`IsPrimitiveF`、`HasWeightF`、超平面 `AtypicalF`（一般形式 \(2(\lambda+\rho,\beta)=(\beta,\beta)\)）。'
   notes: |
-    草稿（2026-11-19），等 Fable 会话审；尚无证明，不进 comparator 配置。只写了区分 Borel（表 3 第 (i) 行）；第 (ii) 行的 Borel（偶部 \(\mathfrak{sl}(2)\oplus\mathfrak{so}(5)\)）是同一个代数的另一组正根，可在审过之后另加。
+    定义与陈述经 Fable 会话逐行审过（2026-11-19），未作改动，此后冻结（`Defs/F4.lean` sha256 `8a9e553d…`，`Challenge/F4.lean` `2f6366ae…`）；尚无证明，不进 comparator 配置。只写了区分 Borel（表 3 第 (i) 行）；第 (ii) 行的 Borel（偶部 \(\mathfrak{sl}(2)\oplus\mathfrak{so}(5)\)）是同一个代数的另一组正根，可在审过之后另加。
 
     **记号。** 同 `Defs/OSP.lean`（\(\mathfrak{so}(7)=\mathfrak{osp}(7|0)\)）：`some (false, a)` 的权是 \(\epsilon_{a+1}\)，`some (true, a)` 的权是 \(-\epsilon_{a+1}\)；\(\mathbb C^2\) 也是 `false` 为 \(+\)。旋量模的基 `s : Fin 3 → Bool`（`s a = true`：\(e_a\) 是因子），权 \(\tfrac12\sum_a\pm\epsilon_{a+1}\)。Cartan 的基 \((T_{00},T_{11},T_{22},H)\)；\(\lambda\) 是 \((\lambda(T_{00}),\lambda(T_{11}),\lambda(T_{22}),\lambda(H))\)，\(\epsilon_{a+1}\) 是第 \(a\) 个单位向量，\(\delta=(0,0,0,2)\)。
 
@@ -1826,9 +1826,9 @@ items:
     file: Challenge/F4.lean
   uses:
   - def-f4
-  summary: '**草稿，待审，尚未证明。** \(F(4)\)、区分 Borel（表 3 第 (i) 行）、八个奇正根 \(\beta=\tfrac12(\delta\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3)\)：超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。'
+  summary: '**已审，尚未证明。** \(F(4)\)、区分 Borel（表 3 第 (i) 行）、八个奇正根 \(\beta=\tfrac12(\delta\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3)\)：超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。'
   notes: |
-    只有陈述（`Challenge/F4.lean`，4 条，没有 Solution，不进 comparator 配置），与 \(G(3)\) 的形式相同；等 Fable 会话审。不含定义 8.6 的显式公式（其中三个根上它在一个超平面上为零，命题 8.10(c)）。纸面证明见本项目论文第 8 节。
+    只有陈述（`Challenge/F4.lean`，4 条，没有 Solution，不进 comparator 配置），与 \(G(3)\) 的形式相同；陈述与[定义](#/item/def-f4)已经 Fable 会话审过并冻结，证明在写。不含定义 8.6 的显式公式（其中三个根上它在一个超平面上为零，命题 8.10(c)）。纸面证明见本项目论文第 8 节。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10

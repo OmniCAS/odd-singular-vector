@@ -281,7 +281,7 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
 
 ## Stated, not proved
 
-`Challenge/F4.lean` (**draft, under review**; no solution file, in no comparator configuration):
+`Challenge/F4.lean` (reviewed and frozen, **not proved yet**; no solution file, in no comparator configuration):
 4 statements for the exceptional Lie superalgebra `F(4)` with its distinguished Borel subalgebra
 (row (i) of Table 3 of the paper of this repository; simple roots `½(δ - ε_1 - ε_2 - ε_3)`,
 `ε_1 - ε_2`, `ε_2 - ε_3`, `ε_3`) and its eight odd positive roots `β = ½(δ ± ε_1 ± ε_2 ± ε_3)`: on
@@ -289,7 +289,7 @@ the hyperplane `2 (λ + ρ, β) = (β, β)` the vectors of weight `λ - β` anni
 line and `Hom_g(M(λ - β), M(λ)) = ℂ`; off the hyperplane there is no such vector and `Hom = 0`.
 The definitions (`OddSingularVector/Defs/F4.lean`: `so(7)` by the matrices of `Defs/OSP.lean`, the
 spin module `Λ(ℂ³)` by Clifford matrices, the odd-odd brackets by the moment maps of the trace
-forms, the Verma module, the hyperplanes) are a draft as well. Every other file of `Challenge/` has
+forms, the Verma module, the hyperplanes) are reviewed and frozen as well. Every other file of `Challenge/` has
 a solution file and all its statements are proved.
 
 `Challenge/G3.lean`, proved above, was until 2026-11-19 stated only:
@@ -325,7 +325,7 @@ of the project notes (outside this repository) and tested in the same way: 152 c
 Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
 the exceptional Lie superalgebra `F(4)` (for `D(2,1;α)` and `G(3)`, with the Borel subalgebras
 of Table 3, it is proved, above; for `F(4)` with its distinguished Borel subalgebra the definitions
-and statements are a draft, above). For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
+and statements are reviewed, the proofs are not written yet). For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
 the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes.
 
 ## Differences from the paper
