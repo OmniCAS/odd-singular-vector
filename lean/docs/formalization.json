@@ -33,7 +33,7 @@
     {
       "id": "exceptional",
       "title": "本项目论文第 8 节：例外型",
-      "summary": "\\(D(2,1;\\alpha)\\)（表 3 第一行的 Borel，单根 \\(\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3\\)）：定义 8.6 的向量的权是 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零，已证并通过 comparator。陈述对每个 \\(\\alpha\\) 成立；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时代数不单，是附带情形（论文第 8 节只对 \\(\\alpha\\ne0,-1\\) 说话）。\\(G(3)\\)（表 3 第二行的 Borel）：可信定义与陈述已审，**尚未证明**；\\(F(4)\\) 尚未写成 Lean。"
+      "summary": "\\(D(2,1;\\alpha)\\)（表 3 第一行的 Borel，单根 \\(\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3\\)）：定义 8.6 的向量的权是 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零，已证并通过 comparator。陈述对每个 \\(\\alpha\\) 成立；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时代数不单，是附带情形（论文第 8 节只对 \\(\\alpha\\ne0,-1\\) 说话）。\\(G(3)\\)（表 3 第二行的 Borel，单根 \\(\\delta+\\epsilon_3,\\ \\epsilon_1,\\ \\epsilon_2-\\epsilon_1\\)）：七个奇正根 \\(\\delta+\\mu\\)（含非迷向的 \\(\\delta\\)），超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零、\\(\\mathrm{Hom}=0\\)，已证并通过 comparator。\\(F(4)\\) 尚未写成 Lean。"
     },
     {
       "id": "later",
@@ -3972,7 +3972,7 @@
       "paper": "论文之外（例外型 \\(G(3)\\)；本项目论文第 8 节）",
       "group": "exceptional",
       "kind": "definition",
-      "status": "stated",
+      "status": "proved",
       "lean": [
         {
           "name": "OddSingularVector.W7",
@@ -4170,19 +4170,25 @@
       "uses": [
         "def-osp"
       ],
-      "summary": "**已审，尚未证明。** 偶部 \\(G_2\\oplus\\mathfrak{sl}(2)\\)，奇部 \\(\\mathbb C^7\\otimes\\mathbb C^2\\)。\\(G_2\\) 由 14 个 \\(7\\times7\\) 矩阵张成，用 `Defs/OSP.lean` 的 \\(\\mathfrak{so}(7)\\) 矩阵写出（长根 \\(T_{a,b}\\)，短根 \\(R^\\pm_a\\) 加 \\(Q\\)、\\(P\\)）；\\(G_2\\) 内的括号是矩阵的交换子，奇奇括号由迹型的矩映射给出：\\([V_{p,d},V_{q,d'}]=3\\psi(d,d')\\mu_7(p,q)-2B_7(p,q)\\mu_2(d,d')\\)。不输入 \\(G_2\\) 的结构常数。包络代数 `UG`、Verma 模 `VermaG`、`IsPrimitiveG`、`HasWeightG`、超平面 `AtypicalG`（一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)）。",
-      "notes": "定义与陈述经 Fable 会话逐行审过（2026-11-19），此后冻结（`Defs/G3.lean` sha256 `9700a4c2…`，`Challenge/G3.lean` `fd778abc…`）；尚无证明，不进 comparator 配置。\n\n**记号。** 同 `Defs/OSP.lean`（\\(\\mathfrak{so}(7)=\\mathfrak{osp}(7|0)\\)）：`some (false, a)` 的权是 \\(\\epsilon_{a+1}\\)，`some (true, a)` 的权是 \\(-\\epsilon_{a+1}\\)；\\(\\mathbb C^2\\) 也是 `false` 为 \\(+\\)。Cartan 的基 \\((K_0,K_1,H)\\)：\\(K_0,K_1\\) 是 \\(G_2\\) 单根 \\(\\epsilon_1\\)、\\(\\epsilon_2-\\epsilon_1\\) 的余根，\\(H\\) 属于 \\(\\delta\\)；\\(\\lambda\\) 是 \\((\\lambda(K_0),\\lambda(K_1),\\lambda(H))\\)。\\(\\epsilon_1=(2,-1,0)\\)，\\(\\epsilon_2=(-1,1,0)\\)，\\(\\epsilon_3=(-1,0,0)\\)，\\(\\delta=(0,0,1)\\)。\n\n**\\(\\rho\\) 与超平面。** \\(\\rho=(1,1,-5/2)\\)；形式 \\((u,v)=2u_2v_2-2u_0v_0-3(u_0v_1+u_1v_0)-6u_1v_1\\)（不变型诱导的型的 \\(-2\\) 倍）；奇正根 \\(\\delta+\\mu\\)，\\(\\mu\\in\\{0,\\pm\\epsilon_i\\}\\)，其中 \\(\\delta\\) 非迷向，超平面写成一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)，对 \\(\\delta\\) 即 \\(\\lambda(H)=3\\)。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/g3_defs_check.py`（日志 `playground/g3-defs-check-1.log`）逐字转写：14 个矩阵线性无关、保持 \\(B_7\\)、对交换子封闭，不变 3-形式是一维的，其稳定子恰是它们的张成（14 维，即 \\(G_2\\)）；超雅可比恒等式对全部 29791 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \\(c_{G_2}=-\\tfrac32c_{\\mathfrak{sl}_2}\\)；不变型一维、非退化；根、正根、单根 \\(\\delta+\\epsilon_3,\\epsilon_1,\\epsilon_2-\\epsilon_1\\)、\\(\\rho\\)、七个超平面；与独立构造 `exc_algebras.G3`（3-形式的稳定子、解出的常数）在有理的换基下 961 个括号全部一致；Verma 模 1645 对（含 \\(\\beta=\\delta\\)）上，超平面上奇异向量一维、外面为零；错的 \\(\\rho\\)、错的常数都被查出。\n",
+      "summary": "偶部 \\(G_2\\oplus\\mathfrak{sl}(2)\\)，奇部 \\(\\mathbb C^7\\otimes\\mathbb C^2\\)。\\(G_2\\) 由 14 个 \\(7\\times7\\) 矩阵张成，用 `Defs/OSP.lean` 的 \\(\\mathfrak{so}(7)\\) 矩阵写出（长根 \\(T_{a,b}\\)，短根 \\(R^\\pm_a\\) 加 \\(Q\\)、\\(P\\)）；\\(G_2\\) 内的括号是矩阵的交换子，奇奇括号由迹型的矩映射给出：\\([V_{p,d},V_{q,d'}]=3\\psi(d,d')\\mu_7(p,q)-2B_7(p,q)\\mu_2(d,d')\\)。不输入 \\(G_2\\) 的结构常数。包络代数 `UG`、Verma 模 `VermaG`、`IsPrimitiveG`、`HasWeightG`、超平面 `AtypicalG`（一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)）。",
+      "notes": "定义与陈述经 Fable 会话逐行审过（2026-11-19），此后冻结（`Defs/G3.lean` sha256 `9700a4c2…`，`Challenge/G3.lean` `fd778abc…`）；[陈述](#/item/g3)已证并通过 comparator。\n\n**记号。** 同 `Defs/OSP.lean`（\\(\\mathfrak{so}(7)=\\mathfrak{osp}(7|0)\\)）：`some (false, a)` 的权是 \\(\\epsilon_{a+1}\\)，`some (true, a)` 的权是 \\(-\\epsilon_{a+1}\\)；\\(\\mathbb C^2\\) 也是 `false` 为 \\(+\\)。Cartan 的基 \\((K_0,K_1,H)\\)：\\(K_0,K_1\\) 是 \\(G_2\\) 单根 \\(\\epsilon_1\\)、\\(\\epsilon_2-\\epsilon_1\\) 的余根，\\(H\\) 属于 \\(\\delta\\)；\\(\\lambda\\) 是 \\((\\lambda(K_0),\\lambda(K_1),\\lambda(H))\\)。\\(\\epsilon_1=(2,-1,0)\\)，\\(\\epsilon_2=(-1,1,0)\\)，\\(\\epsilon_3=(-1,0,0)\\)，\\(\\delta=(0,0,1)\\)。\n\n**\\(\\rho\\) 与超平面。** \\(\\rho=(1,1,-5/2)\\)；形式 \\((u,v)=2u_2v_2-2u_0v_0-3(u_0v_1+u_1v_0)-6u_1v_1\\)（不变型诱导的型的 \\(-2\\) 倍）；奇正根 \\(\\delta+\\mu\\)，\\(\\mu\\in\\{0,\\pm\\epsilon_i\\}\\)，其中 \\(\\delta\\) 非迷向，超平面写成一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)，对 \\(\\delta\\) 即 \\(\\lambda(H)=3\\)。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/g3_defs_check.py`（日志 `playground/g3-defs-check-1.log`）逐字转写：14 个矩阵线性无关、保持 \\(B_7\\)、对交换子封闭，不变 3-形式是一维的，其稳定子恰是它们的张成（14 维，即 \\(G_2\\)）；超雅可比恒等式对全部 29791 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \\(c_{G_2}=-\\tfrac32c_{\\mathfrak{sl}_2}\\)；不变型一维、非退化；根、正根、单根 \\(\\delta+\\epsilon_3,\\epsilon_1,\\epsilon_2-\\epsilon_1\\)、\\(\\rho\\)、七个超平面；与独立构造 `exc_algebras.G3`（3-形式的稳定子、解出的常数）在有理的换基下 961 个括号全部一致；Verma 模 1645 对（含 \\(\\beta=\\delta\\)）上，超平面上奇异向量一维、外面为零；错的 \\(\\rho\\)、错的常数都被查出。\n",
       "usedBy": [
         "g3"
       ]
     },
     {
       "id": "g3",
-      "title": "\\(G(3)\\) 的陈述（七个奇正根 \\(\\delta+\\mu\\)）",
+      "title": "\\(G(3)\\)：奇异向量恰为一维、\\(\\mathrm{Hom}=\\mathbb C\\)、超平面外为零（七个奇正根 \\(\\delta+\\mu\\)）",
       "paper": "论文之外（例外型 \\(G(3)\\)；本项目论文定理 8.1）",
       "group": "exceptional",
       "kind": "theorem",
-      "status": "stated",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.g3_singular",
+        "OddSingularVector.g3_hom",
+        "OddSingularVector.g3_off",
+        "OddSingularVector.g3_hom_off"
+      ],
       "lean": [
         {
           "name": "OddSingularVector.g3_singular",
@@ -4215,13 +4221,133 @@
           "keyword": "theorem",
           "doc": "Off the hyperplane `Hom_g(M(λ - β), M(λ)) = 0`.",
           "code": "theorem g3_hom_off (p : W7) (lam : Fin 3 → ℂ) (hlam : ¬ AtypicalG lam p)\n    (f : VermaG (shiftG lam p) →ₗ[UG ℂ] VermaG lam) : f = 0"
+        },
+        {
+          "name": "OddSingularVector.g3_singular_K",
+          "file": "OddSingularVector/G3/Main.lean",
+          "line": 22,
+          "keyword": "theorem",
+          "doc": "On the hyperplane the vectors of weight `λ - β` annihilated by `n⁺` form a line.",
+          "code": "theorem g3_singular_K (p : W7) (lam : Fin 3 → K) (hlam : AtypicalG lam p) :\n    ∃ w : VermaG lam, w ≠ 0 ∧ IsPrimitiveG K w ∧ HasWeightG (shiftG lam p) w ∧\n      ∀ w' : VermaG lam, IsPrimitiveG K w' → HasWeightG (shiftG lam p) w' →\n        ∃ c : K, w' = c • w"
+        },
+        {
+          "name": "OddSingularVector.g3_off_K",
+          "file": "OddSingularVector/G3/Main.lean",
+          "line": 38,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane there is no non-zero such vector.",
+          "code": "theorem g3_off_K (p : W7) (lam : Fin 3 → K) (hlam : ¬ AtypicalG lam p) (w : VermaG lam)\n    (hw : IsPrimitiveG K w) (hwt : HasWeightG (shiftG lam p) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.genG_mul",
+          "file": "OddSingularVector/G3/Rel.lean",
+          "line": 643,
+          "keyword": "theorem",
+          "doc": "**The bracket in `UG`**: `x y = (-1)^{|x||y|} y x + [x, y]` for basis elements, with the\nstructure constants of the table.",
+          "code": "theorem genG_mul (x y : GenG) :\n    genG K x * genG K y = sgG K x y • (genG K y * genG K x) + ∑ z, (bcG x y z : K) • genG K z"
+        },
+        {
+          "name": "OddSingularVector.bcG",
+          "file": "OddSingularVector/G3/Struct.lean",
+          "line": 84,
+          "keyword": "def",
+          "doc": "**The structure constants**: `bcG x y z` is the coefficient of `z` in `[x, y]`.",
+          "code": "def bcG (x y z : GenG) : ℚ"
+        },
+        {
+          "name": "OddSingularVector.adG_bracket",
+          "file": "OddSingularVector/G3/Jacobi.lean",
+          "line": 113,
+          "keyword": "theorem",
+          "doc": "**The super Jacobi identity**, in matrix form: `[ad x, ad y] = ad [x, y]` for the super\nbracket of matrices.",
+          "code": "theorem adG_bracket (x y : GenG) :\n    adG K x * adG K y - sgG K x y • (adG K y * adG K x) = ∑ z, (bcG x y z : K) • adG K z"
+        },
+        {
+          "name": "OddSingularVector.repG_low_indep",
+          "file": "OddSingularVector/G3/Model.lean",
+          "line": 347,
+          "keyword": "theorem",
+          "doc": "**The lowering generators act independently of `λ`.**",
+          "code": "theorem repG_low_indep (lam lam' : Fin 3 → K) {x : GenG} (hx : IsLowG x) :\n    repG lam (genG K x) = repG lam' (genG K x)"
+        },
+        {
+          "name": "OddSingularVector.pbwG_span_deg1",
+          "file": "OddSingularVector/G3/PBWSpan.lean",
+          "line": 353,
+          "keyword": "theorem",
+          "doc": "**PBW spanning in the degree `-1`.** A vector of weight `μ` with `μ(H) = λ(H) - 1` is a\ncombination of the `V q true • QuG K n • v_λ` with `λ + wt(V q true) + ∑ n_k wt(yG k) = μ`.",
+          "code": "theorem pbwG_span_deg1 [CharZero K] {mu : Fin 3 → K} {X : VermaG lam} (hX : HasWeightG mu X)\n    (h2 : mu 2 = lam 2 - 1) :\n    X ∈ Submodule.span K\n      ((fun qn : W7 × (Fin 6 → ℕ) => genG K (.V qn.1 true) • QuG K qn.2 • hwvG lam) ''\n        {qn | (fun i => lam i + (wtVG qn.1 i : K) + (wtNG qn.2 i : K)) = mu})"
+        },
+        {
+          "name": "OddSingularVector.linearIndependent_QuG",
+          "file": "OddSingularVector/G3/PBWIndep.lean",
+          "line": 350,
+          "keyword": "theorem",
+          "doc": "**PBW independence in the degree `0`.** The vectors `QuG K n • v_λ` are linearly\nindependent.",
+          "code": "theorem linearIndependent_QuG [CharZero K] (lam : Fin 3 → K) :\n    LinearIndependent K (fun n : Fin 6 → ℕ => QuG K n • hwvG lam)"
+        },
+        {
+          "name": "OddSingularVector.linearIndependent_VQuG",
+          "file": "OddSingularVector/G3/PBWIndep.lean",
+          "line": 369,
+          "keyword": "theorem",
+          "doc": "**PBW independence in the degree `-1`.** The vectors `V q true • QuG K n • v_λ` are linearly\nindependent.",
+          "code": "theorem linearIndependent_VQuG [CharZero K] (lam : Fin 3 → K) :\n    LinearIndependent K (fun qn : W7 × (Fin 6 → ℕ) =>\n      genG K (.V qn.1 true) • QuG K qn.2 • hwvG lam)"
+        },
+        {
+          "name": "OddSingularVector.primG_of_simple",
+          "file": "OddSingularVector/G3/CertPrim.lean",
+          "line": 123,
+          "keyword": "theorem",
+          "doc": "A vector annihilated by `E_1 = S false 0`, `E_2 = L 1 0` and `e_* = V (some (false, 2)) false` is annihilated by all the positive generators.",
+          "code": "theorem primG_of_simple {X : M} (h1 : genG K (.G (.S false 0)) • X = 0)\n    (h2 : genG K (.G (.L 1 0 (by decide))) • X = 0)\n    (hs : genG K (.V (some (false, 2)) false) • X = 0) : IsPrimitiveG K X"
+        },
+        {
+          "name": "OddSingularVector.WG_0",
+          "file": "OddSingularVector/G3/CertR0.lean",
+          "line": 130,
+          "keyword": "def",
+          "doc": "`W(λ) w` for the root `(False, 0)`.",
+          "code": "def WG_0 (lam : Fin 3 → K) (w : M) : M"
+        },
+        {
+          "name": "OddSingularVector.inv_0",
+          "file": "OddSingularVector/G3/CertR0.lean",
+          "line": 167,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem inv_0 (lam : Fin 3 → K) {w : M} (hw : IsPrimitiveG K w)\n    (hwt : HasWeightG lam w)\n    (hind1 : ∀ a0 a1 a2 a3 a4 a5 a6 : K, a0 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • w + a1 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • w + a2 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • w + a3 • genG K (.V (some (false, 0)) true) • genG K (.G (.S true 0)) • w + a4 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 1)) • w + a5 • genG K (.V (some (true, 2)) true) • genG K (.G (.S false 2)) • w + a6 • genG K (.V none true) • w = 0 → a0 = 0 ∧ a1 = 0 ∧ a2 = 0 ∧ a3 = 0 ∧ a4 = 0 ∧ a5 = 0 ∧ a6 = 0)\n    (hind2 : ∀ a0 a1 : K, a0 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • w + a1 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • w = 0 → a0 = 0 ∧ a1 = 0) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : K)\n    (hE1 : genG K (.G (.S false 0)) • (x0 • genG K (.V none true) • genG K (.G (.S true 0)) • w + x1 • genG K (.V (some (true, 2)) true) • genG K (.G (.L 2 0 (by decide))) • w + x2 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S false 2)) • w + x3 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • w + x4 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • w + x5 • genG K (.V (some (true, 0)) true) • w + x6 • genG K (.V (some (false, 1)) true) • genG K (.G (.S false 2)) • w + x7 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • w + x8 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • w + x9 • genG K (.V (some (false, 0)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • w) = 0)\n    (hE2 : genG K (.G (.L 1 0 (by decide))) • (x0 • genG K (.V none true) • genG K (.G (.S true 0)) • w + x1 • genG K (.V (some (true, 2)) true) • genG K (.G (.L 2 0 (by decide))) • w + x2 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S false 2)) • w + x3 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • w + x4 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • w + x5 • genG K (.V (some (true, 0)) true) • w + x6 • genG K (.V (some (false, 1)) true) • genG K (.G (.S false 2)) • w + x7 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • w + x8 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • w + x9 • genG K (.V (some (false, 0)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • w) = 0) :\n    x0 • genG K (.V none true) • genG K (.G (.S true 0)) • w + x1 • genG K (.V (some (true, 2)) true) • genG K (.G (.L 2 0 (by decide))) • w + x2 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S false 2)) • w + x3 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • w + x4 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • w + x5 • genG K (.V (some (true, 0)) true) • w + x6 • genG K (.V (some (false, 1)) true) • genG K (.G (.S false 2)) • w + x7 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • w + x8 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • w + x9 • genG K (.V (some (false, 0)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • w = x4 • WG_0 lam w"
+        },
+        {
+          "name": "OddSingularVector.singular_0",
+          "file": "OddSingularVector/G3/CertR0.lean",
+          "line": 268,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem singular_0 (lam : Fin 3 → K) (hlam : AtypicalG lam (some (false, 0)))\n    (hspan : ∀ X : VermaG lam, HasWeightG (shiftG lam (some (false, 0))) X → ∃ x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : K, X = x0 • genG K (.V none true) • genG K (.G (.S true 0)) • hwvG lam + x1 • genG K (.V (some (true, 2)) true) • genG K (.G (.L 2 0 (by decide))) • hwvG lam + x2 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S false 2)) • hwvG lam + x3 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + x4 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + x5 • genG K (.V (some (true, 0)) true) • hwvG lam + x6 • genG K (.V (some (false, 1)) true) • genG K (.G (.S false 2)) • hwvG lam + x7 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + x8 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + x9 • genG K (.V (some (false, 0)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • hwvG lam)\n    (hind1 : ∀ a0 a1 a2 a3 a4 a5 a6 : K, a0 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + a1 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + a2 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + a3 • genG K (.V (some (false, 0)) true) • genG K (.G (.S true 0)) • hwvG lam + a4 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 1)) • hwvG lam + a5 • genG K (.V (some (true, 2)) true) • genG K (.G (.S false 2)) • hwvG lam + a6 • genG K (.V none true) • hwvG lam = 0 → a0 = 0 ∧ a1 = 0 ∧ a2 = 0 ∧ a3 = 0 ∧ a4 = 0 ∧ a5 = 0 ∧ a6 = 0)\n    (hind2 : ∀ a0 a1 : K, a0 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • hwvG lam + a1 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • hwvG lam = 0 → a0 = 0 ∧ a1 = 0)\n    (hindB : ∀ a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 : K, a0 • genG K (.V none true) • genG K (.G (.S true 0)) • hwvG lam + a1 • genG K (.V (some (true, 2)) true) • genG K (.G (.L 2 0 (by decide))) • hwvG lam + a2 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S false 2)) • hwvG lam + a3 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + a4 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + a5 • genG K (.V (some (true, 0)) true) • hwvG lam + a6 • genG K (.V (some (false, 1)) true) • genG K (.G (.S false 2)) • hwvG lam + a7 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + a8 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + a9 • genG K (.V (some (false, 0)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • hwvG lam = 0 → a0 = 0 ∧ a1 = 0 ∧ a2 = 0 ∧ a3 = 0 ∧ a4 = 0 ∧ a5 = 0 ∧ a6 = 0 ∧ a7 = 0 ∧ a8 = 0 ∧ a9 = 0) :\n    ∃ w : VermaG lam, w ≠ 0 ∧ IsPrimitiveG K w ∧ HasWeightG (shiftG lam (some (false, 0))) w ∧\n      ∀ w' : VermaG lam, IsPrimitiveG K w' → HasWeightG (shiftG lam (some (false, 0))) w' →\n        ∃ c : K, w' = c • w"
+        },
+        {
+          "name": "OddSingularVector.off_0",
+          "file": "OddSingularVector/G3/CertR0.lean",
+          "line": 289,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem off_0 (lam : Fin 3 → K) (hlam : ¬ AtypicalG lam (some (false, 0)))\n    (hspan : ∀ X : VermaG lam, HasWeightG (shiftG lam (some (false, 0))) X → ∃ x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : K, X = x0 • genG K (.V none true) • genG K (.G (.S true 0)) • hwvG lam + x1 • genG K (.V (some (true, 2)) true) • genG K (.G (.L 2 0 (by decide))) • hwvG lam + x2 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S false 2)) • hwvG lam + x3 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + x4 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + x5 • genG K (.V (some (true, 0)) true) • hwvG lam + x6 • genG K (.V (some (false, 1)) true) • genG K (.G (.S false 2)) • hwvG lam + x7 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + x8 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + x9 • genG K (.V (some (false, 0)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • hwvG lam)\n    (hind1 : ∀ a0 a1 a2 a3 a4 a5 a6 : K, a0 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + a1 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + a2 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + a3 • genG K (.V (some (false, 0)) true) • genG K (.G (.S true 0)) • hwvG lam + a4 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 1)) • hwvG lam + a5 • genG K (.V (some (true, 2)) true) • genG K (.G (.S false 2)) • hwvG lam + a6 • genG K (.V none true) • hwvG lam = 0 → a0 = 0 ∧ a1 = 0 ∧ a2 = 0 ∧ a3 = 0 ∧ a4 = 0 ∧ a5 = 0 ∧ a6 = 0)\n    (hind2 : ∀ a0 a1 : K, a0 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • hwvG lam + a1 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • hwvG lam = 0 → a0 = 0 ∧ a1 = 0)\n    (hindS : ∀ a0 a1 a2 a3 : K, a0 • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + a1 • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + a2 • genG K (.G (.S true 0)) • genG K (.G (.S false 2)) • hwvG lam + a3 • genG K (.G (.L 2 0 (by decide))) • hwvG lam = 0 → a0 = 0 ∧ a1 = 0 ∧ a2 = 0 ∧ a3 = 0)\n    (w : VermaG lam) (hw : IsPrimitiveG K w)\n    (hwt : HasWeightG (shiftG lam (some (false, 0))) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.spanG3_0",
+          "file": "OddSingularVector/G3/MainR0.lean",
+          "line": 22,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem spanG3_0 (lam : Fin 3 → K) : ∀ X : VermaG lam, HasWeightG (shiftG lam (some (false, 0))) X →\n    ∃ x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : K, X = x0 • genG K (.V none true) • genG K (.G (.S true 0)) • hwvG lam + x1 • genG K (.V (some (true, 2)) true) • genG K (.G (.L 2 0 (by decide))) • hwvG lam + x2 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S false 2)) • hwvG lam + x3 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + x4 • genG K (.V (some (true, 2)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + x5 • genG K (.V (some (true, 0)) true) • hwvG lam + x6 • genG K (.V (some (false, 1)) true) • genG K (.G (.S false 2)) • hwvG lam + x7 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 1)) • hwvG lam + x8 • genG K (.V (some (false, 1)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • genG K (.G (.L 0 1 (by decide))) • hwvG lam + x9 • genG K (.V (some (false, 0)) true) • genG K (.G (.S true 0)) • genG K (.G (.S true 0)) • hwvG lam"
         }
       ],
       "uses": [
         "def-g3"
       ],
-      "summary": "**已审，尚未证明。** \\(G(3)\\)、表 3 第二行的 Borel、七个奇正根 \\(\\beta=\\delta+\\mu\\)（含非迷向的 \\(\\delta\\)）：超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
-      "notes": "只有陈述（`Challenge/G3.lean`，4 条，没有 Solution，不进 comparator 配置）；陈述与[定义](#/item/def-g3)已经 Fable 会话审过并冻结，证明在写。不含定义 8.6 的显式公式（需要 \\(G_2\\) 的 Casimir；如需要，可另加）。纸面证明见本项目论文第 8 节。\n",
+      "summary": "\\(G(3)\\)、表 3 第二行的 Borel、七个奇正根 \\(\\beta=\\delta+\\mu\\)（含非迷向的 \\(\\delta\\)）：超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
+      "notes": "已证并通过 comparator（`comparator/g3.json`，4 个目标）。内部定理对任意特征零的域成立（`g3_singular_K`、`g3_off_K`）。证明在 `OddSingularVector/G3/`（33 个文件、约 11100 行）；逐根的计算是项目脚本 `scripts/exceptional/gen_g3_cert.py` 生成的证书，由 Lean 核对。不含定义 8.6 的显式公式（需要 \\(G_2\\) 的 Casimir），陈述只说奇异向量的空间是一维的。\n\n**括号表与模型（`genG_mul`、`adG_bracket`、`repG_low_indep`）。** 有理结构常数表 `bcG`；\\(UG\\) 里 \\(xy=\\pm yx+\\sum_z c_{xy}^z z\\) 由 `RelG` 的存在式关系推出（\\(G_2\\) 内对给定的系数核对矩阵等式，奇奇对给定的系数核对迹条件）。超雅可比恒等式由内核逐对 `decide`。伴随表示把 \\(G(3)\\) 放进 \\(\\mathfrak{gl}(17|14)\\)（基按高度排序，Borel 上三角），`Model/` 的 Fock 模型限制过来；降生成元的算子与 \\(\\lambda\\) 无关。\n\n**PBW（`pbwG_span_deg1`、`linearIndependent_QuG`、`linearIndependent_VQuG`）。** \\(\\delta\\)-次数 \\(0\\) 与 \\(-1\\) 的权空间分别由 \\(y^nv\\) 与 \\(V_q^-y^nv\\) 张成（\\(y^n\\) 是 \\(G_2\\) 六个负根向量按高度的有序单项式，\\(V_q^-\\) 是七个奇降生成元）；这些向量线性无关（在模型里看首项：不同的降生成元给出变量不相交的线性型）。\n\n**逐根的证书（`CertR0`–`CertR6`、`MainR0`–`MainR6`）。** 权空间 \\(\\lambda-\\beta\\) 的维数：\\(\\delta+\\epsilon_1,\\delta+\\epsilon_2,\\delta+\\epsilon_3\\) 是 10、18、1，\\(\\delta-\\epsilon_1,\\delta-\\epsilon_2,\\delta-\\epsilon_3\\) 是 4、2、27，\\(\\delta\\) 是 7。对每个根：\\(E_1,E_2\\)（\\(G_2\\) 的单根向量）与奇单根向量 \\(e_*\\) 在基上的作用，用 236 条括号引理正规排序；向量 \\(W(\\lambda)v\\)（系数是 \\(\\lambda\\) 的多项式，有一个系数是 1）对每个 \\(\\lambda\\) 被 \\(E_1,E_2\\) 零化，且 \\(e_*W(\\lambda)v=(2(\\lambda+\\rho,\\beta)-(\\beta,\\beta))\\,U(\\lambda)v\\)，\\(U(\\lambda)v\\) 有一个非零常数系数；\\(E_1,E_2\\) 的方程组有常数非零的 \\((N-1)\\) 阶子式，所以被 \\(E_1,E_2\\) 零化的权 \\(\\lambda-\\beta\\) 向量都是 \\(W(\\lambda)v\\) 的倍数（`linear_combination` 消元，论文定理 8.9(b) 的 \\(\\mathrm{Inv}_\\beta\\)）。正生成元由 \\(E_1,E_2,e_*\\) 的括号生成（`primG_of_simple`）。权空间只含所列的字：指数满足的整数线性方程用 `omega` 分情形。\n\n**组装。** 超平面上 \\(W(\\lambda)v\\ne0\\)（线性无关）、被 \\(\\mathfrak n^+\\) 零化，并张成；超平面外由唯一性与 \\(e_*\\) 得零；\\(\\mathrm{Hom}\\) 由 Verma 模的泛性质（`homG_eq_of_span`、`hom_eq_zero_of_primitiveG`）。\n",
       "usedBy": []
     },
     {
@@ -4432,9 +4558,9 @@
     }
   ],
   "source": {
-    "commit": "fcef32919a1f3d1a099b53545797f6de78f09c6e",
+    "commit": "7da30939f87d557424566e588a4a169d381ef182",
     "date": "2026-11-19",
-    "certifiedTargets": 72,
-    "leanLines": 38441
+    "certifiedTargets": 76,
+    "leanLines": 49598
   }
 }
