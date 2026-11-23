@@ -65,7 +65,7 @@ conditions. No structure constant is typed in. The code reads no Lean file; it i
   proportional to `formD`/`formG`/`formF`.
 - **ρ:** equals `rhoD`/`rhoG`/`rhoF`.
 - **Positivity:** the positive roots computed from the simple roots are those of `IsPosD`/`IsPosG`/`IsPosF`.
-- **Grading:** (G1) holds in every case; (G2) holds in every case except F(4) (iii), whose maximal degree is 3.
+- **Grading:** (G1) holds in every case; (G2) holds in every case except F(4) (iii), whose grading has degrees up to ±4 (its odd roots have degree at most 3).
 
 ## Method, for each odd positive root β
 
@@ -155,7 +155,7 @@ For the last three rows (K = −2, −2, 2): W vanishes on c = 0, and there ∂_
 7, 14 and the chain counts (pairs) 1, 2, 2, 4, 4, 8, 8, 16. Every λ: ✓, point 1 / off H 0, Casimir = chains, and
 W = c·w with c = 1, 1/2, −1, −1/2, −1, −1/2, 1, 1/2: all non-zero constants.
 
-**F(4) (iii)** (`F4-iii`; G2 fails, maximal degree 3; no formula):
+**F(4) (iii)** (`F4-iii`; G2 fails: degrees up to ±4, odd roots up to degree 3; no formula):
 
 - **The six roots of degree 1** (dimensions 1, 2, 2, 4, 4, 8): the symbol criterion holds, the family w is
   found, and every λ: ✓ (point 1 / off H 0).
