@@ -307,7 +307,15 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
 
 ## Stated, not proved
 
-None: every file of `Challenge/` has a solution file and all its statements are proved.
+`Challenge/G3Formula.lean` and `Challenge/F4Formula.lean` (**drafts, under review**; no solution file,
+in no comparator configuration): Definition 8.6 of the paper of this repository, the explicit vector
+`W(λ) v_λ⁺`, a product of shifted Casimir elements of `G_2`, respectively `so(7)`, applied to `f_β v_λ⁺`
+(definitions in `OddSingularVector/Defs/G3Formula.lean`, `OddSingularVector/Defs/F4Formula.lean`, drafts as
+well): self-validation of the Casimir elements (they commute with `G_2`, `so(7)` and act on primitive
+vectors by the stated scalars), the weight `λ - β`, annihilation by `n⁺` on the hyperplane, where `W`
+vanishes (never for `G(3)` and for five roots of `F(4)`, exactly on `(λ + ρ_{so(7)}, β̄) = 0` for the
+other three, Proposition 8.10), and that it spans on the hyperplane. Every other file of `Challenge/` has a
+solution file and all its statements are proved.
 
 `Challenge/F4.lean` and `Challenge/G3.lean`, proved above, were until 2026-11-19 stated only.
 `Challenge/F4.lean`: 4 statements for the exceptional Lie superalgebra `F(4)` with its distinguished Borel subalgebra
