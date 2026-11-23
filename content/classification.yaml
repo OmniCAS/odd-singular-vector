@@ -22,7 +22,7 @@ status:
     title: { zh: 'A 型，以 \(\mathfrak{gl}(m|n)\) 的形式', en: 'Type A, in the form \(\mathfrak{gl}(m|n)\)' }
     rows:
       - borel: { zh: 标准, en: distinguished }
-        roots: { zh: '全部奇正根 \(\delta_s-\epsilon_t\)', en: 'all odd positive roots \(\delta_s-\epsilon_t\)' }
+        roots: { zh: '全部奇正根 \(\delta_s-\epsilon_t\)；任意 \(m,n\ge1\)，包括 \(\mathfrak{gl}(n|n)\)', en: 'all odd positive roots \(\delta_s-\epsilon_t\); any \(m,n\ge1\), including \(\mathfrak{gl}(n|n)\)' }
         dim:
           - { state: certified, text: 'Theorem 1', href: '#/c/theorem-1', lean: [thm-1-hom] }
           - { state: literature, text: { zh: 'LLW 的 Theorem 1', en: 'Theorem 1 of LLW' } }
@@ -31,10 +31,26 @@ status:
           - { state: literature, text: { zh: 'LLW', en: 'LLW' } }
         zeros:
           - { state: certified, text: { zh: '超平面上不为零', en: 'not zero on the hyperplane' }, href: '#/c/theorem-1', lean: [thm-1-singular] }
+      - borel: { zh: '另一个只有一个奇单根的 Borel（\(\delta\)、\(\epsilon\) 两块对调）', en: 'the other Borel with one odd simple root (the \(\delta\) and \(\epsilon\) blocks exchanged)' }
+        roots: { zh: '全部', en: all }
+        dim:
+          - { state: paper, text: { zh: '由 \(\mathfrak{gl}(m|n)\cong\mathfrak{gl}(n|m)\)（换奇偶）归到 \(\mathfrak{gl}(n|m)\) 的标准 Borel；这个同构没有写成 Lean', en: 'by \(\mathfrak{gl}(m|n)\cong\mathfrak{gl}(n|m)\) (exchange the parities) it is the distinguished Borel of \(\mathfrak{gl}(n|m)\); this isomorphism is not written in Lean' } }
+        formula:
+          - { state: paper, text: { zh: '同一个公式 (7)，换奇偶', en: 'the same formula (7), parities exchanged' } }
+        zeros:
+          - { state: paper, text: { zh: '超平面上不为零', en: 'not zero on the hyperplane' } }
+      - borel: { zh: '\(\mathfrak{sl}(m|n)\)，\(m\ne n\)：同样两个 Borel', en: '\(\mathfrak{sl}(m|n)\), \(m\ne n\): the same two Borels' }
+        roots: { zh: '全部', en: all }
+        dim:
+          - { state: paper, text: { zh: '由 \(\mathfrak{gl}(m|n)\) 限制：\(I\) 是中心，根格在 \(\mathfrak h_{\mathfrak{sl}}\) 上的限制是单射；没有写成 Lean', en: 'by restriction from \(\mathfrak{gl}(m|n)\): \(I\) is central and the root lattice restricts injectively to \(\mathfrak h_{\mathfrak{sl}}\); not written in Lean' } }
+        formula:
+          - { state: paper, text: { zh: '同一个向量', en: 'the same vector' } }
+        zeros:
+          - { state: paper, text: { zh: '同上', en: 'as above' } }
       - borel: { zh: '—', en: '—' }
         roots: { zh: '\(\mathfrak{sl}(n|n)\)、\(\mathfrak{psl}(n|n)\)', en: '\(\mathfrak{sl}(n|n)\), \(\mathfrak{psl}(n|n)\)' }
         dim:
-          - { state: none, text: { zh: '没有处理（型退化，或单根线性相关）', en: 'not treated (the form is degenerate, or the simple roots are linearly dependent)' } }
+          - { state: none, text: { zh: '没有覆盖：超迹泛函 \(\sum_s\delta_s-\sum_t\epsilon_t\) 是正根之和，又在 \(\mathfrak h_{\mathfrak{sl}}\) 上为零，\(\mathfrak{gl}\) 的不同权不能区分，权空间变大，问题要重新提', en: 'not covered: the supertrace functional \(\sum_s\delta_s-\sum_t\epsilon_t\) is a sum of positive roots and vanishes on \(\mathfrak h_{\mathfrak{sl}}\), so distinct \(\mathfrak{gl}\)-weights cannot be told apart, the weight spaces grow, and the question has to be posed again' } }
         formula:
           - { state: none }
         zeros:
