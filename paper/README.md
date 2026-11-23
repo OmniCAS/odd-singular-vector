@@ -8,7 +8,7 @@ vectors of Verma modules over basic Lie superalgebras whose Borel subalgebra has
 and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–9
 are ordinary mathematics; everything about Lean is in Section 10 and Appendix A.
 
-Status: **draft.** `main.pdf` (44 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+Status: **draft.** `main.pdf` (45 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
 build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
 addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -77,8 +77,14 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   Definition 8.6 for `D(2,1;α)`, `G(3)` and `F(4)` (i) (weight,
   annihilation on the hyperplane, spanning where non-zero, and where it vanishes: never, except for
   three roots of `F(4)` (i), where exactly on `(λ+ρ_so(7), β̄) = 0`; `g3-formula`, `f4-formula` since
-  `d06ab31`, with the Casimir element for the trace form of `g₋₁`). In all 106 statements, 25
-  comparator configurations. Proved in the paper only: `W/c₀` a polynomial family for `osp`;
+  `d06ab31`, with the Casimir element for the trace form of `g₋₁`). Since `3b08d30` also: for `osp`,
+  (I), `ℓ` even, `δ_s + ε_t`, that `W/2l_t` is a polynomial family that never vanishes and equals
+  `½∂_β W` on `l_t = 0` (`osp-chain-div`); Example 10 of Liu–Luo–Wang with the two monomials
+  corrected (`osp-example10`: weight, never zero, singular and spanning on the hyperplane, and
+  `W = −2(b₁+2)` times it); the existence half of their Corollary 3 (`glshapovalov`). In all 114
+  statements, 28 comparator configurations. Proved in the paper only: for `osp` the normalisation
+  `[v : m₀] = 1` and the values `c₀ = ±1`; the uniqueness part of Corollary 3 of Liu–Luo–Wang is not
+  formalized;
   Section 8 apart from the checked statements (the chain-sum form, Proposition 8.10(a); the
   derivative on the hyperplanes of Proposition 8.10(c); the vector `W` for `F(4)` (ii); the general
   framework); Proposition 8.12 (`gl(m|n)` in the framework of Section
@@ -186,10 +192,10 @@ Literature:
 
 Formalization:
 
-12. Rerun the twenty-five comparator configurations on Linux with the `landrun` sandbox at a tagged
+12. Rerun the twenty-eight comparator configurations on Linux with the `landrun` sandbox at a tagged
    commit; Section 10.2 now says that the runs were made on macOS without the sandbox, thirteen on
    the sources of `445ee55`, `osp-conjecture` on `9b42926`, `osp-off-hyperplane` on `446aa5c`,
-   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`, `g3` on `8920e9d`, `f4` on `410a390`, `gl-off-hyperplane` on `f111a25`, `g3-formula` and `f4-formula` on `d06ab31`, `d21-borel` and `f4ii` on `902c883`.
+   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`, `g3` on `8920e9d`, `f4` on `410a390`, `gl-off-hyperplane` on `f111a25`, `g3-formula` and `f4-formula` on `d06ab31`, `d21-borel` and `f4ii` on `902c883`, `glshapovalov`, `osp-example10` and `osp-chain-div` on `3b08d30`.
 13. Make the Lean development public, with an archived snapshot; Section 10 gives the repository URL
    (currently private) and should also give the commit. Freeze the line counts of Section 10.5.
 
