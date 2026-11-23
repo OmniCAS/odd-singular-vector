@@ -437,6 +437,12 @@ Table 3; no proof on paper), and the vector of Definition 8.6 for row (ii); for 
 three roots where it vanishes on a hyperplane, and Proposition 8.10(a) (the chain-sum form of that vector)
 for `G(3)` and `F(4)`.
 
+From Section 9 of the paper of this repository, also not written in Lean (short arguments on paper): the
+second Borel subalgebra of `gl(m|n)` with one odd simple root, which exchanging the parities turns into the
+distinguished one of `gl(n|m)`; `sl(m|n)` for `m ≠ n`, by restriction from `gl(m|n)`; and the list of the
+Borel subalgebras with exactly one odd simple root. Borel subalgebras with several odd simple roots are not
+treated, except `osp(2|2N)` with the `δ`'s first; neither are `sl(n|n)` and `psl(n|n)`.
+
 ## Differences from the paper
 
 * The Verma module is defined as a quotient of `U(gl(m|n))` by a left ideal, not as an induced
