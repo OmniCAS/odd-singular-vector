@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge.GlOffHyperplane",
+    "solution_module": "Solution.GlOffHyperplane",
+    "theorem_names": [
+        "OddSingularVector.theorem_1_off",
+        "OddSingularVector.theorem_1_hom_off"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

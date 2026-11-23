@@ -34,7 +34,7 @@ groups:
   summary: 在超 Fock 空间上逐行构造 \(\mathfrak{gl}(m|n)\) 的表示，真空是权 \(\lambda\) 的最高权向量。由它得到 \(M(\lambda)\ne0\) 与 \(S_{-\beta}v_\lambda^+\ne0\)。已证并通过 comparator。
 - id: main
   title: Theorem 1：唯一性与 Hom
-  summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。
+  summary: \(M(\lambda)\) 被有序单项式张成（PBW 的另一半），权 \(\lambda-\beta\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。超平面外没有奇异向量、\(\mathrm{Hom}=0\)（Casimir 论证）。已证并通过 comparator。
 - id: osp
   title: §2.4：\(\mathfrak{osp}\) 型
   summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 之外，三类根都没有奇异向量、Hom 为零，也已证并认证。另一个 Borel（\(\epsilon\) 在前，\(C\) 型的标准 Borel）的 \(\epsilon_p\pm\delta_q\)：链和公式、张成、\(\mathrm{Hom}=\mathbb C\)、超平面外为零，也已证并认证。
@@ -431,6 +431,44 @@ items:
     已证并通过 comparator（`comparator/main.json`）。
 
     由商的泛性质（`vermaLift`），权为 \(\mu\)、被 \(\mathfrak n^+\) 零化的向量 \(v\) 给出同态 \(M(\mu)\to N\)，\(v_\mu^+\mapsto v\)。取 \(v=S_{-\beta}v_\lambda^+\) 得到非零同态；任何同态 \(g\) 把 \(v_{\lambda-\beta}^+\) 送到一个权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量，由[唯一性](#/item/thm-1-unique)它是 \(S_{-\beta}v_\lambda^+\) 的倍数，而 \(v_{\lambda-\beta}^+\) 生成 \(M(\lambda-\beta)\)。
+- id: thm-1-off
+  title: 超平面外：没有权 \(\lambda-\beta\) 的奇异向量，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=0\)
+  paper: 论文之外（Theorem 1 的另一半，二分的超平面外一侧）
+  group: main
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.theorem_1_off
+  - OddSingularVector.theorem_1_hom_off
+  lean:
+  - name: OddSingularVector.theorem_1_off
+    file: Challenge/GlOffHyperplane.lean
+  - name: OddSingularVector.theorem_1_hom_off
+    file: Challenge/GlOffHyperplane.lean
+  - name: OddSingularVector.casGL
+    file: OddSingularVector/GlOffHyperplane.lean
+  - name: OddSingularVector.casGL_comm
+    file: OddSingularVector/GlOffHyperplane.lean
+  - name: OddSingularVector.casGL_comm_all
+    file: OddSingularVector/GlOffHyperplane.lean
+  - name: OddSingularVector.HvalGL
+    file: OddSingularVector/GlOffHyperplane.lean
+  - name: OddSingularVector.casGL_smul_of_primitive
+    file: OddSingularVector/GlOffHyperplane.lean
+  - name: OddSingularVector.HvalGL_sub
+    file: OddSingularVector/GlOffHyperplane.lean
+  - name: OddSingularVector.primitive_eq_zero_off
+    file: OddSingularVector/GlOffHyperplane.lean
+  - name: OddSingularVector.hom_eq_zero_off
+    file: OddSingularVector/GlOffHyperplane.lean
+  uses:
+  - def-verma
+  - def-formula
+  summary: 若 \(\lambda\) 不是 \(\beta\)-atypical（\(\beta=\delta_s-\epsilon_t\)），\(M(\lambda)\) 里权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量只有零，任何同态 \(M(\lambda-\beta)\to M(\lambda)\) 都是零。与 Theorem 1 合起来：这样的向量在超平面上恰为一维，在超平面外为零。
+  notes: |
+    已证并通过 comparator（`comparator/gl-off-hyperplane.json`，两个目标；陈述文件由控制会话写定）。内部定理对任意特征零的域成立。
+
+    **论证（经典的 Casimir 论证，不用模型）。** Casimir 元 \(\Omega=\sum_{i,j}(-1)^{|j|}E_{ij}E_{ji}\)（`casGL`）与每个 \(E_{kl}\) 交换：\([\Omega,E_{kl}]\) 展开成四个带 Kronecker 记号的二重和，两两相消（`casGL_comm`，用到符号恒等式 \((-1)^{|k|}\sigma(k,i,k,l)=(-1)^{|l|}\sigma(l,i,k,l)\)），所以 \(\Omega\) 在 \(U(\mathfrak{gl}(m|n))\) 的中心里（`casGL_comm_all`）。在任何模里，\(\Omega\) 作用在权为 \(\mu\)、被 \(\mathfrak n^+\) 零化的向量上是标量 \(H(\mu)=\sum_i(-1)^{|i|}\mu_i^2+\sum_{i<j}((-1)^{|j|}\mu_i-(-1)^{|i|}\mu_j)\)（`casGL_smul_of_primitive`），于是在 \(M(\lambda)=U\,v_\lambda^+\) 上是 \(H(\lambda)\)。\(H(\lambda)-H(\lambda-\beta)=2(a_s+b_t+s-t)\)，即 atypical 判据左边的 2 倍（`HvalGL_sub`；一次项是 \(p\) 与 \(q\) 之间位置的带号计数）。
 - id: def-osp
   title: \(U(\mathfrak{osp}(2M|2N))\)、\(U(\mathfrak{osp}(2M+1|2N))\) 与 Verma 模
   paper: §2.4

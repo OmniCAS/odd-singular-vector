@@ -43,8 +43,9 @@ on the hyperplane `2 (λ + ρ, β) = (β, β)` the singular vectors of weight `�
 `Hom = ℂ`, and off it there is none and `Hom = 0`, for its seven odd positive roots `δ + μ`,
 including the non-isotropic root `δ` (4 statements). For `F(4)` with its distinguished Borel
 subalgebra (row (i) of Table 3) the same holds for its eight odd positive roots
-`½(δ ± ε_1 ± ε_2 ± ε_3)` (4 statements). Corollary 3 and the Kac modules are not written in Lean, nor are the half off the hyperplane for
-`gl(m|n)`, the two other Borel subalgebras of `D(2,1;α)` and the explicit vectors for `G(3)` and
+`½(δ ± ε_1 ± ε_2 ± ε_3)` (4 statements). For `gl(m|n)`, off the hyperplane there is no singular vector of weight
+`λ - β` and `Hom = 0` (2 statements, the Casimir argument). Corollary 3 and the Kac modules are not
+written in Lean, nor are the two other Borel subalgebras of `D(2,1;α)` and the explicit vectors for `G(3)` and
 `F(4)`. See `STATUS.md`.
 
 ## Main statement
@@ -73,6 +74,10 @@ theorem OddSingularVector.theorem_1_singular {m n : ℕ} (p q : Idx m n) (hp : (
     (hq : m ≤ (q : ℕ)) (lam : Idx m n → ℂ) (hlam : Atypical lam p q) :
     IsSingular ℂ m n (S lam p q • hwv lam) ∧ HasWeight ℂ (shift lam p q) (S lam p q • hwv lam)
 ```
+
+`Challenge/GlOffHyperplane.lean` states the other half of the dichotomy, which is not in the paper:
+if `λ` is not `β`-atypical, `M(λ)` has no non-zero vector of weight `λ - β` annihilated by `n⁺`
+(`theorem_1_off`) and every homomorphism `M(λ - β) → M(λ)` is zero (`theorem_1_hom_off`).
 
 `Challenge/Main.lean` states uniqueness and the statement (1) of the paper:
 

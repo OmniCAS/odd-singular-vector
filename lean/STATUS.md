@@ -1,11 +1,13 @@
 # Status
 
-Updated 2026-11-19.
+Updated 2026-11-23.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the twenty configurations
-(80 targets): Theorem 1 of the paper (6 statements), Example 2 (3 statements), Proposition 9
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the twenty-one configurations
+(82 targets): Theorem 1 of the paper (6 statements) and, for `gl(m|n)`, the half off the
+hyperplane (2 statements: no singular vector of weight `λ - β` and `Hom = 0` when `λ` is not
+`β`-atypical), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
 for the two series, and separately the existence, the uniqueness for each series, and the
 conjecture for `osp(2M+1|2N)`), and a chain-sum formula for the singular vectors of `osp`, which
@@ -36,6 +38,7 @@ with its distinguished Borel subalgebra (row (i) of Table 3; simple roots `½(δ
 | `theorem_1_singular` | `Challenge/Existence.lean` | Theorem 1: for a `β`-atypical `λ`, `S_{-β} v_λ⁺` is a singular vector (not zero, annihilated by `n⁺`) of weight `λ - β` |
 | `theorem_1_unique` | `Challenge/Main.lean` | Theorem 1: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺` |
 | `theorem_1_hom` | `Challenge/Main.lean` | (1): `Hom_g(M(λ - β), M(λ)) = ℂ` |
+| `theorem_1_off`, `theorem_1_hom_off` | `Challenge/GlOffHyperplane.lean` | not in the paper: if `λ` is not `β`-atypical, no non-zero vector of weight `λ - β` annihilated by `n⁺`, and `Hom_g(M(λ - β), M(λ)) = 0` |
 | `example_2_1`, `example_2_2`, `example_2_3` | `Challenge/Examples.lean` | Example 2: the explicit formulas for `S_{-β}`, `β = δ_2 - ε_1`, `δ_3 - ε_1`, `δ_2 - ε_2` (identities in `U(gl(m|n))`, for every `λ`) |
 | `prop_9_primitive` | `Challenge/Osp.lean` | Proposition 9: for `osp(2M|2N)` and `osp(2M+1|2N)`, `β = δ_s - ε_t` and a `β`-atypical `λ`, `S_{-β} v_λ⁺` is annihilated by `n⁺` |
 | `prop_9_weight` | `Challenge/Osp.lean` | Proposition 9: `S_{-β} v_λ⁺` has weight `λ - β` (for every `λ`) |
@@ -105,6 +108,11 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
   creation operators and the annihilation operators read off coefficients; a combination of chains
   annihilated by the `E_{a,a+1}` is determined by the coefficient of its longest chain.
 
+* `OddSingularVector/GlOffHyperplane.lean`: off the hyperplane for `gl(m|n)`, by the Casimir
+  argument in `U(gl(m|n))` (no model): `Ω = ∑_{i,j} (-1)^{|j|} E_{i,j} E_{j,i}` commutes with every
+  `E_{k,l}` (four double sums with a Kronecker delta cancel in pairs), hence is central; on a vector
+  of weight `μ` annihilated by `n⁺` it acts by a scalar `HvalGL μ`, and
+  `HvalGL λ - HvalGL (λ - β)` is twice the left-hand side of `Atypical`.
 * `OddSingularVector/OSP/`: Proposition 9, first part. The generators `T a b` of `U(osp)` satisfy
   the relations of `gl(N|M)`, so the first half of Theorem 1 (proved for every module) applies; the
   remaining positive root vectors span a subspace stable under the bracket with `gl(N|M)`, so they
@@ -347,9 +355,7 @@ the exceptional Lie superalgebra `F(4)` with the second Borel subalgebra of Tabl
 proved, above). For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
 the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes.
 
-Also not written in Lean: for `gl(m|n)`, the half of the dichotomy off the hyperplane (no non-zero
-vector of weight `λ - β` annihilated by `n⁺` when `λ` is not `β`-atypical; the usual Casimir
-argument); for `D(2,1;α)`, the two other Borel subalgebras with one odd simple root (Section 8 of
+Also not written in Lean: for `D(2,1;α)`, the two other Borel subalgebras with one odd simple root (Section 8 of
 the paper of this repository treats them with the same proof; by the isomorphisms
 `D(2,1;α) ≅ D(2,1;α')` they are the first row of Table 3 for other values of `α`, but that
 identification is not formalized); for `G(3)` and `F(4)`, the explicit vector of Definition 8.6 (a product of
