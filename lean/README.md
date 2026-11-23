@@ -50,7 +50,9 @@ annihilated by `n⁺` on the hyperplane and spans there, and vanishes exactly wh
 (13 statements). The two other Borel subalgebras of `D(2,1;α)` with one odd simple root satisfy the
 same seven statements (an isomorphism permuting the three copies of `sl(2)` carries each to the first one;
 7 statements), and Theorem 8.1 holds for `F(4)` with the Borel subalgebra of row (ii) of Table 3 (4
-statements). Corollary 3 and the Kac modules are not written in Lean. See `STATUS.md`.
+statements). Corollary 3 (existence half), Example 10 (with the two misprinted monomials corrected) and,
+for `osp(2M|2N)` and `δ_s + ε_t`, the chain-sum vector divided by `2 l_t` as a polynomial family that never
+vanishes are proved (2 + 5 + 1 statements). The Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement
 
@@ -147,6 +149,11 @@ Theorem 8.1 of the paper of this repository for `F(4)` and its distinguished Bor
 subalgebras of `D(2,1;α)` with one odd simple root, with the definitions in
 `OddSingularVector/Defs/D21Borel.lean`. `Challenge/F4ii.lean` states Theorem 8.1 for `F(4)` and the Borel
 subalgebra of row (ii) of Table 3, with the definitions in `OddSingularVector/Defs/F4ii.lean`.
+`Challenge/GLShapovalov.lean` states Corollary 3 (existence half), with the definitions in
+`OddSingularVector/Defs/GLShapovalov.lean`. `Challenge/OspExample10.lean` states Example 10 with the two
+misprinted monomials corrected, with the definitions in `OddSingularVector/Defs/OSPExample10.lean`.
+`Challenge/OspChainDiv.lean` states that the chain-sum vector divided by `2 l_t` is a polynomial family
+that never vanishes.
 `Challenge/OspOffHyperplane.lean` states that off the hyperplane `2 (λ + ρ, β) = (β, β)` every
 vector of weight `λ - β` annihilated by `n⁺` is zero, and every homomorphism `M(λ - β) → M(λ)` is
 zero, for `β = δ_s + ε_t`, `δ_s - ε_t` and (for `osp(2M+1|2N)`, every `M ≥ 0`) `δ_s`.

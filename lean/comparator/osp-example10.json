@@ -1,0 +1,17 @@
+{
+    "challenge_module": "Challenge.OspExample10",
+    "solution_module": "Solution.OspExample10",
+    "theorem_names": [
+        "OddSingularVector.example_10_weight",
+        "OddSingularVector.example_10_ne_zero",
+        "OddSingularVector.example_10_primitive",
+        "OddSingularVector.example_10_unique",
+        "OddSingularVector.example_10_chain"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

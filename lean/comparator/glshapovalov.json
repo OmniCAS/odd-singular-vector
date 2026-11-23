@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge.GLShapovalov",
+    "solution_module": "Solution.GLShapovalov",
+    "theorem_names": [
+        "OddSingularVector.corollary_3_hwv",
+        "OddSingularVector.corollary_3_singular"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

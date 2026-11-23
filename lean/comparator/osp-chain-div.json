@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge.OspChainDiv",
+    "solution_module": "Solution.OspChainDiv",
+    "theorem_names": [
+        "OddSingularVector.chain_plus_div_even"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

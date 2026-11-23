@@ -72,3 +72,6 @@ import OddSingularVector.G3.FormMain
 import OddSingularVector.F4.FormMain
 import OddSingularVector.D21.BorelMain
 import OddSingularVector.F4ii.Main
+import OddSingularVector.GLShapovalov
+import OddSingularVector.OSP.Example10
+import OddSingularVector.OSP.ChainDiv

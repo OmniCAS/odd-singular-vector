@@ -4,8 +4,8 @@ Updated 2026-11-23.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the twenty-five configurations
-(106 targets): Theorem 1 of the paper (6 statements) and, for `gl(m|n)`, the half off the
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the twenty-eight configurations
+(114 targets): Theorem 1 of the paper (6 statements) and, for `gl(m|n)`, the half off the
 hyperplane (2 statements: no singular vector of weight `λ - β` and `Hom = 0` when `λ` is not
 `β`-atypical), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
@@ -37,7 +37,12 @@ roots of `F(4)`, and vanishes exactly on `(λ + ρ_{so(7)}, β̄) = 0` for the o
 root (`ε_2` or `ε_3` first), the seven statements of the first row (7 statements; stated for `α ≠ 0, -1`,
 the proof works for every `α`); and Theorem 8.1 for `F(4)` with the Borel subalgebra of row (ii) of
 Table 3 (simple roots `½(ε_1 - ε_2 - ε_3 - δ)`, `δ`, `ε_2 - ε_3`, `ε_3`) and its eight odd positive roots
-`½(ε_1 ± ε_2 ± ε_3 ± δ)` (4 statements).
+`½(ε_1 ± ε_2 ± ε_3 ± δ)` (4 statements); and LLW Corollary 3, existence half: the odd Šapovalov element
+`θ_β` satisfies `θ_β v_λ⁺ = S_{-β} v_λ⁺` for every `λ` and is a Šapovalov element (2 statements); LLW
+Example 10 with the two misprinted monomials corrected (5 statements: weight, never zero, annihilated by
+`n⁺` and spanning on the hyperplane, and the chain-sum vector is `-2 (λ_1 + 2)` times it); and, for the
+chain-sum formula of `osp(2M|2N)` and `δ_s + ε_t`, that the vector divided by `2 l_t` is a polynomial
+family that never vanishes and is half the derivative of the chain sum where `l_t = 0` (1 statement).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -48,6 +53,7 @@ Table 3 (simple roots `½(ε_1 - ε_2 - ε_3 - δ)`, `δ`, `ε_2 - ε_3`, `ε_3`
 | `theorem_1_unique` | `Challenge/Main.lean` | Theorem 1: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `S_{-β} v_λ⁺` |
 | `theorem_1_hom` | `Challenge/Main.lean` | (1): `Hom_g(M(λ - β), M(λ)) = ℂ` |
 | `theorem_1_off`, `theorem_1_hom_off` | `Challenge/GlOffHyperplane.lean` | not in the paper: if `λ` is not `β`-atypical, no non-zero vector of weight `λ - β` annihilated by `n⁺`, and `Hom_g(M(λ - β), M(λ)) = 0` |
+| `corollary_3_hwv`, `corollary_3_singular` | `Challenge/GLShapovalov.lean` | Corollary 3, existence half: `θ_β = ∑_J E_J ∏_{k ∉ J} C_k` satisfies `θ_β v_λ⁺ = S_{-β} v_λ⁺` for every `λ`; for `β`-atypical `λ` it gives a singular vector of weight `λ - β` (the uniqueness claim is false as printed and not stated) |
 | `example_2_1`, `example_2_2`, `example_2_3` | `Challenge/Examples.lean` | Example 2: the explicit formulas for `S_{-β}`, `β = δ_2 - ε_1`, `δ_3 - ε_1`, `δ_2 - ε_2` (identities in `U(gl(m|n))`, for every `λ`) |
 | `prop_9_primitive` | `Challenge/Osp.lean` | Proposition 9: for `osp(2M|2N)` and `osp(2M+1|2N)`, `β = δ_s - ε_t` and a `β`-atypical `λ`, `S_{-β} v_λ⁺` is annihilated by `n⁺` |
 | `prop_9_weight` | `Challenge/Osp.lean` | Proposition 9: `S_{-β} v_λ⁺` has weight `λ - β` (for every `λ`) |
@@ -97,6 +103,8 @@ Table 3 (simple roots `½(ε_1 - ε_2 - ε_3 - δ)`, `δ`, `ε_2 - ε_3`, `ε_3`
 | `dchain_plus_ne_zero` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, every `λ`: the vector `dchainO • v_λ⁺` is not zero |
 | `dchain_plus_weight`, `dchain_plus_primitive`, `dchain_plus_singular` | `Challenge/OspChainDeriv.lean` | `osp(2M|2N)`, `δ_s + ε_t`, `β`-atypical `λ` with `l_t = 0` (where the chain-sum vector vanishes): `dchainO • v_λ⁺` has weight `λ - β`, is annihilated by `n⁺`, is a singular vector |
 | `dchain_plus_unique` | `Challenge/OspChainDeriv.lean` | the same weights: every vector of weight `λ - β` annihilated by `n⁺` is a scalar multiple of `dchainO • v_λ⁺` |
+| `chain_plus_div_even` | `Challenge/OspChainDiv.lean` | `osp(2M|2N)`, `δ_s + ε_t`: fixed `u_j` and polynomials `P_j` with chain-sum vector `= 2 l_t (∑ P_j(λ) u_j) v_λ⁺` and `(∑ P_j(λ) u_j) v_λ⁺ ≠ 0` for every `λ`, and `dchainO v_λ⁺ = 2 (∑ P_j(λ) u_j) v_λ⁺` where `l_t = 0` |
+| `example_10_weight`, `example_10_ne_zero`, `example_10_primitive`, `example_10_unique`, `example_10_chain` | `Challenge/OspExample10.lean` | Example 10 (`osp(6|2)`, `β = δ_1 + ε_1`), two monomials corrected: weight `λ - β`, never zero, annihilated by `n⁺` and spanning on `a = b_1 + 4`, and the chain-sum vector is `-2 (b_1 + 2)` times it (every `λ`) |
 | `sing_plus_off`, `sing_minus_off`, `sing_zero_off` | `Challenge/OspOffHyperplane.lean` | off the hyperplane `2 (λ + ρ, β) = (β, β)`: every vector of weight `λ - β` annihilated by `n⁺` is zero; `δ_s + ε_t`, `δ_s - ε_t` (both series), `δ_s` (`osp(2M+1|2N)`, every `M ≥ 0`) |
 | `hom_plus_off`, `hom_minus_off`, `hom_zero_off` | `Challenge/OspOffHyperplane.lean` | the same: `Hom_g(M(λ - β), M(λ)) = 0` |
 
@@ -122,6 +130,10 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
 * `OddSingularVector/Model/Unique.lean`: uniqueness. In the model a chain is a monomial in the
   creation operators and the annihilation operators read off coefficients; a combination of chains
   annihilated by the `E_{a,a+1}` is determined by the coefficient of its longest chain.
+
+* `OddSingularVector/GLShapovalov.lean`: Corollary 3, existence half: the Cartan elements `C_k` act on
+  `v_λ⁺` by the scalars `c_k(λ)` (`cCart_smul_hwv`, a list induction for the product), so
+  `θ_β v_λ⁺ = ∑_J d_J E_J v_λ⁺ = S_{-β} v_λ⁺`; with Theorem 1 a singular vector.
 
 * `OddSingularVector/GlOffHyperplane.lean`: off the hyperplane for `gl(m|n)`, by the Casimir
   argument in `U(gl(m|n))` (no model): `Ω = ∑_{i,j} (-1)^{|j|} E_{i,j} E_{j,i}` commutes with every
@@ -232,6 +244,24 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
   vector annihilated by the positive part of `g_0` depends only on the weight difference, so the
   vector is zero (`ChainZero.lean`). Where it is not zero it spans, by the uniqueness of the
   homomorphism.
+
+* `OddSingularVector/OSP/ChainDiv.lean`: the chain-sum vector divided by `2 l_t`. Along `λ + τβ` the
+  scalars of the chain sum are polynomials `F(τ)`; the Taylor expansion at `τ = -l_t` (`Polynomial.divX`)
+  gives `chainO λ = chainO (λ - l_t β) + l_t ∑ (divX F)(-l_t) · (chain monomial)` (`chainO_eq_Div`). The
+  first term vanishes in `M(λ)`: its vector in `M(λ - l_t β)` is zero (`l_t = 0` there), the chain
+  monomials act on the model independently of the weight, and the model is injective in `δ`-degree `-1`
+  (`inj_Zs`) (`chainO_star_smul_Div`). The coefficients are polynomials in `λ` (`cpolyDiv`, `coefDiv`);
+  at `l_t = 0` they are the coefficients of `τ`, which give `dchainO` (`chainCoefO_one`).
+
+* `OddSingularVector/OSP/Example10Br.lean`, `OddSingularVector/OSP/Example10.lean`: Example 10. In the
+  enveloping algebra (on any module) the chain-sum element is `-2 (λ_1 + 2)` times the corrected vector,
+  and `dchainO` is `-2` times it where `λ_1 + 2 = 0`: the chain sum is expanded over the 32 subsets of
+  its rows, every word is written in the canonical lowering generators and normal-ordered with the
+  brackets of the even ones (15 lemmas from `gen_T_T`, `gen_T_Q` and the supercommutation of the `Q`),
+  and both sides become combinations of the 15 normal words of weight `-β` (generated by
+  `scripts/gen_example10_cert.py` of the project notes). The other statements follow from the certified
+  chain-sum statements where `l_1 ≠ 0` and from those of `dchainO` where `l_1 = 0`; the weight is
+  computed word by word.
 
 * `OddSingularVector/OSP/OffHyperplane.lean`: off the hyperplane. The Casimir-type operator
   `Cas (Sall odd)` acts on the image of `M(λ)` in the model by the scalar `H(λ)` of the vacuum
@@ -397,10 +427,10 @@ of the project notes (outside this repository) and tested in the same way: 152 c
 
 ## Not written in Lean
 
-Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7) and Example 10 (Conjecture 8 for
-`D(2,1;α)`, `G(3)` and `F(4)` with all their Borel subalgebras with one odd simple root, except the
-third one of `F(4)`, is proved, above). For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
-the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes.
+§2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), and the uniqueness claim of Corollary 3 (false as
+printed: `θ_β` is unique only modulo the elements of `U(𝔟⁻)_{-β}` that annihilate `v_λ⁺` for every
+`β`-atypical `λ`). Conjecture 8 for `D(2,1;α)`, `G(3)` and `F(4)` with all their Borel subalgebras with
+one odd simple root, except the third one of `F(4)`, is proved, above.
 
 Also not written in Lean: `F(4)` with its third Borel subalgebra with one odd simple root (row (iii) of
 Table 3; no proof on paper), and the vector of Definition 8.6 for row (ii); for `F(4)` (i), the derivative of the vector of Definition 8.6 at the
