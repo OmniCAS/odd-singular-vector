@@ -4277,7 +4277,8 @@
       "summary": "偶部 \\(G_2\\oplus\\mathfrak{sl}(2)\\)，奇部 \\(\\mathbb C^7\\otimes\\mathbb C^2\\)。\\(G_2\\) 由 14 个 \\(7\\times7\\) 矩阵张成，用 `Defs/OSP.lean` 的 \\(\\mathfrak{so}(7)\\) 矩阵写出（长根 \\(T_{a,b}\\)，短根 \\(R^\\pm_a\\) 加 \\(Q\\)、\\(P\\)）；\\(G_2\\) 内的括号是矩阵的交换子，奇奇括号由迹型的矩映射给出：\\([V_{p,d},V_{q,d'}]=3\\psi(d,d')\\mu_7(p,q)-2B_7(p,q)\\mu_2(d,d')\\)。不输入 \\(G_2\\) 的结构常数。包络代数 `UG`、Verma 模 `VermaG`、`IsPrimitiveG`、`HasWeightG`、超平面 `AtypicalG`（一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)）。",
       "notes": "定义与陈述经 Fable 会话逐行审过（2026-11-19），此后冻结（`Defs/G3.lean` sha256 `9700a4c2…`，`Challenge/G3.lean` `fd778abc…`）；[陈述](#/item/g3)已证并通过 comparator。\n\n**记号。** 同 `Defs/OSP.lean`（\\(\\mathfrak{so}(7)=\\mathfrak{osp}(7|0)\\)）：`some (false, a)` 的权是 \\(\\epsilon_{a+1}\\)，`some (true, a)` 的权是 \\(-\\epsilon_{a+1}\\)；\\(\\mathbb C^2\\) 也是 `false` 为 \\(+\\)。Cartan 的基 \\((K_0,K_1,H)\\)：\\(K_0,K_1\\) 是 \\(G_2\\) 单根 \\(\\epsilon_1\\)、\\(\\epsilon_2-\\epsilon_1\\) 的余根，\\(H\\) 属于 \\(\\delta\\)；\\(\\lambda\\) 是 \\((\\lambda(K_0),\\lambda(K_1),\\lambda(H))\\)。\\(\\epsilon_1=(2,-1,0)\\)，\\(\\epsilon_2=(-1,1,0)\\)，\\(\\epsilon_3=(-1,0,0)\\)，\\(\\delta=(0,0,1)\\)。\n\n**\\(\\rho\\) 与超平面。** \\(\\rho=(1,1,-5/2)\\)；形式 \\((u,v)=2u_2v_2-2u_0v_0-3(u_0v_1+u_1v_0)-6u_1v_1\\)（不变型诱导的型的 \\(-2\\) 倍）；奇正根 \\(\\delta+\\mu\\)，\\(\\mu\\in\\{0,\\pm\\epsilon_i\\}\\)，其中 \\(\\delta\\) 非迷向，超平面写成一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)，对 \\(\\delta\\) 即 \\(\\lambda(H)=3\\)。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/g3_defs_check.py`（日志 `playground/g3-defs-check-1.log`）逐字转写：14 个矩阵线性无关、保持 \\(B_7\\)、对交换子封闭，不变 3-形式是一维的，其稳定子恰是它们的张成（14 维，即 \\(G_2\\)）；超雅可比恒等式对全部 29791 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \\(c_{G_2}=-\\tfrac32c_{\\mathfrak{sl}_2}\\)；不变型一维、非退化；根、正根、单根 \\(\\delta+\\epsilon_3,\\epsilon_1,\\epsilon_2-\\epsilon_1\\)、\\(\\rho\\)、七个超平面；与独立构造 `exc_algebras.G3`（3-形式的稳定子、解出的常数）在有理的换基下 961 个括号全部一致；Verma 模 1645 对（含 \\(\\beta=\\delta\\)）上，超平面上奇异向量一维、外面为零；错的 \\(\\rho\\)、错的常数都被查出。\n",
       "usedBy": [
-        "g3"
+        "g3",
+        "def-g3-formula"
       ]
     },
     {
@@ -4709,7 +4710,8 @@
       "summary": "偶部 \\(\\mathfrak{so}(7)\\oplus\\mathfrak{sl}(2)\\)，奇部 \\(S\\otimes\\mathbb C^2\\)，\\(S=\\Lambda(\\mathbb C^3)\\) 是 \\(\\mathfrak{so}(7)\\) 的旋量模。\\(\\mathfrak{so}(7)\\) 用 `Defs/OSP.lean` 的 21 个矩阵（每个是两个基向量的楔积 \\(u\\wedge v\\)）；旋量表示由 Clifford 矩阵 \\(\\gamma(e_a)=2c_a^+,\\ \\gamma(e_{-a})=c_a,\\ \\gamma(e_0)=(-1)^{|s|}\\) 给出：\\(\\sigma(u\\wedge v)=\\tfrac14[\\gamma(u),\\gamma(v)]\\)；\\(S\\) 上的不变对称型 \\(\\omega\\)；奇奇括号由迹型的矩映射给出：\\([V_{s,d},V_{t,d'}]=4\\psi(d,d')\\mu_7(s,t)-3\\,\\omega(s,t)\\mu_2(d,d')\\)。包络代数 `UF4`、Verma 模 `VermaF`、`IsPrimitiveF`、`HasWeightF`、超平面 `AtypicalF`（一般形式 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\)）。",
       "notes": "定义与陈述经 Fable 会话逐行审过（2026-11-19），未作改动，此后冻结（`Defs/F4.lean` sha256 `8a9e553d…`，`Challenge/F4.lean` `2f6366ae…`）；[陈述](#/item/f4)已证并通过 comparator。只写了区分 Borel（表 3 第 (i) 行）；第 (ii) 行的 Borel（偶部 \\(\\mathfrak{sl}(2)\\oplus\\mathfrak{so}(5)\\)）是同一个代数的另一组正根，可在审过之后另加。\n\n**记号。** 同 `Defs/OSP.lean`（\\(\\mathfrak{so}(7)=\\mathfrak{osp}(7|0)\\)）：`some (false, a)` 的权是 \\(\\epsilon_{a+1}\\)，`some (true, a)` 的权是 \\(-\\epsilon_{a+1}\\)；\\(\\mathbb C^2\\) 也是 `false` 为 \\(+\\)。旋量模的基 `s : Fin 3 → Bool`（`s a = true`：\\(e_a\\) 是因子），权 \\(\\tfrac12\\sum_a\\pm\\epsilon_{a+1}\\)。Cartan 的基 \\((T_{00},T_{11},T_{22},H)\\)；\\(\\lambda\\) 是 \\((\\lambda(T_{00}),\\lambda(T_{11}),\\lambda(T_{22}),\\lambda(H))\\)，\\(\\epsilon_{a+1}\\) 是第 \\(a\\) 个单位向量，\\(\\delta=(0,0,0,2)\\)。\n\n**\\(\\rho\\) 与超平面。** 单根 \\(\\tfrac12(\\delta-\\epsilon_1-\\epsilon_2-\\epsilon_3),\\ \\epsilon_1-\\epsilon_2,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3\\)；\\(\\rho=(5/2,3/2,1/2,-3)\\)；形式 \\((u,v)=4(u_0v_0+u_1v_1+u_2v_2)-3u_3v_3\\)（即 \\((\\epsilon_i,\\epsilon_j)=\\delta_{ij}\\)、\\((\\delta,\\delta)=-3\\)，乘 4）；八个奇正根 \\(\\tfrac12(\\delta\\pm\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3)\\) 都迷向。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/f4_defs_check.py`（日志 `playground/f4/f4-defs-check-1.log`）逐字转写：21 个矩阵线性无关、保持 \\(B_7\\)、封闭，都是所写的楔积；Clifford 关系；`spinF` 是表示；\\(S\\) 上的不变型是一维的，由对称的 `omF` 张成；超雅可比恒等式对全部 64000 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \\(c_{B}=-\\tfrac43c_{\\mathfrak{sl}_2}\\)（Lean 里 \\(4,-3\\)）；不变型一维、非退化，`formF` 与它成比例；根、18 个正根、单根、\\(\\rho\\)、八个超平面；与独立构造 `exc_algebras.F4`（Clifford 乘积、解出的常数）在有理的换基下 1600 个括号全部一致；Verma 模 1080 对（350 对在超平面上）上，超平面上奇异向量一维、外面为零（权空间维数 1、2、4、7、8、14、26、42）；错的 \\(\\rho\\)、错的常数都被查出。另外用 Lean 的 `#eval` 在 \\(\\mathbb Q\\) 上算出 `spinF`（72 个非零元素）、`omF`、`rootF`，与 Python 的转写逐项相同。\n",
       "usedBy": [
-        "f4"
+        "f4",
+        "def-f4-formula"
       ]
     },
     {
@@ -4892,6 +4894,290 @@
       ],
       "summary": "\\(F(4)\\)、区分 Borel（表 3 第 (i) 行）、八个奇正根 \\(\\beta=\\tfrac12(\\delta\\pm\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3)\\)：超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
       "notes": "已证并通过 comparator（`comparator/f4.json`，4 个目标）。内部定理对任意特征零的域成立（`f4_singular_K`、`f4_off_K`）。证明在 `OddSingularVector/F4/`（42 个文件、约 15900 行），做法同 \\(G(3)\\)；逐根的计算是项目脚本 `scripts/exceptional/gen_f4_cert.py` 生成的证书，由 Lean 核对。不含定义 8.6 的显式公式（其中三个根上它在一张超平面上为零，命题 8.10(c)），陈述只说奇异向量的空间是一维的。\n\n**括号表与模型（`genF_mul`、`spinF_eq`、`adF_bracket`、`repF_low_indep`）。** 有理结构常数表 `bcF`（分母 2）；\\(UF4\\) 里 \\(xy=\\pm yx+\\sum_z c_{xy}^z z\\) 由 `RelF` 的存在式关系推出（\\(\\mathfrak{so}(7)\\) 内对给定的系数核对矩阵等式，奇奇对给定的系数核对迹条件）；旋量表示的矩阵经显式等价 \\(\\Lambda(\\mathbb C^3)\\simeq\\mathrm{Fin}\\,8\\) 化为整数表由内核核对。超雅可比恒等式由内核逐对 `decide`。伴随表示把 \\(F(4)\\) 放进 \\(\\mathfrak{gl}(24|16)\\)（基按高度排序，Borel 上三角），`Model/` 的 Fock 模型限制过来；降生成元的算子与 \\(\\lambda\\) 无关。\n\n**PBW（`pbwF_span_deg1`、`linearIndependent_QuF`、`linearIndependent_VQuF`）。** \\(\\delta\\)-次数 \\(0\\) 与 \\(-1\\) 的权空间分别由 \\(y^nv\\) 与 \\(V_s^-y^nv\\) 张成（\\(y^n\\) 是 \\(\\mathfrak{so}(7)\\) 九个负根向量按高度的有序单项式，\\(V_s^-\\) 是八个奇降生成元）；这些向量线性无关（在模型里看首项）。\n\n**逐根的证书（`CertR0`–`CertR7`、`MainR0`–`MainR7`）。** 权空间 \\(\\lambda-\\beta\\) 的维数是 1、2、4、7、8、14、26、42（按 `s` 的字典序，`false` 在前；42 对应 \\(\\tfrac12(\\delta+\\epsilon_1+\\epsilon_2+\\epsilon_3)\\)）。对每个根：\\(E_1=T_{01}\\)、\\(E_2=T_{12}\\)、\\(E_3=R^+_2\\)（\\(\\mathfrak{so}(7)\\) 的单根向量）与奇单根向量 \\(e_*\\) 在基上的作用，用 410 条括号引理正规排序；向量 \\(W(\\lambda)v\\)（系数是 \\(\\lambda\\) 的多项式，有一个系数是 1）对每个 \\(\\lambda\\) 被 \\(E_1,E_2,E_3\\) 零化，且 \\(e_*W(\\lambda)v=(2(\\lambda+\\rho,\\beta)-(\\beta,\\beta))\\,U(\\lambda)v\\)，\\(U(\\lambda)v\\) 有非零常数系数 \\(1/4\\)；\\(E_1,E_2,E_3\\) 的方程组有常数非零的 \\((N-1)\\) 阶子式（命题 8.10(c) 的三个根也是：子式为 \\(1\\)、\\(-4\\)、\\(12\\)），所以被它们零化的权 \\(\\lambda-\\beta\\) 向量都是 \\(W(\\lambda)v\\) 的倍数（`linear_combination` 消元）。正生成元由 \\(E_1,E_2,E_3,e_*\\) 的括号生成（`primF_of_simple`，14 步）。权空间只含所列的字：指数满足的整数线性方程用 `omega` 分情形。\n\n**组装。** 超平面上 \\(W(\\lambda)v\\ne0\\)（线性无关）、被 \\(\\mathfrak n^+\\) 零化，并张成；超平面外由唯一性与 \\(e_*\\) 得零；\\(\\mathrm{Hom}\\) 由 Verma 模的泛性质（`homF_eq_of_span`、`hom_eq_zero_of_primitiveF`）。\n",
+      "usedBy": []
+    },
+    {
+      "id": "def-g3-formula",
+      "title": "\\(G(3)\\)：定义 8.6 的向量（\\(G_2\\) 的 Casimir 元、特征值、\\(U(-\\beta)\\)、\\(W\\)）",
+      "paper": "论文之外（本项目论文定义 8.6）",
+      "group": "exceptional",
+      "kind": "definition",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.casG2",
+          "file": "OddSingularVector/Defs/G3Formula.lean",
+          "line": 39,
+          "keyword": "def",
+          "doc": "The Casimir element of `G_2` for the trace form of `ℂ⁷`.",
+          "code": "def casG2 : UG K"
+        },
+        {
+          "name": "OddSingularVector.cvalG",
+          "file": "OddSingularVector/Defs/G3Formula.lean",
+          "line": 50,
+          "keyword": "def",
+          "doc": "The eigenvalue of `casG2` on a vector of weight `μ` annihilated by the positive root vectors of\n`G_2`: `(μ_0² + 3 μ_0 μ_1 + 3 μ_1² + 5 μ_0 + 9 μ_1) / 3`.",
+          "code": "def cvalG (mu : Fin 3 → K) : K"
+        },
+        {
+          "name": "OddSingularVector.wtZ7",
+          "file": "OddSingularVector/Defs/G3Formula.lean",
+          "line": 55,
+          "keyword": "def",
+          "doc": "The `(K_0, K_1)`-coordinates of the weight of `e_q ∈ ℂ⁷`, as integers (`ε_1 = (2, -1)`,\n`ε_2 = (-1, 1)`, `ε_3 = (-1, 0)`, as `epsG`).",
+          "code": "def wtZ7 : W7 → ℤ × ℤ\n  | some (false, a) => (![2, -1, -1] a, ![-1, 1, 0] a)\n  | some (true, a) => (-![2, -1, -1] a, -![-1, 1, 0] a)\n  | none => (0, 0)"
+        },
+        {
+          "name": "OddSingularVector.oppW7",
+          "file": "OddSingularVector/Defs/G3Formula.lean",
+          "line": 61,
+          "keyword": "def",
+          "doc": "The opposite basis vector: `e_q ↦ e_{-q}`.",
+          "code": "def oppW7 : W7 → W7\n  | some (b, a) => some (!b, a)\n  | none => none"
+        },
+        {
+          "name": "OddSingularVector.inUG",
+          "file": "OddSingularVector/Defs/G3Formula.lean",
+          "line": 67,
+          "keyword": "def",
+          "doc": "`V q true` lies in `U(-β)` for `β = δ + wt(e_p)`: `wt(e_p) + wt(e_q)` is a sum of positive roots of\n`G_2`.",
+          "code": "def inUG (p q : W7) : Bool"
+        },
+        {
+          "name": "OddSingularVector.listW7",
+          "file": "OddSingularVector/Defs/G3Formula.lean",
+          "line": 72,
+          "keyword": "def",
+          "doc": "The seven basis vectors of `ℂ⁷`, in a fixed order.",
+          "code": "def listW7 : List W7"
+        },
+        {
+          "name": "OddSingularVector.WG",
+          "file": "OddSingularVector/Defs/G3Formula.lean",
+          "line": 78,
+          "keyword": "def",
+          "doc": "**Definition 8.6 for `G(3)`**: `W(λ) = ∏_{μ ∈ U(-β), μ ≠ -β} (Ω - c(λ + μ)) f_β`, for the odd\npositive root `β = δ + wt(e_p)`.",
+          "code": "def WG (lam : Fin 3 → K) (p : W7) : UG K"
+        }
+      ],
+      "uses": [
+        "def-g3"
+      ],
+      "summary": "**草稿，待审，尚未证明。** \\(G_2\\) 对 \\(\\mathbb C^7\\)（即 \\(\\mathfrak g_{-1}\\)）的迹型的 Casimir 元 `casG2`（在 `Defs/G3.lean` 的基里写出），它在最高权向量上的特征值 `cvalG`，\\(U(-\\beta)\\) 的可判定描述 `inUG`，\\(W(\\lambda)=\\prod_{\\mu\\in U(-\\beta),\\mu\\ne-\\beta}(\\Omega-c(\\lambda+\\mu))f_\\beta\\)（`WG`）。",
+      "notes": "草稿（2026-11-23），等控制会话审；不进 comparator 配置。对照脚本 `scripts/exceptional/formula_defs_check.py`（项目目录）：七个根的 \\(U(-\\beta)\\)、\\(c\\) 的值与 `computations/exceptional/results/G3.json` 一致。\n",
+      "usedBy": [
+        "g3-formula"
+      ]
+    },
+    {
+      "id": "g3-formula",
+      "title": "\\(G(3)\\)：\\(W(\\lambda)v_\\lambda\\) 的权、超平面上被 \\(\\mathfrak n^+\\) 零化、处处非零、张成；Casimir 元的自我验证",
+      "paper": "论文之外（本项目论文定义 8.6、定理 8.8、命题 8.10(b)）",
+      "group": "exceptional",
+      "kind": "theorem",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.casG2_comm",
+          "file": "Challenge/G3Formula.lean",
+          "line": 26,
+          "keyword": "theorem",
+          "doc": "The Casimir element of `G_2` commutes with `G_2`.",
+          "code": "theorem casG2_comm (x : GenG2) : casG2 ℂ * genG ℂ (.G x) = genG ℂ (.G x) * casG2 ℂ"
+        },
+        {
+          "name": "OddSingularVector.casG2_smul",
+          "file": "Challenge/G3Formula.lean",
+          "line": 31,
+          "keyword": "theorem",
+          "doc": "The Casimir element of `G_2` acts by `cvalG μ` on a vector of weight `μ` annihilated by the\npositive root vectors of `G_2`.",
+          "code": "theorem casG2_smul {M : Type} [AddCommGroup M] [Module (UG ℂ) M] (mu : Fin 3 → ℂ) (w : M)\n    (hw : ∀ x : GenG2, IsPosG (.G x) → genG ℂ (.G x) • w = 0) (hwt : HasWeightG mu w) :\n    casG2 ℂ • w = algebraMap ℂ (UG ℂ) (cvalG ℂ mu) • w"
+        },
+        {
+          "name": "OddSingularVector.g3W_weight",
+          "file": "Challenge/G3Formula.lean",
+          "line": 37,
+          "keyword": "theorem",
+          "doc": "`W(λ) v_λ⁺` has weight `λ - β`.",
+          "code": "theorem g3W_weight (p : W7) (lam : Fin 3 → ℂ) :\n    HasWeightG (shiftG lam p) (WG ℂ lam p • hwvG lam)"
+        },
+        {
+          "name": "OddSingularVector.g3W_primitive",
+          "file": "Challenge/G3Formula.lean",
+          "line": 42,
+          "keyword": "theorem",
+          "doc": "On the hyperplane `W(λ) v_λ⁺` is annihilated by `n⁺`.",
+          "code": "theorem g3W_primitive (p : W7) (lam : Fin 3 → ℂ) (hlam : AtypicalG lam p) :\n    IsPrimitiveG ℂ (WG ℂ lam p • hwvG lam)"
+        },
+        {
+          "name": "OddSingularVector.g3W_ne_zero",
+          "file": "Challenge/G3Formula.lean",
+          "line": 47,
+          "keyword": "theorem",
+          "doc": "`W(λ) v_λ⁺` is never zero (Proposition 8.10(b)).",
+          "code": "theorem g3W_ne_zero (p : W7) (lam : Fin 3 → ℂ) : WG ℂ lam p • hwvG lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.g3W_spans",
+          "file": "Challenge/G3Formula.lean",
+          "line": 51,
+          "keyword": "theorem",
+          "doc": "On the hyperplane `W(λ) v_λ⁺` spans the vectors of weight `λ - β` annihilated by `n⁺`.",
+          "code": "theorem g3W_spans (p : W7) (lam : Fin 3 → ℂ) (hlam : AtypicalG lam p) (w : VermaG lam)\n    (hw : IsPrimitiveG ℂ w) (hwt : HasWeightG (shiftG lam p) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (UG ℂ) c • (WG ℂ lam p • hwvG lam)"
+        }
+      ],
+      "uses": [
+        "def-g3-formula"
+      ],
+      "summary": "**草稿，待审，尚未证明。** `casG2` 与 \\(G_2\\) 交换、在被 \\(G_2\\) 正根向量零化的权 \\(\\mu\\) 向量上作用为 `cvalG μ`；七个奇正根：\\(W(\\lambda)v_\\lambda\\) 的权是 \\(\\lambda-\\beta\\)，超平面上被 \\(\\mathfrak n^+\\) 零化，处处非零，超平面上张成。",
+      "notes": "只有陈述（`Challenge/G3Formula.lean`，6 条），等控制会话审。\n",
+      "usedBy": []
+    },
+    {
+      "id": "def-f4-formula",
+      "title": "\\(F(4)\\) (i)：定义 8.6 的向量（\\(\\mathfrak{so}(7)\\) 的 Casimir 元、特征值、\\(U(-\\beta)\\)、\\(W\\)）",
+      "paper": "论文之外（本项目论文定义 8.6）",
+      "group": "exceptional",
+      "kind": "definition",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.casB7",
+          "file": "OddSingularVector/Defs/F4Formula.lean",
+          "line": 38,
+          "keyword": "def",
+          "doc": "The Casimir element of `so(7)` for the trace form of the spin module.",
+          "code": "def casB7 : UF4 K"
+        },
+        {
+          "name": "OddSingularVector.cvalF",
+          "file": "OddSingularVector/Defs/F4Formula.lean",
+          "line": 51,
+          "keyword": "def",
+          "doc": "The eigenvalue of `casB7` on a vector of weight `μ` annihilated by the positive root vectors of\n`so(7)`: `(μ_0² + μ_1² + μ_2² + 5 μ_0 + 3 μ_1 + μ_2) / 2`.",
+          "code": "def cvalF (mu : Fin 4 → K) : K"
+        },
+        {
+          "name": "OddSingularVector.oppSpinF",
+          "file": "OddSingularVector/Defs/F4Formula.lean",
+          "line": 55,
+          "keyword": "def",
+          "doc": "The opposite spinor basis vector (the complement).",
+          "code": "def oppSpinF (s : SpinF) : SpinF"
+        },
+        {
+          "name": "OddSingularVector.inUF",
+          "file": "OddSingularVector/Defs/F4Formula.lean",
+          "line": 59,
+          "keyword": "def",
+          "doc": "`V t true` lies in `U(-β)` for `β = ½ δ + wt(s)`: `wt(s) + wt(t)` is a sum of positive roots of\n`so(7)`.",
+          "code": "def inUF (s t : SpinF) : Bool"
+        },
+        {
+          "name": "OddSingularVector.listSpinF",
+          "file": "OddSingularVector/Defs/F4Formula.lean",
+          "line": 64,
+          "keyword": "def",
+          "doc": "The eight basis vectors of the spin module, in a fixed order.",
+          "code": "def listSpinF : List SpinF"
+        },
+        {
+          "name": "OddSingularVector.WF",
+          "file": "OddSingularVector/Defs/F4Formula.lean",
+          "line": 70,
+          "keyword": "def",
+          "doc": "**Definition 8.6 for `F(4)` (i)**: `W(λ) = ∏_{μ ∈ U(-β), μ ≠ -β} (Ω - c(λ + μ)) f_β`, for the odd\npositive root `β` of `V s false`.",
+          "code": "def WF (lam : Fin 4 → K) (s : SpinF) : UF4 K"
+        },
+        {
+          "name": "OddSingularVector.linB7",
+          "file": "OddSingularVector/Defs/F4Formula.lean",
+          "line": 76,
+          "keyword": "def",
+          "doc": "The linear form `(λ + ρ_{so(7)}, β̄)` of Proposition 8.10(c).",
+          "code": "def linB7 (lam : Fin 4 → K) (s : SpinF) : K"
+        }
+      ],
+      "uses": [
+        "def-f4"
+      ],
+      "summary": "**草稿，待审，尚未证明。** \\(\\mathfrak{so}(7)\\) 对旋量模（即 \\(\\mathfrak g_{-1}\\)）的迹型的 Casimir 元 `casB7`，特征值 `cvalF`，\\(U(-\\beta)\\) 的可判定描述 `inUF`，`WF`，命题 8.10(c) 的一次式 `linB7`。",
+      "notes": "草稿（2026-11-23），等控制会话审；不进 comparator 配置。对照脚本 `scripts/exceptional/formula_defs_check.py`：八个根的 \\(U(-\\beta)\\)、\\(c\\) 的值与 `computations/exceptional/results/F4-i.json` 一致（五个根 \\(c\\) 为非零常数，三个根 \\(c=\\pm2(\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)\\)）。\n",
+      "usedBy": [
+        "f4-formula"
+      ]
+    },
+    {
+      "id": "f4-formula",
+      "title": "\\(F(4)\\) (i)：\\(W(\\lambda)v_\\lambda\\) 的权、超平面上被 \\(\\mathfrak n^+\\) 零化、何时为零、张成；Casimir 元的自我验证",
+      "paper": "论文之外（本项目论文定义 8.6、定理 8.8、命题 8.10(b)(c)）",
+      "group": "exceptional",
+      "kind": "theorem",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.casB7_comm",
+          "file": "Challenge/F4Formula.lean",
+          "line": 30,
+          "keyword": "theorem",
+          "doc": "The Casimir element of `so(7)` commutes with `so(7)`.",
+          "code": "theorem casB7_comm (x : GenB7) : casB7 ℂ * genF ℂ (.G x) = genF ℂ (.G x) * casB7 ℂ"
+        },
+        {
+          "name": "OddSingularVector.casB7_smul",
+          "file": "Challenge/F4Formula.lean",
+          "line": 35,
+          "keyword": "theorem",
+          "doc": "The Casimir element of `so(7)` acts by `cvalF μ` on a vector of weight `μ` annihilated by the\npositive root vectors of `so(7)`.",
+          "code": "theorem casB7_smul {M : Type} [AddCommGroup M] [Module (UF4 ℂ) M] (mu : Fin 4 → ℂ) (w : M)\n    (hw : ∀ x : GenB7, IsPosF (.G x) → genF ℂ (.G x) • w = 0) (hwt : HasWeightF mu w) :\n    casB7 ℂ • w = algebraMap ℂ (UF4 ℂ) (cvalF ℂ mu) • w"
+        },
+        {
+          "name": "OddSingularVector.f4W_weight",
+          "file": "Challenge/F4Formula.lean",
+          "line": 41,
+          "keyword": "theorem",
+          "doc": "`W(λ) v_λ⁺` has weight `λ - β`.",
+          "code": "theorem f4W_weight (s : SpinF) (lam : Fin 4 → ℂ) :\n    HasWeightF (shiftF lam s) (WF ℂ lam s • hwvF lam)"
+        },
+        {
+          "name": "OddSingularVector.f4W_primitive",
+          "file": "Challenge/F4Formula.lean",
+          "line": 46,
+          "keyword": "theorem",
+          "doc": "On the hyperplane `W(λ) v_λ⁺` is annihilated by `n⁺`.",
+          "code": "theorem f4W_primitive (s : SpinF) (lam : Fin 4 → ℂ) (hlam : AtypicalF lam s) :\n    IsPrimitiveF ℂ (WF ℂ lam s • hwvF lam)"
+        },
+        {
+          "name": "OddSingularVector.f4W_ne_zero",
+          "file": "Challenge/F4Formula.lean",
+          "line": 51,
+          "keyword": "theorem",
+          "doc": "For the five roots of Proposition 8.10(b), `W(λ) v_λ⁺` is never zero.",
+          "code": "theorem f4W_ne_zero (s : SpinF) (hs : ¬ (s 0 = true ∧ (s 1 = true ∨ s 2 = true))) (lam : Fin 4 → ℂ) :\n    WF ℂ lam s • hwvF lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.f4W_eq_zero_iff",
+          "file": "Challenge/F4Formula.lean",
+          "line": 56,
+          "keyword": "theorem",
+          "doc": "For the three roots of Proposition 8.10(c), `W(λ) v_λ⁺` vanishes exactly on `(λ + ρ_{so(7)}, β̄) = 0`.",
+          "code": "theorem f4W_eq_zero_iff (s : SpinF) (hs : s 0 = true ∧ (s 1 = true ∨ s 2 = true)) (lam : Fin 4 → ℂ) :\n    WF ℂ lam s • hwvF lam = 0 ↔ linB7 ℂ lam s = 0"
+        },
+        {
+          "name": "OddSingularVector.f4W_spans",
+          "file": "Challenge/F4Formula.lean",
+          "line": 62,
+          "keyword": "theorem",
+          "doc": "On the hyperplane, where `W(λ) v_λ⁺` is not zero, it spans the vectors of weight `λ - β` annihilated\nby `n⁺`.",
+          "code": "theorem f4W_spans (s : SpinF) (lam : Fin 4 → ℂ) (hlam : AtypicalF lam s)\n    (hne : WF ℂ lam s • hwvF lam ≠ 0) (w : VermaF lam) (hw : IsPrimitiveF ℂ w)\n    (hwt : HasWeightF (shiftF lam s) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (UF4 ℂ) c • (WF ℂ lam s • hwvF lam)"
+        }
+      ],
+      "uses": [
+        "def-f4-formula"
+      ],
+      "summary": "**草稿，待审，尚未证明。** `casB7` 与 \\(\\mathfrak{so}(7)\\) 交换、作用为 `cvalF μ`；八个奇正根：权是 \\(\\lambda-\\beta\\)，超平面上被 \\(\\mathfrak n^+\\) 零化；命题 8.10(b) 的五个根处处非零；8.10(c) 的三个根恰在 \\((\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)=0\\) 时为零；超平面上非零处张成。",
+      "notes": "只有陈述（`Challenge/F4Formula.lean`，7 条），等控制会话审。不含 8.10(c) 的导数陈述。\n",
       "usedBy": []
     },
     {
@@ -5102,9 +5388,9 @@
     }
   ],
   "source": {
-    "commit": "6605fa431e62fbc4197588ea62d7add636f51f18",
+    "commit": "7c707c8b4f1fcd049df5e94dac0a460e7c46896d",
     "date": "2026-11-23",
     "certifiedTargets": 82,
-    "leanLines": 66235
+    "leanLines": 66399
   }
 }
