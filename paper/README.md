@@ -1,13 +1,14 @@
 # Paper
 
-*Odd singular vectors of Verma modules over the orthosymplectic Lie superalgebras.*
+*Odd singular vectors of Verma modules for Borel subalgebras with one odd simple root.*
 
 A self-contained paper for mathematicians (arXiv math.RT, cross-list cs.LO) about the odd singular
-vectors of `osp(ℓ|2n)`, of the exceptional Lie superalgebras `D(2,1;α)`, `G(3)`, `F(4)` (Section 8),
-and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–8
-are ordinary mathematics; everything about Lean is in Section 9 and Appendix A.
+vectors of Verma modules over basic Lie superalgebras whose Borel subalgebra has one odd simple root:
+`gl(m|n)`, `osp(ℓ|2n)` (the main new case, Sections 2–7), `D(2,1;α)`, `G(3)`, `F(4)` (Section 8),
+and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–9
+are ordinary mathematics; everything about Lean is in Section 10 and Appendix A.
 
-Status: **draft.** `main.pdf` (36 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+Status: **draft.** `main.pdf` (42 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
 build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
 addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -52,63 +53,50 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
 
 ## What the paper claims, and what it does not
 
-- Main theorem: for `osp(ℓ|2n)` with the Borel subalgebra of Liu–Luo–Wang (the `δ`'s first, any
-  `ℓ`) or, for `ℓ` even, the one with the `ε`'s first, and for every odd positive root `β` and every
-  weight `λ`: the singular vectors of weight `λ - β` form a line if `2(λ+ρ,β) = (β,β)` and are zero
-  otherwise. So Conjecture 8 of Liu–Luo–Wang holds for these Borel subalgebras of `osp`. It does
-  **not** claim the conjecture in general (other Borel subalgebras, `osp(2m+1|2n)` with the `ε`'s
-  first are not treated; for the exceptional Lie superalgebras see below).
-- Status of each statement (Table 1 of the paper): for the Liu–Luo–Wang Borel subalgebra (I), the
-  conjecture for `δ_s ± ε_t`, `Hom = ℂ` for `δ_s` (every odd `ℓ`, `osp(1|2n)` included), the weight, `n⁺`-annihilation
-  on the hyperplane, exact zero set and spanning property of the chain-sum vector, and, on the
-  hyperplane `l_t = 0` where it vanishes, the same for its derivative along `β` (Proposition 6.4),
-  and the vanishing off the hyperplane for all three kinds of roots (Corollary 3.4, the classical
-  central-character argument; `δ_s` for every `ℓ` odd) are checked in Lean. For the Borel
-  subalgebra (II) of `osp(2m|2n)` (the `ε`'s first) and `β = ε_p ± δ_q`: the weight of the
-  chain-sum vector, `n⁺`-annihilation on the hyperplane, that it never vanishes, that it spans,
-  `Hom = ℂ` on the hyperplane and `Hom = 0` off it are checked (`osp-eps`, 14 statements). For
-  `D(2,1;α)`, `G(3)` and `F(4)` see the next item. In all 80 statements, 20 comparator configurations. So for both Borel subalgebras and all odd roots the
-  statement "a line on the hyperplane, zero off it" is checked, with a checked explicit spanning
-  vector at every atypical weight for the isotropic roots. Proved in the paper only: "`W/c₀` is a
-  polynomial family" as stated (for (II), the value `c₀ = ±1`), and `n₀⁺`-annihilation off the
-  hyperplane, which is a theorem of the development but not a checked statement. For (I) the formal
-  existence proof of the conjecture uses a limit argument, not the formula; for (II) it uses the
-  formula.
-- Exceptional types (Section 8, proved in the paper): the same statement for
-  `D(2,1;α)` (`α ≠ 0, −1`), `G(3)` and `F(4)` with the Borel subalgebras of Table 3 (the distinguished
-  ones, the two other ones of `D(2,1;α)` with one odd simple root, and a second one of `F(4)`),
-  including the non-isotropic root `δ` of `G(3)`; formula: one shifted Casimir product per simple
-  ideal of `g_0`. Checked in Lean (`d21`, 7 statements): `D(2,1;α)` with the distinguished Borel
-  subalgebra (first row of Table 3), Theorem 8.1 (zero off the hyperplane, a line on it, `Hom`), the
-  weight of `W`, `W` singular on the hyperplane, `W ≠ 0` for every `λ`, `W` spans; stated for every
-  `α` (for `α = 0, −1` the algebra is not simple, a side case that Section 8 does not consider); the
-  Lean `W` uses trace-form Casimirs and is a non-zero multiple of the paper's for `α ≠ 0, −1`. The
-  formal proof is a direct computation (weight spaces of dimension ≤ 4, a model in `gl(9|8)`), not
-  the argument of Section 8. Checked in Lean (`g3`, 4 statements): `G(3)` with the distinguished
-  Borel subalgebra (second row of Table 3), Theorem 8.1 for all seven odd positive roots, the
-  non-isotropic `δ` included (a line on the hyperplane and `Hom = ℂ`, zero and `Hom = 0` off it);
-  for `δ` this answers Sale's question on `dim Hom`. Also a direct computation (bracket table from
-  the relations, a model in `gl(17|14)`, PBW in `δ`-degrees 0 and −1, per-root certificates checked
-  by Lean on weight spaces of dimension 10, 18, 1, 4, 2, 27, 7), not the argument of Section 8; the
-  `W` of Definition 8.6 and Proposition 8.10 are not formalized for `G(3)`. Checked in Lean (`f4`,
-  4 statements): `F(4)` with the distinguished Borel subalgebra (row (i) of Table 3), Theorem 8.1
-  for all eight odd positive roots `½(δ ± ε₁ ± ε₂ ± ε₃)`. The same kind of direct computation (a
-  model in `gl(24|16)`, weight spaces of dimension 1, 2, 4, 7, 8, 14, 26, 42); the certificate
-  vector has `m₀`-coefficient 1, so it vanishes nowhere, also for the three roots where `W`
-  vanishes on a hyperplane (Proposition 8.10(c)); it is not compared with `W`. For `F(4)` too,
-  `W` and Proposition 8.10 are not formalized. Not in Lean: `F(4)` with the Borel subalgebra (ii),
-  the general framework (Lemmas 8.3, 8.4 included), and the two other `D(2,1;α)` Borel subalgebras (an isomorphism `D(2,1;α) ≅ D(2,1;α')` carries them to the
-  checked case; that transfer is on paper only). One of the three `F(4)` Borel subalgebras with
-  one odd simple root (grading of depth 4) is **not** covered, nor are Borel subalgebras with several
-  odd simple roots. Computational checks (exact arithmetic) cover all rows of Table 3 (the second
-  `F(4)` Borel subalgebra with a run an order of magnitude smaller than the others). Literature: `D(2|1;ζ)` is Cheng–Wang (as stated in LLW); for
-  `G(3)`, Cheng–Wang (2018, §1.5) call the odd-reflection formulas unknown, and Sale constructs the
-  singular vector for the non-isotropic root `δ` (and for `δ_s` of `osp(2m+1|2n)`), leaving the
-  dimension of `Hom` open; for `F(4)` a brief arXiv search found nothing. No priority is claimed.
-- Table 2 of the paper (Section 1.3) gives the status by type of Kac's classification (basic types;
-  `P(n)`, `Q(n)` and Cartan type are outside the conjecture). The classification facts were checked
-  against Frappat–Sciarrino–Sorba (arXiv:hep-th/9607161, Sections 8–9, through a helper), not
-  against Kac's paper or the Cheng–Wang book.
+- Main theorem (Theorem A, Section 1.2): for the pairs (P1) `gl(m|n)`, both Borel subalgebras with
+  one odd simple root; (P2) `osp(ℓ|2n)` with (I) (the `δ`'s first, Liu–Luo–Wang) or, for `ℓ` even,
+  (II) (the `ε`'s first); (P3) `D(2,1;α)`, `α ≠ 0, −1`, its three Borel subalgebras with one odd
+  simple root; (P4) `G(3)`, distinguished; (P5) `F(4)`, rows (i) and (ii) of Table 3 — and every odd
+  positive root `β` (isotropic or not) and every `λ`: the singular vectors of weight `λ − β` are zero
+  off `2(λ+ρ,β) = (β,β)` and form a line on it, spanned by an explicit polynomial family that
+  vanishes nowhere. These are, up to automorphisms, all Borel subalgebras with exactly one odd
+  simple root of these types except the third one of `F(4)` (Proposition 9.1; εδ-sequences, the
+  `gl` case checked against Cheng–Wang's lecture notes arXiv:1001.0074 §1.5, the `osp` count proved
+  in the paper and enumerated for small ranks; exceptional types by the enumeration of Section 8.1),
+  plus `osp(2|2n)` with (I) (two odd simple roots). Corollary B: Conjecture 8 holds for the
+  distinguished Borel subalgebra of every basic type except `psl(n|n)` (type A as `gl(m|n)` and,
+  Proposition 9.3, `sl(m|n)` with `m ≠ n`). The conjecture is **not** claimed in general (Question
+  9.5 states the general statement as open).
+- Status (Table 1, by type: dichotomy and explicit vector; Table 2, the finer `osp` statements):
+  checked in Lean are the dichotomy for `gl(m|n)` with its distinguished Borel subalgebra (Theorem 1
+  of Liu–Luo–Wang and, since `f111a25`, the half off the hyperplane, `gl-off-hyperplane`), for both
+  Borel subalgebras of `osp` and all odd roots (with the chain-sum vector, its zero set, spanning,
+  and the derivative where it vanishes), and for the distinguished Borel subalgebras of `D(2,1;α)`,
+  `G(3)`, `F(4)` (for `D(2,1;α)` also the vector `W`). In all 82 statements, 21 comparator
+  configurations. Proved in the paper only: `W/c₀` a polynomial family for `osp`; Section 8 apart
+  from the checked statements (the `G(3)`, `F(4)` vectors `W`, Proposition 8.10, `F(4)` (ii), the
+  two other `D(2,1;α)` Borel subalgebras); Proposition 8.12 (`gl(m|n)` in the framework of Section
+  8, both Borel subalgebras); Section 9 (Proposition 9.1, the parity swap `gl(m|n) = gl(n|m)`,
+  Proposition 9.2, and `sl(m|n)`, Proposition 9.3). Computed only: `F(4)`, third Borel subalgebra
+  (every `λ`, both implementations of Section 8.4; no proof, no formula). Not covered:
+  `sl(n|n)`, `psl(n|n)` (Remark 9.4: the supertrace lies in the root lattice), Borel subalgebras
+  with several odd simple roots other than `osp(2|2n)` with (I), the strange and Cartan types, Kac
+  modules. The statuses are kept in Table 1, Table 2, Section 10 and Appendix A only, so that later
+  Lean results are local edits there.
+- Formal proofs that differ from the paper: for (I) the existence proof of the conjecture uses a
+  limit argument, not the formula (for (II) it uses the formula); `D(2,1;α)`, `G(3)`, `F(4)` are
+  direct computations (models in `gl(9|8)`, `gl(17|14)`, `gl(24|16)`, per-root certificates), not the
+  argument of Section 8, and their certificate vectors are not compared with `W`; `gl(m|n)` off the
+  hyperplane is a Casimir argument in `U(gl(m|n))` without the model. The `D(2,1;α)` statements are
+  made for every `α` (for `α = 0, −1` the algebra is not simple). Literature: `D(2|1;ζ)` is
+  Cheng–Wang (as stated in LLW); for `G(3)`, Cheng–Wang (2018, §1.5) call the odd-reflection
+  formulas unknown, and Sale constructs the singular vector for the non-isotropic root `δ` (and for
+  `δ_s` of `osp(2m+1|2n)`), leaving the dimension of `Hom` open; for `F(4)` a brief arXiv search
+  found nothing. No priority is claimed.
+- Section 9.3 recalls Kac's classification (`P(n)`, `Q(n)` and Cartan type are outside the
+  conjecture). The classification facts were checked against Frappat–Sciarrino–Sorba
+  (arXiv:hep-th/9607161, Sections 8–9, through a helper), not against Kac's paper or the Cheng–Wang
+  book.
 - The formula is **not** claimed to be new: its part inside `g_0` is the classical
   lowering-operator formula of Mickelsson–Zhelobenko algebras (Molev's survey, (2.16)–(2.17),
   (3.8); Mudrov–Stukopin), and the product-of-Casimirs form is the characteristic-identity
@@ -131,7 +119,8 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   Clifford relation and spin representation, super Jacobi on 64000 triples, agreement with the
   structure constants of Section 8.4, 1080 (root, weight) pairs).
 - The unformalized arguments have been checked by a model reviewer and by exact computation, not by
-  a human referee (Section 9.6). Section 8 was reviewed twice by separate model instances; the
+  a human referee (Section 10.6). Theorem A, Corollary B, Section 8.5 and Section 9 were written last
+  (2026-11-23) and have not been reviewed by a separate model instance. Section 8 was reviewed twice by separate model instances; the
   second review, given only the paper, found no ERROR and 3 GAP / 14 MINOR points, all addressed
   (it also recomputed Lemma 8.4 and Proposition 8.10 for `F(4)` (i) in exact arithmetic).
 
@@ -161,40 +150,46 @@ Mathematics:
    only; the second implementation computes it, like every other row, with λ symbolic (Theorem 8.1
    for every λ, `W` equal to the chain sum, `c` a non-zero constant). These are computations, not
    proofs.
+5. Theorem A, Section 8.5 and Section 9 (2026-11-23): a review by a separate model instance and a
+   human check. Computational checks so far: Proposition 8.12 for `gl(m|n)`, `m, n ≤ 3` (the programs
+   of `computations/exceptional/` applied to `gl(m|n)`; script and log in the workspace,
+   `playground/paper/glcheck/`), and the count of Proposition 9.1 for `gl(m|n)`, `m, n ≤ 3`, and
+   `osp(ℓ|2n)`, `ℓ ≤ 7`, `n ≤ 3` (`playground/paper/borels/`). The `osp` part of Proposition 9.1 was
+   not compared with the Cheng–Wang book (only the `gl` parametrisation, with their lecture notes).
 
 Literature:
 
-5. Su–Zhang, J. Algebra 357 (2012), 94–115: the journal version was not consulted and may differ
+6. Su–Zhang, J. Algebra 357 (2012), 94–115: the journal version was not consulted and may differ
    from arXiv v2; check it, and consider writing to the authors before posting.
-6. Not read: Khoroshkin (2004), Zhelobenko (1983), Tolstoy (1986, reduction superalgebras for
+7. Not read: Khoroshkin (2004), Zhelobenko (1983), Tolstoy (1986, reduction superalgebras for
    `osp(m|2n)`), Algethami–Mudrov (2023), Mudrov (2016), the original papers on lowering operators
    (Nagel–Moshinsky, Pang–Hecht, Wong, Mickelsson, Bincer, Asherova–Smirnov–Tolstoy,
    Bracken–Green, Gould); Hartwig (arXiv:2608.30245) only in part. The papers citing Liu–Luo–Wang
    were not listed; MathSciNet and zbMATH were not searched. Repeat the search before submission.
-7. That Mudrov–Stukopin's Theorem 7.3 applies to `U(osp(ℓ|2n))` was checked only informally (the
+8. That Mudrov–Stukopin's Theorem 7.3 applies to `U(osp(ℓ|2n))` was checked only informally (the
    paper does not use it).
-8. Cheng–Wang (arXiv:1704.00846, `D(2|1;ζ)`) is cited only as stated in Liu–Luo–Wang; not read.
+9. Cheng–Wang (arXiv:1704.00846, `D(2|1;ζ)`) is cited only as stated in Liu–Luo–Wang; not read.
    Liu–Luo–Wang cite its Lemma 2.3, Sale cites Lemma 2.5 (probably different versions); check.
-9. Section 8 literature: Cheng–Wang `G(3)` (arXiv:1804.06951v1, Kyoto J. Math. 62 (2022)) §1.5 was
+10. Section 8 literature: Cheng–Wang `G(3)` (arXiv:1804.06951v1, Kyoto J. Math. 62 (2022)) §1.5 was
    read in the arXiv version only; Sale (arXiv:1710.09966v3, "to appear in J. Algebra") was read
    through a helper, its published version was not found; Fulton–Harris Lecture 22 is cited for
    `G_2 ⊂ so(7)` without checking the page; papers on `G(3)` after 2018 and on `F(4)` were not
    searched systematically.
-10. The master's thesis of Wang Zhihong (ECNU, 2022) is cited with a translated title; decide
+11. The master's thesis of Wang Zhihong (ECNU, 2022) is cited with a translated title; decide
    whether to cite it and how.
 
 Formalization:
 
-11. Rerun the twenty comparator configurations on Linux with the `landrun` sandbox at a tagged
-   commit; Section 9.2 now says that the runs were made on macOS without the sandbox, thirteen on
+12. Rerun the twenty-one comparator configurations on Linux with the `landrun` sandbox at a tagged
+   commit; Section 10.2 now says that the runs were made on macOS without the sandbox, thirteen on
    the sources of `445ee55`, `osp-conjecture` on `9b42926`, `osp-off-hyperplane` on `446aa5c`,
-   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`, `g3` on `8920e9d`, `f4` on `410a390`.
-12. Make the Lean development public, with an archived snapshot; Section 9 gives the repository URL
-   (currently private) and should also give the commit. Freeze the line counts of Section 9.5.
+   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`, `g3` on `8920e9d`, `f4` on `410a390`, `gl-off-hyperplane` on `f111a25`.
+13. Make the Lean development public, with an archived snapshot; Section 10 gives the repository URL
+   (currently private) and should also give the commit. Freeze the line counts of Section 10.5.
 
 Policy (arXiv): generative AI tools are not listed as authors, and significant use must be
 reported (arXiv moderation policy). New submitters to mathematics need an endorsement unless they
 are authors of an earlier arXiv mathematics paper.
 
-Decisions for the authors: author list and addresses; acknowledgements; review of Section 9.6
+Decisions for the authors: author list and addresses; acknowledgements; review of Section 10.6
 "How this work was produced" (a factual draft is in place).
