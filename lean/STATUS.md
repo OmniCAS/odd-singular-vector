@@ -325,10 +325,10 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
 
 ## Stated, not proved
 
-`Challenge/D21Borel.lean` and `Challenge/F4ii.lean` (**drafts, under review**, likewise): the seven
+`Challenge/D21Borel.lean` and `Challenge/F4ii.lean` (reviewed and frozen, **not proved yet**; no solution file, in no comparator configuration): the seven
 statements of `Challenge/D21.lean` for the two other Borel subalgebras of `D(2,1;α)` with one odd simple
 root (`k : Fin 3`, the `ε_{k+1}` first; `α ≠ 0, -1`), and Theorem 8.1 for `F(4)` with the Borel subalgebra
-of row (ii) of Table 3 (definitions `Defs/D21Borel.lean`, `Defs/F4ii.lean`, drafts as well). Every other
+of row (ii) of Table 3 (definitions `Defs/D21Borel.lean`, `Defs/F4ii.lean`, reviewed and frozen as well). Every other
 file of `Challenge/` has a solution file and all its statements are proved.
 
 `Challenge/F4.lean` and `Challenge/G3.lean`, proved above, were until 2026-11-19 stated only.

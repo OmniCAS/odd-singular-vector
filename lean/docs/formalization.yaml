@@ -2058,9 +2058,9 @@ items:
     file: OddSingularVector/Defs/D21Borel.lean
   uses:
   - def-d21
-  summary: '**草稿，待审，尚未证明。** 对 \(k\in\{0,1,2\}\)：正生成元 \(E_i\)（全部）与 \(s_k=\) `true` 的 \(V_s\)；\(\rho_k(H_i)=-1\)（\(i=k\)）、\(1\)（其余）；超平面 \(\sum_ic_i(\lambda_i+\rho_k(H_i))\beta(H_i)=0\)；\(W=\) `facD (k+1) * facD (k+2) * V(-s)`。\(k=0\) 即 `Defs/D21.lean` 的 Borel。'
+  summary: '**已审，尚未证明。** 对 \(k\in\{0,1,2\}\)：正生成元 \(E_i\)（全部）与 \(s_k=\) `true` 的 \(V_s\)；\(\rho_k(H_i)=-1\)（\(i=k\)）、\(1\)（其余）；超平面 \(\sum_ic_i(\lambda_i+\rho_k(H_i))\beta(H_i)=0\)；\(W=\) `facD (k+1) * facD (k+2) * V(-s)`。\(k=0\) 即 `Defs/D21.lean` 的 Borel。'
   notes: |
-    草稿（2026-11-23），等控制会话审；不进 comparator 配置。对照脚本 `scripts/exceptional/d21borel_check.py`（项目目录）：六个 \(\alpha\)、三个 \(k\)、每组 264 对 \((\beta,\lambda)\)，超平面上奇异向量一维、外面为零，\(W\) 的权、非零、恰在超平面上被 \(\mathfrak n^+\) 零化并张成；\(\rho\)、超平面与 `computations/exceptional/results/D21{,-b2,-b3}.json` 一致；\([W:m_0]=2^{\text{因子数}}\)（json 的 \(c=1\)；`casD` 是 json 的 Casimir 元的 2 倍）。
+    定义与陈述经控制会话逐行审过（2026-11-23），未作改动，此后冻结；尚无证明，不进 comparator 配置。对照脚本 `scripts/exceptional/d21borel_check.py`（项目目录）：六个 \(\alpha\)、三个 \(k\)、每组 264 对 \((\beta,\lambda)\)，超平面上奇异向量一维、外面为零，\(W\) 的权、非零、恰在超平面上被 \(\mathfrak n^+\) 零化并张成；\(\rho\)、超平面与 `computations/exceptional/results/D21{,-b2,-b3}.json` 一致；\([W:m_0]=2^{\text{因子数}}\)（json 的 \(c=1\)；`casD` 是 json 的 Casimir 元的 2 倍）。
 - id: d21-borel
   title: \(D(2,1;\alpha)\) 的另两个 Borel：\(W\) 的权、零化、非零、张成、\(\mathrm{Hom}=\mathbb C\)、超平面外为零
   paper: 论文之外（本项目论文定理 8.1、定义 8.6，表 3 之后的两个 Borel）
@@ -2084,9 +2084,9 @@ items:
     file: Challenge/D21Borel.lean
   uses:
   - def-d21-borel
-  summary: '**草稿，待审，尚未证明。** `Challenge/D21.lean` 的七条，对一般的 \(k\) 与 \(\alpha\ne0,-1\)。'
+  summary: '**已审，尚未证明。** `Challenge/D21.lean` 的七条，对一般的 \(k\) 与 \(\alpha\ne0,-1\)。'
   notes: |
-    只有陈述（`Challenge/D21Borel.lean`，7 条），等控制会话审。
+    只有陈述（`Challenge/D21Borel.lean`，7 条）；已审并冻结，证明在写。
 - id: def-f4-ii
   title: \(F(4)\) 表 3 第 (ii) 行的 Borel 的可信定义
   paper: 论文之外（本项目论文第 8 节，表 3 第 (ii) 行）
@@ -2114,9 +2114,9 @@ items:
     file: OddSingularVector/Defs/F4ii.lean
   uses:
   - def-f4
-  summary: '**草稿，待审，尚未证明。** 单根 \(\tfrac12(\epsilon_1-\epsilon_2-\epsilon_3-\delta),\ \delta,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)：偶正根同第 (i) 行，奇正根是 \(s_0=\) `true` 的 \(V_{s,d}\)；\(\rho=(1/2,3/2,1/2,1)\)；超平面一般形式。'
+  summary: '**已审，尚未证明。** 单根 \(\tfrac12(\epsilon_1-\epsilon_2-\epsilon_3-\delta),\ \delta,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)：偶正根同第 (i) 行，奇正根是 \(s_0=\) `true` 的 \(V_{s,d}\)；\(\rho=(1/2,3/2,1/2,1)\)；超平面一般形式。'
   notes: |
-    草稿（2026-11-23），等控制会话审；不进 comparator 配置。对照脚本 `scripts/exceptional/f4ii_check.py`：正根系、单根、\(\rho\)、八个超平面与 `computations/exceptional/results/F4-ii.json` 一致；968 对 \((\beta,\lambda)\)（271 对在超平面上）超平面上奇异向量一维、外面为零（权空间维数 1、2、2、4、4、7、8、14）；错的 \(\rho\) 被查出。
+    定义与陈述经控制会话逐行审过（2026-11-23），未作改动，此后冻结；尚无证明，不进 comparator 配置。对照脚本 `scripts/exceptional/f4ii_check.py`：正根系、单根、\(\rho\)、八个超平面与 `computations/exceptional/results/F4-ii.json` 一致；968 对 \((\beta,\lambda)\)（271 对在超平面上）超平面上奇异向量一维、外面为零（权空间维数 1、2、2、4、4、7、8、14）；错的 \(\rho\) 被查出。
 - id: f4-ii
   title: \(F(4)\) 第 (ii) 行：奇异向量一维、\(\mathrm{Hom}=\mathbb C\)、超平面外为零（八个奇正根 \(\tfrac12(\epsilon_1\pm\epsilon_2\pm\epsilon_3\pm\delta)\)）
   paper: 论文之外（本项目论文定理 8.1）
@@ -2134,9 +2134,9 @@ items:
     file: Challenge/F4ii.lean
   uses:
   - def-f4-ii
-  summary: '**草稿，待审，尚未证明。** 与 `Challenge/F4.lean` 同形的四条。'
+  summary: '**已审，尚未证明。** 与 `Challenge/F4.lean` 同形的四条。'
   notes: |
-    只有陈述（`Challenge/F4ii.lean`，4 条），等控制会话审。不含该行 \(W\) 的公式。
+    只有陈述（`Challenge/F4ii.lean`，4 条）；已审并冻结，证明在写。不含该行 \(W\) 的公式。
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10
