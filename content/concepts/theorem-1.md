@@ -22,7 +22,7 @@
 
 ## Lean 里的状态
 
-拆成六个命题。每个命题旁边标出它现在的状态，取自形式化清单：
+拆成六个命题，另加超平面之外的两个。每个命题旁边标出它现在的状态，取自形式化清单：
 
 - `primitive_S_smul_hwv` {{lean:primitive_S_smul_hwv}}：atypical 时 \(S_{-\beta}v_\lambda^+\) 被 \(\mathfrak n^+\) 零化。
 - `hasWeight_S_smul_hwv` {{lean:hasWeight_S_smul_hwv}}：它的权是 \(\lambda-\beta\)（对任意 \(\lambda\)）。
@@ -30,6 +30,7 @@
 - `theorem_1_singular` {{lean:theorem_1_singular}}：\(S_{-\beta}v_\lambda^+\ne0\)，所以它是奇异向量。
 - `theorem_1_unique` {{lean:theorem_1_unique}}：唯一。
 - `theorem_1_hom` {{lean:theorem_1_hom}}：式 (1)。
+- `theorem_1_off` {{lean:theorem_1_off}}、`theorem_1_hom_off` {{lean:theorem_1_hom_off}}：论文之外的另一半。\(\lambda\) 不是 \(\beta\)-atypical 时，\(M(\lambda)\) 里没有权为 \(\lambda-\beta\) 的非零奇异向量，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=0\)。证明是经典的 Casimir 论证：\(\Omega=\sum_{i,j}(-1)^{|j|}E_{ij}E_{ji}\) 在中心里，在 \(M(\lambda)\) 与权 \(\lambda-\beta\) 的奇异向量上的标量之差是 \(2(a_s+b_t+s-t)\)。所以对 \(\mathfrak{gl}(m|n)\)，二分是完整的：超平面上恰好一维，超平面之外为零（[登记表](#/lean/item/thm-1-off)）。
 
 前两个是 \(U(\mathfrak{gl}(m|n))\) 里的恒等式，不需要 PBW，证明走另一条路（[[lean-recursion]]）；单凭它们不能排除 \(S_{-\beta}v_\lambda^+=0\)（在零模里它们平凡地成立）。“非零”要一个能把向量分辨出来的模，即 Verma 模的一个具体模型；“唯一”与 Hom 还要用到 [[super-pbw|PBW]] 的“张成”一半：\(M(\lambda)\) 的权空间由有序单项式张成，权 \(\lambda-\beta\) 的向量是“链”的组合。形式化里这两样分别是[模型](#/lean/item/model)与[张成与权](#/lean/item/span)两个条目；唯一性在模型里按行取系数，与论文对 \(|J|\) 的归纳是同一个三角结构。另外，公式与唯一性在 \(m+n\le7\) 的全部 126 种情形、以及 \(m+n\le5\) 的整权盒子里的全部 atypical 权上核对过（[[formula-checks]]，算出来的）。
 

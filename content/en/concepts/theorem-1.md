@@ -22,7 +22,7 @@ The main theorem of the paper. A direct consequence is Corollary 3 ([[shapovalov
 
 ## State in Lean
 
-It is split into six statements. Next to each is its current state, taken from the formalization list:
+It is split into six statements, plus two off the hyperplane. Next to each is its current state, taken from the formalization list:
 
 - `primitive_S_smul_hwv` {{lean:primitive_S_smul_hwv}}: when \(\lambda\) is atypical, \(S_{-\beta}v_\lambda^+\) is annihilated by \(\mathfrak n^+\).
 - `hasWeight_S_smul_hwv` {{lean:hasWeight_S_smul_hwv}}: its weight is \(\lambda-\beta\) (for any \(\lambda\)).
@@ -30,6 +30,7 @@ It is split into six statements. Next to each is its current state, taken from t
 - `theorem_1_singular` {{lean:theorem_1_singular}}: \(S_{-\beta}v_\lambda^+\ne0\), so it is a singular vector.
 - `theorem_1_unique` {{lean:theorem_1_unique}}: uniqueness.
 - `theorem_1_hom` {{lean:theorem_1_hom}}: formula (1).
+- `theorem_1_off` {{lean:theorem_1_off}}, `theorem_1_hom_off` {{lean:theorem_1_hom_off}}: the other half, not in the paper. If \(\lambda\) is not \(\beta\)-atypical, \(M(\lambda)\) has no non-zero singular vector of weight \(\lambda-\beta\), and \(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=0\). The proof is the classical Casimir argument: \(\Omega=\sum_{i,j}(-1)^{|j|}E_{ij}E_{ji}\) is central, and its scalars on \(M(\lambda)\) and on a singular vector of weight \(\lambda-\beta\) differ by \(2(a_s+b_t+s-t)\). So for \(\mathfrak{gl}(m|n)\) the dichotomy is complete: exactly a line on the hyperplane, zero off it ([the registry](#/lean/item/thm-1-off)).
 
 The first two are identities in \(U(\mathfrak{gl}(m|n))\). They do not need PBW, and the proof takes another route ([[lean-recursion]]). They alone cannot exclude \(S_{-\beta}v_\lambda^+=0\) (they hold trivially in the zero module). "Non-zero" needs a module in which the vector can be told apart from zero, that is, a concrete model of the Verma module. "Unique" and the Hom statement also use the "spanning" half of [[super-pbw|PBW]]: the weight spaces of \(M(\lambda)\) are spanned by ordered monomials, and a vector of weight \(\lambda-\beta\) is a combination of "chains". In the formalization these are the items [model](#/lean/item/model) and [spanning and weights](#/lean/item/span); uniqueness takes coefficients row by row in the model, the same triangular structure as the paper's induction on \(|J|\). In addition, the formula and the uniqueness have been checked in all 126 cases with \(m+n\le7\), and for all atypical weights in the integral weight box for \(m+n\le5\) ([[formula-checks]], computed).
 
