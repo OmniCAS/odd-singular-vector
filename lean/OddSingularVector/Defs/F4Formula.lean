@@ -3,8 +3,9 @@ Trusted definitions for the explicit singular vectors of `F(4)` with its disting
 (Definition 8.6 of the paper `paper/main.tex`, Section 8.3; row (i) of Table 3), on top of `Defs/F4.lean`,
 which is not changed.
 
-Here `[g₀, g₀] = so(7) ⊕ sl(2)`, `g₋₁` is spanned by the `V t true` (`t : SpinF`, the spin module), and the
-formula uses the Casimir element of `so(7)` only (the `sl(2)` of `δ` acts on `g₋₁` by a scalar; `σ = 1`).
+Here the grading is by twice the coefficient of `δ`: `E` and `F` (the roots `±δ`) lie in `g_{±2}`,
+`g₀ = so(7) ⊕ ℂ H` and `[g₀, g₀] = so(7)`; `g₋₁` is spanned by the `V t true` (`t : SpinF`, the spin module),
+on which `H` acts by the scalar `-1`. So the formula uses the Casimir element of `so(7)` only (`σ = 1`).
 
 * `casB7`: the Casimir element of `so(7)` **for the trace form of the spin module** (the `so(7)`-module
   `g₋₁`), i.e. `Ω = ∑ x x^∨` with `x^∨` the dual basis for `(X, Y) = tr(σ(X) σ(Y))` on `Λ(ℂ³)`. In the basis

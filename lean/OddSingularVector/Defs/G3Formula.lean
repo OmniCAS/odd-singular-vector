@@ -3,9 +3,9 @@ Trusted definitions for the explicit singular vectors of `G(3)` (Definition 8.6 
 `paper/main.tex`, Section 8.3), for the Borel subalgebra of `Defs/G3.lean` (second row of Table 3).
 `Defs/G3.lean` is not changed; this file only adds definitions on top of it.
 
-Here `[g₀, g₀] = G_2 ⊕ sl(2)`, `g₋₁` is spanned by the `V q true` (`q : W7`), and the only simple ideal of
-`g₀` that acts non-trivially on `g₋₁` and enters the formula is `G_2` (the `sl(2)` of `δ` acts on `g₋₁` by a
-scalar; the paper's product runs over `G_2` only, `σ = 1` in its notation).
+Here the grading is by the coefficient of `δ`: `E` and `F` (the roots `±2δ`) lie in `g_{±2}`,
+`g₀ = G_2 ⊕ ℂ H` and `[g₀, g₀] = G_2`; `g₋₁` is spanned by the `V q true` (`q : W7`), on which `H` acts by
+the scalar `-1`. So the paper's product runs over the one simple ideal `G_2` (`σ = 1` in its notation).
 
 * `casG2`: the Casimir element of `G_2` **for the trace form of `ℂ⁷`** (the `G_2`-module `g₋₁`), i.e.
   `Ω = ∑ x x^∨` with `x^∨` the dual basis for `(X, Y) = tr(X Y)` on `ℂ⁷`. In the basis of `Defs/G3.lean`:
