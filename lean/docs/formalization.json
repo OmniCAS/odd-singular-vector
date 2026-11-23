@@ -4966,8 +4966,8 @@
       "uses": [
         "def-g3"
       ],
-      "summary": "**草稿，待审，尚未证明。** \\(G_2\\) 对 \\(\\mathbb C^7\\)（即 \\(\\mathfrak g_{-1}\\)）的迹型的 Casimir 元 `casG2`（在 `Defs/G3.lean` 的基里写出），它在最高权向量上的特征值 `cvalG`，\\(U(-\\beta)\\) 的可判定描述 `inUG`，\\(W(\\lambda)=\\prod_{\\mu\\in U(-\\beta),\\mu\\ne-\\beta}(\\Omega-c(\\lambda+\\mu))f_\\beta\\)（`WG`）。",
-      "notes": "草稿（2026-11-23），等控制会话审；不进 comparator 配置。对照脚本 `scripts/exceptional/formula_defs_check.py`（项目目录）：七个根的 \\(U(-\\beta)\\)、\\(c\\) 的值与 `computations/exceptional/results/G3.json` 一致。\n",
+      "summary": "**已审，尚未证明。** \\(G_2\\) 对 \\(\\mathbb C^7\\)（即 \\(\\mathfrak g_{-1}\\)）的迹型的 Casimir 元 `casG2`（在 `Defs/G3.lean` 的基里写出），它在最高权向量上的特征值 `cvalG`，\\(U(-\\beta)\\) 的可判定描述 `inUG`，\\(W(\\lambda)=\\prod_{\\mu\\in U(-\\beta),\\mu\\ne-\\beta}(\\Omega-c(\\lambda+\\mu))f_\\beta\\)（`WG`）。",
+      "notes": "定义与陈述经控制会话逐行审过（2026-11-23），此后冻结；尚无证明，不进 comparator 配置。对照脚本 `scripts/exceptional/formula_defs_check.py`（项目目录）：七个根的 \\(U(-\\beta)\\)、\\(c\\) 的值与 `computations/exceptional/results/G3.json` 一致。\n",
       "usedBy": [
         "g3-formula"
       ]
@@ -5032,8 +5032,8 @@
       "uses": [
         "def-g3-formula"
       ],
-      "summary": "**草稿，待审，尚未证明。** `casG2` 与 \\(G_2\\) 交换、在被 \\(G_2\\) 正根向量零化的权 \\(\\mu\\) 向量上作用为 `cvalG μ`；七个奇正根：\\(W(\\lambda)v_\\lambda\\) 的权是 \\(\\lambda-\\beta\\)，超平面上被 \\(\\mathfrak n^+\\) 零化，处处非零，超平面上张成。",
-      "notes": "只有陈述（`Challenge/G3Formula.lean`，6 条），等控制会话审。\n",
+      "summary": "**已审，尚未证明。** `casG2` 与 \\(G_2\\) 交换、在被 \\(G_2\\) 正根向量零化的权 \\(\\mu\\) 向量上作用为 `cvalG μ`；七个奇正根：\\(W(\\lambda)v_\\lambda\\) 的权是 \\(\\lambda-\\beta\\)，超平面上被 \\(\\mathfrak n^+\\) 零化，处处非零，超平面上张成。",
+      "notes": "只有陈述（`Challenge/G3Formula.lean`，6 条）；已审并冻结，证明在写。\n",
       "usedBy": []
     },
     {
@@ -5047,7 +5047,7 @@
         {
           "name": "OddSingularVector.casB7",
           "file": "OddSingularVector/Defs/F4Formula.lean",
-          "line": 38,
+          "line": 39,
           "keyword": "def",
           "doc": "The Casimir element of `so(7)` for the trace form of the spin module.",
           "code": "def casB7 : UF4 K"
@@ -5055,7 +5055,7 @@
         {
           "name": "OddSingularVector.cvalF",
           "file": "OddSingularVector/Defs/F4Formula.lean",
-          "line": 51,
+          "line": 52,
           "keyword": "def",
           "doc": "The eigenvalue of `casB7` on a vector of weight `μ` annihilated by the positive root vectors of\n`so(7)`: `(μ_0² + μ_1² + μ_2² + 5 μ_0 + 3 μ_1 + μ_2) / 2`.",
           "code": "def cvalF (mu : Fin 4 → K) : K"
@@ -5063,7 +5063,7 @@
         {
           "name": "OddSingularVector.oppSpinF",
           "file": "OddSingularVector/Defs/F4Formula.lean",
-          "line": 55,
+          "line": 56,
           "keyword": "def",
           "doc": "The opposite spinor basis vector (the complement).",
           "code": "def oppSpinF (s : SpinF) : SpinF"
@@ -5071,7 +5071,7 @@
         {
           "name": "OddSingularVector.inUF",
           "file": "OddSingularVector/Defs/F4Formula.lean",
-          "line": 59,
+          "line": 60,
           "keyword": "def",
           "doc": "`V t true` lies in `U(-β)` for `β = ½ δ + wt(s)`: `wt(s) + wt(t)` is a sum of positive roots of\n`so(7)`.",
           "code": "def inUF (s t : SpinF) : Bool"
@@ -5079,7 +5079,7 @@
         {
           "name": "OddSingularVector.listSpinF",
           "file": "OddSingularVector/Defs/F4Formula.lean",
-          "line": 64,
+          "line": 65,
           "keyword": "def",
           "doc": "The eight basis vectors of the spin module, in a fixed order.",
           "code": "def listSpinF : List SpinF"
@@ -5087,7 +5087,7 @@
         {
           "name": "OddSingularVector.WF",
           "file": "OddSingularVector/Defs/F4Formula.lean",
-          "line": 70,
+          "line": 71,
           "keyword": "def",
           "doc": "**Definition 8.6 for `F(4)` (i)**: `W(λ) = ∏_{μ ∈ U(-β), μ ≠ -β} (Ω - c(λ + μ)) f_β`, for the odd\npositive root `β` of `V s false`.",
           "code": "def WF (lam : Fin 4 → K) (s : SpinF) : UF4 K"
@@ -5095,7 +5095,7 @@
         {
           "name": "OddSingularVector.linB7",
           "file": "OddSingularVector/Defs/F4Formula.lean",
-          "line": 76,
+          "line": 77,
           "keyword": "def",
           "doc": "The linear form `(λ + ρ_{so(7)}, β̄)` of Proposition 8.10(c).",
           "code": "def linB7 (lam : Fin 4 → K) (s : SpinF) : K"
@@ -5104,8 +5104,8 @@
       "uses": [
         "def-f4"
       ],
-      "summary": "**草稿，待审，尚未证明。** \\(\\mathfrak{so}(7)\\) 对旋量模（即 \\(\\mathfrak g_{-1}\\)）的迹型的 Casimir 元 `casB7`，特征值 `cvalF`，\\(U(-\\beta)\\) 的可判定描述 `inUF`，`WF`，命题 8.10(c) 的一次式 `linB7`。",
-      "notes": "草稿（2026-11-23），等控制会话审；不进 comparator 配置。对照脚本 `scripts/exceptional/formula_defs_check.py`：八个根的 \\(U(-\\beta)\\)、\\(c\\) 的值与 `computations/exceptional/results/F4-i.json` 一致（五个根 \\(c\\) 为非零常数，三个根 \\(c=\\pm2(\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)\\)）。\n",
+      "summary": "**已审，尚未证明。** \\(\\mathfrak{so}(7)\\) 对旋量模（即 \\(\\mathfrak g_{-1}\\)）的迹型的 Casimir 元 `casB7`，特征值 `cvalF`，\\(U(-\\beta)\\) 的可判定描述 `inUF`，`WF`，命题 8.10(c) 的一次式 `linB7`。",
+      "notes": "定义与陈述经控制会话逐行审过（2026-11-23），此后冻结；尚无证明，不进 comparator 配置。对照脚本 `scripts/exceptional/formula_defs_check.py`：八个根的 \\(U(-\\beta)\\)、\\(c\\) 的值与 `computations/exceptional/results/F4-i.json` 一致（五个根 \\(c\\) 为非零常数，三个根 \\(c=\\pm2(\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)\\)）。\n",
       "usedBy": [
         "f4-formula"
       ]
@@ -5178,8 +5178,8 @@
       "uses": [
         "def-f4-formula"
       ],
-      "summary": "**草稿，待审，尚未证明。** `casB7` 与 \\(\\mathfrak{so}(7)\\) 交换、作用为 `cvalF μ`；八个奇正根：权是 \\(\\lambda-\\beta\\)，超平面上被 \\(\\mathfrak n^+\\) 零化；命题 8.10(b) 的五个根处处非零；8.10(c) 的三个根恰在 \\((\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)=0\\) 时为零；超平面上非零处张成。",
-      "notes": "只有陈述（`Challenge/F4Formula.lean`，7 条），等控制会话审。不含 8.10(c) 的导数陈述。\n",
+      "summary": "**已审，尚未证明。** `casB7` 与 \\(\\mathfrak{so}(7)\\) 交换、作用为 `cvalF μ`；八个奇正根：权是 \\(\\lambda-\\beta\\)，超平面上被 \\(\\mathfrak n^+\\) 零化；命题 8.10(b) 的五个根处处非零；8.10(c) 的三个根恰在 \\((\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)=0\\) 时为零；超平面上非零处张成。",
+      "notes": "只有陈述（`Challenge/F4Formula.lean`，7 条）；已审并冻结，证明在写。不含 8.10(c) 的导数陈述。\n",
       "usedBy": []
     },
     {
@@ -5682,9 +5682,9 @@
     }
   ],
   "source": {
-    "commit": "8d43bc896663bca2d7839c9a126adc0963e25641",
+    "commit": "15ef5977a61d0c2b70546d34f6497dfe9108788c",
     "date": "2026-11-23",
     "certifiedTargets": 82,
-    "leanLines": 66565
+    "leanLines": 66566
   }
 }
