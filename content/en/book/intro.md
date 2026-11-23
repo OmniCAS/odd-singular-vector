@@ -16,8 +16,8 @@ This site explains the paper of Liu–Luo–Wang, *Odd singular vector formula f
 | \(B(m|n)\), \(C(n+1)\), \(D(m|n)\) | all with a single odd simple root, and also \(\mathfrak{osp}(2|2n)\) “\(\delta\) first” | certified | certified |
 | \(D(2,1;\alpha)\) | distinguished | certified | certified |
 | | the other two | on paper, computed | on paper, computed |
-| \(G(3)\) | distinguished (the only one) | certified | on paper, computed |
-| \(F(4)\) | (i) distinguished | certified | on paper, computed |
+| \(G(3)\) | distinguished (the only one) | certified | certified |
+| \(F(4)\) | (i) distinguished | certified | certified (the derivative used where it vanishes at three roots: on paper, computed) |
 | | (ii) | on paper, computed | on paper, computed |
 | | (iii), grading of depth 4 | computed only | no formula |
 

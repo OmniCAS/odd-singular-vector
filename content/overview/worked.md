@@ -47,7 +47,7 @@ python3 scripts/worked/render.py
 ## 没有做的
 
 - \(\epsilon\) 在前的 Borel（例如 \(\mathfrak{osp}(2|4)\) 的 \(\epsilon_1+\delta_1\)）没有做演算；它的一般结论已在 Lean 里认证。
-- 例外型的演算与全表都是计算。Lean 里认证的是：\(D(2,1;\alpha)\) 的标准 Borel（连同公式），\(G(3)\)、\(F(4)\) 的标准 Borel 的 \(\mathrm{Hom}=\mathbb C\) 与超平面之外为零（不含公式）。\(G(3)\)、\(F(4)\) 的 Casimir 乘积公式、\(F(4)\) (ii) 与 \(D(2,1;\alpha)\) 另两个 Borel 只有纸面证明；\(F(4)\) (iii) 只有计算。见[各型的现状](#/classification)。
+- 例外型的演算与全表都是计算。Lean 里认证的是：\(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\) 的标准 Borel，连同移位 Casimir 之积给出的显式向量（\(F(4)\) 三个根上为零处改用的导数除外）。Casimir 乘积展开成链和、那三个根上的导数、\(F(4)\) (ii) 与 \(D(2,1;\alpha)\) 另两个 Borel 只有纸面证明；\(F(4)\) (iii) 只有计算。见[各型的现状](#/classification)。
 - 例外型：有几个奇单根的 Borel 没有算；纸面证明里关于 \(\mathfrak g_{-1}\) 中被 \(Y\) 的中心化子零化的向量的那条引理，以及只用 \(\mathfrak g_0\) 的一个 Casimir 元的那条注记，没有在这里检验。具体的整权每个根只取超平面上、外各一个；“对每个 \(\lambda\)”的结论来自符号计算，不来自这些点。
 - 非迷向根只做了 \(\mathfrak{osp}(3|2)\) 的 \(\delta_1\)；\(\mathfrak{osp}(1|4)\) 没有做（SageMath 一侧的程序要求 \(M\ge1\)）。\(M=0\) 的一般结论已在 Lean 里认证：`chain_zero_unique_all` {{lean:chain_zero_unique_all}}、`hom_delta_all` {{lean:hom_delta_all}}。
 - \(\mathfrak{osp}\) 的方程组只在“超平面上的符号参数”和一个具体的权上解；“离开超平面解空间为零”只在一个点上核对。

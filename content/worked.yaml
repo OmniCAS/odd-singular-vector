@@ -55,7 +55,7 @@ exceptional:
     note: "非迷向的奇根 \\(\\delta\\)（\\(2\\delta\\) 是根）；只有一个单理想 \\(G_2\\)；\\(c=-\\tfrac49\\)。"
     extras: []
     coordinates: "\\(l_0=\\lambda(K_0)\\)，\\(l_1=\\lambda(K_1)\\)，\\(l_2=\\lambda(H)\\)，与 Lean 的可信定义是同一套坐标；\\(f_\\gamma\\) 是权为 \\(-\\gamma\\) 的基向量。"
-    status: "\\(\\mathrm{Hom}=\\mathbb C\\) 与超平面之外为零已在 Lean 里认证，见登记表的 [\\(G(3)\\)](#/lean/item/g3)；Lean 陈述不含公式。\\(W\\) 的公式只有纸面证明，这一页是计算。"
+    status: "\\(\\mathrm{Hom}=\\mathbb C\\) 与超平面之外为零已在 Lean 里认证，见登记表的 [\\(G(3)\\)](#/lean/item/g3)；\\(W\\) 本身（权、超平面上被 \\(\\mathfrak n^+\\) 零化、处处非零、张成）也已认证，见[显式向量](#/lean/item/g3-formula)。\\(W\\) 展开成链和只有纸面证明；这一页是另一套程序的计算，不是那个证明。"
   - id: f4i-dme1pe2me3
     case: F4-i
     algebra: "F(4) (i)"
@@ -63,7 +63,7 @@ exceptional:
     note: "标准 Borel，\\([\\mathfrak g_0,\\mathfrak g_0]=\\mathfrak{so}(7)\\)；\\(c=-1\\)，非零常数。"
     extras: []
     coordinates: "\\(l_a=\\lambda(T_{aa})\\)（\\(\\epsilon_{a+1}\\) 的系数，\\(a=0,1,2\\)），\\(l_3=\\lambda(H)\\)，与 Lean 的可信定义是同一套坐标；\\(f_\\gamma\\) 是权为 \\(-\\gamma\\) 的基向量。"
-    status: "\\(\\mathrm{Hom}=\\mathbb C\\) 与超平面之外为零已在 Lean 里认证，见登记表的 [\\(F(4)\\)](#/lean/item/f4)；Lean 陈述不含公式。\\(W\\) 的公式只有纸面证明，这一页是计算。"
+    status: "\\(\\mathrm{Hom}=\\mathbb C\\) 与超平面之外为零已在 Lean 里认证，见登记表的 [\\(F(4)\\)](#/lean/item/f4)；\\(W\\) 本身（权、超平面上被 \\(\\mathfrak n^+\\) 零化、这个根上处处非零、张成）也已认证，见[显式向量](#/lean/item/f4-formula)。\\(W\\) 展开成链和只有纸面证明；这一页是另一套程序的计算，不是那个证明。"
   - id: f4i-dpe1me2pe3
     case: F4-i
     algebra: "F(4) (i)"
@@ -72,7 +72,7 @@ exceptional:
     extras:
       - "\\(c=0\\) 上：\\(W=0\\)，\\(\\partial_\\beta W=K(\\bar\\beta,\\bar\\beta)\\,v\\)，\\(K=-2\\)"
     coordinates: "\\(l_a=\\lambda(T_{aa})\\)（\\(\\epsilon_{a+1}\\) 的系数，\\(a=0,1,2\\)），\\(l_3=\\lambda(H)\\)，与 Lean 的可信定义是同一套坐标；\\(f_\\gamma\\) 是权为 \\(-\\gamma\\) 的基向量；\\(\\bar\\beta\\) 是 \\(\\beta\\) 在 \\(\\mathfrak{so}(7)\\) 的 Cartan 子代数上的限制，\\(\\rho_{\\mathfrak{so}(7)}=\\tfrac52\\epsilon_1+\\tfrac32\\epsilon_2+\\tfrac12\\epsilon_3\\)。"
-    status: "\\(\\mathrm{Hom}=\\mathbb C\\) 与超平面之外为零已在 Lean 里认证，见登记表的 [\\(F(4)\\)](#/lean/item/f4)；Lean 陈述不含公式。\\(W\\) 的公式、它在哪里为零、那里的导数，只有纸面证明，这一页是计算。"
+    status: "\\(\\mathrm{Hom}=\\mathbb C\\) 与超平面之外为零已在 Lean 里认证，见登记表的 [\\(F(4)\\)](#/lean/item/f4)；\\(W\\) 本身与它在哪里为零（恰在 \\((\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)=0\\) 上）也已认证，见[显式向量](#/lean/item/f4-formula)。那里的导数与 \\(W\\) 展开成链和只有纸面证明；这一页是另一套程序的计算，不是那个证明。"
   - id: f4ii-dpe1me2pe3
     case: F4-ii
     algebra: "F(4) (ii)"

@@ -45,4 +45,4 @@ Conjecture 8 说 \(M(\lambda)\) 里权 \(\lambda-\beta\) 的奇异向量空间�
 - \(\mathfrak{osp}(15|2)\) 及更大（权空间 6875 维起）：SageMath 实验算到 \(\mathfrak{osp}(14|2)\)（2625 维），内存随维数近似线性增长，按此外推要 12 GB 以上，没有算。原来列在这里的 \(\mathfrak{osp}(10|2)\)、\(\mathfrak{osp}(8|4)\)、\(\mathfrak{osp}(6|6)\) 等，现在都在[实验](#/exp/conjecture-8)里。
 - \(\delta+\epsilon\) 型的 PBW 系数的闭式：[[chain-formula]] 给出了奇异向量（Lean 已认证），但它写成链上根向量之积，不是 PBW 单项式；展开成 PBW 单项式之后，各个系数的闭式没有。只有 \(f_\beta\) 那一项（[猜测 C1](#/exp/fbeta-coefficient)）由链和公式有纸面推导，没有写成 Lean。实验观察到奇异向量分解成 \(\mathfrak{gl}(N)\) 部分与 \(\mathfrak{osp}(M|2)\) 部分（[实验](#/exp/gl-so-factorisation)）。
 - 只用偶单根的符号判据：\(\mathfrak{gl}(4|4)\) 与 \(\mathfrak{osp}(9|2)\) 的 \(\delta_s-\epsilon_t\) 没有重算。
-- 例外型 \(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\)：本章没有；它们的精确计算与现状见[各型的现状](#/classification)，其中 \(D(2,1;\alpha)\) 已在 Lean 里认证，\(G(3)\)、\(F(4)\) 的 \(\mathrm{Hom}=\mathbb C\) 也已认证。
+- 例外型 \(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\)：本章没有；它们的精确计算与现状见[各型的现状](#/classification)，其中 \(D(2,1;\alpha)\) 已在 Lean 里认证，\(G(3)\)、\(F(4)\) 的 \(\mathrm{Hom}=\mathbb C\) 与显式向量也已认证。
