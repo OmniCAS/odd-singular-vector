@@ -32,6 +32,8 @@ LeanProver 逐条校对了论文的公式与证明中的系数。依据是 arXiv
 
 **依据**（手、算）：令 \(\theta'=\theta_\beta+E_{t,\bar s}(E_{\bar s\bar s}+E_{tt}+s-t)\)。\(E_{\bar s\bar s}+E_{tt}+s-t\) 在 \(v_\lambda^+\) 上的作用是乘 \(a_s+b_t+s-t\)，atypical 时为零，所以在每个 atypical 权上 \(\theta'v_\lambda^+=\theta_\beta v_\lambda^+\)，而 \(\theta'\ne\theta_\beta\)。反过来，由 PBW，\(U(\mathfrak b^-)_{-\beta}=\bigoplus_JE_JU(\mathfrak h)\)；\(\sum_JE_Jf_J\) 在每个 atypical 权上零化 \(v_\lambda^+\)，当且仅当每个 \(f_J\) 在超平面 \(a_s+b_t+s-t=0\) 上为零，即被这个一次式整除。程序核对了 \(\theta'\) 在 atypical 权上与 \(\theta_\beta\) 作用相同、在 typical 的权上不同（[计算](#/computations?at=corollary-3)）。论文随后说它与 Musson 的 Šapovalov 元“由唯一性”相同，也应理解为模去这个左理想相同（[[shapovalov-element]]）。
 
+推论的存在部分（\(\theta_\beta v_\lambda^+=S_{-\beta}v_\lambda^+\)）已在 Lean 里证明（`corollary_3_hwv` {{lean:corollary_3_hwv}}）；更正后的唯一性没有写成 Lean。
+
 ## 3. Lemma 4(2) 的证明
 
 **原文**：“\(\mathfrak n^+_{\bar1}=\mathfrak n^+\cap\mathfrak g_{\bar1}\)”。
@@ -96,4 +98,4 @@ aformentioned（应为 aforementioned）、nutsell（nutshell）、superalgebas�
 - (3)(4)(7) 与 Theorem 1：\(m+n\le7\) 的全部 126 种情形，算；Example 2 的三个式子与 (7) 一致，手；它们在 Lean 里也已证明（`example_2_1` 等 {{lean:example_2_1}}）。
 - Theorem 1 证明里的三段展开，以及唯一性证明里的两个递推关系：手。
 - (11) 的向量是奇异向量：72 个，算；(14)：\(m,n\le3\)，算；\(\lambda-\beta\in P^+\Rightarrow c_{\bar i}>0,\ 1+c_j<0\)：手。
-- \(\mathfrak{osp}\) 的 \(\rho\) 与 atypical 条件：手；Proposition 9：\(\mathfrak{osp}(2|2)\) 到 \(\mathfrak{osp}(7|2)\)、\(\mathfrak{osp}(2|4)\) 到 \(\mathfrak{osp}(6|4)\)，算；Example 10 的系数：算。
+- \(\mathfrak{osp}\) 的 \(\rho\) 与 atypical 条件：手；Proposition 9：\(\mathfrak{osp}(2|2)\) 到 \(\mathfrak{osp}(7|2)\)、\(\mathfrak{osp}(2|4)\) 到 \(\mathfrak{osp}(6|4)\)，算；Example 10 的系数：算；改正后的元素也已在 Lean 里证明（`example_10_primitive` {{lean:example_10_primitive}} 等）。

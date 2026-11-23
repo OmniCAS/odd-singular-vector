@@ -36,7 +36,7 @@ C_{\overline{s-k}}=E_{\bar s\bar s}-E_{\overline{s-k},\overline{s-k}}+k-1,\qquad
 
 ## Lean 里的状态
 
-没有写成 Lean。反例 \(\theta'\) 经计算核对（[计算](#/computations?at=corollary-3)）。
+存在部分已证并经 comparator 认证：\(\theta_\beta\)（\(C_k\) 是把 \(c_k\) 里的 \(\lambda(E_{i,i})\) 换成 \(E_{i,i}\)）对每个权满足 \(\theta_\beta v_\lambda^+=S_{-\beta}v_\lambda^+\)（`corollary_3_hwv` {{lean:corollary_3_hwv}}），所以 \(\lambda\) 是 \(\beta\)-atypical 时 \(\theta_\beta v_\lambda^+\) 是权 \(\lambda-\beta\) 的奇异向量（`corollary_3_singular` {{lean:corollary_3_singular}}；[形式化条目](#/lean/item/cor-3)）。“唯一”照原文不成立，更正后的说法没有写成 Lean；反例 \(\theta'\) 经计算核对（[计算](#/computations?at=corollary-3)）。
 
 ## 出处
 

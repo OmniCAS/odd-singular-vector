@@ -36,7 +36,7 @@ It turns formula (7) into an element independent of \(\lambda\). Musson gave ano
 
 ## State in Lean
 
-Not written in Lean. The counterexample \(\theta'\) has been checked by computation ([computation](#/computations?at=corollary-3)).
+The existence half is proved and certified by comparator: \(\theta_\beta\) (with \(C_k\) obtained from \(c_k\) by replacing \(\lambda(E_{i,i})\) with \(E_{i,i}\)) satisfies \(\theta_\beta v_\lambda^+=S_{-\beta}v_\lambda^+\) for every weight (`corollary_3_hwv` {{lean:corollary_3_hwv}}), so for \(\beta\)-atypical \(\lambda\), \(\theta_\beta v_\lambda^+\) is a singular vector of weight \(\lambda-\beta\) (`corollary_3_singular` {{lean:corollary_3_singular}}; [formalization item](#/lean/item/cor-3)). The “unique” is false as written, and the corrected statement is not written in Lean; the counterexample \(\theta'\) has been checked by computation ([computation](#/computations?at=corollary-3)).
 
 ## Sources
 

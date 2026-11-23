@@ -213,8 +213,8 @@ concepts:
     en: "The odd Šapovalov element (Corollary 3)"
     layer: L3
     kind: theorem
-    status: paper
-    summary: "把 c_k 换成 U(𝔥) 里的 C_k，得到 θ_β = Σ_J E_J ∏_{k∉J} C_k，对每个 atypical λ 有 θ_β v_λ⁺ = S₋β v_λ⁺。论文说它“唯一”，按字面不成立：只在模去左理想 U(𝔟⁻)(E_{s̄s̄} + E_{tt} + s − t) 时唯一（勘误 2）。"
+    status: lean-certified
+    summary: "把 c_k 换成 U(𝔥) 里的 C_k，得到 θ_β = Σ_J E_J ∏_{k∉J} C_k，对每个 atypical λ 有 θ_β v_λ⁺ = S₋β v_λ⁺；这一存在部分已在 Lean 里证明并经 comparator 认证。论文说它“唯一”，按字面不成立：只在模去左理想 U(𝔟⁻)(E_{s̄s̄} + E_{tt} + s − t) 时唯一（勘误 2），更正后的说法没有写成 Lean。"
     deps: [theorem-1]
     sources: ["LLW 2019 Corollary 3", "Musson 2017", "Musson 2013"]
 
@@ -265,8 +265,8 @@ concepts:
     en: "Example 10: δ₁ + ε₁ for osp(6|2)"
     layer: L5
     kind: example
-    status: paper
-    summary: "论文对 δ+ε 型的根没有给出公式，只给出 osp(6|2)、β = δ₁+ε₁ 的 15 项显式奇异向量。15 个系数都对，第 3、6 项的单项式印错（勘误 9）。论文之外的链和公式另有一节。"
+    status: lean-certified
+    summary: "论文对 δ+ε 型的根没有给出公式，只给出 osp(6|2)、β = δ₁+ε₁ 的 15 项显式奇异向量。15 个系数都对，第 3、6 项的单项式印错（勘误 9）；改正后的向量已在 Lean 里证明并经 comparator 认证，链和向量是它的 −2(b₁+2) 倍。论文之外的链和公式另有一节。"
     deps: [osp, singular-vector, atypical]
     sources: ["LLW 2019 Example 10"]
 

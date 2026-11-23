@@ -32,6 +32,8 @@ Each item states its grounds: **by hand** means a hand computation or a logical 
 
 **Grounds** (by hand, by computation): Let \(\theta'=\theta_\beta+E_{t,\bar s}(E_{\bar s\bar s}+E_{tt}+s-t)\). The element \(E_{\bar s\bar s}+E_{tt}+s-t\) acts on \(v_\lambda^+\) by the scalar \(a_s+b_t+s-t\), which is zero when \(\lambda\) is atypical. So \(\theta'v_\lambda^+=\theta_\beta v_\lambda^+\) at every atypical weight, while \(\theta'\ne\theta_\beta\). Conversely, by PBW, \(U(\mathfrak b^-)_{-\beta}=\bigoplus_JE_JU(\mathfrak h)\); the element \(\sum_JE_Jf_J\) annihilates \(v_\lambda^+\) at every atypical weight if and only if every \(f_J\) vanishes on the hyperplane \(a_s+b_t+s-t=0\), that is, is divisible by this linear form. The program checked that \(\theta'\) acts like \(\theta_\beta\) on atypical weights and differently on typical ones ([computations](#/computations?at=corollary-3)). The paper then says that it equals Musson's Šapovalov element "by uniqueness"; this too should be read as equality modulo this left ideal ([[shapovalov-element]]).
 
+The existence half of the corollary (\(\theta_\beta v_\lambda^+=S_{-\beta}v_\lambda^+\)) is proved in Lean (`corollary_3_hwv` {{lean:corollary_3_hwv}}); the corrected uniqueness is not written in Lean.
+
 ## 3. Proof of Lemma 4(2)
 
 **Printed**: "\(\mathfrak n^+_{\bar1}=\mathfrak n^+\cap\mathfrak g_{\bar1}\)".
@@ -96,4 +98,4 @@ aformentioned (should be aforementioned), nutsell (nutshell), superalgebas (supe
 - (3), (4), (7) and Theorem 1: all 126 cases with \(m+n\le7\), by computation; the three formulas of Example 2 agree with (7), by hand; they are also proved in Lean (`example_2_1` and the others {{lean:example_2_1}}).
 - The three expansions in the proof of Theorem 1, and the two recursions in the uniqueness proof: by hand.
 - The vectors of (11) are singular: 72 of them, by computation; (14): \(m,n\le3\), by computation; \(\lambda-\beta\in P^+\Rightarrow c_{\bar i}>0,\ 1+c_j<0\): by hand.
-- \(\rho\) and the atypicality condition for \(\mathfrak{osp}\): by hand; Proposition 9: \(\mathfrak{osp}(2|2)\) to \(\mathfrak{osp}(7|2)\) and \(\mathfrak{osp}(2|4)\) to \(\mathfrak{osp}(6|4)\), by computation; the coefficients of Example 10: by computation.
+- \(\rho\) and the atypicality condition for \(\mathfrak{osp}\): by hand; Proposition 9: \(\mathfrak{osp}(2|2)\) to \(\mathfrak{osp}(7|2)\) and \(\mathfrak{osp}(2|4)\) to \(\mathfrak{osp}(6|4)\), by computation; the coefficients of Example 10: by computation; the corrected element is also proved in Lean (`example_10_primitive` {{lean:example_10_primitive}} and others).

@@ -21,7 +21,7 @@
 
 ## 在论文中的作用
 
-支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。Example 10 本身没有写成 Lean。这一类根的一维性 `conjecture_8_plus` {{lean:conjecture_8_plus}} 已证并经 comparator 认证，\(\mathfrak{osp}(6|2)\) 的 \(\delta_1+\epsilon_1\) 在其中，所以论文“唯一”的那句话对超平面上的每个权成立；这个奇异向量也有显式公式：[[chain-formula]] 把它写成对 \(2^5\) 个子集的和，Lean 证明并认证了它在超平面上恰在 \(l_1=b_1+2=0\) 处为零，其余地方张成奇异向量，在 \(l_1=0\) 上它沿 \(\beta\) 的导数给出奇异向量；改正后的 Example 10 的元素也是奇异向量（算出来的），所以在 \(l_1\ne0\) 处两者成比例。把链和展开成这 15 个 PBW 单项式没有做，15 个系数仍然是靠计算核对的。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性；SageMath 实验推到 50 个代数、401 个情形，并且对每个权给出完整的结论（[实验](#/exp/conjecture-8)；都是算出来的）。末项 \(f_\beta\) 的系数是一次因子之积，[猜测 C1](#/exp/fbeta-coefficient) 把它推广成一般的乘积公式；后来链和公式给出了它的纸面推导，没有写成 Lean（[[chain-formula]]）。
+支持 Conjecture 8 的例子，也是论文里唯一的 \(\delta+\epsilon\) 型例子。改正两个印错的单项式之后，Example 10 本身也已在 Lean 里证明并认证：这个向量的权是 \(\lambda-\beta\)、处处不为零，在超平面上被 \(\mathfrak n^+\) 零化并张成奇异向量（`example_10_primitive` {{lean:example_10_primitive}}、`example_10_unique` {{lean:example_10_unique}}，[形式化条目](#/lean/item/ex-10)）。这一类根的一维性 `conjecture_8_plus` {{lean:conjecture_8_plus}} 已证并经 comparator 认证，\(\mathfrak{osp}(6|2)\) 的 \(\delta_1+\epsilon_1\) 在其中，所以论文“唯一”的那句话对超平面上的每个权成立；这个奇异向量也有显式公式：[[chain-formula]] 把它写成对 \(2^5\) 个子集的和，Lean 证明并认证了它在超平面上恰在 \(l_1=b_1+2=0\) 处为零，其余地方张成奇异向量，在 \(l_1=0\) 上它沿 \(\beta\) 的导数给出奇异向量；Lean 还证明了链和向量对每个 \(\lambda\) 都等于改正后的 Example 10 向量的 \(-2(b_1+2)\) 倍（`example_10_chain` {{lean:example_10_chain}}）：链和按 32 个子集展开、化成 15 个 PBW 正规字，两边逐字相等，所以论文印出的 15 个系数（改正两个单项式后）也在 Lean 里得到了证明。[[osp-elimination]] 把它推广到更多的代数，并对超平面上的每个权得到唯一性；SageMath 实验推到 50 个代数、401 个情形，并且对每个权给出完整的结论（[实验](#/exp/conjecture-8)；都是算出来的）。末项 \(f_\beta\) 的系数是一次因子之积，[猜测 C1](#/exp/fbeta-coefficient) 把它推广成一般的乘积公式；后来链和公式给出了它的纸面推导，没有写成 Lean（[[chain-formula]]）。
 
 ## 出处
 

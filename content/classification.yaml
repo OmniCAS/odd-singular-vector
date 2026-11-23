@@ -119,6 +119,7 @@ status:
         zeros:
           - { state: certified, text: { zh: '\(\delta_s-\epsilon_1\)：处处不为零', en: '\(\delta_s-\epsilon_1\): nowhere zero' }, href: '#/c/chain-formula', lean: [chain-zero] }
           - { state: certified, text: { zh: '\(\delta_s+\epsilon_1\)：恰在 \(l_1=0\) 上为零；那里用链和沿 \(\beta\) 的导数', en: '\(\delta_s+\epsilon_1\): zero exactly on \(l_1=0\); there the derivative of the chain sum along \(\beta\)' }, href: '#/c/chain-formula', lean: [chain-zero, chain-deriv] }
+          - { state: certified, text: { zh: '\(\delta_s+\epsilon_1\)：或者除以 \(2l_1\)，处处非零', en: '\(\delta_s+\epsilon_1\): or divide by \(2l_1\), nowhere zero' }, href: '#/c/chain-formula', lean: [chain-div] }
 
   - id: type-d
     title: { zh: 'D 型：\(\mathfrak{osp}(2m|2n)\)，\(m\ge2\)', en: 'Type D: \(\mathfrak{osp}(2m|2n)\), \(m\ge2\)' }
@@ -143,6 +144,7 @@ status:
         zeros:
           - { state: certified, text: { zh: '恰在 \(l_t=0\) 上为零', en: 'zero exactly on \(l_t=0\)' }, href: '#/c/chain-formula', lean: [chain-zero] }
           - { state: certified, text: { zh: '那里用链和沿 \(\beta\) 的导数', en: 'there, the derivative of the chain sum along \(\beta\)' }, href: '#/c/chain-formula', lean: [chain-deriv] }
+          - { state: certified, text: { zh: '或者除以 \(2l_t\)：处处非零的多项式族', en: 'or divide by \(2l_t\): a polynomial family that vanishes nowhere' }, href: '#/c/chain-formula', lean: [chain-div] }
       - borel: { zh: 'ε 在前（一个奇单根，不是标准的）', en: 'ε first (one odd simple root, not the distinguished one)' }
         roots: { zh: '\(\epsilon_p\pm\delta_q\)', en: '\(\epsilon_p\pm\delta_q\)' }
         dim:

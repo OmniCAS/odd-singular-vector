@@ -37,7 +37,7 @@ The parts are verified to different degrees (for the meaning of the states see t
 | --- | --- | --- | --- |
 | 1. \(\mathfrak{gl}(m|n)\), distinguished Borel subalgebra | **certified** | **certified** (Theorem 1) | **certified** (formula (7)) |
 | 1. \(\mathfrak{gl}(m|n)\), the other Borel subalgebra with one odd simple root | **on paper** (exchange the parities; reduces to the row above) | **on paper** (the same) | **on paper** (the same formula, parities exchanged) |
-| 2. \(\mathfrak{osp}(M|2n)\), “\(\delta\) first” | **certified** | **certified** | **certified** (chain sum; on \(l_t=0\) its derivative) |
+| 2. \(\mathfrak{osp}(M|2n)\), “\(\delta\) first” | **certified** | **certified** | **certified** (chain sum; on \(l_t=0\) its derivative, or divide by \(2l_t\)) |
 | 3. \(\mathfrak{osp}(2m|2n)\), “\(\epsilon\) first” | **certified** | **certified** | **certified** (chain sum, nowhere zero) |
 | 4. \(D(2,1;\alpha)\), distinguished Borel subalgebra | **certified** | **certified** | **certified** (product of shifted Casimir elements of \(\mathfrak{sl}(2)\), nowhere zero) |
 | 4. \(D(2,1;\alpha)\), the other two Borel subalgebras with one odd simple root | **certified**, **computed** | **certified**, **computed** | **certified**, **computed** (product of shifted Casimir elements of \(\mathfrak{sl}(2)\), nowhere zero) |
