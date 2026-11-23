@@ -1,0 +1,19 @@
+{
+    "challenge_module": "Challenge.F4Formula",
+    "solution_module": "Solution.F4Formula",
+    "theorem_names": [
+        "OddSingularVector.casB7_comm",
+        "OddSingularVector.casB7_smul",
+        "OddSingularVector.f4W_weight",
+        "OddSingularVector.f4W_primitive",
+        "OddSingularVector.f4W_ne_zero",
+        "OddSingularVector.f4W_eq_zero_iff",
+        "OddSingularVector.f4W_spans"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

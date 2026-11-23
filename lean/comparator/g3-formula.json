@@ -1,0 +1,18 @@
+{
+    "challenge_module": "Challenge.G3Formula",
+    "solution_module": "Solution.G3Formula",
+    "theorem_names": [
+        "OddSingularVector.casG2_comm",
+        "OddSingularVector.casG2_smul",
+        "OddSingularVector.g3W_weight",
+        "OddSingularVector.g3W_primitive",
+        "OddSingularVector.g3W_ne_zero",
+        "OddSingularVector.g3W_spans"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

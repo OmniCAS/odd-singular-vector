@@ -68,3 +68,5 @@ import OddSingularVector.D21.Main
 import OddSingularVector.G3.Main
 import OddSingularVector.F4.Main
 import OddSingularVector.GlOffHyperplane
+import OddSingularVector.G3.FormMain
+import OddSingularVector.F4.FormMain

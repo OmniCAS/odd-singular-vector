@@ -44,9 +44,11 @@ on the hyperplane `2 (λ + ρ, β) = (β, β)` the singular vectors of weight `�
 including the non-isotropic root `δ` (4 statements). For `F(4)` with its distinguished Borel
 subalgebra (row (i) of Table 3) the same holds for its eight odd positive roots
 `½(δ ± ε_1 ± ε_2 ± ε_3)` (4 statements). For `gl(m|n)`, off the hyperplane there is no singular vector of weight
-`λ - β` and `Hom = 0` (2 statements, the Casimir argument). Corollary 3 and the Kac modules are not
-written in Lean, nor are the two other Borel subalgebras of `D(2,1;α)` and the explicit vectors for `G(3)` and
-`F(4)`. See `STATUS.md`.
+`λ - β` and `Hom = 0` (2 statements, the Casimir argument). For `G(3)` and `F(4)` (i) the explicit vector of
+Definition 8.6, a product of shifted Casimir elements applied to `f_β v_λ⁺`, has weight `λ - β`, is
+annihilated by `n⁺` on the hyperplane and spans there, and vanishes exactly where Proposition 8.10 says
+(13 statements). Corollary 3 and the Kac modules are not written in Lean, nor are the two other Borel
+subalgebras of `D(2,1;α)`. See `STATUS.md`.
 
 ## Main statement
 

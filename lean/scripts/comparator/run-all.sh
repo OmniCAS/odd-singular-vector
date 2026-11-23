@@ -20,10 +20,12 @@
 #   comparator/g3.json               G(3), Borel subalgebra of Table 3, the seven odd positive roots delta + mu: singular vectors form a line on 2 (lam + rho, beta) = (beta, beta), Hom = C, zero and Hom = 0 off it
 #   comparator/f4.json               F(4), distinguished Borel subalgebra (row (i) of Table 3), the eight odd positive roots (delta +- eps_1 +- eps_2 +- eps_3)/2: singular vectors form a line on the hyperplane, Hom = C, zero and Hom = 0 off it
 #   comparator/gl-off-hyperplane.json  gl(m|n), Theorem 1 off the hyperplane: no singular vector of weight lam - beta and Hom = 0 when lam is not beta-atypical (the Casimir argument)
+#   comparator/g3-formula.json       G(3), Definition 8.6: the Casimir element of G_2 (central in G_2, its eigenvalue), the vector W(lam) v has weight lam - beta, is annihilated by n+ on the hyperplane, never vanishes, spans
+#   comparator/f4-formula.json       F(4) (i), Definition 8.6: the Casimir element of so(7), W(lam) v has weight lam - beta, is annihilated by n+ on the hyperplane, never vanishes for five roots, vanishes exactly on (lam + rho_so7, beta_bar) = 0 for three, spans where it is not zero
 #   comparator/osp-off-hyperplane.json  off the hyperplane 2 (lam + rho, beta) = (beta, beta): no singular vector of weight lam - beta, Hom = 0; roots delta_s +- eps_t and delta_s
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json comparator/osp-unique.json comparator/osp-plus-unique.json comparator/osp-plus.json comparator/osp-conjecture.json comparator/osp-chain.json comparator/osp-chain-zero.json comparator/osp-chain-unique.json comparator/osp-chain-deriv.json comparator/osp-off-hyperplane.json comparator/osp-chain-unique-all.json comparator/osp-eps.json comparator/d21.json comparator/g3.json comparator/f4.json comparator/gl-off-hyperplane.json; do
+for config in comparator/singular.json comparator/existence.json comparator/main.json comparator/examples.json comparator/osp.json comparator/osp-existence.json comparator/osp-unique.json comparator/osp-plus-unique.json comparator/osp-plus.json comparator/osp-conjecture.json comparator/osp-chain.json comparator/osp-chain-zero.json comparator/osp-chain-unique.json comparator/osp-chain-deriv.json comparator/osp-off-hyperplane.json comparator/osp-chain-unique-all.json comparator/osp-eps.json comparator/d21.json comparator/g3.json comparator/f4.json comparator/gl-off-hyperplane.json comparator/g3-formula.json comparator/f4-formula.json; do
   echo "=== $config"
   "$ROOT/scripts/comparator/run.sh" "$config"
 done
