@@ -3834,7 +3834,8 @@
       "summary": "由一组基与括号表给出（只写一次）：偶部 \\(\\mathfrak{sl}(2)^{3}\\)（第 \\(i\\) 个属于 \\(\\epsilon_{i+1}\\)），奇部 \\(\\mathbb C^2\\otimes\\mathbb C^2\\otimes\\mathbb C^2\\)，奇奇括号 \\([V_s,V_t]=\\sum_ic_i\\prod_{j\\ne i}\\psi(s_j,t_j)\\,\\mu_i(s_i,t_i)\\)，\\((c_0,c_1,c_2)=(-(1+\\alpha),1,\\alpha)\\)。包络代数 `UD`（自由代数模去 \\(xy-(-1)^{|x||y|}yx=[x,y]\\)）、Verma 模 `VermaD`、被 \\(\\mathfrak n^+\\) 零化 `IsPrimitiveD`、权 `HasWeightD`、超平面 `AtypicalD`、定义 8.6 的元素 `WD`。",
       "notes": "定义与陈述经 Fable 会话逐行审过（2026-11-19），此后冻结（`Defs/D21.lean` sha256 `11acd1cb…`，`Challenge/D21.lean` `fbecce0c…`）；[陈述](#/item/d21)已证并通过 comparator。不用 `Defs/` 的其他文件。\n\n**\\(\\alpha\\)。** 括号表对每个 \\(\\alpha\\) 都满足超雅可比恒等式（Lean 里已证，`adD_bracket`）；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时 \\(c_0\\) 或 \\(c_2\\) 为零，代数不单、不变型退化，是附带情形。\n\n**记号。** `Fin 3` 的 \\(i=0,1,2\\) 对应 \\(\\epsilon_1,\\epsilon_2,\\epsilon_3\\)；\\(E_i,F_i,H_i\\) 是第 \\(i\\) 个 \\(\\mathfrak{sl}(2)\\)，\\(\\epsilon_{j+1}(H_i)=\\delta_{ij}\\)；\\(V_s=v_{s_0}\\otimes v_{s_1}\\otimes v_{s_2}\\)（`true` 是 \\(v_+\\)），权 \\(\\sum_i\\pm\\epsilon_{i+1}\\)。\\(\\lambda\\) 是函数 \\(i\\mapsto\\lambda(H_i)\\)。正生成元：\\(E_0,E_1,E_2\\)（\\(2\\epsilon_1\\) 在次数 2）与 \\(s_0=\\) `true` 的 \\(V_s\\)（\\(\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3\\)）。\n\n**\\(\\rho\\) 与超平面。** \\(\\rho=-\\epsilon_1+\\epsilon_2+\\epsilon_3\\)；\\((\\epsilon_{i+1},\\epsilon_{i+1})\\propto c_i\\)，\\((\\beta,\\beta)=0\\)，\\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 即 \\(\\sum_ic_i(\\lambda(H_i)+\\rho(H_i))\\beta(H_i)=0\\)。\n\n**定义 8.6。** \\(\\mathcal W(\\lambda)=(\\Omega_1-c(\\lambda_2+1))^{[s_1]}(\\Omega_2-c(\\lambda_3+1))^{[s_2]}f_\\beta v_\\lambda\\)，\\(\\Omega_i=E_iF_i+F_iE_i+\\tfrac12H_i^2\\)，\\(c(m)=m(m+2)/2\\)；与论文的 \\(W(\\lambda)\\) 差一个非零常数（\\(\\alpha\\ne0\\)）。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/d21_defs_check.py` 把定义逐字转写成 Python：超雅可比恒等式是 \\(\\alpha\\) 的多项式恒等式（sympy），常数自由时奇奇奇的雅可比恒等式恰为 \\(c_0+c_1+c_2=0\\)；不变型是一维、非退化，\\((\\epsilon_1,\\epsilon_1):(\\epsilon_2,\\epsilon_2):(\\epsilon_3,\\epsilon_3)=-(1+\\alpha):1:\\alpha\\)；根、正根、单根、\\(\\rho\\) 与超平面的一次式；与独立构造 `exc_algebras.D21`（矩映射与解出的常数）在对角换基下括号一致，奇奇括号差常数 \\(-1/8\\)（即那边的常数是这里的 \\(-1/8\\) 倍，同一个 \\(\\alpha\\)）；七个 \\(\\alpha\\)、四个奇正根、8540 对 \\((\\beta,\\lambda)\\)（含 \\(\\alpha=0,-1\\)）上，陈述与解线性方程组的结果一致。\n",
       "usedBy": [
-        "d21"
+        "d21",
+        "def-d21-borel"
       ]
     },
     {
@@ -4711,7 +4712,8 @@
       "notes": "定义与陈述经 Fable 会话逐行审过（2026-11-19），未作改动，此后冻结（`Defs/F4.lean` sha256 `8a9e553d…`，`Challenge/F4.lean` `2f6366ae…`）；[陈述](#/item/f4)已证并通过 comparator。只写了区分 Borel（表 3 第 (i) 行）；第 (ii) 行的 Borel（偶部 \\(\\mathfrak{sl}(2)\\oplus\\mathfrak{so}(5)\\)）是同一个代数的另一组正根，可在审过之后另加。\n\n**记号。** 同 `Defs/OSP.lean`（\\(\\mathfrak{so}(7)=\\mathfrak{osp}(7|0)\\)）：`some (false, a)` 的权是 \\(\\epsilon_{a+1}\\)，`some (true, a)` 的权是 \\(-\\epsilon_{a+1}\\)；\\(\\mathbb C^2\\) 也是 `false` 为 \\(+\\)。旋量模的基 `s : Fin 3 → Bool`（`s a = true`：\\(e_a\\) 是因子），权 \\(\\tfrac12\\sum_a\\pm\\epsilon_{a+1}\\)。Cartan 的基 \\((T_{00},T_{11},T_{22},H)\\)；\\(\\lambda\\) 是 \\((\\lambda(T_{00}),\\lambda(T_{11}),\\lambda(T_{22}),\\lambda(H))\\)，\\(\\epsilon_{a+1}\\) 是第 \\(a\\) 个单位向量，\\(\\delta=(0,0,0,2)\\)。\n\n**\\(\\rho\\) 与超平面。** 单根 \\(\\tfrac12(\\delta-\\epsilon_1-\\epsilon_2-\\epsilon_3),\\ \\epsilon_1-\\epsilon_2,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3\\)；\\(\\rho=(5/2,3/2,1/2,-3)\\)；形式 \\((u,v)=4(u_0v_0+u_1v_1+u_2v_2)-3u_3v_3\\)（即 \\((\\epsilon_i,\\epsilon_j)=\\delta_{ij}\\)、\\((\\delta,\\delta)=-3\\)，乘 4）；八个奇正根 \\(\\tfrac12(\\delta\\pm\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3)\\) 都迷向。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/f4_defs_check.py`（日志 `playground/f4/f4-defs-check-1.log`）逐字转写：21 个矩阵线性无关、保持 \\(B_7\\)、封闭，都是所写的楔积；Clifford 关系；`spinF` 是表示；\\(S\\) 上的不变型是一维的，由对称的 `omF` 张成；超雅可比恒等式对全部 64000 个三元组成立，常数自由时奇奇奇的雅可比恒等式恰为 \\(c_{B}=-\\tfrac43c_{\\mathfrak{sl}_2}\\)（Lean 里 \\(4,-3\\)）；不变型一维、非退化，`formF` 与它成比例；根、18 个正根、单根、\\(\\rho\\)、八个超平面；与独立构造 `exc_algebras.F4`（Clifford 乘积、解出的常数）在有理的换基下 1600 个括号全部一致；Verma 模 1080 对（350 对在超平面上）上，超平面上奇异向量一维、外面为零（权空间维数 1、2、4、7、8、14、26、42）；错的 \\(\\rho\\)、错的常数都被查出。另外用 Lean 的 `#eval` 在 \\(\\mathbb Q\\) 上算出 `spinF`（72 个非零元素）、`omF`、`rootF`，与 Python 的转写逐项相同。\n",
       "usedBy": [
         "f4",
-        "def-f4-formula"
+        "def-f4-formula",
+        "def-f4-ii"
       ]
     },
     {
@@ -5181,6 +5183,298 @@
       "usedBy": []
     },
     {
+      "id": "def-d21-borel",
+      "title": "\\(D(2,1;\\alpha)\\) 的另两个 Borel（\\(\\epsilon_{k+1}\\) 在前）的可信定义",
+      "paper": "论文之外（本项目论文第 8 节，表 3 之后）",
+      "group": "exceptional",
+      "kind": "definition",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.IsPosDk",
+          "file": "OddSingularVector/Defs/D21Borel.lean",
+          "line": 33,
+          "keyword": "def",
+          "doc": "The positive generators of the Borel subalgebra `k`: `E 0`, `E 1`, `E 2` and the `V s` with\n`s k = true`.",
+          "code": "def IsPosDk (k : Fin 3) : GenD → Prop\n  | .E _ => True\n  | .F _ => False\n  | .H _ => False\n  | .V s => s k = true"
+        },
+        {
+          "name": "OddSingularVector.vermaIdealDk",
+          "file": "OddSingularVector/Defs/D21Borel.lean",
+          "line": 41,
+          "keyword": "def",
+          "doc": "The left ideal generated by the positive generators of the Borel subalgebra `k` and by the\n`H i - λ(H i)`.",
+          "code": "def vermaIdealDk (α : K) (k : Fin 3) (lam : Fin 3 → K) : Submodule (UD α) (UD α)"
+        },
+        {
+          "name": "OddSingularVector.VermaDk",
+          "file": "OddSingularVector/Defs/D21Borel.lean",
+          "line": 47,
+          "keyword": "abbrev",
+          "doc": "The Verma module `M(λ)` of `D(2,1;α)` for the Borel subalgebra `k`.",
+          "code": "abbrev VermaDk (α : K) (k : Fin 3) (lam : Fin 3 → K) : Type u"
+        },
+        {
+          "name": "OddSingularVector.hwvDk",
+          "file": "OddSingularVector/Defs/D21Borel.lean",
+          "line": 50,
+          "keyword": "def",
+          "doc": "The highest weight vector of `M(λ)` for the Borel subalgebra `k`.",
+          "code": "def hwvDk (α : K) (k : Fin 3) (lam : Fin 3 → K) : VermaDk α k lam"
+        },
+        {
+          "name": "OddSingularVector.IsPrimitiveDk",
+          "file": "OddSingularVector/Defs/D21Borel.lean",
+          "line": 55,
+          "keyword": "def",
+          "doc": "`v` is annihilated by the nilradical of the Borel subalgebra `k`.",
+          "code": "def IsPrimitiveDk (k : Fin 3) (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.rhoDk",
+          "file": "OddSingularVector/Defs/D21Borel.lean",
+          "line": 65,
+          "keyword": "def",
+          "doc": "`ρ_k`: `ρ_k(H i) = -1` for `i = k` and `1` otherwise.",
+          "code": "def rhoDk (k : Fin 3) : Fin 3 → K"
+        },
+        {
+          "name": "OddSingularVector.AtypicalDk",
+          "file": "OddSingularVector/Defs/D21Borel.lean",
+          "line": 68,
+          "keyword": "def",
+          "doc": "`2 (λ + ρ_k, β) = (β, β)` for the odd root `β` of `V s`: `∑_i c_i (λ(H i) + ρ_k(H i)) β(H i) = 0`.",
+          "code": "def AtypicalDk (α : K) (k : Fin 3) (lam : Fin 3 → K) (s : Fin 3 → Bool) : Prop"
+        },
+        {
+          "name": "OddSingularVector.WDk",
+          "file": "OddSingularVector/Defs/D21Borel.lean",
+          "line": 73,
+          "keyword": "def",
+          "doc": "The element of Definition 8.6 for the Borel subalgebra `k` and the odd root `β` of `V s`:\n`facD (k + 1) * facD (k + 2) * f_β`, `f_β = V (fun i => !s i)`.",
+          "code": "def WDk (α : K) (k : Fin 3) (lam : Fin 3 → K) (s : Fin 3 → Bool) : UD α"
+        }
+      ],
+      "uses": [
+        "def-d21"
+      ],
+      "summary": "**草稿，待审，尚未证明。** 对 \\(k\\in\\{0,1,2\\}\\)：正生成元 \\(E_i\\)（全部）与 \\(s_k=\\) `true` 的 \\(V_s\\)；\\(\\rho_k(H_i)=-1\\)（\\(i=k\\)）、\\(1\\)（其余）；超平面 \\(\\sum_ic_i(\\lambda_i+\\rho_k(H_i))\\beta(H_i)=0\\)；\\(W=\\) `facD (k+1) * facD (k+2) * V(-s)`。\\(k=0\\) 即 `Defs/D21.lean` 的 Borel。",
+      "notes": "草稿（2026-11-23），等控制会话审；不进 comparator 配置。对照脚本 `scripts/exceptional/d21borel_check.py`（项目目录）：六个 \\(\\alpha\\)、三个 \\(k\\)、每组 264 对 \\((\\beta,\\lambda)\\)，超平面上奇异向量一维、外面为零，\\(W\\) 的权、非零、恰在超平面上被 \\(\\mathfrak n^+\\) 零化并张成；\\(\\rho\\)、超平面与 `computations/exceptional/results/D21{,-b2,-b3}.json` 一致；\\([W:m_0]=2^{\\text{因子数}}\\)（json 的 \\(c=1\\)；`casD` 是 json 的 Casimir 元的 2 倍）。\n",
+      "usedBy": [
+        "d21-borel"
+      ]
+    },
+    {
+      "id": "d21-borel",
+      "title": "\\(D(2,1;\\alpha)\\) 的另两个 Borel：\\(W\\) 的权、零化、非零、张成、\\(\\mathrm{Hom}=\\mathbb C\\)、超平面外为零",
+      "paper": "论文之外（本项目论文定理 8.1、定义 8.6，表 3 之后的两个 Borel）",
+      "group": "exceptional",
+      "kind": "theorem",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.d21k_weight",
+          "file": "Challenge/D21Borel.lean",
+          "line": 22,
+          "keyword": "theorem",
+          "doc": "`W(λ) v_λ⁺` has weight `λ - β`.",
+          "code": "theorem d21k_weight (α : ℂ) (k : Fin 3) (s : Fin 3 → Bool) (hs : s k = true) (lam : Fin 3 → ℂ) :\n    HasWeightD α (shiftD lam s) (WDk α k lam s • hwvDk α k lam)"
+        },
+        {
+          "name": "OddSingularVector.d21k_primitive",
+          "file": "Challenge/D21Borel.lean",
+          "line": 27,
+          "keyword": "theorem",
+          "doc": "On the hyperplane `W(λ) v_λ⁺` is annihilated by `n⁺`.",
+          "code": "theorem d21k_primitive (α : ℂ) (hα0 : α ≠ 0) (hα1 : α ≠ -1) (k : Fin 3) (s : Fin 3 → Bool)\n    (hs : s k = true) (lam : Fin 3 → ℂ) (hlam : AtypicalDk α k lam s) :\n    IsPrimitiveDk α k (WDk α k lam s • hwvDk α k lam)"
+        },
+        {
+          "name": "OddSingularVector.d21k_ne_zero",
+          "file": "Challenge/D21Borel.lean",
+          "line": 33,
+          "keyword": "theorem",
+          "doc": "`W(λ) v_λ⁺` is never zero.",
+          "code": "theorem d21k_ne_zero (α : ℂ) (hα0 : α ≠ 0) (hα1 : α ≠ -1) (k : Fin 3) (s : Fin 3 → Bool)\n    (hs : s k = true) (lam : Fin 3 → ℂ) :\n    WDk α k lam s • hwvDk α k lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.d21k_unique",
+          "file": "Challenge/D21Borel.lean",
+          "line": 39,
+          "keyword": "theorem",
+          "doc": "On the hyperplane `W(λ) v_λ⁺` spans the vectors of weight `λ - β` annihilated by `n⁺`.",
+          "code": "theorem d21k_unique (α : ℂ) (hα0 : α ≠ 0) (hα1 : α ≠ -1) (k : Fin 3) (s : Fin 3 → Bool)\n    (hs : s k = true) (lam : Fin 3 → ℂ) (hlam : AtypicalDk α k lam s) (w : VermaDk α k lam)\n    (hw : IsPrimitiveDk α k w) (hwt : HasWeightD α (shiftD lam s) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (UD α) c • (WDk α k lam s • hwvDk α k lam)"
+        },
+        {
+          "name": "OddSingularVector.d21k_hom",
+          "file": "Challenge/D21Borel.lean",
+          "line": 46,
+          "keyword": "theorem",
+          "doc": "**`Hom_g(M(λ - β), M(λ)) = ℂ` on the hyperplane.**",
+          "code": "theorem d21k_hom (α : ℂ) (hα0 : α ≠ 0) (hα1 : α ≠ -1) (k : Fin 3) (s : Fin 3 → Bool)\n    (hs : s k = true) (lam : Fin 3 → ℂ) (hlam : AtypicalDk α k lam s) :\n    ∃ f : VermaDk α k (shiftD lam s) →ₗ[UD α] VermaDk α k lam, f ≠ 0 ∧\n      ∀ g : VermaDk α k (shiftD lam s) →ₗ[UD α] VermaDk α k lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (UD α) c • f x"
+        },
+        {
+          "name": "OddSingularVector.d21k_off",
+          "file": "Challenge/D21Borel.lean",
+          "line": 54,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane there is no non-zero vector of weight `λ - β` annihilated by `n⁺`.",
+          "code": "theorem d21k_off (α : ℂ) (hα0 : α ≠ 0) (hα1 : α ≠ -1) (k : Fin 3) (s : Fin 3 → Bool)\n    (hs : s k = true) (lam : Fin 3 → ℂ) (hlam : ¬ AtypicalDk α k lam s) (w : VermaDk α k lam)\n    (hw : IsPrimitiveDk α k w) (hwt : HasWeightD α (shiftD lam s) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.d21k_hom_off",
+          "file": "Challenge/D21Borel.lean",
+          "line": 60,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane `Hom_g(M(λ - β), M(λ)) = 0`.",
+          "code": "theorem d21k_hom_off (α : ℂ) (hα0 : α ≠ 0) (hα1 : α ≠ -1) (k : Fin 3) (s : Fin 3 → Bool)\n    (hs : s k = true) (lam : Fin 3 → ℂ) (hlam : ¬ AtypicalDk α k lam s)\n    (f : VermaDk α k (shiftD lam s) →ₗ[UD α] VermaDk α k lam) : f = 0"
+        }
+      ],
+      "uses": [
+        "def-d21-borel"
+      ],
+      "summary": "**草稿，待审，尚未证明。** `Challenge/D21.lean` 的七条，对一般的 \\(k\\) 与 \\(\\alpha\\ne0,-1\\)。",
+      "notes": "只有陈述（`Challenge/D21Borel.lean`，7 条），等控制会话审。\n",
+      "usedBy": []
+    },
+    {
+      "id": "def-f4-ii",
+      "title": "\\(F(4)\\) 表 3 第 (ii) 行的 Borel 的可信定义",
+      "paper": "论文之外（本项目论文第 8 节，表 3 第 (ii) 行）",
+      "group": "exceptional",
+      "kind": "definition",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.IsPosFii",
+          "file": "OddSingularVector/Defs/F4ii.lean",
+          "line": 31,
+          "keyword": "def",
+          "doc": "The positive generators for row (ii) of Table 3: the positive root vectors of `so(7)` (as in row (i)),\n`E` (`δ`), and the `V s d` with `s 0 = true` (`½(ε_1 ± ε_2 ± ε_3 ± δ)`).",
+          "code": "def IsPosFii : GenF → Prop\n  | .G (.T a b) => a < b\n  | .G (.P _ _ _) => True\n  | .G (.Q _ _ _) => False\n  | .G (.Rp _) => True\n  | .G (.Rm _) => False\n  | .E => True\n  | .F => False\n  | .H => False\n  | .V s _ => s 0 = true"
+        },
+        {
+          "name": "OddSingularVector.vermaIdealFii",
+          "file": "OddSingularVector/Defs/F4ii.lean",
+          "line": 44,
+          "keyword": "def",
+          "doc": "The left ideal generated by the positive generators of row (ii) and by the `cartF i - λ(cartF i)`.",
+          "code": "def vermaIdealFii (lam : Fin 4 → K) : Submodule (UF4 K) (UF4 K)"
+        },
+        {
+          "name": "OddSingularVector.VermaFii",
+          "file": "OddSingularVector/Defs/F4ii.lean",
+          "line": 50,
+          "keyword": "abbrev",
+          "doc": "The Verma module `M(λ)` of `F(4)` for row (ii).",
+          "code": "abbrev VermaFii (lam : Fin 4 → K) : Type u"
+        },
+        {
+          "name": "OddSingularVector.hwvFii",
+          "file": "OddSingularVector/Defs/F4ii.lean",
+          "line": 53,
+          "keyword": "def",
+          "doc": "The highest weight vector of `M(λ)` for row (ii).",
+          "code": "def hwvFii (lam : Fin 4 → K) : VermaFii lam"
+        },
+        {
+          "name": "OddSingularVector.IsPrimitiveFii",
+          "file": "OddSingularVector/Defs/F4ii.lean",
+          "line": 58,
+          "keyword": "def",
+          "doc": "`v` is annihilated by the nilradical of the Borel subalgebra of row (ii).",
+          "code": "def IsPrimitiveFii (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.rootFii",
+          "file": "OddSingularVector/Defs/F4ii.lean",
+          "line": 69,
+          "keyword": "def",
+          "doc": "The odd positive root of `V s d` (`s 0 = true`): `(½, ±½, ±½, ±1)`, `+1` in the last coordinate for\n`d = false`.",
+          "code": "def rootFii (s : SpinF) (d : Bool) : Fin 4 → K"
+        },
+        {
+          "name": "OddSingularVector.shiftFii",
+          "file": "OddSingularVector/Defs/F4ii.lean",
+          "line": 74,
+          "keyword": "def",
+          "doc": "The weight `λ - β`.",
+          "code": "def shiftFii (lam : Fin 4 → K) (s : SpinF) (d : Bool) : Fin 4 → K"
+        },
+        {
+          "name": "OddSingularVector.rhoFii",
+          "file": "OddSingularVector/Defs/F4ii.lean",
+          "line": 78,
+          "keyword": "def",
+          "doc": "`ρ` for row (ii), in coordinates.",
+          "code": "def rhoFii : Fin 4 → K"
+        },
+        {
+          "name": "OddSingularVector.AtypicalFii",
+          "file": "OddSingularVector/Defs/F4ii.lean",
+          "line": 81,
+          "keyword": "def",
+          "doc": "`2 (λ + ρ, β) = (β, β)` for the odd root `β` of `V s d`.",
+          "code": "def AtypicalFii (lam : Fin 4 → K) (s : SpinF) (d : Bool) : Prop"
+        }
+      ],
+      "uses": [
+        "def-f4"
+      ],
+      "summary": "**草稿，待审，尚未证明。** 单根 \\(\\tfrac12(\\epsilon_1-\\epsilon_2-\\epsilon_3-\\delta),\\ \\delta,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3\\)：偶正根同第 (i) 行，奇正根是 \\(s_0=\\) `true` 的 \\(V_{s,d}\\)；\\(\\rho=(1/2,3/2,1/2,1)\\)；超平面一般形式。",
+      "notes": "草稿（2026-11-23），等控制会话审；不进 comparator 配置。对照脚本 `scripts/exceptional/f4ii_check.py`：正根系、单根、\\(\\rho\\)、八个超平面与 `computations/exceptional/results/F4-ii.json` 一致；968 对 \\((\\beta,\\lambda)\\)（271 对在超平面上）超平面上奇异向量一维、外面为零（权空间维数 1、2、2、4、4、7、8、14）；错的 \\(\\rho\\) 被查出。\n",
+      "usedBy": [
+        "f4-ii"
+      ]
+    },
+    {
+      "id": "f4-ii",
+      "title": "\\(F(4)\\) 第 (ii) 行：奇异向量一维、\\(\\mathrm{Hom}=\\mathbb C\\)、超平面外为零（八个奇正根 \\(\\tfrac12(\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3\\pm\\delta)\\)）",
+      "paper": "论文之外（本项目论文定理 8.1）",
+      "group": "exceptional",
+      "kind": "theorem",
+      "status": "stated",
+      "lean": [
+        {
+          "name": "OddSingularVector.f4ii_singular",
+          "file": "Challenge/F4ii.lean",
+          "line": 24,
+          "keyword": "theorem",
+          "doc": "**On the hyperplane the singular vectors of weight `λ - β` form a line.**",
+          "code": "theorem f4ii_singular (s : SpinF) (d : Bool) (hs : s 0 = true) (lam : Fin 4 → ℂ)\n    (hlam : AtypicalFii lam s d) :\n    ∃ w : VermaFii lam, w ≠ 0 ∧ IsPrimitiveFii ℂ w ∧ HasWeightF (shiftFii lam s d) w ∧\n      ∀ w' : VermaFii lam, IsPrimitiveFii ℂ w' → HasWeightF (shiftFii lam s d) w' →\n        ∃ c : ℂ, w' = algebraMap ℂ (UF4 ℂ) c • w"
+        },
+        {
+          "name": "OddSingularVector.f4ii_hom",
+          "file": "Challenge/F4ii.lean",
+          "line": 32,
+          "keyword": "theorem",
+          "doc": "**`Hom_g(M(λ - β), M(λ)) = ℂ` on the hyperplane.**",
+          "code": "theorem f4ii_hom (s : SpinF) (d : Bool) (hs : s 0 = true) (lam : Fin 4 → ℂ)\n    (hlam : AtypicalFii lam s d) :\n    ∃ f : VermaFii (shiftFii lam s d) →ₗ[UF4 ℂ] VermaFii lam, f ≠ 0 ∧\n      ∀ g : VermaFii (shiftFii lam s d) →ₗ[UF4 ℂ] VermaFii lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (UF4 ℂ) c • f x"
+        },
+        {
+          "name": "OddSingularVector.f4ii_off",
+          "file": "Challenge/F4ii.lean",
+          "line": 40,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane there is no non-zero vector of weight `λ - β` annihilated by `n⁺`.",
+          "code": "theorem f4ii_off (s : SpinF) (d : Bool) (hs : s 0 = true) (lam : Fin 4 → ℂ)\n    (hlam : ¬ AtypicalFii lam s d) (w : VermaFii lam) (hw : IsPrimitiveFii ℂ w)\n    (hwt : HasWeightF (shiftFii lam s d) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.f4ii_hom_off",
+          "file": "Challenge/F4ii.lean",
+          "line": 46,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane `Hom_g(M(λ - β), M(λ)) = 0`.",
+          "code": "theorem f4ii_hom_off (s : SpinF) (d : Bool) (hs : s 0 = true) (lam : Fin 4 → ℂ)\n    (hlam : ¬ AtypicalFii lam s d) (f : VermaFii (shiftFii lam s d) →ₗ[UF4 ℂ] VermaFii lam) :\n    f = 0"
+        }
+      ],
+      "uses": [
+        "def-f4-ii"
+      ],
+      "summary": "**草稿，待审，尚未证明。** 与 `Challenge/F4.lean` 同形的四条。",
+      "notes": "只有陈述（`Challenge/F4ii.lean`，4 条），等控制会话审。不含该行 \\(W\\) 的公式。\n",
+      "usedBy": []
+    },
+    {
       "id": "plan-later",
       "title": "Corollary 3、Theorem 5、Example 10",
       "paper": "Corollary 3，Lemma 4，Theorem 5，Example 10",
@@ -5388,9 +5682,9 @@
     }
   ],
   "source": {
-    "commit": "7c707c8b4f1fcd049df5e94dac0a460e7c46896d",
+    "commit": "8d43bc896663bca2d7839c9a126adc0963e25641",
     "date": "2026-11-23",
     "certifiedTargets": 82,
-    "leanLines": 66399
+    "leanLines": 66565
   }
 }
