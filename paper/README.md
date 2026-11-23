@@ -8,7 +8,7 @@ vectors of Verma modules over basic Lie superalgebras whose Borel subalgebra has
 and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–9
 are ordinary mathematics; everything about Lean is in Section 10 and Appendix A.
 
-Status: **draft.** `main.pdf` (42 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+Status: **draft.** `main.pdf` (43 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
 build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
 addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -72,10 +72,14 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   of Liu–Luo–Wang and, since `f111a25`, the half off the hyperplane, `gl-off-hyperplane`), for both
   Borel subalgebras of `osp` and all odd roots (with the chain-sum vector, its zero set, spanning,
   and the derivative where it vanishes), and for the distinguished Borel subalgebras of `D(2,1;α)`,
-  `G(3)`, `F(4)` (for `D(2,1;α)` also the vector `W`). In all 82 statements, 21 comparator
-  configurations. Proved in the paper only: `W/c₀` a polynomial family for `osp`; Section 8 apart
-  from the checked statements (the `G(3)`, `F(4)` vectors `W`, Proposition 8.10, `F(4)` (ii), the
-  two other `D(2,1;α)` Borel subalgebras); Proposition 8.12 (`gl(m|n)` in the framework of Section
+  `G(3)`, `F(4)`, together with the vector `W` of Definition 8.6 for these three (weight,
+  annihilation on the hyperplane, spanning where non-zero, and where it vanishes: never, except for
+  three roots of `F(4)` (i), where exactly on `(λ+ρ_so(7), β̄) = 0`; `g3-formula`, `f4-formula` since
+  `d06ab31`, with the Casimir element for the trace form of `g₋₁`). In all 95 statements, 23
+  comparator configurations. Proved in the paper only: `W/c₀` a polynomial family for `osp`;
+  Section 8 apart from the checked statements (the chain-sum form, Proposition 8.10(a); the
+  derivative on the hyperplanes of Proposition 8.10(c); `F(4)` (ii); the two other `D(2,1;α)` Borel
+  subalgebras; the general framework); Proposition 8.12 (`gl(m|n)` in the framework of Section
   8, both Borel subalgebras); Section 9 (Proposition 9.1, the parity swap `gl(m|n) = gl(n|m)`,
   Proposition 9.2, and `sl(m|n)`, Proposition 9.3). Computed only: `F(4)`, third Borel subalgebra
   (every `λ`, both implementations of Section 8.4; no proof, no formula). Not covered:
@@ -180,10 +184,10 @@ Literature:
 
 Formalization:
 
-12. Rerun the twenty-one comparator configurations on Linux with the `landrun` sandbox at a tagged
+12. Rerun the twenty-three comparator configurations on Linux with the `landrun` sandbox at a tagged
    commit; Section 10.2 now says that the runs were made on macOS without the sandbox, thirteen on
    the sources of `445ee55`, `osp-conjecture` on `9b42926`, `osp-off-hyperplane` on `446aa5c`,
-   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`, `g3` on `8920e9d`, `f4` on `410a390`, `gl-off-hyperplane` on `f111a25`.
+   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`, `g3` on `8920e9d`, `f4` on `410a390`, `gl-off-hyperplane` on `f111a25`, `g3-formula` and `f4-formula` on `d06ab31`.
 13. Make the Lean development public, with an archived snapshot; Section 10 gives the repository URL
    (currently private) and should also give the commit. Freeze the line counts of Section 10.5.
 
