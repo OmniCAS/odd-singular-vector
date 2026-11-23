@@ -38,7 +38,7 @@
     {
       "id": "later",
       "title": "之后的内容",
-      "summary": "Corollary 3、Kac 模（Theorem 5）、Example 10。尚未写成 Lean。"
+      "summary": "Kac 模（Lemma 4、Theorem 5、Remark 7）。尚未写成 Lean。Corollary 3 的存在部分与 Example 10 已认证。"
     }
   ],
   "items": [
@@ -98,6 +98,7 @@
         "def-formula",
         "model",
         "span",
+        "def-cor-3",
         "def-osp"
       ]
     },
@@ -244,6 +245,7 @@
         "ex-2",
         "thm-1-primitive",
         "thm-1-off",
+        "def-cor-3",
         "def-osp"
       ]
     },
@@ -513,7 +515,8 @@
       "notes": "已证并通过 comparator（`comparator/existence.json`）。非零性对任意域、任意权成立（`S_smul_hwv_ne_zero'`，不需要 atypical）。\n\n证明：把 \\(M(\\lambda)\\) 映到[模型](#/item/model)（商的泛性质），在模型里算。[前半](#/item/thm-1-primitive)的递推在模型里变成\n\\[f_0^x=y_{x,p}\\,\\mathrm{vac},\\qquad f_{k+1}^x=c\\,f_k^x+y_{x,r}\\,f_k^{r}\\quad(r=p+k+1),\\]\n因为降算子 \\(E_{x,r}\\) 作用在不含更高行变量的向量上就是乘以 \\(y_{x,r}\\)（`hvec_eq_fvec`）。把湮灭算子 \\(d_{x,r}\\,d_{r,r-1}\\cdots d_{p+1,p}\\) 依次作用上去，只有最长的链留下来，结果是真空（`extr_fvec`）；真空非零，所以 \\(S_{-\\beta}v\\ne0\\)。\n",
       "usedBy": [
         "thm-1-unique",
-        "thm-1-hom"
+        "thm-1-hom",
+        "cor-3"
       ]
     },
     {
@@ -1022,6 +1025,110 @@
       "usedBy": []
     },
     {
+      "id": "def-cor-3",
+      "title": "Corollary 3 的奇 Šapovalov 元 \\(\\theta_\\beta\\) 的可信定义",
+      "paper": "Corollary 3",
+      "group": "main",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "OddSingularVector.cCart",
+          "file": "OddSingularVector/Defs/GLShapovalov.lean",
+          "line": 34,
+          "keyword": "def",
+          "doc": "The Cartan element `C_k` of Corollary 3: `cCoeff` with `λ(E_{i,i})` replaced by `E_{i,i}`.",
+          "code": "def cCart (p q k : Idx m n) : U K m n"
+        },
+        {
+          "name": "OddSingularVector.thetaGL",
+          "file": "OddSingularVector/Defs/GLShapovalov.lean",
+          "line": 39,
+          "keyword": "def",
+          "doc": "**The odd Shapovalov element of Corollary 3**: `θ_β = ∑_J E_J ∏_{k ∉ J} C_k`.",
+          "code": "def thetaGL (p q : Idx m n) : U K m n"
+        }
+      ],
+      "uses": [
+        "def-uea",
+        "def-formula"
+      ],
+      "summary": "\\(C_k\\) 是 (3)、(4) 的 \\(c_k\\) 把 \\(\\lambda(E_{i,i})\\) 换成 Cartan 元 \\(E_{i,i}\\)（`cCart`）；\\(\\theta_\\beta=\\sum_J E_J\\prod_{k\\notin J}C_k\\)，乘积放在 \\(E_J\\) 右边，\\(\\theta_\\beta\\in U(\\mathfrak b^-)\\)（`thetaGL`）。",
+      "notes": "定义与陈述经控制会话审过（2026-11-23），对照 LLW 的 TeX 原文；此后冻结。[陈述](#/item/cor-3)已证并通过 comparator。\n",
+      "usedBy": [
+        "cor-3"
+      ]
+    },
+    {
+      "id": "cor-3",
+      "title": "Corollary 3（存在部分）：\\(\\theta_\\beta v_\\lambda^+=S_{-\\beta}v_\\lambda^+\\)，\\(\\theta_\\beta\\) 是 Šapovalov 元",
+      "paper": "Corollary 3",
+      "group": "main",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.corollary_3_hwv",
+        "OddSingularVector.corollary_3_singular"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.corollary_3_hwv",
+          "file": "Challenge/GLShapovalov.lean",
+          "line": 25,
+          "keyword": "theorem",
+          "doc": "**Corollary 3, existence.** `θ_β v_λ⁺ = S_{-β} v_λ⁺` for every weight `λ` (for every pair of\npositions; the corollary has `p < m ≤ q`).",
+          "code": "theorem corollary_3_hwv {m n : ℕ} (p q : Idx m n) (lam : Idx m n → ℂ) :\n    thetaGL ℂ p q • hwv lam = S lam p q • hwv lam"
+        },
+        {
+          "name": "OddSingularVector.corollary_3_singular",
+          "file": "Challenge/GLShapovalov.lean",
+          "line": 31,
+          "keyword": "theorem",
+          "doc": "**Corollary 3: `θ_β` is a Shapovalov element.** For a `β`-atypical weight `λ`, `θ_β v_λ⁺` is a\nsingular vector of `M(λ)` of weight `λ - β`.",
+          "code": "theorem corollary_3_singular {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : Atypical lam p q) :\n    IsSingular ℂ m n (thetaGL ℂ p q • hwv lam) ∧\n      HasWeight ℂ (shift lam p q) (thetaGL ℂ p q • hwv lam)"
+        },
+        {
+          "name": "OddSingularVector.cCart_smul_hwv",
+          "file": "OddSingularVector/GLShapovalov.lean",
+          "line": 21,
+          "keyword": "theorem",
+          "doc": "`C_k v_λ⁺ = c_k(λ) v_λ⁺`.",
+          "code": "theorem cCart_smul_hwv (lam : Idx m n → K) (p q k : Idx m n) :\n    cCart K p q k • hwv lam = cCoeff lam p q k • hwv lam"
+        },
+        {
+          "name": "OddSingularVector.listProd_cCart_smul_hwv",
+          "file": "OddSingularVector/GLShapovalov.lean",
+          "line": 33,
+          "keyword": "theorem",
+          "doc": "A product of the `C_k` along a list acts on `v_λ⁺` by the product of the `c_k(λ)`.",
+          "code": "theorem listProd_cCart_smul_hwv (lam : Idx m n → K) (p q : Idx m n) :\n    ∀ l : List (Idx m n),\n      (l.map (cCart K p q)).prod • hwv lam = (l.map (cCoeff lam p q)).prod • hwv lam\n  | [] => by simp\n  | k :: l => by\n    rw [List.map_cons, List.prod_cons, mul_smul, listProd_cCart_smul_hwv lam p q l,\n      smul_algebra_smul_comm, cCart_smul_hwv, smul_smul, List.map_cons, List.prod_cons, mul_comm]"
+        },
+        {
+          "name": "OddSingularVector.thetaGL_smul_hwv",
+          "file": "OddSingularVector/GLShapovalov.lean",
+          "line": 47,
+          "keyword": "theorem",
+          "doc": "**Corollary 3, existence.** `θ_β v_λ⁺ = S_{-β} v_λ⁺` for every weight `λ`.",
+          "code": "theorem thetaGL_smul_hwv (lam : Idx m n → K) (p q : Idx m n) :\n    thetaGL K p q • hwv lam = S lam p q • hwv lam"
+        },
+        {
+          "name": "OddSingularVector.thetaGL_singular",
+          "file": "OddSingularVector/GLShapovalov.lean",
+          "line": 59,
+          "keyword": "theorem",
+          "doc": "`θ_β` is a Shapovalov element: for a `β`-atypical weight, `θ_β v_λ⁺` is a singular vector of weight\n`λ - β`.",
+          "code": "theorem thetaGL_singular [CharZero K] (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → K) (hlam : Atypical lam p q) :\n    IsSingular K m n (thetaGL K p q • hwv lam) ∧\n      HasWeight K (shift lam p q) (thetaGL K p q • hwv lam)"
+        }
+      ],
+      "uses": [
+        "def-cor-3",
+        "thm-1-singular"
+      ],
+      "summary": "对每个权 \\(\\lambda\\)，\\(\\theta_\\beta v_\\lambda^+=S_{-\\beta}v_\\lambda^+\\)；所以 \\(\\lambda\\) 为 \\(\\beta\\)-atypical 时 \\(\\theta_\\beta v_\\lambda^+\\) 是权 \\(\\lambda-\\beta\\) 的奇异向量（Theorem 1）。",
+      "notes": "已证并通过 comparator（`comparator/glshapovalov.json`，两个目标）。\\(C_k\\) 在 \\(v_\\lambda^+\\) 上作用为 \\(c_k(\\lambda)\\)，所以 \\(\\theta_\\beta v_\\lambda^+=\\sum_J d_J E_Jv_\\lambda^+\\)。推论的“唯一”照原文不成立（只能模去在每个 atypical 权上零化 \\(v_\\lambda^+\\) 的元素唯一，见勘误），没有写成 Lean。\n",
+      "usedBy": []
+    },
+    {
       "id": "def-osp",
       "title": "\\(U(\\mathfrak{osp}(2M|2N))\\)、\\(U(\\mathfrak{osp}(2M+1|2N))\\) 与 Verma 模",
       "paper": "§2.4",
@@ -1172,6 +1279,7 @@
         "conj-8-plus",
         "def-osp-chain",
         "chain-formula",
+        "def-ex-10",
         "off-hyperplane",
         "def-osp-eps",
         "eps-borel",
@@ -2604,11 +2712,13 @@
         "conj-8-plus-unique-b"
       ],
       "summary": "对 \\(\\mathfrak{osp}(2M+1|2N)\\) 与 \\(\\mathfrak{osp}(2M|2N)\\)（论文的 Borel）的三类奇正根 \\(\\delta_s+\\epsilon_t\\)、\\(\\delta_s-\\epsilon_t\\)、\\(\\delta_s\\)：[链和](#/item/def-osp-chain) \\(\\texttt{chainO}\\cdot v_\\lambda^+\\) 的权是 \\(\\lambda-\\beta\\)；\\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 时它被 \\(\\mathfrak n^+\\) 零化；公式里的一次式都不为零时它非零，是奇异向量。",
-      "notes": "已证并通过 comparator（`comparator/osp-chain.json`，九个目标）。公式不在论文里；对 \\(\\beta=\\delta_s+\\epsilon_t\\)，它给出 [Conjecture 8](#/item/conj-8-plus) 里那个同态的像（在公式非零处）。内部定理（`chainO_plus`、`chainO_minus`、`chainO_zero`、`chainO_ne_zero`）对任意特征零的域成立。\n\n**向量在哪里为零**见[另一条](#/item/chain-zero)（已证并认证）。**没有写成 Lean 的：** \\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\) 时向量除以 \\(2l_t\\) 之后是处处非零的多项式族（纸面结论）。另一种 Borel（\\(\\epsilon\\) 在前，\\(C\\) 型的标准 Borel）上的链和公式已证并认证，见[另一条](#/item/eps-borel)。\n\n**文献。** 公式不在 Liu–Luo–Wang 的论文里，但其中 \\(\\mathfrak g_0\\) 的部分是经典的：链和是 Mickelsson–Zhelobenko 代数的降算子公式（Molev 的综述 arXiv:math/0211289，(2.16)–(2.17) 与 (3.8)），Casimir 乘积形式是特征恒等式给出的投影。把它用作 \\(\\mathfrak{osp}\\) 奇根 \\(\\delta_s+\\epsilon_t\\) 的奇异向量公式，在有限的检索里没有查到现成的陈述（最接近的是 Su–Zhang arXiv:0911.0735 对 \\(\\mathfrak{osp}(k|2)\\) 的结果），不能据此说它是新的。\n\n**证明的路线。** 记号沿用[存在性一条](#/item/conj-8-plus-exists)：\\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}\\)，\\(\\Omega'\\)、\\(\\Omega''\\) 是两块的 Casimir 算子，\\(c'_j\\)、\\(c''_i\\) 是它们的标量，候选向量 \\(w=\\prod_{k>p}(\\Omega'-c'_k)\\prod_{x<i_0}(\\Omega''-c''_x)\\,F_{i_0,p}\\,\\mathrm{vac}\\)（`wCas`），那里已经证明它对每个 \\(\\lambda\\) 被 \\(\\mathfrak n_0^+\\) 零化（`wCas_sing`）。\n\n**第一步：三角形式（`Cas_Se_vac'`、`Cas_Sd_vac'`）。** \\(\\Omega''F_{i,j}\\mathrm{vac}=c''_iF_{i,j}\\mathrm{vac}+4\\sum_{l<i}F_{i,l}F_{l,j}\\mathrm{vac}\\)，\\(\\Omega'F_{i,j}\\mathrm{vac}=c'_jF_{i,j}\\mathrm{vac}+2\\sum_{k>j}F_{k,j}F_{i,k}\\mathrm{vac}\\)。\n\n**第二步：抽象的链和引理（`chainSum_eq_aeval`）。** 设算子 \\(\\Omega\\) 在一组向量上是三角的：\\(\\Omega E_i=c_iE_i+\\kappa\\sum_{l<i}L_{i,l}E_l\\)，\\(L_{i,l}\\) 与 \\(\\Omega\\) 交换。则\n\\[\\prod_{x<i}(\\Omega-c_x)\\,E_i=\\sum_{I\\subseteq\\{x<i\\}}\\kappa^{|I|}\\prod_{x\\notin I}(c_i-c_x)\\cdot L_{i,x_1}L_{x_1,x_2}\\cdots E_{x_a}.\\]\n证明不取一般位置：对一般的参数 \\(\\gamma\\)，以 \\(\\gamma-c_x\\) 为系数的链和等于 \\(\\bigl(\\chi_i/(X-\\gamma)\\bigr)(\\Omega)E_i\\)（`chainSum_eq_aeval_divByMonic`，\\(\\chi_i=\\prod_{x\\le i}(X-c_x)\\)，对 \\(i\\) 归纳，用到 \\(\\chi_l(\\Omega)E_l=0\\)：`aeval_prod_mul_apply_eq_zero`），再取 \\(\\gamma=c_i\\)。\n\n**第三步：候选向量是链的双重和（`aeval_Pso_chain`、`aeval_Pgl_chain`、`wCas_eq_sum`、`wCas_eq_chainO`）。** 对 \\(\\mathfrak{so}\\) 一块（\\(\\kappa=4\\)）和 \\(\\mathfrak{gl}(N)\\) 一块（\\(\\kappa=2\\)，次序反过来）各用一次引理，再把 Casimir 标量之差换成显式的一次式（`cso_sub`：\\(c''_{i_0}-c''_x=4A(x)\\)；`cgl_sub`：\\(c'_p-c'_k=2B(k)\\)），得到 \\(w=4^{|R|}2^{|C|}\\cdot\\texttt{chainO}\\cdot\\mathrm{vac}\\)。\n\n**第四步：回到 Verma 模（`lemmaA_gen`、`chainO_mem_Zs`、`chainO_spec`）。** 链和向量的 \\(\\delta\\)-次数是 \\(-1\\)，那里 Verma 模到模型的映射是单射（`inj_Zs`）。引理 A 对任意权 \\(\\mu\\) 成立，只要 \\(\\lambda\\) 与 \\(\\mu\\) 的 Casimir 标量相等；三类根的这个条件分别由 `Hval_shiftPlus`、`Hval_shift`、`Hval_shiftZero` 化成 atypical 条件。非零性：候选向量模其余位置等于 \\(\\kappa(\\lambda)F_{i_0,p}\\mathrm{vac}\\)，\\(\\kappa=4^{|R|}2^{|C|}\\prod A\\prod B\\)（`chainO_ne_zero`）。\n",
+      "notes": "已证并通过 comparator（`comparator/osp-chain.json`，九个目标）。公式不在论文里；对 \\(\\beta=\\delta_s+\\epsilon_t\\)，它给出 [Conjecture 8](#/item/conj-8-plus) 里那个同态的像（在公式非零处）。内部定理（`chainO_plus`、`chainO_minus`、`chainO_zero`、`chainO_ne_zero`）对任意特征零的域成立。\n\n**向量在哪里为零**见[另一条](#/item/chain-zero)（已证并认证）。\\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\) 时向量除以 \\(2l_t\\) 之后是处处非零的多项式族，见[另一条](#/item/chain-div)（已证并认证）。另一种 Borel（\\(\\epsilon\\) 在前，\\(C\\) 型的标准 Borel）上的链和公式已证并认证，见[另一条](#/item/eps-borel)。\n\n**文献。** 公式不在 Liu–Luo–Wang 的论文里，但其中 \\(\\mathfrak g_0\\) 的部分是经典的：链和是 Mickelsson–Zhelobenko 代数的降算子公式（Molev 的综述 arXiv:math/0211289，(2.16)–(2.17) 与 (3.8)），Casimir 乘积形式是特征恒等式给出的投影。把它用作 \\(\\mathfrak{osp}\\) 奇根 \\(\\delta_s+\\epsilon_t\\) 的奇异向量公式，在有限的检索里没有查到现成的陈述（最接近的是 Su–Zhang arXiv:0911.0735 对 \\(\\mathfrak{osp}(k|2)\\) 的结果），不能据此说它是新的。\n\n**证明的路线。** 记号沿用[存在性一条](#/item/conj-8-plus-exists)：\\(\\mathfrak g_0=\\mathfrak{gl}(N)\\oplus\\mathfrak{so}\\)，\\(\\Omega'\\)、\\(\\Omega''\\) 是两块的 Casimir 算子，\\(c'_j\\)、\\(c''_i\\) 是它们的标量，候选向量 \\(w=\\prod_{k>p}(\\Omega'-c'_k)\\prod_{x<i_0}(\\Omega''-c''_x)\\,F_{i_0,p}\\,\\mathrm{vac}\\)（`wCas`），那里已经证明它对每个 \\(\\lambda\\) 被 \\(\\mathfrak n_0^+\\) 零化（`wCas_sing`）。\n\n**第一步：三角形式（`Cas_Se_vac'`、`Cas_Sd_vac'`）。** \\(\\Omega''F_{i,j}\\mathrm{vac}=c''_iF_{i,j}\\mathrm{vac}+4\\sum_{l<i}F_{i,l}F_{l,j}\\mathrm{vac}\\)，\\(\\Omega'F_{i,j}\\mathrm{vac}=c'_jF_{i,j}\\mathrm{vac}+2\\sum_{k>j}F_{k,j}F_{i,k}\\mathrm{vac}\\)。\n\n**第二步：抽象的链和引理（`chainSum_eq_aeval`）。** 设算子 \\(\\Omega\\) 在一组向量上是三角的：\\(\\Omega E_i=c_iE_i+\\kappa\\sum_{l<i}L_{i,l}E_l\\)，\\(L_{i,l}\\) 与 \\(\\Omega\\) 交换。则\n\\[\\prod_{x<i}(\\Omega-c_x)\\,E_i=\\sum_{I\\subseteq\\{x<i\\}}\\kappa^{|I|}\\prod_{x\\notin I}(c_i-c_x)\\cdot L_{i,x_1}L_{x_1,x_2}\\cdots E_{x_a}.\\]\n证明不取一般位置：对一般的参数 \\(\\gamma\\)，以 \\(\\gamma-c_x\\) 为系数的链和等于 \\(\\bigl(\\chi_i/(X-\\gamma)\\bigr)(\\Omega)E_i\\)（`chainSum_eq_aeval_divByMonic`，\\(\\chi_i=\\prod_{x\\le i}(X-c_x)\\)，对 \\(i\\) 归纳，用到 \\(\\chi_l(\\Omega)E_l=0\\)：`aeval_prod_mul_apply_eq_zero`），再取 \\(\\gamma=c_i\\)。\n\n**第三步：候选向量是链的双重和（`aeval_Pso_chain`、`aeval_Pgl_chain`、`wCas_eq_sum`、`wCas_eq_chainO`）。** 对 \\(\\mathfrak{so}\\) 一块（\\(\\kappa=4\\)）和 \\(\\mathfrak{gl}(N)\\) 一块（\\(\\kappa=2\\)，次序反过来）各用一次引理，再把 Casimir 标量之差换成显式的一次式（`cso_sub`：\\(c''_{i_0}-c''_x=4A(x)\\)；`cgl_sub`：\\(c'_p-c'_k=2B(k)\\)），得到 \\(w=4^{|R|}2^{|C|}\\cdot\\texttt{chainO}\\cdot\\mathrm{vac}\\)。\n\n**第四步：回到 Verma 模（`lemmaA_gen`、`chainO_mem_Zs`、`chainO_spec`）。** 链和向量的 \\(\\delta\\)-次数是 \\(-1\\)，那里 Verma 模到模型的映射是单射（`inj_Zs`）。引理 A 对任意权 \\(\\mu\\) 成立，只要 \\(\\lambda\\) 与 \\(\\mu\\) 的 Casimir 标量相等；三类根的这个条件分别由 `Hval_shiftPlus`、`Hval_shift`、`Hval_shiftZero` 化成 atypical 条件。非零性：候选向量模其余位置等于 \\(\\kappa(\\lambda)F_{i_0,p}\\mathrm{vac}\\)，\\(\\kappa=4^{|R|}2^{|C|}\\prod A\\prod B\\)（`chainO_ne_zero`）。\n",
       "usedBy": [
         "chain-zero",
         "chain-unique",
         "chain-deriv",
+        "chain-div",
+        "ex-10",
         "off-hyperplane"
       ]
     },
@@ -2798,7 +2908,9 @@
       "notes": "已证并通过 comparator（`comparator/osp-chain-zero.json`，五个目标）。前四条不需要 atypical 条件。\\(l_t\\) 是 \\(\\lambda+\\rho\\) 在 \\(\\epsilon_t\\) 上的坐标，\\(\\rho\\) 取 \\(\\mathfrak{so}(2M)\\) 的。\n\n**首项。** 在[模型](#/item/prop-9-singular)里按产生算子的个数取首项。一条链的向量的次数是它的字母数，所以只有字母最多的链对最高次有贡献。链和是 Casimir 乘积（[上一条](#/item/chain-formula)的 `wCas_eq_chainO`），而抽象的链和满足递推：加入最大元 \\(m\\) 时，\\(G_{T\\cup\\{m\\}}(i)=(\\gamma-c_m)\\,G_T(i)+\\kappa\\,L_{i,m}\\,G_T(m)\\)。沿位置逐个加入并按次数滤过（`chainSum_top`），每一步只有“走最近的前一个位置”这一项留在最高次：最高次是 \\(\\kappa^{k}\\) 乘以沿相邻位置的产生部分之积。\n\n**没有缺口的情形（`wCas_top_B`、`wCas_ne_zero_B`）。** \\(\\mathfrak{so}(2M+1)\\) 的位置是连续的；\\(\\mathfrak{so}(2M)\\) 而 \\(i_0=\\epsilon_t\\) 时，\\(i_0\\) 之前的位置也是连续的。首项是 \\(4^{|R|}2^{|C|}\\) 乘以 \\(\\ell(X_{\\rm odd})\\bigl(\\prod\\text{一次多项式}\\bigr)\\)，那些一次多项式都不为零，奇字母的产生部分可以用对应的湮灭算子取出（`not_mem_Fle_of_top`），所以向量非零。\n\n**分叉（`wCas_top_D`、`chainSum_fork`、`ellM_so_fork`）。** \\(\\mathfrak{so}(2M)\\) 的位置在 \\(\\epsilon_M\\)、\\(\\bar\\epsilon_M\\) 之间没有零权位置，而 \\(F_{\\bar\\epsilon_M,\\epsilon_M}=0\\)。越过这两个位置时最高次有两项，系数是 \\((\\gamma-c_{\\epsilon_M})\\) 与 \\((\\gamma-c_{\\bar\\epsilon_M})\\)，两条链的首项多项式相等（镜像关系加交换性），合起来是 \\(8\\,\\ell(i_0)=-8\\,l_t\\) 乘同一个向量。所以首项是非零常数乘 \\(l_t\\) 乘一个固定的非零向量：\\(l_t\\ne0\\) 时向量非零。\n\n**\\(l_t=0\\) 时为零（`wCas_eq_zero_iff_D`、`singFam_eq_zero_of_mem_Fle`）。** 这时向量的次数比别处低一。而[唯一性](#/item/conj-8-plus-unique-d)说明：被 \\(\\mathfrak n_0^+\\) 零化的非零向量，首项次数由权决定，与 \\(\\lambda\\) 无关（`singFam_top_gen`）；在 \\(l_t\\ne0\\) 的权上这个次数已经达到，所以次数更低的只能是零。\n\n**张成（`chainO_plus_unique`）。** 链和向量给出同态 \\(M(\\lambda-\\beta)\\to M(\\lambda)\\)，由[两型的唯一性](#/item/conj-8-plus)，别的同态都是它的倍数。\n\n根 \\(\\delta_s-\\epsilon_t\\) 与 \\(\\delta_s\\) 的“张成”见[另一条](#/item/chain-unique)；\\(l_t=0\\) 上的显式奇异向量见[链和的导数](#/item/chain-deriv)。另一种 Borel（\\(\\epsilon\\) 在前）上链和向量处处非零，见[另一条](#/item/eps-borel)（已证并认证）。\n",
       "usedBy": [
         "chain-unique",
-        "chain-deriv"
+        "chain-deriv",
+        "chain-div",
+        "ex-10"
       ]
     },
     {
@@ -3100,6 +3212,234 @@
       ],
       "summary": "\\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\)、\\(\\lambda\\) atypical 且 \\(l_t=0\\)（[链和向量恰好在这里为零](#/item/chain-zero)）：链和元素沿 \\(\\beta\\) 的导数 `dchainO` 作用在最高权向量上，得到权为 \\(\\lambda-\\beta\\) 的奇异向量，并且每个这样的奇异向量都是它的倍数。连同[链和公式](#/item/chain-formula)，\\(\\mathfrak{osp}(2M|2N)\\) 的每个 atypical 权上都有了显式的、张成的奇异向量。",
       "notes": "已证并通过 comparator（`comparator/osp-chain-deriv.json`，六个目标）。内部定理对任意特征零的域成立。\n\n**定义（可信，`Defs/OSPChainDeriv.lean`）。** 直线 \\(\\lambda+\\tau\\beta\\)（`linePlus`：在位置 \\(p\\)、\\(q\\) 各加 \\(\\tau\\)）留在超平面 \\((\\lambda+\\rho,\\beta)=0\\) 里。沿这条线，[链和公式](#/item/def-osp-chain)的标量变成 \\(A(x)+\\tau A'(x)\\)、\\(B(k)+\\tau\\)，其中 \\(A'(x)=-2\\)（\\(x=(0,q)\\)）或 \\(-1\\)（其余）。`dchainO` 是把每一项的标量乘积换成它对 \\(\\tau\\) 的导数（乘积法则写开）：\n\\[\\texttt{dchainO}=\\sum_{I\\subseteq R}\\sum_{J\\subseteq C}\\Bigl(\\sum_{y\\in R\\setminus I}A'(y)\\!\\!\\prod_{x\\in R\\setminus I,\\,x\\ne y}\\!\\!A(x)\\prod_{k\\in C\\setminus J}B(k)+\\prod_{x\\in R\\setminus I}A(x)\\sum_{l\\in C\\setminus J}\\ \\prod_{k\\in C\\setminus J,\\,k\\ne l}\\!\\!B(k)\\Bigr)\\cdot F\\cdots F.\\]\n\n**它确实是导数（`dchain_plus_derivative`，两型）。** 存在包络代数里的元素 \\(c_0,\\dots,c_{n-1}\\)，使得对每个 \\(\\tau\\)：\\(\\texttt{chainO}(\\lambda+\\tau\\beta)=\\texttt{chainO}(\\lambda)+\\tau\\,\\texttt{dchainO}(\\lambda)+\\sum_k\\tau^{k+2}c_k\\)。这条把 `dchainO` 唯一确定下来，所以乘积法则的转写不需要另外信任。\n\n**求导的论证（`line_deriv`、`dchainO_model`）。** 在[模型](#/item/prop-9-singular)里，降生成元的作用与权无关（`repO_chainMonoO_indep`），所以链和向量沿直线是 \\(\\tau\\) 的多项式 \\(w(\\tau)=\\sum_k\\tau^k m_k\\)，系数是固定的向量（`model_line`），\\(m_1\\) 是 `dchainO` 的向量；其余生成元的算子对权是仿射的：\\(\\Theta_{\\lambda+\\tau\\beta}(X)=T_0+\\tau T_1\\)。“被 \\(\\mathfrak n^+\\) 零化”对每个 \\(\\tau\\) 成立：\\((T_0+\\tau T_1)\\,w(\\tau)=0\\)。取 \\(\\tau\\) 的一次项：\\(T_0m_1+T_1m_0=0\\)；在 \\(l_t=0\\) 上 \\(m_0=0\\)，所以 \\(T_0m_1=0\\)。权的方程同样处理。\n\n**非零（`dchain_plus_ne_zero`，对每个权）。** [候选向量的首项](#/item/chain-zero)是非零常数乘 \\(\\ell(i_0)=-l_t\\) 乘一个固定向量；\\(\\ell(i_0)\\) 沿直线的斜率是 \\(-1\\)，所以 \\(m_1\\) 的首项是非零常数乘同一个向量。\n\n**张成（`dchain_plus_unique`）。** 由 [\\(\\mathfrak{osp}(2M|2N)\\) 的唯一性](#/item/conj-8-plus-unique-d)。\n\n在 \\(l_t\\ne0\\) 处 `dchainO` 的向量一般不是奇异向量；那里用链和向量本身。\n",
+      "usedBy": [
+        "chain-div",
+        "ex-10"
+      ]
+    },
+    {
+      "id": "chain-div",
+      "title": "\\(\\mathfrak{osp}(2M|2N)\\)、\\(\\beta=\\delta_s+\\epsilon_t\\)：链和向量除以 \\(2l_t\\) 是处处非零的多项式族，\\(l_t=0\\) 处等于导数的一半",
+      "paper": "论文之外（本项目论文定理 thm:formula）",
+      "group": "osp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.chain_plus_div_even"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.chain_plus_div_even",
+          "file": "Challenge/OspChainDiv.lean",
+          "line": 36,
+          "keyword": "theorem",
+          "doc": "**The chain-sum vector divided by `2 l_t` is a polynomial family that vanishes nowhere, and equals\nhalf the derivative of the chain sum along `β` where `l_t = 0`** (`osp(2M|2N)`, `β = δ_s + ε_t`).",
+          "code": "theorem chain_plus_div_even {N M : ℕ} (p q : Idx N M) (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) :\n    ∃ (k : ℕ) (u : Fin k → UO ℂ false N M) (P : Fin k → MvPolynomial (Idx N M) ℂ),\n      ∀ lam : Idx N M → ℂ,\n        chainO false lam (some (true, q)) p • hwvO false lam\n            = algebraMap ℂ (UO ℂ false N M) (2 * (lam q + ((N : ℂ) + (M : ℂ) - 1 - ((q : ℕ) : ℂ))))\n              • ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvO false lam) ∧\n          (∑ j, MvPolynomial.eval lam (P j) • u j) • hwvO false lam ≠ 0 ∧\n          (lam q + ((N : ℂ) + (M : ℂ) - 1 - ((q : ℕ) : ℂ)) = 0 →\n            dchainO false lam p q • hwvO false lam\n              = algebraMap ℂ (UO ℂ false N M) 2\n                • ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvO false lam))"
+        },
+        {
+          "name": "OddSingularVector.chainO_eq_Div",
+          "file": "OddSingularVector/OSP/ChainDiv.lean",
+          "line": 39,
+          "keyword": "theorem",
+          "doc": "**The chain sum at `λ` is the chain sum at `λ - t β` plus `t` times a sum of the chain\nmonomials.**",
+          "code": "theorem chainO_eq_Div (odd : Bool) (lam : Idx N M → K) {p q : Idx N M} (hp : (p : ℕ) < N)\n    (hq : N ≤ (q : ℕ)) (t : K) :\n    chainO odd lam (some (true, q)) p\n      = chainO odd (linePlus lam p q (-t)) (some (true, q)) p\n        + t • ∑ I ∈ (rowsO odd N M (posO (some (true, q) : IdxO N M))).powerset,\n            ∑ J ∈ (colsO p).powerset,\n              (cpoly odd lam p q I J).divX.eval (-t) • chainMonoO K odd p q I J"
+        },
+        {
+          "name": "OddSingularVector.chainO_star_smul_Div",
+          "file": "OddSingularVector/OSP/ChainDiv.lean",
+          "line": 64,
+          "keyword": "theorem",
+          "doc": "**The chain-sum element of `λ - l β` kills the highest weight vector of `M(λ)`**, where\n`l = λ_q + (N + M - 1 - q)`, so that `λ - l β` lies on the hyperplane `l_t = 0`.",
+          "code": "theorem chainO_star_smul_Div [CharZero K] (lam : Idx N M → K) {p q : Idx N M}\n    (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) (l : K)\n    (hl : l = lam q + ((N : K) + (M : K) - 1 - ((q : ℕ) : K))) :\n    chainO false (linePlus lam p q (-l)) (some (true, q)) p • hwvO false lam = 0"
+        },
+        {
+          "name": "OddSingularVector.cpolyDiv",
+          "file": "OddSingularVector/OSP/ChainDiv.lean",
+          "line": 101,
+          "keyword": "def",
+          "doc": "The scalar `cpoly false λ p q I J` with `λ` replaced by the coordinates: a polynomial in `τ`\nover the polynomials in the coordinates of `λ`.",
+          "code": "noncomputable def cpolyDiv (p q : Idx N M) (I : Finset ℕ) (J : Finset (Idx N M)) :\n    Polynomial (MvPolynomial (Idx N M) K)"
+        },
+        {
+          "name": "OddSingularVector.coefDiv",
+          "file": "OddSingularVector/OSP/ChainDiv.lean",
+          "line": 123,
+          "keyword": "def",
+          "doc": "The coefficient `(divX F_{I,J})(-l)` as a polynomial in the coordinates of `λ`.",
+          "code": "noncomputable def coefDiv (p q : Idx N M) (I : Finset ℕ) (J : Finset (Idx N M)) :\n    MvPolynomial (Idx N M) K"
+        },
+        {
+          "name": "OddSingularVector.eval_coefDiv",
+          "file": "OddSingularVector/OSP/ChainDiv.lean",
+          "line": 127,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem eval_coefDiv (lam : Idx N M → K) (p q : Idx N M) (I : Finset ℕ)\n    (J : Finset (Idx N M)) :\n    MvPolynomial.eval lam (coefDiv K p q I J)\n      = (cpoly false lam p q I J).divX.eval\n          (-(lam q + ((N : K) + (M : K) - 1 - ((q : ℕ) : K))))"
+        },
+        {
+          "name": "OddSingularVector.chainO_plus_Div",
+          "file": "OddSingularVector/OSP/ChainDiv.lean",
+          "line": 143,
+          "keyword": "theorem",
+          "doc": "**The chain-sum vector divided by `2 l_t`** (`osp(2M|2N)`, `β = δ_s + ε_t`), over any field\nof characteristic zero.",
+          "code": "theorem chainO_plus_Div [CharZero K] (p q : Idx N M) (hp : (p : ℕ) < N) (hq : N ≤ (q : ℕ)) :\n    ∃ (k : ℕ) (u : Fin k → UO K false N M) (P : Fin k → MvPolynomial (Idx N M) K),\n      ∀ lam : Idx N M → K,\n        chainO false lam (some (true, q)) p • hwvO false lam\n            = algebraMap K (UO K false N M)\n                (2 * (lam q + ((N : K) + (M : K) - 1 - ((q : ℕ) : K))))\n              • ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvO false lam) ∧\n          (∑ j, MvPolynomial.eval lam (P j) • u j) • hwvO false lam ≠ 0 ∧\n          (lam q + ((N : K) + (M : K) - 1 - ((q : ℕ) : K)) = 0 →\n            dchainO false lam p q • hwvO false lam\n              = algebraMap K (UO K false N M) 2\n                • ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvO false lam))"
+        }
+      ],
+      "uses": [
+        "chain-formula",
+        "chain-zero",
+        "chain-deriv"
+      ],
+      "summary": "存在有限个固定的 \\(u_j\\in U\\) 与 \\(\\lambda\\) 的多项式 \\(P_j\\)，对每个 \\(\\lambda\\)：链和向量 \\(=2l_t\\,v(\\lambda)\\)，\\(v(\\lambda)=(\\sum_jP_j(\\lambda)u_j)v_\\lambda^+\\ne0\\)；\\(l_t=0\\) 时 `dchainO`\\(\\,v_\\lambda^+=2v(\\lambda)\\)。与已认证的链和、导数的陈述合起来，\\(v(\\lambda)\\) 在每个 \\(\\beta\\)-atypical 权上都是张成的奇异向量。",
+      "notes": "已证并通过 comparator（`comparator/osp-chain-div.json`，一个目标；陈述文件由控制会话写定）。证明（`OSP/ChainDiv.lean`，子代理写成）：沿 \\(\\lambda+\\tau\\beta\\) 的链和标量是 \\(\\tau\\) 的多项式 \\(F\\)，在 \\(\\tau=-l_t\\) 处 Taylor 展开（`Polynomial.divX`）：\\(\\mathrm{chainO}(\\lambda)=\\mathrm{chainO}(\\lambda-l_t\\beta)+l_t\\sum(\\mathrm{divX}F)(-l_t)\\cdot\\) 链单项式；\\(\\lambda-l_t\\beta\\) 在 \\(l_t=0\\) 上，那里的链和向量为零，而链单项式在模型上的作用与权无关、模型映射在 \\(\\delta\\)-度 \\(-1\\) 单射（`inj_Zs`），所以它在 \\(M(\\lambda)\\) 里也为零；系数是 \\(\\lambda\\) 的多项式（`cpolyDiv`、`coefDiv`）；\\(l_t=0\\) 处系数是 \\(F\\) 的一次项系数，给出 `dchainO`。\n",
+      "usedBy": []
+    },
+    {
+      "id": "def-ex-10",
+      "title": "Example 10（\\(\\mathfrak{osp}(6|2)\\)，\\(\\beta=\\delta_1+\\epsilon_1\\)）改正后的向量的可信定义",
+      "paper": "Example 10",
+      "group": "osp",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "OddSingularVector.genO10",
+          "file": "OddSingularVector/Defs/OSPExample10.lean",
+          "line": 30,
+          "keyword": "abbrev",
+          "doc": "A generator of `osp(6|2)` in its enveloping algebra.",
+          "code": "abbrev genO10 (x : Gen 1 3) : UO K false 1 3"
+        },
+        {
+          "name": "OddSingularVector.ex10O",
+          "file": "OddSingularVector/Defs/OSPExample10.lean",
+          "line": 34,
+          "keyword": "def",
+          "doc": "**Example 10 of Liu–Luo–Wang**, with the two misprinted monomials corrected: `S_{-β}` for\n`osp(6|2)` and `β = δ_1 + ε_1`.",
+          "code": "def ex10O (lam : Idx 1 3 → K) : UO K false 1 3"
+        }
+      ],
+      "uses": [
+        "def-osp"
+      ],
+      "summary": "原文的 15 项，系数照原文；改正两个印错的单项式：第 3 项 \\(e_{\\epsilon_3-\\epsilon_2}\\) 应为 \\(e_{\\epsilon_3-\\epsilon_1}\\)，第 6 项的第二个 \\(e_{-\\epsilon_3-\\epsilon_1}\\) 应为 \\(e_{\\epsilon_3-\\epsilon_1}\\)（原样的两项权都不是 \\(-\\beta\\)）。用 `Defs/OSP.lean` 的生成元写出：\\(e_{\\epsilon_k-\\epsilon_l}=T_{k,l}\\)、\\(e_{\\epsilon_k-\\delta}=T_{k,0}\\)、\\(e_{-\\epsilon_k-\\epsilon_l}=Q_{l,k}\\)（\\(k<l\\)）、\\(e_{-\\epsilon_k-\\delta}=Q_{k,0}\\)。",
+      "notes": "定义经控制会话逐项对照 TeX 原文审过（2026-11-23），此后冻结；[陈述](#/item/ex-10)已证并通过 comparator。对照脚本 `scripts/example10_check.py`（项目目录）：字典在矩阵上逐个核对；原样印的向量在超平面上不被 \\(\\mathfrak n^+\\) 零化。\n",
+      "usedBy": [
+        "ex-10"
+      ]
+    },
+    {
+      "id": "ex-10",
+      "title": "Example 10：改正后的向量有权 \\(\\lambda-\\beta\\)、处处非零，超平面上是奇异向量并张成；链和向量是它的 \\(-2(\\lambda_1+2)\\) 倍",
+      "paper": "Example 10",
+      "group": "osp",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.example_10_weight",
+        "OddSingularVector.example_10_ne_zero",
+        "OddSingularVector.example_10_primitive",
+        "OddSingularVector.example_10_unique",
+        "OddSingularVector.example_10_chain"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.example_10_weight",
+          "file": "Challenge/OspExample10.lean",
+          "line": 28,
+          "keyword": "theorem",
+          "doc": "`S_{-β} v_λ⁺` has weight `λ - β`.",
+          "code": "theorem example_10_weight (lam : Idx 1 3 → ℂ) :\n    HasWeightO ℂ false (shiftPlus lam 0 1) (ex10O ℂ lam • hwvO false lam)"
+        },
+        {
+          "name": "OddSingularVector.example_10_ne_zero",
+          "file": "Challenge/OspExample10.lean",
+          "line": 33,
+          "keyword": "theorem",
+          "doc": "`S_{-β} v_λ⁺` is never zero.",
+          "code": "theorem example_10_ne_zero (lam : Idx 1 3 → ℂ) : ex10O ℂ lam • hwvO false lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.example_10_primitive",
+          "file": "Challenge/OspExample10.lean",
+          "line": 37,
+          "keyword": "theorem",
+          "doc": "**Example 10.** On the hyperplane `a = b_1 + 4`, `S_{-β} v_λ⁺` is annihilated by `n⁺`.",
+          "code": "theorem example_10_primitive (lam : Idx 1 3 → ℂ) (hlam : AtypicalPlus false lam 0 1) :\n    IsPrimitiveO ℂ false 1 3 (ex10O ℂ lam • hwvO false lam)"
+        },
+        {
+          "name": "OddSingularVector.example_10_unique",
+          "file": "Challenge/OspExample10.lean",
+          "line": 42,
+          "keyword": "theorem",
+          "doc": "On the hyperplane `S_{-β} v_λ⁺` spans the vectors of weight `λ - β` annihilated by `n⁺`.",
+          "code": "theorem example_10_unique (lam : Idx 1 3 → ℂ) (hlam : AtypicalPlus false lam 0 1)\n    (w : VermaO false lam) (hw : IsPrimitiveO ℂ false 1 3 w)\n    (hwt : HasWeightO ℂ false (shiftPlus lam 0 1) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (UO ℂ false 1 3) c • (ex10O ℂ lam • hwvO false lam)"
+        },
+        {
+          "name": "OddSingularVector.example_10_chain",
+          "file": "Challenge/OspExample10.lean",
+          "line": 50,
+          "keyword": "theorem",
+          "doc": "**The chain-sum vector is `-2 l_1` times the vector of Example 10**, for every `λ`\n(`l_1 = b_1 + 2`).",
+          "code": "theorem example_10_chain (lam : Idx 1 3 → ℂ) :\n    chainO false lam (some (true, 1)) 0 • hwvO false lam\n      = algebraMap ℂ (UO ℂ false 1 3) (-(2 * (lam 1 + 2))) • (ex10O ℂ lam • hwvO false lam)"
+        },
+        {
+          "name": "OddSingularVector.chainO_ex10_smul",
+          "file": "OddSingularVector/OSP/Example10Br.lean",
+          "line": 845,
+          "keyword": "theorem",
+          "doc": "**The chain-sum element is `-2 (λ_1 + 2)` times the vector of Example 10**, on any module.",
+          "code": "theorem chainO_ex10_smul (lam : Idx 1 3 → ℂ) (X : V) :\n    chainO false lam (some (true, (1 : Idx 1 3)) : IdxO 1 3) (0 : Idx 1 3) • X\n      = (-(2 * (lam 1 + 2))) • (ex10O ℂ lam • X)"
+        },
+        {
+          "name": "OddSingularVector.dchainO_ex10_smul",
+          "file": "OddSingularVector/OSP/Example10Br.lean",
+          "line": 875,
+          "keyword": "theorem",
+          "doc": "**Where `λ_1 + 2 = 0`, the derivative `dchainO` is `-2` times the vector of Example 10**, on any module.",
+          "code": "theorem dchainO_ex10_smul (lam : Idx 1 3 → ℂ) (h : lam 1 + 2 = 0) (X : V) :\n    dchainO false lam (0 : Idx 1 3) (1 : Idx 1 3) • X = (-2 : ℂ) • (ex10O ℂ lam • X)"
+        },
+        {
+          "name": "OddSingularVector.ex10_weight",
+          "file": "OddSingularVector/OSP/Example10.lean",
+          "line": 51,
+          "keyword": "theorem",
+          "doc": "**The vector of Example 10 has weight `λ - β`**, for every `λ`.",
+          "code": "theorem ex10_weight : HasWeightO ℂ false (shiftPlus lam 0 1) (ex10O ℂ lam • hwvO false lam)"
+        },
+        {
+          "name": "OddSingularVector.ex10_ne_zero",
+          "file": "OddSingularVector/OSP/Example10.lean",
+          "line": 81,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem ex10_ne_zero : ex10O ℂ lam • hwvO false lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.ex10_primitive",
+          "file": "OddSingularVector/OSP/Example10.lean",
+          "line": 92,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem ex10_primitive (hlam : AtypicalPlus false lam 0 1) :\n    IsPrimitiveO ℂ false 1 3 (ex10O ℂ lam • hwvO false lam)"
+        },
+        {
+          "name": "OddSingularVector.ex10_unique",
+          "file": "OddSingularVector/OSP/Example10.lean",
+          "line": 104,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem ex10_unique (hlam : AtypicalPlus false lam 0 1)\n    (w : VermaO false lam) (hw : IsPrimitiveO ℂ false 1 3 w)\n    (hwt : HasWeightO ℂ false (shiftPlus lam 0 1) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (UO ℂ false 1 3) c • (ex10O ℂ lam • hwvO false lam)"
+        }
+      ],
+      "uses": [
+        "def-ex-10",
+        "chain-formula",
+        "chain-zero",
+        "chain-deriv"
+      ],
+      "summary": "\\(\\mathfrak{osp}(6|2)\\)、\\(\\beta=\\delta_1+\\epsilon_1\\)：改正后的 \\(S_{-\\beta}v_\\lambda^+\\) 对每个 \\(\\lambda\\) 有权 \\(\\lambda-\\beta\\)、不为零；在 \\(a=b_1+4\\) 上被 \\(\\mathfrak n^+\\) 零化，并张成权 \\(\\lambda-\\beta\\) 的奇异向量；链和向量等于它的 \\(-2(b_1+2)\\) 倍（对每个 \\(\\lambda\\)）。",
+      "notes": "已证并通过 comparator（`comparator/osp-example10.json`，5 个目标；陈述文件由控制会话写定）。证明：在包络代数里（作用在任意模上）链和元等于 \\(-2(\\lambda_1+2)\\cdot\\) `ex10O`，\\(\\lambda_1+2=0\\) 处其导数 `dchainO` 等于 \\(-2\\cdot\\) `ex10O`（`OSP/Example10Br.lean`：链和按行的 32 个子集展开，每个字化成规范生成元，用偶生成元的 15 条括号作 PBW 正规排序，两边都是权 \\(-\\beta\\) 的 15 个正规字的组合；由项目脚本 `scripts/gen_example10_cert.py` 生成，Lean 检查）。于是 \\(l_1\\ne0\\) 处的性质从已认证的链和向量得到，\\(l_1=0\\) 处从 `dchainO` 得到；权逐字计算。\n",
       "usedBy": []
     },
     {
@@ -5700,8 +6040,8 @@
     },
     {
       "id": "plan-later",
-      "title": "Corollary 3、Theorem 5、Example 10",
-      "paper": "Corollary 3，Lemma 4，Theorem 5，Example 10",
+      "title": "Kac 模：Lemma 4、Theorem 5、Remark 7",
+      "paper": "Lemma 4，Theorem 5，Remark 7",
       "group": "later",
       "kind": "theorem",
       "status": "planned",
@@ -5802,11 +6142,11 @@
       "label": "Corollary 3",
       "section": "s22",
       "title": "奇 Šapovalov 元 \\(\\theta_\\beta\\)",
-      "status": "not-formalized",
+      "status": "certified",
       "items": [
-        "plan-later"
+        "cor-3"
       ],
-      "note": "“唯一”应是模去一个左理想唯一。"
+      "note": "认证的是存在部分（\\(\\theta_\\beta v_\\lambda^+=S_{-\\beta}v_\\lambda^+\\)，Šapovalov 元）；“唯一”照原文不成立，应是模去一个左理想唯一，没有写成 Lean。"
     },
     {
       "label": "(9)–(12)",
@@ -5899,16 +6239,17 @@
       "label": "Example 10",
       "section": "s24",
       "title": "\\(\\mathfrak{osp}(6|2)\\)，\\(\\beta=\\delta_1+\\epsilon_1\\)",
-      "status": "not-formalized",
+      "status": "certified",
       "items": [
-        "plan-later"
-      ]
+        "ex-10"
+      ],
+      "note": "两个单项式印错，改正后认证。"
     }
   ],
   "source": {
-    "commit": "af90e0828d68257d498c7c0f6ff6c53119ae776b",
+    "commit": "3b08d30207e8f1d83698974873206fd46e9ebb03",
     "date": "2026-11-23",
-    "certifiedTargets": 106,
-    "leanLines": 94578
+    "certifiedTargets": 114,
+    "leanLines": 95887
   }
 }
