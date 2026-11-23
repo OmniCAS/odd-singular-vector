@@ -2038,7 +2038,7 @@ items:
   paper: 论文之外（本项目论文第 8 节，表 3 之后）
   group: exceptional
   kind: definition
-  status: stated
+  status: proved
   lean:
   - name: OddSingularVector.IsPosDk
     file: OddSingularVector/Defs/D21Borel.lean
@@ -2058,15 +2058,23 @@ items:
     file: OddSingularVector/Defs/D21Borel.lean
   uses:
   - def-d21
-  summary: '**已审，尚未证明。** 对 \(k\in\{0,1,2\}\)：正生成元 \(E_i\)（全部）与 \(s_k=\) `true` 的 \(V_s\)；\(\rho_k(H_i)=-1\)（\(i=k\)）、\(1\)（其余）；超平面 \(\sum_ic_i(\lambda_i+\rho_k(H_i))\beta(H_i)=0\)；\(W=\) `facD (k+1) * facD (k+2) * V(-s)`。\(k=0\) 即 `Defs/D21.lean` 的 Borel。'
+  summary: '对 \(k\in\{0,1,2\}\)：正生成元 \(E_i\)（全部）与 \(s_k=\) `true` 的 \(V_s\)；\(\rho_k(H_i)=-1\)（\(i=k\)）、\(1\)（其余）；超平面 \(\sum_ic_i(\lambda_i+\rho_k(H_i))\beta(H_i)=0\)；\(W=\) `facD (k+1) * facD (k+2) * V(-s)`。\(k=0\) 即 `Defs/D21.lean` 的 Borel。'
   notes: |
-    定义与陈述经控制会话逐行审过（2026-11-23），未作改动，此后冻结；尚无证明，不进 comparator 配置。对照脚本 `scripts/exceptional/d21borel_check.py`（项目目录）：六个 \(\alpha\)、三个 \(k\)、每组 264 对 \((\beta,\lambda)\)，超平面上奇异向量一维、外面为零，\(W\) 的权、非零、恰在超平面上被 \(\mathfrak n^+\) 零化并张成；\(\rho\)、超平面与 `computations/exceptional/results/D21{,-b2,-b3}.json` 一致；\([W:m_0]=2^{\text{因子数}}\)（json 的 \(c=1\)；`casD` 是 json 的 Casimir 元的 2 倍）。
+    定义与陈述经控制会话逐行审过（2026-11-23），未作改动，此后冻结；[陈述](#/item/d21-borel)已证并通过 comparator。对照脚本 `scripts/exceptional/d21borel_check.py`（项目目录）：六个 \(\alpha\)、三个 \(k\)、每组 264 对 \((\beta,\lambda)\)，超平面上奇异向量一维、外面为零，\(W\) 的权、非零、恰在超平面上被 \(\mathfrak n^+\) 零化并张成；\(\rho\)、超平面与 `computations/exceptional/results/D21{,-b2,-b3}.json` 一致；\([W:m_0]=2^{\text{因子数}}\)（json 的 \(c=1\)；`casD` 是 json 的 Casimir 元的 2 倍）。
 - id: d21-borel
   title: \(D(2,1;\alpha)\) 的另两个 Borel：\(W\) 的权、零化、非零、张成、\(\mathrm{Hom}=\mathbb C\)、超平面外为零
   paper: 论文之外（本项目论文定理 8.1、定义 8.6，表 3 之后的两个 Borel）
   group: exceptional
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - OddSingularVector.d21k_weight
+  - OddSingularVector.d21k_primitive
+  - OddSingularVector.d21k_ne_zero
+  - OddSingularVector.d21k_unique
+  - OddSingularVector.d21k_hom
+  - OddSingularVector.d21k_off
+  - OddSingularVector.d21k_hom_off
   lean:
   - name: OddSingularVector.d21k_weight
     file: Challenge/D21Borel.lean
@@ -2082,17 +2090,36 @@ items:
     file: Challenge/D21Borel.lean
   - name: OddSingularVector.d21k_hom_off
     file: Challenge/D21Borel.lean
+  - name: OddSingularVector.IsoDataDk
+    file: OddSingularVector/D21/BorelIso.lean
+  - name: OddSingularVector.phiDk
+    file: OddSingularVector/D21/BorelIso.lean
+  - name: OddSingularVector.phiEquivDk
+    file: OddSingularVector/D21/BorelIso.lean
+  - name: OddSingularVector.vermaMapDk
+    file: OddSingularVector/D21/BorelVerma.lean
+  - name: OddSingularVector.phiDk_WDk
+    file: OddSingularVector/D21/BorelVerma.lean
+  - name: OddSingularVector.atypicalDk_iff_map
+    file: OddSingularVector/D21/BorelVerma.lean
+  - name: OddSingularVector.WDk_weight
+    file: OddSingularVector/D21/BorelWeight.lean
+  - name: OddSingularVector.exists_isoDataDk
+    file: OddSingularVector/D21/BorelMain.lean
+  - name: OddSingularVector.d21k_unique_all
+    file: OddSingularVector/D21/BorelMain.lean
   uses:
   - def-d21-borel
-  summary: '**已审，尚未证明。** `Challenge/D21.lean` 的七条，对一般的 \(k\) 与 \(\alpha\ne0,-1\)。'
+  summary: '\(D(2,1;\alpha)\) 的三个只含一个奇单根的 Borel（\(k\in\{0,1,2\}\)，\(\epsilon_{k+1}\) 在前）、四个奇正根：定义 8.6 的向量 \(W(\lambda)v_\lambda^+\) 有权 \(\lambda-\beta\)、处处非零；超平面上被 \(\mathfrak n^+\) 零化并张成，\(\mathrm{Hom}=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。'
   notes: |
-    只有陈述（`Challenge/D21Borel.lean`，7 条）；已审并冻结，证明在写。
+    已证并通过 comparator（`comparator/d21-borel.json`，7 个目标）。陈述带 \(\alpha\ne0,-1\)（论文的范围），证明没有用到这两个假设：内部定理（`d21k_*_all`）对任意 \(\alpha\) 与任意特征零的域成立。证明在 `OddSingularVector/D21/Borel*.lean`（4 个文件，约 960 行）：置换三份 \(\mathfrak{sl}(2)\)、把 \(k\) 送到 \(0\) 并缩放生成元（\(E_i\mapsto a_iE_{\sigma i}\)、\(F_i\mapsto a_i^{-1}F_{\sigma i}\)、\(V_s\mapsto(\prod_{s_i}a_i)V_{s\circ\sigma^{-1}}\)）的代数同构 \(U(D(2,1;\alpha))\cong U(D(2,1;\alpha'))\)，条件是 \(c_i=(\prod_ja_j)\,c'_{\sigma i}\)：\(k=2\) 取 \(\sigma=(0\,2)\)、\(\alpha'=-1-\alpha\)；\(k=1\) 取 \(\sigma=(0\,1)\)、\(\prod a=-(1+\alpha)\)、\(\alpha'=-\alpha/(1+\alpha)\)，\(\alpha=-1\) 时取三轮换、\(\alpha'=0\)。它把 Borel \(k\) 的 Verma 模、本原向量、权、超平面与 \(W\) 送到 Borel \(0\) 的（`vermaMapDk`、`phiDk_WDk`），于是已认证的 `d21_*` 搬过来；权的陈述直接证明（`WDk_weight`），Hom 的两条用 `VermaDk` 版的泛性质。由子代理写成。
+
 - id: def-f4-ii
   title: \(F(4)\) 表 3 第 (ii) 行的 Borel 的可信定义
   paper: 论文之外（本项目论文第 8 节，表 3 第 (ii) 行）
   group: exceptional
   kind: definition
-  status: stated
+  status: proved
   lean:
   - name: OddSingularVector.IsPosFii
     file: OddSingularVector/Defs/F4ii.lean
@@ -2114,15 +2141,20 @@ items:
     file: OddSingularVector/Defs/F4ii.lean
   uses:
   - def-f4
-  summary: '**已审，尚未证明。** 单根 \(\tfrac12(\epsilon_1-\epsilon_2-\epsilon_3-\delta),\ \delta,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)：偶正根同第 (i) 行，奇正根是 \(s_0=\) `true` 的 \(V_{s,d}\)；\(\rho=(1/2,3/2,1/2,1)\)；超平面一般形式。'
+  summary: '单根 \(\tfrac12(\epsilon_1-\epsilon_2-\epsilon_3-\delta),\ \delta,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)：偶正根同第 (i) 行，奇正根是 \(s_0=\) `true` 的 \(V_{s,d}\)；\(\rho=(1/2,3/2,1/2,1)\)；超平面一般形式。'
   notes: |
-    定义与陈述经控制会话逐行审过（2026-11-23），未作改动，此后冻结；尚无证明，不进 comparator 配置。对照脚本 `scripts/exceptional/f4ii_check.py`：正根系、单根、\(\rho\)、八个超平面与 `computations/exceptional/results/F4-ii.json` 一致；968 对 \((\beta,\lambda)\)（271 对在超平面上）超平面上奇异向量一维、外面为零（权空间维数 1、2、2、4、4、7、8、14）；错的 \(\rho\) 被查出。
+    定义与陈述经控制会话逐行审过（2026-11-23），未作改动，此后冻结；[陈述](#/item/f4-ii)已证并通过 comparator。对照脚本 `scripts/exceptional/f4ii_check.py`：正根系、单根、\(\rho\)、八个超平面与 `computations/exceptional/results/F4-ii.json` 一致；968 对 \((\beta,\lambda)\)（271 对在超平面上）超平面上奇异向量一维、外面为零（权空间维数 1、2、2、4、4、7、8、14）；错的 \(\rho\) 被查出。
 - id: f4-ii
   title: \(F(4)\) 第 (ii) 行：奇异向量一维、\(\mathrm{Hom}=\mathbb C\)、超平面外为零（八个奇正根 \(\tfrac12(\epsilon_1\pm\epsilon_2\pm\epsilon_3\pm\delta)\)）
   paper: 论文之外（本项目论文定理 8.1）
   group: exceptional
   kind: theorem
-  status: stated
+  status: proved
+  certified:
+  - OddSingularVector.f4ii_singular
+  - OddSingularVector.f4ii_hom
+  - OddSingularVector.f4ii_off
+  - OddSingularVector.f4ii_hom_off
   lean:
   - name: OddSingularVector.f4ii_singular
     file: Challenge/F4ii.lean
@@ -2132,11 +2164,42 @@ items:
     file: Challenge/F4ii.lean
   - name: OddSingularVector.f4ii_hom_off
     file: Challenge/F4ii.lean
+  - name: OddSingularVector.f4ii_singular_K
+    file: OddSingularVector/F4ii/Main.lean
+  - name: OddSingularVector.f4ii_off_K
+    file: OddSingularVector/F4ii/Main.lean
+  - name: OddSingularVector.posNFii
+    file: OddSingularVector/F4ii/Struct.lean
+  - name: OddSingularVector.bcF_upperFii
+    file: OddSingularVector/F4ii/Struct.lean
+  - name: OddSingularVector.repFii
+    file: OddSingularVector/F4ii/Model.lean
+  - name: OddSingularVector.repFii_low_indep
+    file: OddSingularVector/F4ii/Model.lean
+  - name: OddSingularVector.pbwFii_span_deg1
+    file: OddSingularVector/F4ii/PBWSpan.lean
+  - name: OddSingularVector.linearIndependent_QuFii
+    file: OddSingularVector/F4ii/PBWIndep.lean
+  - name: OddSingularVector.linearIndependent_VQuFii
+    file: OddSingularVector/F4ii/PBWIndep.lean
+  - name: OddSingularVector.primFii_of_simple
+    file: OddSingularVector/F4ii/CertPrim.lean
+  - name: OddSingularVector.WFii_6
+    file: OddSingularVector/F4ii/CertR6.lean
+  - name: OddSingularVector.invFii_6
+    file: OddSingularVector/F4ii/CertR6.lean
+  - name: OddSingularVector.singularFii_6
+    file: OddSingularVector/F4ii/CertR6.lean
+  - name: OddSingularVector.offFii_6
+    file: OddSingularVector/F4ii/CertR6.lean
+  - name: OddSingularVector.spanF4ii_6
+    file: OddSingularVector/F4ii/MainR6.lean
   uses:
   - def-f4-ii
-  summary: '**已审，尚未证明。** 与 `Challenge/F4.lean` 同形的四条。'
+  summary: '\(F(4)\)、表 3 第 (ii) 行的 Borel（单根 \(\tfrac12(\epsilon_1-\epsilon_2-\epsilon_3-\delta),\ \delta,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)）、八个奇正根 \(\beta=\tfrac12(\epsilon_1\pm\epsilon_2\pm\epsilon_3\pm\delta)\)：超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。'
   notes: |
-    只有陈述（`Challenge/F4ii.lean`，4 条）；已审并冻结，证明在写。不含该行 \(W\) 的公式。
+    已证并通过 comparator（`comparator/f4-ii.json`，4 个目标）。内部定理对任意特征零的域成立（`f4ii_singular_K`、`f4ii_off_K`）。证明在 `OddSingularVector/F4ii/`（30 个文件，约 10000 行），建在 `F4/` 之上：代数、括号表、`UF4` 里的括号与超 Jacobi 恒等式与正根系无关，照用；新的是按第 (ii) 行的高度排列的位置与伴随矩阵的三角性（`Table`、`Struct`）、这些位置上的 \(\mathfrak{gl}(24|16)\) Fock 模型（`Model`）、按 \(\epsilon_1\) 系数分次的 PBW（`PBW*`：权空间 \(\lambda-\beta\) 由一个奇降字母 `V ![false, b₁, b₂] d` 乘 \(\mathfrak{so}(5)\) 的负根向量与 \(F\) 的单项式张成，且线性无关）。逐根的计算是项目脚本 `scripts/exceptional/gen_f4ii_cert.py` 生成的证书（`CertBr0`–`CertBr3` 的 296 条括号引理、`CertPrim`、`CertR0`–`CertR7`、`MainR0`–`MainR7`、`Main`），由 Lean 检查：单根向量 \(E\)、`T 1 2`、`Rp 2` 与奇单根向量 `V ![true, false, false] true` 在权空间（维数 2, 1, 4, 2, 8, 4, 14, 7）上的作用，八个根的 \((N-1)\) 阶子式都是非零常数。模型层与 PBW 层由子代理照 `F4/` 改写。不含该行定义 8.6 的公式。
+
 - id: plan-later
   title: Corollary 3、Theorem 5、Example 10
   paper: Corollary 3，Lemma 4，Theorem 5，Example 10

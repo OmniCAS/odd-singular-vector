@@ -1,0 +1,19 @@
+{
+    "challenge_module": "Challenge.D21Borel",
+    "solution_module": "Solution.D21Borel",
+    "theorem_names": [
+        "OddSingularVector.d21k_weight",
+        "OddSingularVector.d21k_primitive",
+        "OddSingularVector.d21k_ne_zero",
+        "OddSingularVector.d21k_unique",
+        "OddSingularVector.d21k_hom",
+        "OddSingularVector.d21k_off",
+        "OddSingularVector.d21k_hom_off"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

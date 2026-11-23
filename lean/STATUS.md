@@ -4,8 +4,8 @@ Updated 2026-11-23.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the twenty-three configurations
-(95 targets): Theorem 1 of the paper (6 statements) and, for `gl(m|n)`, the half off the
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the twenty-five configurations
+(106 targets): Theorem 1 of the paper (6 statements) and, for `gl(m|n)`, the half off the
 hyperplane (2 statements: no singular vector of weight `λ - β` and `Hom = 0` when `λ` is not
 `β`-atypical), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
@@ -33,7 +33,11 @@ shifted Casimir elements of `G_2`, respectively `so(7)`, applied to `f_β v_λ�
 central in `G_2`, `so(7)` and act on primitive vectors by the stated scalars, the vector has weight
 `λ - β`, is annihilated by `n⁺` on the hyperplane, spans there, never vanishes for `G(3)` and for five
 roots of `F(4)`, and vanishes exactly on `(λ + ρ_{so(7)}, β̄) = 0` for the other three (Proposition 8.10
-(b), (c); 6 + 7 statements).
+(b), (c); 6 + 7 statements); and, for `D(2,1;α)` with the two other Borel subalgebras with one odd simple
+root (`ε_2` or `ε_3` first), the seven statements of the first row (7 statements; stated for `α ≠ 0, -1`,
+the proof works for every `α`); and Theorem 8.1 for `F(4)` with the Borel subalgebra of row (ii) of
+Table 3 (simple roots `½(ε_1 - ε_2 - ε_3 - δ)`, `δ`, `ε_2 - ε_3`, `ε_3`) and its eight odd positive roots
+`½(ε_1 ± ε_2 ± ε_3 ± δ)` (4 statements).
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -77,12 +81,14 @@ roots of `F(4)`, and vanishes exactly on `(λ + ρ_{so(7)}, β̄) = 0` for the o
 | `d21_ne_zero` | `Challenge/D21.lean` | it is never zero (Proposition 8.10 (b)) |
 | `d21_unique`, `d21_hom` | `Challenge/D21.lean` | on the hyperplane it spans the vectors of weight `λ - β` annihilated by `n⁺`; `Hom_g(M(λ - β), M(λ)) = ℂ` (Theorem 8.1 (b)) |
 | `d21_off`, `d21_hom_off` | `Challenge/D21.lean` | off the hyperplane: no non-zero such vector, `Hom = 0` (Theorem 8.1 (a)) |
+| `d21k_weight`, `d21k_primitive`, `d21k_ne_zero`, `d21k_unique`, `d21k_hom`, `d21k_off`, `d21k_hom_off` | `Challenge/D21Borel.lean` | the same seven statements for the Borel subalgebra `k : Fin 3` of `D(2,1;α)` (positive odd roots `ε_{k+1} ± ε_i ± ε_j`, `ρ_k`, the factors of Definition 8.6 for the two copies `i ≠ k`), `α ≠ 0, -1` |
 | `g3_singular` | `Challenge/G3.lean` | `G(3)`, simple roots `δ + ε_3`, `ε_1`, `ε_2 - ε_1`, `β = δ + μ`, `μ ∈ {0, ±ε_i}`: on the hyperplane `2 (λ + ρ, β) = (β, β)` there is a non-zero vector of weight `λ - β` annihilated by `n⁺`, and every such vector is a multiple of it (Theorem 8.1 (b)) |
 | `g3_hom` | `Challenge/G3.lean` | on the hyperplane: `Hom_g(M(λ - β), M(λ)) = ℂ` |
 | `g3_off`, `g3_hom_off` | `Challenge/G3.lean` | off the hyperplane: no non-zero such vector, `Hom = 0` (Theorem 8.1 (a)) |
 | `f4_singular` | `Challenge/F4.lean` | `F(4)`, distinguished Borel subalgebra, `β = ½(δ ± ε_1 ± ε_2 ± ε_3)`: on the hyperplane `2 (λ + ρ, β) = (β, β)` there is a non-zero vector of weight `λ - β` annihilated by `n⁺`, and every such vector is a multiple of it (Theorem 8.1 (b)) |
 | `f4_hom` | `Challenge/F4.lean` | on the hyperplane: `Hom_g(M(λ - β), M(λ)) = ℂ` |
 | `f4_off`, `f4_hom_off` | `Challenge/F4.lean` | off the hyperplane: no non-zero such vector, `Hom = 0` (Theorem 8.1 (a)) |
+| `f4ii_singular`, `f4ii_hom`, `f4ii_off`, `f4ii_hom_off` | `Challenge/F4ii.lean` | the same four for `F(4)` with the Borel subalgebra of row (ii) of Table 3 and `β = ½(ε_1 ± ε_2 ± ε_3 ± δ)` |
 | `casG2_comm`, `casG2_smul` | `Challenge/G3Formula.lean` | the Casimir element `casG2` of `G_2` (for the trace form of `ℂ⁷`, written out in the basis) commutes with `G_2` and acts by `cvalG μ` on a vector of weight `μ` annihilated by the positive root vectors of `G_2` |
 | `g3W_weight`, `g3W_primitive`, `g3W_ne_zero`, `g3W_spans` | `Challenge/G3Formula.lean` | Definition 8.6: `W(λ) v_λ⁺ = ∏ (casG2 - cvalG(λ + μ)) f_β v_λ⁺` has weight `λ - β`, is annihilated by `n⁺` on the hyperplane, is never zero (Proposition 8.10(b)), spans there |
 | `casB7_comm`, `casB7_smul` | `Challenge/F4Formula.lean` | the same for the Casimir element `casB7` of `so(7)` (for the trace form of the spin module) |
@@ -314,6 +320,28 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
   equations is a non-zero constant (also for the three roots where the vector of Definition 8.6
   vanishes on a hyperplane). The vector of Definition 8.6 is in `F4/Form*` (below).
 
+* `OddSingularVector/D21/Borel*.lean`: the two other Borel subalgebras of `D(2,1;α)` (`Defs/D21Borel.lean`).
+  `BorelIso`: for a permutation `σ` of the three copies of `sl(2)` and scalars `a_i ≠ 0` with
+  `c_i = (∏ a_j) c'_{σ i}`, the algebra isomorphism `U(D(2,1;α)) ≅ U(D(2,1;α'))` with `E_i ↦ a_i E_{σ i}`,
+  `F_i ↦ a_i⁻¹ F_{σ i}`, `H_i ↦ H_{σ i}`, `V_s ↦ (∏_{s_i} a_i) V_{s ∘ σ⁻¹}`; `BorelVerma`: it carries the
+  Verma module, the primitive vectors, the weights, the hyperplane and `W` of the Borel subalgebra `k` to
+  those of the Borel subalgebra `σ k`; `BorelMain`: with `σ k = 0` (`k = 2`: `σ = (0 2)`, `α' = -1 - α`;
+  `k = 1`: `σ = (0 1)`, `∏ a = -(1 + α)`, `α' = -α/(1 + α)`, and for `α = -1` a 3-cycle, `α' = 0`) the
+  certified statements of `Challenge/D21.lean` for `α'` give those for `k`, for every `α`; `BorelWeight`: the
+  weight directly, and the homomorphisms of the Verma modules `VermaDk`.
+
+* `OddSingularVector/F4ii/`: `F(4)` with the Borel subalgebra of row (ii) (`Defs/F4ii.lean`), on top of `F4/`
+  (30 files; the algebra, the bracket table, `genF_mul` and the super Jacobi identity do not depend on the
+  positive system). `Table`, `Struct`: the positions ordered by the height for row (ii) and the
+  triangularity of the adjoint matrices (through the additivity of the weights, checked on the table);
+  `Model`: the Fock model of `gl(24|16)` for these positions. `PBW*`: for the grading by the coefficient of
+  `ε_1`, the weight spaces `λ - β` are spanned by the words `V ![false, b₁, b₂] d · y^n` (`y` the negative
+  root vectors of `so(5)` and `F`), which are linearly independent. `CertBr0`–`CertBr3` (296 bracket
+  lemmas), `CertBasic`, `CertPrim`, `CertR0`–`CertR7`, `MainR0`–`MainR7`, `Main`: generated certificates
+  (`scripts/exceptional/gen_f4ii_cert.py` of the project notes) with the simple root vectors `E`, `T 1 2`,
+  `Rp 2` and `V ![true, false, false] true`; the weight spaces have dimension 2, 1, 4, 2, 8, 4, 14, 7, and for
+  every root an `(N - 1)`-minor of the equations is a non-zero constant.
+
 * `OddSingularVector/G3/Form*.lean`, `OddSingularVector/F4/Form*.lean`: Definition 8.6
   (`Defs/G3Formula.lean`, `Defs/F4Formula.lean`). `FormBr`: the bracket lemmas still missing for a PBW
   normal ordering of `U(G_2)`, `U(so(7))`; `FormCas`: the Casimir element commutes with every basis element
@@ -325,11 +353,9 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
 
 ## Stated, not proved
 
-`Challenge/D21Borel.lean` and `Challenge/F4ii.lean` (reviewed and frozen, **not proved yet**; no solution file, in no comparator configuration): the seven
-statements of `Challenge/D21.lean` for the two other Borel subalgebras of `D(2,1;α)` with one odd simple
-root (`k : Fin 3`, the `ε_{k+1}` first; `α ≠ 0, -1`), and Theorem 8.1 for `F(4)` with the Borel subalgebra
-of row (ii) of Table 3 (definitions `Defs/D21Borel.lean`, `Defs/F4ii.lean`, reviewed and frozen as well). Every other
-file of `Challenge/` has a solution file and all its statements are proved.
+None: every file of `Challenge/` has a solution file and all its statements are proved.
+`Challenge/D21Borel.lean` and `Challenge/F4ii.lean`, proved above, were stated only from their review until
+their proof on 2026-11-23.
 
 `Challenge/F4.lean` and `Challenge/G3.lean`, proved above, were until 2026-11-19 stated only.
 `Challenge/F4.lean`: 4 statements for the exceptional Lie superalgebra `F(4)` with its distinguished Borel subalgebra
@@ -371,16 +397,13 @@ of the project notes (outside this repository) and tested in the same way: 152 c
 
 ## Not written in Lean
 
-Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7), Example 10, and Conjecture 8 for
-the exceptional Lie superalgebra `F(4)` with the second Borel subalgebra of Table 3 (row (ii)) (for
-`D(2,1;α)`, `G(3)` and `F(4)` with the Borel subalgebras of rows 1, 2 and (i) of Table 3 it is
-proved, above). For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
+Corollary 3, §2.3 (Kac modules: Lemma 4, Theorem 5, Remark 7) and Example 10 (Conjecture 8 for
+`D(2,1;α)`, `G(3)` and `F(4)` with all their Borel subalgebras with one odd simple root, except the
+third one of `F(4)`, is proved, above). For the chain-sum formula: for `osp(2M|2N)` and `δ_s + ε_t`,
 the statement that the vector divided by `2 l_t` is a polynomial family that never vanishes.
 
-Also not written in Lean: for `D(2,1;α)`, the two other Borel subalgebras with one odd simple root (Section 8 of
-the paper of this repository treats them with the same proof; by the isomorphisms
-`D(2,1;α) ≅ D(2,1;α')` they are the first row of Table 3 for other values of `α`, but that
-identification is not formalized); for `F(4)` (i), the derivative of the vector of Definition 8.6 at the
+Also not written in Lean: `F(4)` with its third Borel subalgebra with one odd simple root (row (iii) of
+Table 3; no proof on paper), and the vector of Definition 8.6 for row (ii); for `F(4)` (i), the derivative of the vector of Definition 8.6 at the
 three roots where it vanishes on a hyperplane, and Proposition 8.10(a) (the chain-sum form of that vector)
 for `G(3)` and `F(4)`.
 

@@ -1,0 +1,16 @@
+{
+    "challenge_module": "Challenge.F4ii",
+    "solution_module": "Solution.F4ii",
+    "theorem_names": [
+        "OddSingularVector.f4ii_singular",
+        "OddSingularVector.f4ii_hom",
+        "OddSingularVector.f4ii_off",
+        "OddSingularVector.f4ii_hom_off"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

@@ -47,8 +47,10 @@ subalgebra (row (i) of Table 3) the same holds for its eight odd positive roots
 `λ - β` and `Hom = 0` (2 statements, the Casimir argument). For `G(3)` and `F(4)` (i) the explicit vector of
 Definition 8.6, a product of shifted Casimir elements applied to `f_β v_λ⁺`, has weight `λ - β`, is
 annihilated by `n⁺` on the hyperplane and spans there, and vanishes exactly where Proposition 8.10 says
-(13 statements). Corollary 3 and the Kac modules are not written in Lean, nor are the two other Borel
-subalgebras of `D(2,1;α)`. See `STATUS.md`.
+(13 statements). The two other Borel subalgebras of `D(2,1;α)` with one odd simple root satisfy the
+same seven statements (an isomorphism permuting the three copies of `sl(2)` carries each to the first one;
+7 statements), and Theorem 8.1 holds for `F(4)` with the Borel subalgebra of row (ii) of Table 3 (4
+statements). Corollary 3 and the Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement
 
@@ -141,6 +143,10 @@ the definitions in `OddSingularVector/Defs/G3.lean`.
 `Challenge/F4.lean` states
 Theorem 8.1 of the paper of this repository for `F(4)` and its distinguished Borel subalgebra (row
 (i) of Table 3), with the definitions in `OddSingularVector/Defs/F4.lean`.
+`Challenge/D21Borel.lean` states the results of `Challenge/D21.lean` for the two other Borel
+subalgebras of `D(2,1;α)` with one odd simple root, with the definitions in
+`OddSingularVector/Defs/D21Borel.lean`. `Challenge/F4ii.lean` states Theorem 8.1 for `F(4)` and the Borel
+subalgebra of row (ii) of Table 3, with the definitions in `OddSingularVector/Defs/F4ii.lean`.
 `Challenge/OspOffHyperplane.lean` states that off the hyperplane `2 (λ + ρ, β) = (β, β)` every
 vector of weight `λ - β` annihilated by `n⁺` is zero, and every homomorphism `M(λ - β) → M(λ)` is
 zero, for `β = δ_s + ε_t`, `δ_s - ε_t` and (for `osp(2M+1|2N)`, every `M ≥ 0`) `δ_s`.

@@ -70,3 +70,5 @@ import OddSingularVector.F4.Main
 import OddSingularVector.GlOffHyperplane
 import OddSingularVector.G3.FormMain
 import OddSingularVector.F4.FormMain
+import OddSingularVector.D21.BorelMain
+import OddSingularVector.F4ii.Main
