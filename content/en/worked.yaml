@@ -50,7 +50,7 @@ exceptional:
     note: "The second Borel subalgebra with one odd simple root, \\([\\mathfrak g_0,\\mathfrak g_0]=\\mathfrak{sl}(2)\\oplus\\mathfrak{so}(5)\\): a sum over pairs of chains; \\(c=-\\tfrac12\\)."
     extras: []
     coordinates: "As for \\(F(4)\\) (i) (the same algebra with other positive roots): \\(l_a=\\lambda(T_{aa})\\), \\(l_3=\\lambda(H)\\); \\(f_\\gamma\\) is the basis vector of weight \\(-\\gamma\\)."
-    status: "This Borel subalgebra is not written in Lean; the dichotomy and the formula have proofs on paper only, and this page is a computation."
+    status: "The dichotomy (exactly a line on the hyperplane, \\(\\mathrm{Hom}=\\mathbb C\\), zero off it) is certified in Lean: see [\\(F(4)\\) (ii)](#/lean/item/f4-ii) in the registry. The formula \\(W\\) is not written in Lean and has a proof on paper only; this page is a computation by a separate program, not that proof."
 
 cases:
   D21:

@@ -15,10 +15,10 @@ This site explains the paper of Liu–Luo–Wang, *Odd singular vector formula f
 | \(\mathfrak{sl}(m|n)\), \(m\ne n\) | the same two | on paper (restriction from \(\mathfrak{gl}\)) | on paper |
 | \(B(m|n)\), \(C(n+1)\), \(D(m|n)\) | all with a single odd simple root, and also \(\mathfrak{osp}(2|2n)\) “\(\delta\) first” | certified | certified |
 | \(D(2,1;\alpha)\) | distinguished | certified | certified |
-| | the other two | on paper, computed | on paper, computed |
+| | the other two | certified | certified |
 | \(G(3)\) | distinguished (the only one) | certified | certified |
 | \(F(4)\) | (i) distinguished | certified | certified (the derivative used where it vanishes at three roots: on paper, computed) |
-| | (ii) | on paper, computed | on paper, computed |
+| | (ii) | certified | on paper, computed |
 | | (iii), grading of depth 4 | computed only | no formula |
 
 **What is open.** Borel subalgebras with several odd simple roots (except \(\mathfrak{osp}(2|2n)\) “\(\delta\) first”); the third Borel subalgebra of \(F(4)\) (computations only); \(\mathfrak{sl}(n|n)\) and \(\mathfrak{psl}(n|n)\) (the question itself has to be posed again); a human check of the proofs on paper. So the paper's Conjecture 8 cannot be called fully proved; and the chain-sum formula is, on \(\mathfrak g_0\), the classical lowering-operator formula, not a new formula. The state type by type and Borel by Borel, with the reasons, is in [Chapter 9](#/classification); the Lean state of every statement in [the formalization](#/lean); the step-by-step working for the exceptional types in [the worked examples](#/worked).

@@ -80,7 +80,7 @@ exceptional:
     note: "第二个只有一个奇单根的 Borel，\\([\\mathfrak g_0,\\mathfrak g_0]=\\mathfrak{sl}(2)\\oplus\\mathfrak{so}(5)\\)：链对之和；\\(c=-\\tfrac12\\)。"
     extras: []
     coordinates: "与 \\(F(4)\\) (i) 相同（同一个代数，换了正根）：\\(l_a=\\lambda(T_{aa})\\)，\\(l_3=\\lambda(H)\\)；\\(f_\\gamma\\) 是权为 \\(-\\gamma\\) 的基向量。"
-    status: "这个 Borel 没有写成 Lean；二分与公式都只有纸面证明，这一页是计算。"
+    status: "二分（超平面上恰好一维、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面之外为零）已在 Lean 里认证，见登记表的 [\\(F(4)\\) (ii)](#/lean/item/f4-ii)；\\(W\\) 的公式没有写成 Lean，只有纸面证明。这一页是另一套程序的计算，不是那个证明。"
 
 # The seven cases of the table of all odd positive roots on #/worked, in the order of the table
 # (`label` Markdown, `simple_roots_latex` with the odd simple root first).

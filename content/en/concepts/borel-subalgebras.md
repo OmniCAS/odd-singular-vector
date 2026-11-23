@@ -36,8 +36,11 @@ The Borel subalgebras used in this book (for the notation of \(\mathfrak{osp}\) 
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\epsilon\) first (distinguished) | 1 | \(\mathrm{Hom}=\mathbb C\) and the chain-sum formula, Lean |
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\delta\) first | 2 (\(\delta_1\pm\epsilon_1\)) | Lean |
 | \(D(2,1;\alpha)\) | distinguished | 1 | \(\mathrm{Hom}=\mathbb C\) and an explicit formula, Lean |
+| \(D(2,1;\alpha)\) | the other two with one odd simple root | 1 | \(\mathrm{Hom}=\mathbb C\) and an explicit formula, Lean |
 | \(G(3)\) | distinguished | 1 | \(\mathrm{Hom}=\mathbb C\) and the explicit formula, Lean |
 | \(F(4)\) | distinguished | 1 | \(\mathrm{Hom}=\mathbb C\) and the explicit formula, Lean (the derivative where it vanishes at three roots: on paper) |
+| \(F(4)\) | the second with one odd simple root, (ii) | 1 | \(\mathrm{Hom}=\mathbb C\), Lean; the explicit formula on paper |
+| \(F(4)\) | the third with one odd simple root, (iii), grading of depth 4 | 1 | computed only |
 
 For \(\mathfrak{osp}\), “\(\delta\) first” means that the basis of the vector representation is ordered with the \(\delta\) block first and the \(\epsilon\) block after it, so that the positive root vectors are upper triangular; “\(\epsilon\) first” is the other way round. For the roots of \(\mathfrak{gl}(m|n)\) see [[roots-rho]].
 
