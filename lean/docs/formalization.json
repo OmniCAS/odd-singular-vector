@@ -23,7 +23,7 @@
     {
       "id": "main",
       "title": "Theorem 1：唯一性与 Hom",
-      "summary": "\\(M(\\lambda)\\) 被有序单项式张成（PBW 的另一半），权 \\(\\lambda-\\beta\\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。已证并通过 comparator。"
+      "summary": "\\(M(\\lambda)\\) 被有序单项式张成（PBW 的另一半），权 \\(\\lambda-\\beta\\) 的向量是“链”的组合；在模型里逐行取系数，这样的向量由最长链的系数决定。超平面外没有奇异向量、\\(\\mathrm{Hom}=0\\)（Casimir 论证）。已证并通过 comparator。"
     },
     {
       "id": "osp",
@@ -166,7 +166,8 @@
       "usedBy": [
         "thm-1-primitive",
         "model",
-        "span"
+        "span",
+        "thm-1-off"
       ]
     },
     {
@@ -242,6 +243,7 @@
       "usedBy": [
         "ex-2",
         "thm-1-primitive",
+        "thm-1-off",
         "def-osp"
       ]
     },
@@ -916,6 +918,107 @@
       ],
       "summary": "存在非零的 \\(U\\)-模同态 \\(M(\\lambda-\\beta)\\to M(\\lambda)\\)，并且任何同态都是它的标量倍。",
       "notes": "已证并通过 comparator（`comparator/main.json`）。\n\n由商的泛性质（`vermaLift`），权为 \\(\\mu\\)、被 \\(\\mathfrak n^+\\) 零化的向量 \\(v\\) 给出同态 \\(M(\\mu)\\to N\\)，\\(v_\\mu^+\\mapsto v\\)。取 \\(v=S_{-\\beta}v_\\lambda^+\\) 得到非零同态；任何同态 \\(g\\) 把 \\(v_{\\lambda-\\beta}^+\\) 送到一个权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量，由[唯一性](#/item/thm-1-unique)它是 \\(S_{-\\beta}v_\\lambda^+\\) 的倍数，而 \\(v_{\\lambda-\\beta}^+\\) 生成 \\(M(\\lambda-\\beta)\\)。\n",
+      "usedBy": []
+    },
+    {
+      "id": "thm-1-off",
+      "title": "超平面外：没有权 \\(\\lambda-\\beta\\) 的奇异向量，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=0\\)",
+      "paper": "论文之外（Theorem 1 的另一半，二分的超平面外一侧）",
+      "group": "main",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.theorem_1_off",
+        "OddSingularVector.theorem_1_hom_off"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.theorem_1_off",
+          "file": "Challenge/GlOffHyperplane.lean",
+          "line": 27,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane there is no singular vector of weight `λ - β`.**",
+          "code": "theorem theorem_1_off {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : ¬ Atypical lam p q) (w : Verma lam)\n    (hw : IsPrimitive ℂ m n w) (hwt : HasWeight ℂ (shift lam p q) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.theorem_1_hom_off",
+          "file": "Challenge/GlOffHyperplane.lean",
+          "line": 33,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane `Hom_g(M(λ - β), M(λ)) = 0`.**",
+          "code": "theorem theorem_1_hom_off {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : ¬ Atypical lam p q)\n    (f : Verma (shift lam p q) →ₗ[U ℂ m n] Verma lam) : f = 0"
+        },
+        {
+          "name": "OddSingularVector.casGL",
+          "file": "OddSingularVector/GlOffHyperplane.lean",
+          "line": 34,
+          "keyword": "def",
+          "doc": "The Casimir element `Ω = ∑_{i,j} (-1)^{|j|} E_{i,j} E_{j,i}` of `U(gl(m|n))`.",
+          "code": "def casGL : U K m n"
+        },
+        {
+          "name": "OddSingularVector.casGL_comm",
+          "file": "OddSingularVector/GlOffHyperplane.lean",
+          "line": 72,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem casGL_comm (k l : Idx m n) : casGL K m n * E K k l = E K k l * casGL K m n"
+        },
+        {
+          "name": "OddSingularVector.casGL_comm_all",
+          "file": "OddSingularVector/GlOffHyperplane.lean",
+          "line": 111,
+          "keyword": "theorem",
+          "doc": "`Ω` is central.",
+          "code": "theorem casGL_comm_all (x : U K m n) : casGL K m n * x = x * casGL K m n"
+        },
+        {
+          "name": "OddSingularVector.HvalGL",
+          "file": "OddSingularVector/GlOffHyperplane.lean",
+          "line": 120,
+          "keyword": "def",
+          "doc": "The scalar by which `Ω` acts on a vector of weight `μ` annihilated by `n⁺`.",
+          "code": "def HvalGL (mu : Idx m n → K) : K"
+        },
+        {
+          "name": "OddSingularVector.casGL_smul_of_primitive",
+          "file": "OddSingularVector/GlOffHyperplane.lean",
+          "line": 130,
+          "keyword": "theorem",
+          "doc": "On a vector of weight `μ` annihilated by `n⁺`, `Ω` acts by `HvalGL μ`.",
+          "code": "theorem casGL_smul_of_primitive {mu : Idx m n → K} {w : M} (hw : IsPrimitive K m n w)\n    (hwt : HasWeight K mu w) : casGL K m n • w = HvalGL K mu • w"
+        },
+        {
+          "name": "OddSingularVector.HvalGL_sub",
+          "file": "OddSingularVector/GlOffHyperplane.lean",
+          "line": 215,
+          "keyword": "theorem",
+          "doc": "**The difference of the Casimir scalars** is twice the left-hand side of `Atypical`.",
+          "code": "theorem HvalGL_sub (lam : Idx m n → K) {p q : Idx m n} (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ)) :\n    HvalGL K lam - HvalGL K (shift lam p q)\n      = 2 * (lam p + lam q + ((m : K) - ((p : ℕ) : K)) - (((q : ℕ) : K) - (m : K) + 1))"
+        },
+        {
+          "name": "OddSingularVector.primitive_eq_zero_off",
+          "file": "OddSingularVector/GlOffHyperplane.lean",
+          "line": 337,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane there is no singular vector of weight `λ - β`.**",
+          "code": "theorem primitive_eq_zero_off [CharZero K] (lam : Idx m n → K) {p q : Idx m n}\n    (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ)) (hat : ¬ Atypical lam p q) {w : Verma lam}\n    (hw : IsPrimitive K m n w) (hwt : HasWeight K (shift lam p q) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.hom_eq_zero_off",
+          "file": "OddSingularVector/GlOffHyperplane.lean",
+          "line": 357,
+          "keyword": "theorem",
+          "doc": "**Off the hyperplane `Hom_g(M(λ - β), M(λ)) = 0`.**",
+          "code": "theorem hom_eq_zero_off [CharZero K] (lam : Idx m n → K) {p q : Idx m n}\n    (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ)) (hat : ¬ Atypical lam p q)\n    (f : Verma (shift lam p q) →ₗ[U K m n] Verma lam) : f = 0"
+        }
+      ],
+      "uses": [
+        "def-verma",
+        "def-formula"
+      ],
+      "summary": "若 \\(\\lambda\\) 不是 \\(\\beta\\)-atypical（\\(\\beta=\\delta_s-\\epsilon_t\\)），\\(M(\\lambda)\\) 里权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量只有零，任何同态 \\(M(\\lambda-\\beta)\\to M(\\lambda)\\) 都是零。与 Theorem 1 合起来：这样的向量在超平面上恰为一维，在超平面外为零。",
+      "notes": "已证并通过 comparator（`comparator/gl-off-hyperplane.json`，两个目标；陈述文件由控制会话写定）。内部定理对任意特征零的域成立。\n\n**论证（经典的 Casimir 论证，不用模型）。** Casimir 元 \\(\\Omega=\\sum_{i,j}(-1)^{|j|}E_{ij}E_{ji}\\)（`casGL`）与每个 \\(E_{kl}\\) 交换：\\([\\Omega,E_{kl}]\\) 展开成四个带 Kronecker 记号的二重和，两两相消（`casGL_comm`，用到符号恒等式 \\((-1)^{|k|}\\sigma(k,i,k,l)=(-1)^{|l|}\\sigma(l,i,k,l)\\)），所以 \\(\\Omega\\) 在 \\(U(\\mathfrak{gl}(m|n))\\) 的中心里（`casGL_comm_all`）。在任何模里，\\(\\Omega\\) 作用在权为 \\(\\mu\\)、被 \\(\\mathfrak n^+\\) 零化的向量上是标量 \\(H(\\mu)=\\sum_i(-1)^{|i|}\\mu_i^2+\\sum_{i<j}((-1)^{|j|}\\mu_i-(-1)^{|i|}\\mu_j)\\)（`casGL_smul_of_primitive`），于是在 \\(M(\\lambda)=U\\,v_\\lambda^+\\) 上是 \\(H(\\lambda)\\)。\\(H(\\lambda)-H(\\lambda-\\beta)=2(a_s+b_t+s-t)\\)，即 atypical 判据左边的 2 倍（`HvalGL_sub`；一次项是 \\(p\\) 与 \\(q\\) 之间位置的带号计数）。\n",
       "usedBy": []
     },
     {
@@ -4999,9 +5102,9 @@
     }
   ],
   "source": {
-    "commit": "5af89632f495756b8799b6ec2bb09fc0263c4e58",
-    "date": "2026-11-19",
-    "certifiedTargets": 80,
-    "leanLines": 65861
+    "commit": "6605fa431e62fbc4197588ea62d7add636f51f18",
+    "date": "2026-11-23",
+    "certifiedTargets": 82,
+    "leanLines": 66235
   }
 }
