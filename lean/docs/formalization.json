@@ -99,6 +99,8 @@
         "model",
         "span",
         "def-cor-3",
+        "def-gl-second",
+        "def-sl",
         "def-osp"
       ]
     },
@@ -168,7 +170,9 @@
         "thm-1-primitive",
         "model",
         "span",
-        "thm-1-off"
+        "thm-1-off",
+        "def-gl-second",
+        "def-sl"
       ]
     },
     {
@@ -246,6 +250,7 @@
         "thm-1-primitive",
         "thm-1-off",
         "def-cor-3",
+        "def-gl-second",
         "def-osp"
       ]
     },
@@ -516,7 +521,9 @@
       "usedBy": [
         "thm-1-unique",
         "thm-1-hom",
-        "cor-3"
+        "cor-3",
+        "gl-second",
+        "sl"
       ]
     },
     {
@@ -868,6 +875,8 @@
       "notes": "已证并通过 comparator（`comparator/main.json`）。内部定理 `unique_of_primitive` 对任意特征零的域成立。\n\n设 \\(u\\) 权为 \\(\\lambda-\\beta\\)。由[张成与权](#/item/span)，\\(u\\) 是从 \\(q\\) 到 \\(p\\) 的链的组合。把它送到[模型](#/item/model)里：链 \\(E_{x,r_1}\\cdots E_{r_k,p}v_\\lambda^+\\) 的像是单项式 \\(y_{x,r_1}\\cdots y_{r_k,p}\\,\\mathrm{vac}\\)（`ChnV.image`），湮灭算子可以取系数，所以链在 \\(M(\\lambda)\\) 里线性无关（`ChnV.eq_zero`），只需在模型里证。\n\n设 \\(f\\) 是从 \\(x\\) 出发的链单项式的组合，写成 \\(f=\\sum_{p\\le r<x}y_{x,r}f_r\\)，\\(f_r=d_{x,r}f\\)。在不含更高行变量的向量上，\\(E_{a,b}\\)（\\(a,b<x\\)）是上一阶段的算子减去 \\(\\pm y_{x,b}d_{x,a}\\)，于是（`d_rho`）\n\\[d_{x,r}\\bigl(E_{a,b}f\\bigr)=\\pm E_{a,b}f_r\\mp\\delta_{r,b}\\,f_a .\\]\n若 \\(E_{a,a+1}f=0\\)（\\(p\\le a\\)，\\(a+1<x\\)），就得到 \\(E_{a,a+1}f_r=0\\)（\\(r\\ne a+1\\)）与 \\(f_a=\\pm E_{a,a+1}f_{a+1}\\)。所以 \\(f\\) 由 \\(f_{x-1}\\) 决定，而 \\(f_{x-1}\\) 是低一行的同类向量。归纳下去：这样的 \\(f\\) 由最长链 \\(y_{x,x-1}\\cdots y_{p+1,p}\\) 的系数决定（`Chn.eq_zero_of_extr`）。\n\n\\(S_{-\\beta}v_\\lambda^+\\) 的最长链系数是 1（[非零性](#/item/thm-1-singular)里的 `extr_fvec`），所以 \\(u\\) 减去它的适当倍数后像为零，从而为零。\n\n注意这里只用到 \\(E_{a,a+1}\\)，\\(a\\le q-2\\)：被这些算子零化的权 \\(\\lambda-\\beta\\) 向量已经至多一维，最后一个 \\(E_{q-1,q}\\) 是否也零化它，正是 atypical 条件。这与论文的证明（对 \\(|J|\\) 从大到小归纳，比较系数）是同一个三角结构，只是按行组织，不出现对子集 \\(J\\) 的求和。\n",
       "usedBy": [
         "thm-1-hom",
+        "gl-second",
+        "sl",
         "prop-9-unique"
       ]
     },
@@ -921,7 +930,9 @@
       ],
       "summary": "存在非零的 \\(U\\)-模同态 \\(M(\\lambda-\\beta)\\to M(\\lambda)\\)，并且任何同态都是它的标量倍。",
       "notes": "已证并通过 comparator（`comparator/main.json`）。\n\n由商的泛性质（`vermaLift`），权为 \\(\\mu\\)、被 \\(\\mathfrak n^+\\) 零化的向量 \\(v\\) 给出同态 \\(M(\\mu)\\to N\\)，\\(v_\\mu^+\\mapsto v\\)。取 \\(v=S_{-\\beta}v_\\lambda^+\\) 得到非零同态；任何同态 \\(g\\) 把 \\(v_{\\lambda-\\beta}^+\\) 送到一个权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量，由[唯一性](#/item/thm-1-unique)它是 \\(S_{-\\beta}v_\\lambda^+\\) 的倍数，而 \\(v_{\\lambda-\\beta}^+\\) 生成 \\(M(\\lambda-\\beta)\\)。\n",
-      "usedBy": []
+      "usedBy": [
+        "gl-second"
+      ]
     },
     {
       "id": "thm-1-off",
@@ -1022,7 +1033,10 @@
       ],
       "summary": "若 \\(\\lambda\\) 不是 \\(\\beta\\)-atypical（\\(\\beta=\\delta_s-\\epsilon_t\\)），\\(M(\\lambda)\\) 里权为 \\(\\lambda-\\beta\\)、被 \\(\\mathfrak n^+\\) 零化的向量只有零，任何同态 \\(M(\\lambda-\\beta)\\to M(\\lambda)\\) 都是零。与 Theorem 1 合起来：这样的向量在超平面上恰为一维，在超平面外为零。",
       "notes": "已证并通过 comparator（`comparator/gl-off-hyperplane.json`，两个目标；陈述文件由控制会话写定）。内部定理对任意特征零的域成立。\n\n**论证（经典的 Casimir 论证，不用模型）。** Casimir 元 \\(\\Omega=\\sum_{i,j}(-1)^{|j|}E_{ij}E_{ji}\\)（`casGL`）与每个 \\(E_{kl}\\) 交换：\\([\\Omega,E_{kl}]\\) 展开成四个带 Kronecker 记号的二重和，两两相消（`casGL_comm`，用到符号恒等式 \\((-1)^{|k|}\\sigma(k,i,k,l)=(-1)^{|l|}\\sigma(l,i,k,l)\\)），所以 \\(\\Omega\\) 在 \\(U(\\mathfrak{gl}(m|n))\\) 的中心里（`casGL_comm_all`）。在任何模里，\\(\\Omega\\) 作用在权为 \\(\\mu\\)、被 \\(\\mathfrak n^+\\) 零化的向量上是标量 \\(H(\\mu)=\\sum_i(-1)^{|i|}\\mu_i^2+\\sum_{i<j}((-1)^{|j|}\\mu_i-(-1)^{|i|}\\mu_j)\\)（`casGL_smul_of_primitive`），于是在 \\(M(\\lambda)=U\\,v_\\lambda^+\\) 上是 \\(H(\\lambda)\\)。\\(H(\\lambda)-H(\\lambda-\\beta)=2(a_s+b_t+s-t)\\)，即 atypical 判据左边的 2 倍（`HvalGL_sub`；一次项是 \\(p\\) 与 \\(q\\) 之间位置的带号计数）。\n",
-      "usedBy": []
+      "usedBy": [
+        "gl-second",
+        "sl"
+      ]
     },
     {
       "id": "def-cor-3",
@@ -1126,6 +1140,457 @@
       ],
       "summary": "对每个权 \\(\\lambda\\)，\\(\\theta_\\beta v_\\lambda^+=S_{-\\beta}v_\\lambda^+\\)；所以 \\(\\lambda\\) 为 \\(\\beta\\)-atypical 时 \\(\\theta_\\beta v_\\lambda^+\\) 是权 \\(\\lambda-\\beta\\) 的奇异向量（Theorem 1）。",
       "notes": "已证并通过 comparator（`comparator/glshapovalov.json`，两个目标）。\\(C_k\\) 在 \\(v_\\lambda^+\\) 上作用为 \\(c_k(\\lambda)\\)，所以 \\(\\theta_\\beta v_\\lambda^+=\\sum_J d_J E_Jv_\\lambda^+\\)。推论的“唯一”照原文不成立（只能模去在每个 atypical 权上零化 \\(v_\\lambda^+\\) 的元素唯一，见勘误），没有写成 Lean。\n",
+      "usedBy": []
+    },
+    {
+      "id": "def-gl-second",
+      "title": "\\(\\mathfrak{gl}(m|n)\\) 奇位置在前的 Borel 的可信定义",
+      "paper": "论文之外（本项目论文命题 9.2）",
+      "group": "main",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "OddSingularVector.place2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 47,
+          "keyword": "def",
+          "doc": "The place of the position `i` in the order `m, …, m + n - 1, 0, …, m - 1`.",
+          "code": "def place2 (i : Idx m n) : ℕ"
+        },
+        {
+          "name": "OddSingularVector.vermaIdeal2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 51,
+          "keyword": "def",
+          "doc": "The left ideal of `U(gl(m|n))` generated by the `E_{i,j}` with `place2 i < place2 j` and by the\n`E_{i,i} - λ(E_{i,i})`.",
+          "code": "def vermaIdeal2 (lam : Idx m n → K) : Submodule (U K m n) (U K m n)"
+        },
+        {
+          "name": "OddSingularVector.Verma2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 57,
+          "keyword": "abbrev",
+          "doc": "The Verma module `M(λ)` for the order with the odd positions first.",
+          "code": "abbrev Verma2 (lam : Idx m n → K) : Type u"
+        },
+        {
+          "name": "OddSingularVector.hwv2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 60,
+          "keyword": "def",
+          "doc": "The highest weight vector of `Verma2 lam`: the class of `1`.",
+          "code": "def hwv2 (lam : Idx m n → K) : Verma2 lam"
+        },
+        {
+          "name": "OddSingularVector.IsPrimitive2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 65,
+          "keyword": "def",
+          "doc": "`v` is annihilated by `n⁺`: `E_{i,j} v = 0` whenever `place2 i < place2 j`.",
+          "code": "def IsPrimitive2 (v : M) : Prop"
+        },
+        {
+          "name": "OddSingularVector.IsSingular2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 68,
+          "keyword": "def",
+          "doc": "A singular vector for the order with the odd positions first.",
+          "code": "def IsSingular2 (v : M) : Prop"
+        },
+        {
+          "name": "OddSingularVector.Atypical2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 80,
+          "keyword": "def",
+          "doc": "`2 (λ + ρ, β) = (β, β)` for the odd positive root `β` of `E_{q,p}` (`p < m ≤ q`):\n`λ_p + λ_q + (m + n - q) - (p + 1) = 0`.",
+          "code": "def Atypical2 (lam : Idx m n → K) (p q : Idx m n) : Prop"
+        },
+        {
+          "name": "OddSingularVector.shift2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 84,
+          "keyword": "def",
+          "doc": "The weight `λ - β` for the root `β` of `E_{q,p}`: subtract `1` at `q`, add `1` at `p`.",
+          "code": "def shift2 (lam : Idx m n → K) (p q : Idx m n) : Idx m n → K"
+        },
+        {
+          "name": "OddSingularVector.cCoeff2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 89,
+          "keyword": "def",
+          "doc": "The scalar `c_r` for a position `r` strictly between `q` and `p` in the new order:\n`λ_p - λ_r - (p - r)` for `r < m` (then `r < p`), `λ_q - λ_r + (r - q - 1)` for `r ≥ m` (then `r > q`).",
+          "code": "def cCoeff2 (lam : Idx m n → K) (p q r : Idx m n) : K"
+        },
+        {
+          "name": "OddSingularVector.EJ2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 96,
+          "keyword": "def",
+          "doc": "`E_J`: the product along the list `p`, the even positions of `J` (decreasing), the odd positions of\n`J` (decreasing), `q`.",
+          "code": "def EJ2 (p q : Idx m n) (J : Finset (Idx m n)) : U K m n"
+        },
+        {
+          "name": "OddSingularVector.S2",
+          "file": "OddSingularVector/Defs/GLSecond.lean",
+          "line": 102,
+          "keyword": "def",
+          "doc": "`S2 = ∑_J d_J E_J`, the sum over the subsets `J` of the odd positions `> q` and the even positions\n`< p`.",
+          "code": "def S2 (lam : Idx m n → K) (p q : Idx m n) : U K m n"
+        }
+      ],
+      "uses": [
+        "def-uea",
+        "def-verma",
+        "def-formula"
+      ],
+      "summary": "第二个 Borel：位置按 `place2`（奇位置在前）排序，正根向量是 `place2 i < place2 j` 的 \\(E_{i,j}\\)；Verma 模、原始向量、超平面 `Atypical2` 与公式 `S2`（`S` 沿 `finAddFlip` 的拉回）。",
+      "notes": "可信文件由控制会话写定（2026-11-24），此后冻结；[陈述](#/item/gl-second)已证并通过 comparator。\n",
+      "usedBy": [
+        "gl-second"
+      ]
+    },
+    {
+      "id": "gl-second",
+      "title": "\\(\\mathfrak{gl}(m|n)\\) 的第二个 Borel：奇异向量、唯一、\\(\\mathrm{Hom}=\\mathbb C\\)、超平面外为零",
+      "paper": "论文之外（本项目论文命题 9.2）",
+      "group": "main",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.hwv2_ne_zero",
+        "OddSingularVector.gl2_weight",
+        "OddSingularVector.gl2_singular",
+        "OddSingularVector.gl2_unique",
+        "OddSingularVector.gl2_hom",
+        "OddSingularVector.gl2_off",
+        "OddSingularVector.gl2_hom_off",
+        "OddSingularVector.gl2_atypical_iff",
+        "OddSingularVector.gl2_parity_swap"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.hwv2_ne_zero",
+          "file": "Challenge/GlSecond.lean",
+          "line": 31,
+          "keyword": "theorem",
+          "doc": "The Verma module for the order with the odd positions first is not zero.",
+          "code": "theorem hwv2_ne_zero {m n : ℕ} (lam : Idx m n → ℂ) : hwv2 lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.gl2_weight",
+          "file": "Challenge/GlSecond.lean",
+          "line": 35,
+          "keyword": "theorem",
+          "doc": "`S2 v_λ⁺` has weight `λ - β` (for every `λ`).",
+          "code": "theorem gl2_weight {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) :\n    HasWeight ℂ (shift2 lam p q) (S2 lam p q • hwv2 lam)"
+        },
+        {
+          "name": "OddSingularVector.gl2_singular",
+          "file": "Challenge/GlSecond.lean",
+          "line": 41,
+          "keyword": "theorem",
+          "doc": "**On the hyperplane `S2 v_λ⁺` is a singular vector of weight `λ - β`.**",
+          "code": "theorem gl2_singular {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : Atypical2 lam p q) :\n    IsSingular2 ℂ m n (S2 lam p q • hwv2 lam) ∧\n      HasWeight ℂ (shift2 lam p q) (S2 lam p q • hwv2 lam)"
+        },
+        {
+          "name": "OddSingularVector.gl2_unique",
+          "file": "Challenge/GlSecond.lean",
+          "line": 49,
+          "keyword": "theorem",
+          "doc": "**On the hyperplane every vector of weight `λ - β` annihilated by `n⁺` is a multiple of\n`S2 v_λ⁺`.**",
+          "code": "theorem gl2_unique {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : Atypical2 lam p q) (w : Verma2 lam)\n    (hw : IsPrimitive2 ℂ m n w) (hwt : HasWeight ℂ (shift2 lam p q) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (U ℂ m n) c • (S2 lam p q • hwv2 lam)"
+        },
+        {
+          "name": "OddSingularVector.gl2_hom",
+          "file": "Challenge/GlSecond.lean",
+          "line": 56,
+          "keyword": "theorem",
+          "doc": "**`Hom_g(M(λ - β), M(λ)) = ℂ` on the hyperplane.**",
+          "code": "theorem gl2_hom {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : Atypical2 lam p q) :\n    ∃ f : Verma2 (shift2 lam p q) →ₗ[U ℂ m n] Verma2 lam, f ≠ 0 ∧\n      ∀ g : Verma2 (shift2 lam p q) →ₗ[U ℂ m n] Verma2 lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (U ℂ m n) c • f x"
+        },
+        {
+          "name": "OddSingularVector.gl2_off",
+          "file": "Challenge/GlSecond.lean",
+          "line": 64,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane there is no non-zero vector of weight `λ - β` annihilated by `n⁺`.",
+          "code": "theorem gl2_off {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : ¬ Atypical2 lam p q) (w : Verma2 lam)\n    (hw : IsPrimitive2 ℂ m n w) (hwt : HasWeight ℂ (shift2 lam p q) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.gl2_hom_off",
+          "file": "Challenge/GlSecond.lean",
+          "line": 70,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane `Hom_g(M(λ - β), M(λ)) = 0`.",
+          "code": "theorem gl2_hom_off {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : ¬ Atypical2 lam p q)\n    (f : Verma2 (shift2 lam p q) →ₗ[U ℂ m n] Verma2 lam) : f = 0"
+        },
+        {
+          "name": "OddSingularVector.gl2_atypical_iff",
+          "file": "Challenge/GlSecond.lean",
+          "line": 77,
+          "keyword": "theorem",
+          "doc": "The hyperplane of `Defs/GLSecond.lean` is the hyperplane of Liu–Luo–Wang for `gl(n|m)`, and `place2` is\n`finAddFlip`.",
+          "code": "theorem gl2_atypical_iff {m n : ℕ} (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) :\n    (∀ i : Idx m n, place2 i = ((finAddFlip i : Idx n m) : ℕ)) ∧\n      (Atypical2 lam p q ↔\n        Atypical (fun i : Idx n m => lam (finAddFlip i)) (finAddFlip q) (finAddFlip p))"
+        },
+        {
+          "name": "OddSingularVector.gl2_parity_swap",
+          "file": "Challenge/GlSecond.lean",
+          "line": 86,
+          "keyword": "theorem",
+          "doc": "**Proposition 9.2**: exchanging the parities identifies `gl(m|n)`, with the odd positions first, with\n`gl(n|m)` and its distinguished Borel subalgebra.",
+          "code": "theorem gl2_parity_swap (m n : ℕ) :\n    ∃ Φ : U ℂ m n ≃ₐ[ℂ] U ℂ n m,\n      (∀ i j : Idx m n, Φ (E ℂ i j) = E ℂ (finAddFlip i) (finAddFlip j)) ∧\n      (∀ (lam : Idx m n → ℂ) (x : U ℂ m n),\n        x ∈ vermaIdeal2 lam ↔ Φ x ∈ vermaIdeal (fun i : Idx n m => lam (finAddFlip i))) ∧\n      (∀ (lam : Idx m n → ℂ) (p q : Idx m n), (p : ℕ) < m → m ≤ (q : ℕ) →\n        Φ (S2 lam p q)\n          = S (fun i : Idx n m => lam (finAddFlip i)) (finAddFlip q) (finAddFlip p))"
+        },
+        {
+          "name": "OddSingularVector.phiEquivGl2",
+          "file": "OddSingularVector/GlSecond/Iso.lean",
+          "line": 110,
+          "keyword": "def",
+          "doc": "**The isomorphism `U(gl(m|n)) ≃ U(gl(n|m))`.**",
+          "code": "noncomputable def phiEquivGl2 : U K m n ≃ₐ[K] U K n m"
+        },
+        {
+          "name": "OddSingularVector.mem_vermaIdeal2_iff_Gl2",
+          "file": "OddSingularVector/GlSecond/Verma.lean",
+          "line": 155,
+          "keyword": "theorem",
+          "doc": "**The left ideals correspond.**",
+          "code": "theorem mem_vermaIdeal2_iff_Gl2 (hl : ∀ i, lam' (finAddFlip i) = lam i) (x : U K m n) :\n    x ∈ vermaIdeal2 lam ↔ phiGl2 K m n x ∈ vermaIdeal lam'"
+        },
+        {
+          "name": "OddSingularVector.phiGl2_S2",
+          "file": "OddSingularVector/GlSecond/Formula.lean",
+          "line": 148,
+          "keyword": "theorem",
+          "doc": "**`φ(S2 λ p q) = S λ' p' q'`.**",
+          "code": "theorem phiGl2_S2 (lam : Idx m n → K) {p q : Idx m n} (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ)) :\n    phiGl2 K m n (S2 lam p q)\n      = S (fun i : Idx n m => lam (finAddFlip i)) (finAddFlip q) (finAddFlip p)"
+        },
+        {
+          "name": "OddSingularVector.atypical2_iff_Gl2",
+          "file": "OddSingularVector/GlSecond/Formula.lean",
+          "line": 166,
+          "keyword": "theorem",
+          "doc": "The hyperplanes correspond.",
+          "code": "theorem atypical2_iff_Gl2 (lam : Idx m n → K) {p q : Idx m n} (hp : (p : ℕ) < m)\n    (hq : m ≤ (q : ℕ)) :\n    Atypical2 lam p q\n      ↔ Atypical (fun i : Idx n m => lam (finAddFlip i)) (finAddFlip q) (finAddFlip p)"
+        }
+      ],
+      "uses": [
+        "def-gl-second",
+        "thm-1-singular",
+        "thm-1-unique",
+        "thm-1-hom",
+        "thm-1-off"
+      ],
+      "summary": "奇位置在前的 Borel：\\(S_2v_\\lambda^+\\) 非零、权 \\(\\lambda-\\beta\\)，超平面上是唯一的奇异向量、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零、\\(\\mathrm{Hom}=0\\)。",
+      "notes": "已证并通过 comparator（`comparator/gl-second.json`，9 个目标）。沿 `finAddFlip` 的同构 \\(U(\\mathfrak{gl}(m|n))\\cong U(\\mathfrak{gl}(n|m))\\) 把 Verma 理想、`S2`、超平面送到第一个 Borel 的，已认证的 Theorem 1 搬过来（`OddSingularVector/GlSecond/`，子代理写成）。\n",
+      "usedBy": []
+    },
+    {
+      "id": "def-sl",
+      "title": "\\(\\mathfrak{sl}(m|n)\\)（\\(m\\ne n\\)）的可信定义",
+      "paper": "论文之外（本项目论文命题 9.3）",
+      "group": "main",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "OddSingularVector.Usl",
+          "file": "OddSingularVector/Defs/SL.lean",
+          "line": 42,
+          "keyword": "def",
+          "doc": "The subalgebra of `U(gl(m|n))` generated by the `E_{i,j}` with `i ≠ j`, i.e. by `sl(m|n)`.",
+          "code": "def Usl : Subalgebra K (U K m n)"
+        },
+        {
+          "name": "OddSingularVector.par",
+          "file": "OddSingularVector/Defs/SL.lean",
+          "line": 48,
+          "keyword": "def",
+          "doc": "The sign `(-1)^{|i|+|j|}`: `1` when the positions `i` and `j` have the same parity, `-1` otherwise.",
+          "code": "def par (i j : Idx m n) : K"
+        },
+        {
+          "name": "OddSingularVector.hsl",
+          "file": "OddSingularVector/Defs/SL.lean",
+          "line": 51,
+          "keyword": "def",
+          "doc": "The diagonal matrix `E_{i,i} - (-1)^{|i|+|j|} E_{j,j}` of supertrace zero.",
+          "code": "def hsl (i j : Idx m n) : U K m n"
+        },
+        {
+          "name": "OddSingularVector.vermaIdealSl",
+          "file": "OddSingularVector/Defs/SL.lean",
+          "line": 56,
+          "keyword": "def",
+          "doc": "The left ideal of `Usl` generated by the `E_{i,j}`, `i < j`, and by the `hsl i j - λ(hsl i j)`.",
+          "code": "def vermaIdealSl (lam : Idx m n → K) : Submodule (Usl K m n) (Usl K m n)"
+        },
+        {
+          "name": "OddSingularVector.VermaSl",
+          "file": "OddSingularVector/Defs/SL.lean",
+          "line": 63,
+          "keyword": "abbrev",
+          "doc": "The Verma module of `sl(m|n)` of highest weight the restriction of `λ`.",
+          "code": "abbrev VermaSl (lam : Idx m n → K) : Type u"
+        },
+        {
+          "name": "OddSingularVector.hwvSl",
+          "file": "OddSingularVector/Defs/SL.lean",
+          "line": 66,
+          "keyword": "def",
+          "doc": "The highest weight vector of `VermaSl lam`: the class of `1`.",
+          "code": "def hwvSl (lam : Idx m n → K) : VermaSl lam"
+        },
+        {
+          "name": "OddSingularVector.IsPrimitiveSl",
+          "file": "OddSingularVector/Defs/SL.lean",
+          "line": 71,
+          "keyword": "def",
+          "doc": "`v` is annihilated by `n⁺`: by the `E_{i,j}` with `i < j`.",
+          "code": "def IsPrimitiveSl (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.HasWeightSl",
+          "file": "OddSingularVector/Defs/SL.lean",
+          "line": 77,
+          "keyword": "def",
+          "doc": "`v` has the weight `μ` restricted to `h'`: `hsl i j` acts on `v` by `μ_i - (-1)^{|i|+|j|} μ_j`.",
+          "code": "def HasWeightSl (mu : Idx m n → K) (v : V) : Prop"
+        }
+      ],
+      "uses": [
+        "def-uea",
+        "def-verma"
+      ],
+      "summary": "`Usl` 是 \\(U(\\mathfrak{gl}(m|n))\\) 中由 \\(E_{i,j}\\)（\\(i\\ne j\\)）生成的子代数；Cartan 元 \\(h_{ij}=E_{ii}-(\\pm1)E_{jj}\\)；Verma 模、原始向量、权。",
+      "notes": "可信文件由控制会话写定（2026-11-24），此后冻结；[陈述](#/item/sl)已证并通过 comparator。`Usl` 与 \\(U(\\mathfrak{sl}(m|n))\\) 的等同（\\(m\\ne n\\) 时 \\(U(\\mathfrak{gl})=U(\\mathfrak{sl})\\otimes K[I]\\)）没有形式化。\n",
+      "usedBy": [
+        "sl"
+      ]
+    },
+    {
+      "id": "sl",
+      "title": "\\(\\mathfrak{sl}(m|n)\\)（\\(m\\ne n\\)）：Verma 模的限制同构、奇异向量、唯一、Hom",
+      "paper": "论文之外（本项目论文命题 9.3）",
+      "group": "main",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.hsl_mem_Usl",
+        "OddSingularVector.S_mem_Usl",
+        "OddSingularVector.sl_restriction",
+        "OddSingularVector.hwvSl_ne_zero",
+        "OddSingularVector.sl_singular",
+        "OddSingularVector.sl_hom",
+        "OddSingularVector.sl_off",
+        "OddSingularVector.sl_hom_off"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.hsl_mem_Usl",
+          "file": "Challenge/Sl.lean",
+          "line": 27,
+          "keyword": "theorem",
+          "doc": "The diagonal matrices `E_{i,i} - (-1)^{|i|+|j|} E_{j,j}` lie in `Usl`.",
+          "code": "theorem hsl_mem_Usl {m n : ℕ} (i j : Idx m n) : hsl ℂ i j ∈ Usl ℂ m n"
+        },
+        {
+          "name": "OddSingularVector.S_mem_Usl",
+          "file": "Challenge/Sl.lean",
+          "line": 31,
+          "keyword": "theorem",
+          "doc": "The element `S` of Liu–Luo–Wang lies in `Usl`.",
+          "code": "theorem S_mem_Usl {m n : ℕ} (p q : Idx m n) (hpq : p ≠ q) (lam : Idx m n → ℂ) :\n    S lam p q ∈ Usl ℂ m n"
+        },
+        {
+          "name": "OddSingularVector.sl_restriction",
+          "file": "Challenge/Sl.lean",
+          "line": 37,
+          "keyword": "theorem",
+          "doc": "**For `m ≠ n` the Verma module of `gl(m|n)`, restricted to `sl(m|n)`, is the Verma module of\n`sl(m|n)`.**",
+          "code": "theorem sl_restriction {m n : ℕ} (hmn : m ≠ n) (lam : Idx m n → ℂ) :\n    ∃ e : VermaSl lam ≃ₗ[Usl ℂ m n] Verma lam, e (hwvSl lam) = hwv lam"
+        },
+        {
+          "name": "OddSingularVector.hwvSl_ne_zero",
+          "file": "Challenge/Sl.lean",
+          "line": 42,
+          "keyword": "theorem",
+          "doc": "The Verma module of `sl(m|n)` is not zero.",
+          "code": "theorem hwvSl_ne_zero {m n : ℕ} (hmn : m ≠ n) (lam : Idx m n → ℂ) : hwvSl lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.sl_singular",
+          "file": "Challenge/Sl.lean",
+          "line": 47,
+          "keyword": "theorem",
+          "doc": "**On the hyperplane the singular vectors of weight `λ - β` of the Verma module of `sl(m|n)` form the\nline spanned by `S v_λ⁺`.**",
+          "code": "theorem sl_singular {m n : ℕ} (hmn : m ≠ n) (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : Atypical lam p q) :\n    ∃ x : Usl ℂ m n, (x : U ℂ m n) = S lam p q ∧ x • hwvSl lam ≠ 0 ∧\n      IsPrimitiveSl ℂ m n (x • hwvSl lam) ∧ HasWeightSl ℂ (shift lam p q) (x • hwvSl lam) ∧\n      ∀ w : VermaSl lam, IsPrimitiveSl ℂ m n w → HasWeightSl ℂ (shift lam p q) w →\n        ∃ c : ℂ, w = algebraMap ℂ (Usl ℂ m n) c • (x • hwvSl lam)"
+        },
+        {
+          "name": "OddSingularVector.sl_hom",
+          "file": "Challenge/Sl.lean",
+          "line": 56,
+          "keyword": "theorem",
+          "doc": "**`Hom_{sl(m|n)}(M(λ - β), M(λ)) = ℂ` on the hyperplane.**",
+          "code": "theorem sl_hom {m n : ℕ} (hmn : m ≠ n) (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : Atypical lam p q) :\n    ∃ f : VermaSl (shift lam p q) →ₗ[Usl ℂ m n] VermaSl lam, f ≠ 0 ∧\n      ∀ g : VermaSl (shift lam p q) →ₗ[Usl ℂ m n] VermaSl lam,\n        ∃ c : ℂ, ∀ x, g x = algebraMap ℂ (Usl ℂ m n) c • f x"
+        },
+        {
+          "name": "OddSingularVector.sl_off",
+          "file": "Challenge/Sl.lean",
+          "line": 64,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane there is no non-zero vector of weight `λ - β` annihilated by `n⁺`.",
+          "code": "theorem sl_off {m n : ℕ} (hmn : m ≠ n) (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : ¬ Atypical lam p q) (w : VermaSl lam)\n    (hw : IsPrimitiveSl ℂ m n w) (hwt : HasWeightSl ℂ (shift lam p q) w) : w = 0"
+        },
+        {
+          "name": "OddSingularVector.sl_hom_off",
+          "file": "Challenge/Sl.lean",
+          "line": 70,
+          "keyword": "theorem",
+          "doc": "Off the hyperplane `Hom_{sl(m|n)}(M(λ - β), M(λ)) = 0`.",
+          "code": "theorem sl_hom_off {m n : ℕ} (hmn : m ≠ n) (p q : Idx m n) (hp : (p : ℕ) < m) (hq : m ≤ (q : ℕ))\n    (lam : Idx m n → ℂ) (hlam : ¬ Atypical lam p q)\n    (f : VermaSl (shift lam p q) →ₗ[Usl ℂ m n] VermaSl lam) : f = 0"
+        },
+        {
+          "name": "OddSingularVector.contrSl",
+          "file": "OddSingularVector/Sl/Basic.lean",
+          "line": 207,
+          "keyword": "def",
+          "doc": "The contraction `U → U`: `E_{i,j} ↦ E_{i,j} - δ_{i,j} cSl i • (I - ∑_k λ_k)`.",
+          "code": "noncomputable def contrSl (lam : Idx m n → K) : U K m n →ₐ[K] U K m n"
+        },
+        {
+          "name": "OddSingularVector.sub_contrSl",
+          "file": "OddSingularVector/Sl/Basic.lean",
+          "line": 264,
+          "keyword": "theorem",
+          "doc": "`x - contrSl lam x` is a left multiple of `T`.",
+          "code": "theorem sub_contrSl (lam : Idx m n → K) (x : U K m n) :\n    ∃ a : U K m n, x - contrSl lam x = a * TSl lam"
+        },
+        {
+          "name": "OddSingularVector.slVermaEquiv",
+          "file": "OddSingularVector/Sl/Verma.lean",
+          "line": 240,
+          "keyword": "def",
+          "doc": "**`VermaSl lam ≅ Verma lam` as `Usl`-modules** (`m ≠ n`).",
+          "code": "noncomputable def slVermaEquiv (hD : (m : K) ≠ n) (lam : Idx m n → K) :\n    VermaSl lam ≃ₗ[Usl K m n] Verma lam"
+        },
+        {
+          "name": "OddSingularVector.hasWeight_of_hsl_sl",
+          "file": "OddSingularVector/Sl/Verma.lean",
+          "line": 71,
+          "keyword": "theorem",
+          "doc": "A vector on which `I` acts by `σ = ∑ μ` and each `hsl i j` acts by `μ_i - (-1)^{|i|+|j|} μ_j` has\nweight `μ` (`m ≠ n`).",
+          "code": "theorem hasWeight_of_hsl_sl (hD : (m : K) ≠ n) {mu : Idx m n → K} {w : M} {σ : K}\n    (hI : idSl K m n • w = σ • w) (hσ : ∑ k, mu k = σ)\n    (hh : ∀ i j : Idx m n, hsl K i j • w = (mu i - par K i j * mu j) • w) :\n    HasWeight K mu w"
+        }
+      ],
+      "uses": [
+        "def-sl",
+        "thm-1-singular",
+        "thm-1-unique",
+        "thm-1-off"
+      ],
+      "summary": "\\(\\mathfrak{gl}\\) 的 Verma 模限制到 `Usl` 就是 \\(\\mathfrak{sl}\\) 的 Verma 模（`sl_restriction`）；\\(S_{-\\beta}\\in\\) `Usl`；超平面上奇异向量一维、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零、\\(\\mathrm{Hom}=0\\)。",
+      "notes": "已证并通过 comparator（`comparator/sl.json`，8 个目标）。不用 PBW：把 \\(I=\\sum E_{kk}\\) 换成标量的收缩 \\(r:U\\to\\) `Usl` 给出限制同构，再由 Theorem 1 得到其余（`OddSingularVector/Sl/`，子代理写成）。`Solution/Sl.lean` 在 `sl_restriction` 前加了 `attribute [-instance] DFinsupp.instEquivLikeLinearEquiv in`：Mathlib 的一个重复实例会让该陈述与 Challenge 的逐项不同；去掉后陈述逐字相同，comparator 照常严格比对。`Usl` 与 \\(U(\\mathfrak{sl}(m|n))\\) 的等同没有形式化。\n",
       "usedBy": []
     },
     {
@@ -5236,7 +5701,9 @@
       ],
       "summary": "\\(F(4)\\)、区分 Borel（表 3 第 (i) 行）、八个奇正根 \\(\\beta=\\tfrac12(\\delta\\pm\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3)\\)：超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
       "notes": "已证并通过 comparator（`comparator/f4.json`，4 个目标）。内部定理对任意特征零的域成立（`f4_singular_K`、`f4_off_K`）。证明在 `OddSingularVector/F4/`（42 个文件、约 15900 行），做法同 \\(G(3)\\)；逐根的计算是项目脚本 `scripts/exceptional/gen_f4_cert.py` 生成的证书，由 Lean 核对。不含定义 8.6 的显式公式（其中三个根上它在一张超平面上为零，命题 8.10(c)），陈述只说奇异向量的空间是一维的。\n\n**括号表与模型（`genF_mul`、`spinF_eq`、`adF_bracket`、`repF_low_indep`）。** 有理结构常数表 `bcF`（分母 2）；\\(UF4\\) 里 \\(xy=\\pm yx+\\sum_z c_{xy}^z z\\) 由 `RelF` 的存在式关系推出（\\(\\mathfrak{so}(7)\\) 内对给定的系数核对矩阵等式，奇奇对给定的系数核对迹条件）；旋量表示的矩阵经显式等价 \\(\\Lambda(\\mathbb C^3)\\simeq\\mathrm{Fin}\\,8\\) 化为整数表由内核核对。超雅可比恒等式由内核逐对 `decide`。伴随表示把 \\(F(4)\\) 放进 \\(\\mathfrak{gl}(24|16)\\)（基按高度排序，Borel 上三角），`Model/` 的 Fock 模型限制过来；降生成元的算子与 \\(\\lambda\\) 无关。\n\n**PBW（`pbwF_span_deg1`、`linearIndependent_QuF`、`linearIndependent_VQuF`）。** \\(\\delta\\)-次数 \\(0\\) 与 \\(-1\\) 的权空间分别由 \\(y^nv\\) 与 \\(V_s^-y^nv\\) 张成（\\(y^n\\) 是 \\(\\mathfrak{so}(7)\\) 九个负根向量按高度的有序单项式，\\(V_s^-\\) 是八个奇降生成元）；这些向量线性无关（在模型里看首项）。\n\n**逐根的证书（`CertR0`–`CertR7`、`MainR0`–`MainR7`）。** 权空间 \\(\\lambda-\\beta\\) 的维数是 1、2、4、7、8、14、26、42（按 `s` 的字典序，`false` 在前；42 对应 \\(\\tfrac12(\\delta+\\epsilon_1+\\epsilon_2+\\epsilon_3)\\)）。对每个根：\\(E_1=T_{01}\\)、\\(E_2=T_{12}\\)、\\(E_3=R^+_2\\)（\\(\\mathfrak{so}(7)\\) 的单根向量）与奇单根向量 \\(e_*\\) 在基上的作用，用 410 条括号引理正规排序；向量 \\(W(\\lambda)v\\)（系数是 \\(\\lambda\\) 的多项式，有一个系数是 1）对每个 \\(\\lambda\\) 被 \\(E_1,E_2,E_3\\) 零化，且 \\(e_*W(\\lambda)v=(2(\\lambda+\\rho,\\beta)-(\\beta,\\beta))\\,U(\\lambda)v\\)，\\(U(\\lambda)v\\) 有非零常数系数 \\(1/4\\)；\\(E_1,E_2,E_3\\) 的方程组有常数非零的 \\((N-1)\\) 阶子式（命题 8.10(c) 的三个根也是：子式为 \\(1\\)、\\(-4\\)、\\(12\\)），所以被它们零化的权 \\(\\lambda-\\beta\\) 向量都是 \\(W(\\lambda)v\\) 的倍数（`linear_combination` 消元）。正生成元由 \\(E_1,E_2,E_3,e_*\\) 的括号生成（`primF_of_simple`，14 步）。权空间只含所列的字：指数满足的整数线性方程用 `omega` 分情形。\n\n**组装。** 超平面上 \\(W(\\lambda)v\\ne0\\)（线性无关）、被 \\(\\mathfrak n^+\\) 零化，并张成；超平面外由唯一性与 \\(e_*\\) 得零；\\(\\mathrm{Hom}\\) 由 Verma 模的泛性质（`homF_eq_of_span`、`hom_eq_zero_of_primitiveF`）。\n",
-      "usedBy": []
+      "usedBy": [
+        "f4-div"
+      ]
     },
     {
       "id": "def-g3-formula",
@@ -5455,7 +5922,8 @@
       "summary": "\\(\\mathfrak{so}(7)\\) 对旋量模（即 \\(\\mathfrak g_{-1}\\)）的迹型的 Casimir 元 `casB7`，特征值 `cvalF`，\\(U(-\\beta)\\) 的可判定描述 `inUF`，`WF`，命题 8.10(c) 的一次式 `linB7`。",
       "notes": "定义与陈述经控制会话逐行审过（2026-11-23），此后冻结；[陈述](#/item/f4-formula)已证并通过 comparator。对照脚本 `scripts/exceptional/formula_defs_check.py`：八个根的 \\(U(-\\beta)\\)、\\(c\\) 的值与 `computations/exceptional/results/F4-i.json` 一致（五个根 \\(c\\) 为非零常数，三个根 \\(c=\\pm2(\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)\\)）。\n",
       "usedBy": [
-        "f4-formula"
+        "f4-formula",
+        "f4-div"
       ]
     },
     {
@@ -5537,6 +6005,85 @@
       ],
       "summary": "`casB7` 与 \\(\\mathfrak{so}(7)\\) 交换、作用为 `cvalF μ`；八个奇正根：权是 \\(\\lambda-\\beta\\)，超平面上被 \\(\\mathfrak n^+\\) 零化；命题 8.10(b) 的五个根处处非零；8.10(c) 的三个根恰在 \\((\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)=0\\) 时为零；超平面上非零处张成。",
       "notes": "已证并通过 comparator（`comparator/f4-formula.json`，7 个目标）。内部定理对任意特征零的域成立。\n\n**做法。** 同 \\(G(3)\\)：`casB7` 与 \\(\\mathfrak{so}(7)\\) 交换、在最高权向量上作用为 `cvalF`；对每个根 \\(W(\\lambda)v_\\lambda=c(\\lambda)\\cdot\\)`WF_r`（`WF_smul_r`），五个根 \\(c=\\pm1\\)，三个根 \\(c=\\pm2(\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)\\)（与 `F4-i.json` 相同），于是这三个根上 \\(W\\) 恰在该超平面上为零（命题 8.10(c)；导数陈述不在此）。证明在 `OddSingularVector/F4/Form*.lean`，由 `scripts/exceptional/gen_formula_f4.py` 生成。\n",
+      "usedBy": [
+        "f4-div"
+      ]
+    },
+    {
+      "id": "f4-div",
+      "title": "\\(F(4)\\) (i) 三个根：\\(W=(\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)\\cdot v(\\lambda)\\)，\\(v\\) 是处处非零的多项式族，超平面上被 \\(\\mathfrak n^+\\) 零化",
+      "paper": "论文之外（本项目论文定理 8.9(b)、命题 8.10(c)）",
+      "group": "exceptional",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.f4W_div"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.f4W_div",
+          "file": "Challenge/F4Div.lean",
+          "line": 35,
+          "keyword": "theorem",
+          "doc": "**`W(λ) v_λ⁺ = (λ + ρ_{so(7)}, β̄) · v(λ)`** with `v(λ)` a polynomial family in `U(n⁻) v_λ⁺`, never zero,\nof weight `λ - β`, and annihilated by `n⁺` on the hyperplane `2 (λ + ρ, β) = (β, β)`.",
+          "code": "theorem f4W_div (s : SpinF) (hs : s 0 = true ∧ (s 1 = true ∨ s 2 = true)) :\n    ∃ (k : ℕ) (u : Fin k → UF4 ℂ) (P : Fin k → MvPolynomial (Fin 4) ℂ),\n      (∀ j, u j ∈ UminusF ℂ) ∧\n      ∀ lam : Fin 4 → ℂ,\n        WF ℂ lam s • hwvF lam\n            = algebraMap ℂ (UF4 ℂ) (linB7 ℂ lam s)\n              • ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam) ∧\n          (∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam ≠ 0 ∧\n          HasWeightF (shiftF lam s) ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam) ∧\n          (AtypicalF lam s →\n            IsPrimitiveF ℂ ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam))"
+        },
+        {
+          "name": "OddSingularVector.IsNegF",
+          "file": "OddSingularVector/Defs/F4Div.lean",
+          "line": 18,
+          "keyword": "def",
+          "doc": "The negative generators of `F(4)` for the distinguished Borel subalgebra.",
+          "code": "def IsNegF : GenF → Prop\n  | .G (.T a b) => b < a\n  | .G (.P _ _ _) => False\n  | .G (.Q _ _ _) => True\n  | .G (.Rp _) => False\n  | .G (.Rm _) => True\n  | .E => False\n  | .F => True\n  | .H => False\n  | .V _ d => d = true"
+        },
+        {
+          "name": "OddSingularVector.UminusF",
+          "file": "OddSingularVector/Defs/F4Div.lean",
+          "line": 30,
+          "keyword": "def",
+          "doc": "`U(n⁻)`: the subalgebra generated by the negative generators.",
+          "code": "def UminusF (K : Type u) [Field K] : Subalgebra K (UF4 K)"
+        },
+        {
+          "name": "OddSingularVector.f4W_div_F4Div",
+          "file": "OddSingularVector/F4/DivMain.lean",
+          "line": 11,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem f4W_div_F4Div (s : SpinF) (hs : s 0 = true ∧ (s 1 = true ∨ s 2 = true)) :\n    ∃ (k : ℕ) (u : Fin k → UF4 ℂ) (P : Fin k → MvPolynomial (Fin 4) ℂ),\n      (∀ j, u j ∈ UminusF ℂ) ∧\n      ∀ lam : Fin 4 → ℂ,\n        WF ℂ lam s • hwvF lam\n            = algebraMap ℂ (UF4 ℂ) (linB7 ℂ lam s)\n              • ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam) ∧\n          (∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam ≠ 0 ∧\n          HasWeightF (shiftF lam s) ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam) ∧\n          (AtypicalF lam s →\n            IsPrimitiveF ℂ ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam))"
+        },
+        {
+          "name": "OddSingularVector.sumF4Div5",
+          "file": "OddSingularVector/F4/DivR5.lean",
+          "line": 106,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem sumF4Div5 (lam : Fin 4 → ℂ) :\n    (∑ j, MvPolynomial.eval lam (polysF4Div5 j) • unitsF4Div5 j) • hwvF lam\n      = (-2 : ℂ) • WF_5 lam (hwvF lam)"
+        },
+        {
+          "name": "OddSingularVector.memF4Div5",
+          "file": "OddSingularVector/F4/DivR5.lean",
+          "line": 103,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem memF4Div5 (j : Fin 14) : unitsF4Div5 j ∈ UminusF ℂ"
+        },
+        {
+          "name": "OddSingularVector.divF4Div5",
+          "file": "OddSingularVector/F4/DivR5.lean",
+          "line": 131,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem divF4Div5 : ∃ (k : ℕ) (u : Fin k → UF4 ℂ) (P : Fin k → MvPolynomial (Fin 4) ℂ),\n      (∀ j, u j ∈ UminusF ℂ) ∧\n      ∀ lam : Fin 4 → ℂ,\n        WF ℂ lam ![true, false, true] • hwvF lam\n            = algebraMap ℂ (UF4 ℂ) (linB7 ℂ lam ![true, false, true])\n              • ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam) ∧\n          (∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam ≠ 0 ∧\n          HasWeightF (shiftF lam ![true, false, true]) ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam) ∧\n          (AtypicalF lam ![true, false, true] →\n            IsPrimitiveF ℂ ((∑ j, MvPolynomial.eval lam (P j) • u j) • hwvF lam))"
+        }
+      ],
+      "uses": [
+        "def-f4-formula",
+        "f4-formula",
+        "f4"
+      ],
+      "summary": "存在 \\(U(\\mathfrak n^-)\\) 中有限个 \\(u_j\\) 与多项式 \\(P_j\\)，对每个 \\(\\lambda\\)：\\(W(\\lambda)v_\\lambda^+=\\mathrm{linB7}\\cdot v(\\lambda)\\)，\\(v(\\lambda)=(\\sum P_j(\\lambda)u_j)v_\\lambda^+\\ne0\\)，权 \\(\\lambda-\\beta\\)，超平面上被 \\(\\mathfrak n^+\\) 零化（含 linB7 = 0 处）。",
+      "notes": "已证并通过 comparator（`comparator/f4-div.json`，1 个目标）。\\(v(\\lambda)\\) 是已认证的 \\(W_r\\) 的常数倍（子代理写成）。认证的是 \\(W\\) = 线性型·\\(v(\\lambda)\\) 与 \\(v(\\lambda)\\) 的性质；“沿 \\(\\beta\\) 的导数等于 \\(\\tfrac34 v(\\lambda)\\)”由它用莱布尼茨法则在纸面上得到，没有单独写成 Lean 陈述。\n",
       "usedBy": []
     },
     {
@@ -5861,7 +6408,8 @@
       "summary": "单根 \\(\\tfrac12(\\epsilon_1-\\epsilon_2-\\epsilon_3-\\delta),\\ \\delta,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3\\)：偶正根同第 (i) 行，奇正根是 \\(s_0=\\) `true` 的 \\(V_{s,d}\\)；\\(\\rho=(1/2,3/2,1/2,1)\\)；超平面一般形式。",
       "notes": "定义与陈述经控制会话逐行审过（2026-11-23），未作改动，此后冻结；[陈述](#/item/f4-ii)已证并通过 comparator。对照脚本 `scripts/exceptional/f4ii_check.py`：正根系、单根、\\(\\rho\\)、八个超平面与 `computations/exceptional/results/F4-ii.json` 一致；968 对 \\((\\beta,\\lambda)\\)（271 对在超平面上）超平面上奇异向量一维、外面为零（权空间维数 1、2、2、4、4、7、8、14）；错的 \\(\\rho\\) 被查出。\n",
       "usedBy": [
-        "f4-ii"
+        "f4-ii",
+        "def-f4ii-formula"
       ]
     },
     {
@@ -6036,6 +6584,173 @@
       ],
       "summary": "\\(F(4)\\)、表 3 第 (ii) 行的 Borel（单根 \\(\\tfrac12(\\epsilon_1-\\epsilon_2-\\epsilon_3-\\delta),\\ \\delta,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3\\)）、八个奇正根 \\(\\beta=\\tfrac12(\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3\\pm\\delta)\\)：超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
       "notes": "已证并通过 comparator（`comparator/f4ii.json`，4 个目标）。内部定理对任意特征零的域成立（`f4ii_singular_K`、`f4ii_off_K`）。证明在 `OddSingularVector/F4ii/`（30 个文件，约 10000 行），建在 `F4/` 之上：代数、括号表、`UF4` 里的括号与超 Jacobi 恒等式与正根系无关，照用；新的是按第 (ii) 行的高度排列的位置与伴随矩阵的三角性（`Table`、`Struct`）、这些位置上的 \\(\\mathfrak{gl}(24|16)\\) Fock 模型（`Model`）、按 \\(\\epsilon_1\\) 系数分次的 PBW（`PBW*`：权空间 \\(\\lambda-\\beta\\) 由一个奇降字母 `V ![false, b₁, b₂] d` 乘 \\(\\mathfrak{so}(5)\\) 的负根向量与 \\(F\\) 的单项式张成，且线性无关）。逐根的计算是项目脚本 `scripts/exceptional/gen_f4ii_cert.py` 生成的证书（`CertBr0`–`CertBr3` 的 296 条括号引理、`CertPrim`、`CertR0`–`CertR7`、`MainR0`–`MainR7`、`Main`），由 Lean 检查：单根向量 \\(E\\)、`T 1 2`、`Rp 2` 与奇单根向量 `V ![true, false, false] true` 在权空间（维数 2, 1, 4, 2, 8, 4, 14, 7）上的作用，八个根的 \\((N-1)\\) 阶子式都是非零常数。模型层与 PBW 层由子代理照 `F4/` 改写。不含该行定义 8.6 的公式。\n",
+      "usedBy": [
+        "f4ii-formula"
+      ]
+    },
+    {
+      "id": "def-f4ii-formula",
+      "title": "\\(F(4)\\) 第 (ii) 行：定义 8.6 的向量（\\(\\mathfrak{sl}(2)\\) 与 \\(\\mathfrak{so}(5)\\) 的 Casimir 乘积）",
+      "paper": "论文之外（本项目论文定义 8.6）",
+      "group": "exceptional",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "OddSingularVector.IsB2",
+          "file": "OddSingularVector/Defs/F4iiFormula.lean",
+          "line": 41,
+          "keyword": "def",
+          "doc": "The basis elements of `so(7)` that lie in `so(5)`: those whose indices are not `0`.",
+          "code": "def IsB2 : GenB7 → Prop\n  | .T a b => a ≠ 0 ∧ b ≠ 0\n  | .P a _ _ => a ≠ 0\n  | .Q a _ _ => a ≠ 0\n  | .Rp a => a ≠ 0\n  | .Rm a => a ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.casA1",
+          "file": "OddSingularVector/Defs/F4iiFormula.lean",
+          "line": 51,
+          "keyword": "def",
+          "doc": "The Casimir element of the `sl(2)` of `δ` for the trace form of `ℂ²`.",
+          "code": "def casA1 : UF4 K"
+        },
+        {
+          "name": "OddSingularVector.cvalA1",
+          "file": "OddSingularVector/Defs/F4iiFormula.lean",
+          "line": 55,
+          "keyword": "def",
+          "doc": "The eigenvalue of `casA1` on a vector of weight `μ` annihilated by `E`: `(μ_3² + 2 μ_3) / 2`.",
+          "code": "def cvalA1 (mu : Fin 4 → K) : K"
+        },
+        {
+          "name": "OddSingularVector.casB2",
+          "file": "OddSingularVector/Defs/F4iiFormula.lean",
+          "line": 58,
+          "keyword": "def",
+          "doc": "The Casimir element of `so(5)`: the terms of `casB7` whose indices are not `0`.",
+          "code": "def casB2 : UF4 K"
+        },
+        {
+          "name": "OddSingularVector.cvalB2",
+          "file": "OddSingularVector/Defs/F4iiFormula.lean",
+          "line": 68,
+          "keyword": "def",
+          "doc": "The eigenvalue of `casB2` on a vector of weight `μ` annihilated by the positive root vectors of\n`so(5)`: `(μ_1² + μ_2² + 3 μ_1 + μ_2) / 2`.",
+          "code": "def cvalB2 (mu : Fin 4 → K) : K"
+        },
+        {
+          "name": "OddSingularVector.inUFii",
+          "file": "OddSingularVector/Defs/F4iiFormula.lean",
+          "line": 72,
+          "keyword": "def",
+          "doc": "`V t (!d)` lies in `U_2(-β)` for the root `β` of `V s d` (`s 0 = true`): `t 0 = false` and\n`wt(s) + wt(t)` is a sum of positive roots of `so(5)`.",
+          "code": "def inUFii (s t : SpinF) : Bool"
+        },
+        {
+          "name": "OddSingularVector.WFii",
+          "file": "OddSingularVector/Defs/F4iiFormula.lean",
+          "line": 77,
+          "keyword": "def",
+          "doc": "**Definition 8.6 for `F(4)` (ii)**, for the odd positive root `β` of `V s d`.",
+          "code": "def WFii (lam : Fin 4 → K) (s : SpinF) (d : Bool) : UF4 K"
+        }
+      ],
+      "uses": [
+        "def-f4-ii"
+      ],
+      "summary": "\\(\\mathfrak{sl}(2)\\) 的 Casimir 元 `casA1` 与特征值 `cvalA1`，\\(\\mathfrak{so}(5)\\) 的 `casB2` 与 `cvalB2`，\\(U(-\\beta)\\) 的描述 `inUFii`，向量 `WFii`。",
+      "notes": "可信文件由控制会话写定（2026-11-24），此后冻结；[陈述](#/item/f4ii-formula)已证并通过 comparator。\n",
+      "usedBy": [
+        "f4ii-formula"
+      ]
+    },
+    {
+      "id": "f4ii-formula",
+      "title": "\\(F(4)\\) 第 (ii) 行：定义 8.6 的向量的权、零化、非零、张成",
+      "paper": "论文之外（本项目论文定义 8.6、定理 8.8、命题 8.10(b)）",
+      "group": "exceptional",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.casA1_comm",
+        "OddSingularVector.casA1_smul",
+        "OddSingularVector.casB2_comm",
+        "OddSingularVector.casB2_smul",
+        "OddSingularVector.f4iiW_weight",
+        "OddSingularVector.f4iiW_primitive",
+        "OddSingularVector.f4iiW_ne_zero",
+        "OddSingularVector.f4iiW_spans"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.casA1_comm",
+          "file": "Challenge/F4iiFormula.lean",
+          "line": 27,
+          "keyword": "theorem",
+          "doc": "The Casimir element of `sl(2)` commutes with `sl(2)`.",
+          "code": "theorem casA1_comm (A : GenF) (hA : A = .E ∨ A = .F ∨ A = .H) :\n    casA1 ℂ * genF ℂ A = genF ℂ A * casA1 ℂ"
+        },
+        {
+          "name": "OddSingularVector.casA1_smul",
+          "file": "Challenge/F4iiFormula.lean",
+          "line": 33,
+          "keyword": "theorem",
+          "doc": "The Casimir element of `sl(2)` acts by `cvalA1 μ` on a vector annihilated by `E` on which `H` acts by\n`μ_3`.",
+          "code": "theorem casA1_smul {M : Type} [AddCommGroup M] [Module (UF4 ℂ) M] (mu : Fin 4 → ℂ) (w : M)\n    (hw : genF ℂ .E • w = 0) (hwt : genF ℂ .H • w = algebraMap ℂ (UF4 ℂ) (mu 3) • w) :\n    casA1 ℂ • w = algebraMap ℂ (UF4 ℂ) (cvalA1 ℂ mu) • w"
+        },
+        {
+          "name": "OddSingularVector.casB2_comm",
+          "file": "Challenge/F4iiFormula.lean",
+          "line": 39,
+          "keyword": "theorem",
+          "doc": "The Casimir element of `so(5)` commutes with `so(5)`.",
+          "code": "theorem casB2_comm (x : GenB7) (hx : IsB2 x) :\n    casB2 ℂ * genF ℂ (.G x) = genF ℂ (.G x) * casB2 ℂ"
+        },
+        {
+          "name": "OddSingularVector.casB2_smul",
+          "file": "Challenge/F4iiFormula.lean",
+          "line": 45,
+          "keyword": "theorem",
+          "doc": "The Casimir element of `so(5)` acts by `cvalB2 μ` on a vector of weight `μ` annihilated by the positive\nroot vectors of `so(5)`.",
+          "code": "theorem casB2_smul {M : Type} [AddCommGroup M] [Module (UF4 ℂ) M] (mu : Fin 4 → ℂ) (w : M)\n    (hw : ∀ x : GenB7, IsB2 x → IsPosF (.G x) → genF ℂ (.G x) • w = 0) (hwt : HasWeightF mu w) :\n    casB2 ℂ • w = algebraMap ℂ (UF4 ℂ) (cvalB2 ℂ mu) • w"
+        },
+        {
+          "name": "OddSingularVector.f4iiW_weight",
+          "file": "Challenge/F4iiFormula.lean",
+          "line": 51,
+          "keyword": "theorem",
+          "doc": "`W(λ) v_λ⁺` has weight `λ - β`.",
+          "code": "theorem f4iiW_weight (s : SpinF) (d : Bool) (hs : s 0 = true) (lam : Fin 4 → ℂ) :\n    HasWeightF (shiftFii lam s d) (WFii ℂ lam s d • hwvFii lam)"
+        },
+        {
+          "name": "OddSingularVector.f4iiW_primitive",
+          "file": "Challenge/F4iiFormula.lean",
+          "line": 56,
+          "keyword": "theorem",
+          "doc": "On the hyperplane `W(λ) v_λ⁺` is annihilated by `n⁺`.",
+          "code": "theorem f4iiW_primitive (s : SpinF) (d : Bool) (hs : s 0 = true) (lam : Fin 4 → ℂ)\n    (hlam : AtypicalFii lam s d) :\n    IsPrimitiveFii ℂ (WFii ℂ lam s d • hwvFii lam)"
+        },
+        {
+          "name": "OddSingularVector.f4iiW_ne_zero",
+          "file": "Challenge/F4iiFormula.lean",
+          "line": 62,
+          "keyword": "theorem",
+          "doc": "**`W(λ) v_λ⁺` is never zero** (Proposition 8.10(b)).",
+          "code": "theorem f4iiW_ne_zero (s : SpinF) (d : Bool) (hs : s 0 = true) (lam : Fin 4 → ℂ) :\n    WFii ℂ lam s d • hwvFii lam ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.f4iiW_spans",
+          "file": "Challenge/F4iiFormula.lean",
+          "line": 67,
+          "keyword": "theorem",
+          "doc": "**On the hyperplane `W(λ) v_λ⁺` spans the vectors of weight `λ - β` annihilated by `n⁺`.**",
+          "code": "theorem f4iiW_spans (s : SpinF) (d : Bool) (hs : s 0 = true) (lam : Fin 4 → ℂ)\n    (hlam : AtypicalFii lam s d) (w : VermaFii lam) (hw : IsPrimitiveFii ℂ w)\n    (hwt : HasWeightF (shiftFii lam s d) w) :\n    ∃ c : ℂ, w = algebraMap ℂ (UF4 ℂ) c • (WFii ℂ lam s d • hwvFii lam)"
+        }
+      ],
+      "uses": [
+        "def-f4ii-formula",
+        "f4-ii"
+      ],
+      "summary": "两个 Casimir 元与各自的生成元交换、在原始向量上取所述特征值；\\(W(\\lambda)v_\\lambda^+\\) 有权 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成。",
+      "notes": "已证并通过 comparator（`comparator/f4ii-formula.json`，8 个目标）。做法同 \\(F(4)\\) (i)：每个根 \\(W(\\lambda)v=c\\,W_r\\)，\\(W_r\\) 是 [第 (ii) 行](#/item/f4-ii) 已认证的向量，\\(c=\\pm1,\\pm2\\) 为常数（`OddSingularVector/F4ii/Form*`，生成器 `scripts/exceptional/gen_formula_f4ii.py`，子代理写成）。\n",
       "usedBy": []
     },
     {
@@ -6247,9 +6962,9 @@
     }
   ],
   "source": {
-    "commit": "108cc9e5a262966b9e019d1112d4858c50951be6",
-    "date": "2026-11-23",
-    "certifiedTargets": 114,
-    "leanLines": 95887
+    "commit": "5fd302f79b3f8db4bcc7c3330b658a535a4dfbbf",
+    "date": "2026-11-24",
+    "certifiedTargets": 140,
+    "leanLines": 103304
   }
 }
