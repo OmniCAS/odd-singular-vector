@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { defineConfig } from "vite";
 
-import { getCommentPages } from "./scripts/comment-pages.mjs";
+import { getCommentPages, getSkippedCommentPages } from "./scripts/comment-pages.mjs";
 import { PAPER_ID, siteIndex } from "./formalization/model.js";
 
 const siteRoot = fileURLToPath(new URL(".", import.meta.url));
@@ -52,6 +52,8 @@ export default defineConfig({
     generateBundle() { this.emitFile({type:'asset',fileName:'comment-pages.json',source:JSON.stringify(getCommentPages(siteRoot),null,2)}); },
   }].filter(Boolean),
   define: {
+    // Pages without a discussion thread (generated Lean files; scripts/comment-pages.mjs).
+    __COMMENT_SKIP__: JSON.stringify(getSkippedCommentPages(siteRoot)),
     __FORMALIZATION__: JSON.stringify(formalizationEnabled),
   },
   // The Lean project's build directories (lean/.lake) are not part of the site.

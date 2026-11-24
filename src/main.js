@@ -6,6 +6,7 @@ const renderComments = setupComments({
   host: document.querySelector('#site-comments'),
   api: import.meta.env.VITE_CHATCOMMENT_API,
   site: import.meta.env.VITE_CHATCOMMENT_SITE,
+  skip: typeof __COMMENT_SKIP__ === "undefined" ? [] : __COMMENT_SKIP__,
 });
 
 import {

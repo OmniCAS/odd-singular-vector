@@ -1,10 +1,10 @@
 import { commentPage, commentConfig } from './comment-routing.js';
 
-export function createCommentController({host,config,load,shell}) {
+export function createCommentController({host,config,load,shell,skip=new Set()}) {
   let generation=0,lastKey=null;
   async function render(hash,language='zh') {
     const page=commentPage(hash);
-    if(!config || !page) { generation++;lastKey=null;host.hidden=true;host.replaceChildren();return; }
+    if(!config || !page || skip.has(page)) { generation++;lastKey=null;host.hidden=true;host.replaceChildren();return; }
     const key=page+'|'+language;
     if(key===lastKey) return;
     lastKey=key;
@@ -50,11 +50,11 @@ export function interceptCommentAnchor(event,host) {
   if(!target || !host.contains(target)) return false;
   event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'center'});return true;
 }
-export function setupComments({host,api,site}) {
+export function setupComments({host,api,site,skip=[]}) {
   if(!host) return ()=>{};
   host.addEventListener('click',event=>interceptCommentAnchor(event,host));
   const config=commentConfig(api,site);
   const jump=document.querySelector('#comments-jump');
   if(jump) {jump.hidden=!config;jump.addEventListener('click',()=>host.scrollIntoView({behavior:'smooth',block:'start'}));}
-  return createCommentController({host,config,load:loadWidget,shell:createShell});
+  return createCommentController({host,config,load:loadWidget,shell:createShell,skip:new Set(skip)});
 }

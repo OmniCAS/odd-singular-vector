@@ -44,7 +44,7 @@ basic 型最像单李代数：有 Cartan 子代数、根系、Weyl 群和二次 
 
 非退化的偶不变型给出 \(\mathfrak h^*\) 上的型 \((\cdot,\cdot)\)、\(\rho\) 与二次 Casimir 元，于是条件 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 有意义，Casimir 元的标量比较说明它是 \(M(\lambda)\) 里有权 \(\lambda-\beta\) 的奇异向量的必要条件。另外两类没有这套工具：\(P(n)\) 上每个不变双线性型都恒为零；\(Q(n)\) 的 Cartan 子代数有奇的部分；Cartan 型不是 classical。
 
-A 型只以 \(\mathfrak{gl}(m|n)\) 的形式出现；\(\mathfrak{sl}(m|n)\)（\(m\ne n\)）的结论由它限制得到（\(I\) 是中心，根格在 \(\mathfrak h_{\mathfrak{sl}}\) 上的限制是单射）。\(\mathfrak{sl}(n|n)\) 上的型退化，\(\mathfrak{psl}(n|n)\) 的单根线性相关，而且这时超迹泛函 \(\sum_s\delta_s-\sum_t\epsilon_t\) 是正根之和、又在 \(\mathfrak h_{\mathfrak{sl}}\) 上为零，\(\mathfrak{gl}\) 的不同权在那里不能区分，问题要重新提；本书不处理这两种。见[各型的现状](#/classification)。
+A 型只以 \(\mathfrak{gl}(m|n)\) 的形式出现；\(\mathfrak{sl}(m|n)\)（\(m\ne n\)）的结论由它限制得到（\(I\) 是中心，根格在 \(\mathfrak h_{\mathfrak{sl}}\) 上的限制是单射）；对标准 Borel，这在 Lean 里认证了，对象是 \(U(\mathfrak{gl}(m|n))\) 里由 \(\mathfrak{sl}(m|n)\) 生成的子代数，它就是 \(U(\mathfrak{sl}(m|n))\) 这一步没有形式化。\(\mathfrak{sl}(n|n)\) 上的型退化，\(\mathfrak{psl}(n|n)\) 的单根线性相关，而且这时超迹泛函 \(\sum_s\delta_s-\sum_t\epsilon_t\) 是正根之和、又在 \(\mathfrak h_{\mathfrak{sl}}\) 上为零，\(\mathfrak{gl}\) 的不同权在那里不能区分，问题要重新提；本书不处理这两种。见[各型的现状](#/classification)。
 
 ## 在论文中的作用
 

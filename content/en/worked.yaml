@@ -45,12 +45,12 @@ exceptional:
     extras:
       - "On \\(c=0\\): \\(W=0\\), \\(\\partial_\\beta W=K(\\bar\\beta,\\bar\\beta)\\,v\\), \\(K=-2\\)"
     coordinates: "\\(l_a=\\lambda(T_{aa})\\) (the coefficient of \\(\\epsilon_{a+1}\\), \\(a=0,1,2\\)), \\(l_3=\\lambda(H)\\), the coordinates of the trusted Lean definitions; \\(f_\\gamma\\) is the basis vector of weight \\(-\\gamma\\); \\(\\bar\\beta\\) is the restriction of \\(\\beta\\) to the Cartan subalgebra of \\(\\mathfrak{so}(7)\\), and \\(\\rho_{\\mathfrak{so}(7)}=\\tfrac52\\epsilon_1+\\tfrac32\\epsilon_2+\\tfrac12\\epsilon_3\\)."
-    status: "\\(\\mathrm{Hom}=\\mathbb C\\) and zero off the hyperplane are certified in Lean: see [\\(F(4)\\)](#/lean/item/f4) in the registry; \\(W\\) itself and where it vanishes (exactly on \\((\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)=0\\)) are certified too, see [the explicit vector](#/lean/item/f4-formula). The derivative there and the expansion of \\(W\\) as a chain sum have proofs on paper only; this page is a computation by a separate program, not that proof."
+    status: "\\(\\mathrm{Hom}=\\mathbb C\\) and zero off the hyperplane are certified in Lean: see [\\(F(4)\\)](#/lean/item/f4) in the registry; \\(W\\) itself and where it vanishes (exactly on \\((\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)=0\\)) are certified too, see [the explicit vector](#/lean/item/f4-formula). There, \\(W\\) divided by this linear form, \\(v(\\lambda)\\), is certified too, see [the registry](#/lean/item/f4-div); that \\(v(\\lambda)\\) is a multiple of the derivative and the expansion of \\(W\\) as a chain sum have proofs on paper only; this page is a computation by a separate program, not that proof."
   f4ii-dpe1me2pe3:
     note: "The second Borel subalgebra with one odd simple root, \\([\\mathfrak g_0,\\mathfrak g_0]=\\mathfrak{sl}(2)\\oplus\\mathfrak{so}(5)\\): a sum over pairs of chains; \\(c=-\\tfrac12\\)."
     extras: []
     coordinates: "As for \\(F(4)\\) (i) (the same algebra with other positive roots): \\(l_a=\\lambda(T_{aa})\\), \\(l_3=\\lambda(H)\\); \\(f_\\gamma\\) is the basis vector of weight \\(-\\gamma\\)."
-    status: "The dichotomy (exactly a line on the hyperplane, \\(\\mathrm{Hom}=\\mathbb C\\), zero off it) is certified in Lean: see [\\(F(4)\\) (ii)](#/lean/item/f4-ii) in the registry. The formula \\(W\\) is not written in Lean and has a proof on paper only; this page is a computation by a separate program, not that proof."
+    status: "The dichotomy (exactly a line on the hyperplane, \\(\\mathrm{Hom}=\\mathbb C\\), zero off it) is certified in Lean: see [\\(F(4)\\) (ii)](#/lean/item/f4-ii) in the registry. \\(W\\) itself (weight, nowhere zero, spanning on the hyperplane) is certified too, see [the explicit vector](#/lean/item/f4ii-formula); the expansion of \\(W\\) as a chain sum has a proof on paper only; this page is a computation by a separate program, not that proof."
 
 cases:
   D21:

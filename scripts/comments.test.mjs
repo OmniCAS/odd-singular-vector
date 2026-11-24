@@ -68,6 +68,12 @@ test('disabled configuration and invalid routes never load the widget',async()=>
   const f=fixture();await f.render('#/unknown','zh');assert.equal(f.mounted.length,0);assert.equal(f.host.hidden,true);
 });
 
+test('pages without a thread (generated Lean files) never load the widget',async()=>{
+  const host={replaceChildren(){},hidden:false};let n=0;
+  const r=createCommentController({host,config:{api:'https://comments.example.test',site:'research'},load:async()=>{n++;return {mount:async()=>{}};},shell:()=>({element:{},target:{},fail(){}}),skip:new Set(['/lean/src/OddSingularVector/F4/CertR0.lean'])});
+  await r('#/lean/src/OddSingularVector%2FF4%2FCertR0.lean?L=3','zh');assert.equal(n,0);assert.equal(host.hidden,true);
+  await r('#/lean/src/Challenge/F4.lean','zh');assert.equal(n,1);assert.equal(host.hidden,false);
+});
 test('computation and errata routes do not fork on reading positions',()=>{
   assert.equal(commentPage('#/computations?at=small-case'),'/computations');
   assert.equal(commentPage('#/errata?lang=en'),'/errata');

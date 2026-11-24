@@ -29,6 +29,7 @@ Verma 模 \(M(\lambda)\)、奇异向量、“奇正根”、超平面 \(2(\lambd
 | 型 | Borel | 奇单根的个数 | 在本书中 |
 | --- | --- | --- | --- |
 | \(\mathfrak{gl}(m|n)\) | 标准 | 1（\(\delta_1-\epsilon_1\)） | 论文的 Theorem 1，Lean |
+| \(\mathfrak{gl}(m|n)\) | \(\delta\)、\(\epsilon\) 两块对调 | 1 | 换奇偶的同构归到标准 Borel，Lean |
 | \(\mathfrak{osp}(2m+1|2n)\) | \(\delta\) 在前（标准） | 1（\(m\ge1\) 时迷向；\(m=0\) 时是非迷向的 \(\delta_1\)） | Proposition 9、Conjecture 8，Lean |
 | \(\mathfrak{osp}(2m+1|2n)\)，\(m\ge1\) | \(\epsilon\) 在前 | 2（一个迷向，一个非迷向） | 没有结果 |
 | \(\mathfrak{osp}(2m|2n)\)，\(m\ge2\) | \(\delta\) 在前（标准） | 1 | Proposition 9、Conjecture 8，Lean |
@@ -38,8 +39,8 @@ Verma 模 \(M(\lambda)\)、奇异向量、“奇正根”、超平面 \(2(\lambd
 | \(D(2,1;\alpha)\) | 标准 | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean |
 | \(D(2,1;\alpha)\) | 另两个只有一个奇单根的 | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean |
 | \(G(3)\) | 标准 | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean |
-| \(F(4)\) | 标准 | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean（三个根上为零处的导数是纸面证明） |
-| \(F(4)\) | 第二个只有一个奇单根的 (ii) | 1 | \(\mathrm{Hom}=\mathbb C\)，Lean；显式公式是纸面证明 |
+| \(F(4)\) | 标准 | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean（三个根上为零处由 \(W\) 除以线性型张成，Lean；它是导数的倍数，纸面） |
+| \(F(4)\) | 第二个只有一个奇单根的 (ii) | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean |
 | \(F(4)\) | 第三个只有一个奇单根的 (iii)，分次深度 4 | 1 | 只有计算 |
 
 \(\mathfrak{osp}\) 的“\(\delta\) 在前”指向量表示的基按 \(\delta\) 那一块在前、\(\epsilon\) 那一块在后排序，正根向量是上三角的；“\(\epsilon\) 在前”反过来。\(\mathfrak{gl}(m|n)\) 的根见 [[roots-rho]]。
