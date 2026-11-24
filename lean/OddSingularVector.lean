@@ -75,3 +75,7 @@ import OddSingularVector.F4ii.Main
 import OddSingularVector.GLShapovalov
 import OddSingularVector.OSP.Example10
 import OddSingularVector.OSP.ChainDiv
+import OddSingularVector.GlSecond.Main
+import OddSingularVector.Sl.Main
+import OddSingularVector.F4ii.FormMain
+import OddSingularVector.F4.DivMain

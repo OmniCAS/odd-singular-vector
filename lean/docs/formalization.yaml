@@ -516,6 +516,175 @@ items:
   notes: |
     已证并通过 comparator（`comparator/glshapovalov.json`，两个目标）。\(C_k\) 在 \(v_\lambda^+\) 上作用为 \(c_k(\lambda)\)，所以 \(\theta_\beta v_\lambda^+=\sum_J d_J E_Jv_\lambda^+\)。推论的“唯一”照原文不成立（只能模去在每个 atypical 权上零化 \(v_\lambda^+\) 的元素唯一，见勘误），没有写成 Lean。
 
+- id: def-gl-second
+  title: \(\mathfrak{gl}(m|n)\) 奇位置在前的 Borel 的可信定义
+  paper: 论文之外（本项目论文命题 9.2）
+  group: main
+  kind: definition
+  status: proved
+  lean:
+  - name: OddSingularVector.place2
+    file: OddSingularVector/Defs/GLSecond.lean
+  - name: OddSingularVector.vermaIdeal2
+    file: OddSingularVector/Defs/GLSecond.lean
+  - name: OddSingularVector.Verma2
+    file: OddSingularVector/Defs/GLSecond.lean
+  - name: OddSingularVector.hwv2
+    file: OddSingularVector/Defs/GLSecond.lean
+  - name: OddSingularVector.IsPrimitive2
+    file: OddSingularVector/Defs/GLSecond.lean
+  - name: OddSingularVector.IsSingular2
+    file: OddSingularVector/Defs/GLSecond.lean
+  - name: OddSingularVector.Atypical2
+    file: OddSingularVector/Defs/GLSecond.lean
+  - name: OddSingularVector.shift2
+    file: OddSingularVector/Defs/GLSecond.lean
+  - name: OddSingularVector.cCoeff2
+    file: OddSingularVector/Defs/GLSecond.lean
+  - name: OddSingularVector.EJ2
+    file: OddSingularVector/Defs/GLSecond.lean
+  - name: OddSingularVector.S2
+    file: OddSingularVector/Defs/GLSecond.lean
+  uses:
+  - def-uea
+  - def-verma
+  - def-formula
+  summary: '第二个 Borel：位置按 `place2`（奇位置在前）排序，正根向量是 `place2 i < place2 j` 的 \(E_{i,j}\)；Verma 模、原始向量、超平面 `Atypical2` 与公式 `S2`（`S` 沿 `finAddFlip` 的拉回）。'
+  notes: |
+    可信文件由控制会话写定（2026-11-24），此后冻结；[陈述](#/item/gl-second)已证并通过 comparator。
+
+- id: gl-second
+  title: \(\mathfrak{gl}(m|n)\) 的第二个 Borel：奇异向量、唯一、\(\mathrm{Hom}=\mathbb C\)、超平面外为零
+  paper: 论文之外（本项目论文命题 9.2）
+  group: main
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.hwv2_ne_zero
+  - OddSingularVector.gl2_weight
+  - OddSingularVector.gl2_singular
+  - OddSingularVector.gl2_unique
+  - OddSingularVector.gl2_hom
+  - OddSingularVector.gl2_off
+  - OddSingularVector.gl2_hom_off
+  - OddSingularVector.gl2_atypical_iff
+  - OddSingularVector.gl2_parity_swap
+  lean:
+  - name: OddSingularVector.hwv2_ne_zero
+    file: Challenge/GlSecond.lean
+  - name: OddSingularVector.gl2_weight
+    file: Challenge/GlSecond.lean
+  - name: OddSingularVector.gl2_singular
+    file: Challenge/GlSecond.lean
+  - name: OddSingularVector.gl2_unique
+    file: Challenge/GlSecond.lean
+  - name: OddSingularVector.gl2_hom
+    file: Challenge/GlSecond.lean
+  - name: OddSingularVector.gl2_off
+    file: Challenge/GlSecond.lean
+  - name: OddSingularVector.gl2_hom_off
+    file: Challenge/GlSecond.lean
+  - name: OddSingularVector.gl2_atypical_iff
+    file: Challenge/GlSecond.lean
+  - name: OddSingularVector.gl2_parity_swap
+    file: Challenge/GlSecond.lean
+  - name: OddSingularVector.phiEquivGl2
+    file: OddSingularVector/GlSecond/Iso.lean
+  - name: OddSingularVector.mem_vermaIdeal2_iff_Gl2
+    file: OddSingularVector/GlSecond/Verma.lean
+  - name: OddSingularVector.phiGl2_S2
+    file: OddSingularVector/GlSecond/Formula.lean
+  - name: OddSingularVector.atypical2_iff_Gl2
+    file: OddSingularVector/GlSecond/Formula.lean
+  uses:
+  - def-gl-second
+  - thm-1-singular
+  - thm-1-unique
+  - thm-1-hom
+  - thm-1-off
+  summary: '奇位置在前的 Borel：\(S_2v_\lambda^+\) 非零、权 \(\lambda-\beta\)，超平面上是唯一的奇异向量、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)。'
+  notes: |
+    已证并通过 comparator（`comparator/gl-second.json`，9 个目标）。沿 `finAddFlip` 的同构 \(U(\mathfrak{gl}(m|n))\cong U(\mathfrak{gl}(n|m))\) 把 Verma 理想、`S2`、超平面送到第一个 Borel 的，已认证的 Theorem 1 搬过来（`OddSingularVector/GlSecond/`，子代理写成）。
+
+- id: def-sl
+  title: \(\mathfrak{sl}(m|n)\)（\(m\ne n\)）的可信定义
+  paper: 论文之外（本项目论文命题 9.3）
+  group: main
+  kind: definition
+  status: proved
+  lean:
+  - name: OddSingularVector.Usl
+    file: OddSingularVector/Defs/SL.lean
+  - name: OddSingularVector.par
+    file: OddSingularVector/Defs/SL.lean
+  - name: OddSingularVector.hsl
+    file: OddSingularVector/Defs/SL.lean
+  - name: OddSingularVector.vermaIdealSl
+    file: OddSingularVector/Defs/SL.lean
+  - name: OddSingularVector.VermaSl
+    file: OddSingularVector/Defs/SL.lean
+  - name: OddSingularVector.hwvSl
+    file: OddSingularVector/Defs/SL.lean
+  - name: OddSingularVector.IsPrimitiveSl
+    file: OddSingularVector/Defs/SL.lean
+  - name: OddSingularVector.HasWeightSl
+    file: OddSingularVector/Defs/SL.lean
+  uses:
+  - def-uea
+  - def-verma
+  summary: '`Usl` 是 \(U(\mathfrak{gl}(m|n))\) 中由 \(E_{i,j}\)（\(i\ne j\)）生成的子代数；Cartan 元 \(h_{ij}=E_{ii}-(\pm1)E_{jj}\)；Verma 模、原始向量、权。'
+  notes: |
+    可信文件由控制会话写定（2026-11-24），此后冻结；[陈述](#/item/sl)已证并通过 comparator。`Usl` 与 \(U(\mathfrak{sl}(m|n))\) 的等同（\(m\ne n\) 时 \(U(\mathfrak{gl})=U(\mathfrak{sl})\otimes K[I]\)）没有形式化。
+
+- id: sl
+  title: \(\mathfrak{sl}(m|n)\)（\(m\ne n\)）：Verma 模的限制同构、奇异向量、唯一、Hom
+  paper: 论文之外（本项目论文命题 9.3）
+  group: main
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.hsl_mem_Usl
+  - OddSingularVector.S_mem_Usl
+  - OddSingularVector.sl_restriction
+  - OddSingularVector.hwvSl_ne_zero
+  - OddSingularVector.sl_singular
+  - OddSingularVector.sl_hom
+  - OddSingularVector.sl_off
+  - OddSingularVector.sl_hom_off
+  lean:
+  - name: OddSingularVector.hsl_mem_Usl
+    file: Challenge/Sl.lean
+  - name: OddSingularVector.S_mem_Usl
+    file: Challenge/Sl.lean
+  - name: OddSingularVector.sl_restriction
+    file: Challenge/Sl.lean
+  - name: OddSingularVector.hwvSl_ne_zero
+    file: Challenge/Sl.lean
+  - name: OddSingularVector.sl_singular
+    file: Challenge/Sl.lean
+  - name: OddSingularVector.sl_hom
+    file: Challenge/Sl.lean
+  - name: OddSingularVector.sl_off
+    file: Challenge/Sl.lean
+  - name: OddSingularVector.sl_hom_off
+    file: Challenge/Sl.lean
+  - name: OddSingularVector.contrSl
+    file: OddSingularVector/Sl/Basic.lean
+  - name: OddSingularVector.sub_contrSl
+    file: OddSingularVector/Sl/Basic.lean
+  - name: OddSingularVector.slVermaEquiv
+    file: OddSingularVector/Sl/Verma.lean
+  - name: OddSingularVector.hasWeight_of_hsl_sl
+    file: OddSingularVector/Sl/Verma.lean
+  uses:
+  - def-sl
+  - thm-1-singular
+  - thm-1-unique
+  - thm-1-off
+  summary: '\(\mathfrak{gl}\) 的 Verma 模限制到 `Usl` 就是 \(\mathfrak{sl}\) 的 Verma 模（`sl_restriction`）；\(S_{-\beta}\in\) `Usl`；超平面上奇异向量一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)。'
+  notes: |
+    已证并通过 comparator（`comparator/sl.json`，8 个目标）。不用 PBW：把 \(I=\sum E_{kk}\) 换成标量的收缩 \(r:U\to\) `Usl` 给出限制同构，再由 Theorem 1 得到其余（`OddSingularVector/Sl/`，子代理写成）。`Solution/Sl.lean` 在 `sl_restriction` 前加了 `attribute [-instance] DFinsupp.instEquivLikeLinearEquiv in`：Mathlib 的一个重复实例会让该陈述与 Challenge 的逐项不同；去掉后陈述逐字相同，comparator 照常严格比对。`Usl` 与 \(U(\mathfrak{sl}(m|n))\) 的等同没有形式化。
+
 - id: def-osp
   title: \(U(\mathfrak{osp}(2M|2N))\)、\(U(\mathfrak{osp}(2M+1|2N))\) 与 Verma 模
   paper: §2.4
@@ -2172,6 +2341,37 @@ items:
     已证并通过 comparator（`comparator/f4-formula.json`，7 个目标）。内部定理对任意特征零的域成立。
 
     **做法。** 同 \(G(3)\)：`casB7` 与 \(\mathfrak{so}(7)\) 交换、在最高权向量上作用为 `cvalF`；对每个根 \(W(\lambda)v_\lambda=c(\lambda)\cdot\)`WF_r`（`WF_smul_r`），五个根 \(c=\pm1\)，三个根 \(c=\pm2(\lambda+\rho_{\mathfrak{so}(7)},\bar\beta)\)（与 `F4-i.json` 相同），于是这三个根上 \(W\) 恰在该超平面上为零（命题 8.10(c)；导数陈述不在此）。证明在 `OddSingularVector/F4/Form*.lean`，由 `scripts/exceptional/gen_formula_f4.py` 生成。
+- id: f4-div
+  title: \(F(4)\) (i) 三个根：\(W=(\lambda+\rho_{\mathfrak{so}(7)},\bar\beta)\cdot v(\lambda)\)，\(v\) 是处处非零的多项式族，超平面上被 \(\mathfrak n^+\) 零化
+  paper: 论文之外（本项目论文定理 8.9(b)、命题 8.10(c)）
+  group: exceptional
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.f4W_div
+  lean:
+  - name: OddSingularVector.f4W_div
+    file: Challenge/F4Div.lean
+  - name: OddSingularVector.IsNegF
+    file: OddSingularVector/Defs/F4Div.lean
+  - name: OddSingularVector.UminusF
+    file: OddSingularVector/Defs/F4Div.lean
+  - name: OddSingularVector.f4W_div_F4Div
+    file: OddSingularVector/F4/DivMain.lean
+  - name: OddSingularVector.sumF4Div5
+    file: OddSingularVector/F4/DivR5.lean
+  - name: OddSingularVector.memF4Div5
+    file: OddSingularVector/F4/DivR5.lean
+  - name: OddSingularVector.divF4Div5
+    file: OddSingularVector/F4/DivR5.lean
+  uses:
+  - def-f4-formula
+  - f4-formula
+  - f4
+  summary: '存在 \(U(\mathfrak n^-)\) 中有限个 \(u_j\) 与多项式 \(P_j\)，对每个 \(\lambda\)：\(W(\lambda)v_\lambda^+=\mathrm{linB7}\cdot v(\lambda)\)，\(v(\lambda)=(\sum P_j(\lambda)u_j)v_\lambda^+\ne0\)，权 \(\lambda-\beta\)，超平面上被 \(\mathfrak n^+\) 零化（含 linB7 = 0 处）。'
+  notes: |
+    已证并通过 comparator（`comparator/f4-div.json`，1 个目标）。\(v(\lambda)\) 是已认证的 \(W_r\) 的常数倍（子代理写成）。认证的是 \(W\) = 线性型·\(v(\lambda)\) 与 \(v(\lambda)\) 的性质；“沿 \(\beta\) 的导数等于 \(\tfrac34 v(\lambda)\)”由它用莱布尼茨法则在纸面上得到，没有单独写成 Lean 陈述。
+
 - id: def-d21-borel
   title: \(D(2,1;\alpha)\) 的另两个 Borel（\(\epsilon_{k+1}\) 在前）的可信定义
   paper: 论文之外（本项目论文第 8 节，表 3 之后）
@@ -2338,6 +2538,72 @@ items:
   summary: '\(F(4)\)、表 3 第 (ii) 行的 Borel（单根 \(\tfrac12(\epsilon_1-\epsilon_2-\epsilon_3-\delta),\ \delta,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)）、八个奇正根 \(\beta=\tfrac12(\epsilon_1\pm\epsilon_2\pm\epsilon_3\pm\delta)\)：超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=\mathbb C\)；超平面外奇异向量为零、\(\mathrm{Hom}=0\)。'
   notes: |
     已证并通过 comparator（`comparator/f4ii.json`，4 个目标）。内部定理对任意特征零的域成立（`f4ii_singular_K`、`f4ii_off_K`）。证明在 `OddSingularVector/F4ii/`（30 个文件，约 10000 行），建在 `F4/` 之上：代数、括号表、`UF4` 里的括号与超 Jacobi 恒等式与正根系无关，照用；新的是按第 (ii) 行的高度排列的位置与伴随矩阵的三角性（`Table`、`Struct`）、这些位置上的 \(\mathfrak{gl}(24|16)\) Fock 模型（`Model`）、按 \(\epsilon_1\) 系数分次的 PBW（`PBW*`：权空间 \(\lambda-\beta\) 由一个奇降字母 `V ![false, b₁, b₂] d` 乘 \(\mathfrak{so}(5)\) 的负根向量与 \(F\) 的单项式张成，且线性无关）。逐根的计算是项目脚本 `scripts/exceptional/gen_f4ii_cert.py` 生成的证书（`CertBr0`–`CertBr3` 的 296 条括号引理、`CertPrim`、`CertR0`–`CertR7`、`MainR0`–`MainR7`、`Main`），由 Lean 检查：单根向量 \(E\)、`T 1 2`、`Rp 2` 与奇单根向量 `V ![true, false, false] true` 在权空间（维数 2, 1, 4, 2, 8, 4, 14, 7）上的作用，八个根的 \((N-1)\) 阶子式都是非零常数。模型层与 PBW 层由子代理照 `F4/` 改写。不含该行定义 8.6 的公式。
+
+- id: def-f4ii-formula
+  title: \(F(4)\) 第 (ii) 行：定义 8.6 的向量（\(\mathfrak{sl}(2)\) 与 \(\mathfrak{so}(5)\) 的 Casimir 乘积）
+  paper: 论文之外（本项目论文定义 8.6）
+  group: exceptional
+  kind: definition
+  status: proved
+  lean:
+  - name: OddSingularVector.IsB2
+    file: OddSingularVector/Defs/F4iiFormula.lean
+  - name: OddSingularVector.casA1
+    file: OddSingularVector/Defs/F4iiFormula.lean
+  - name: OddSingularVector.cvalA1
+    file: OddSingularVector/Defs/F4iiFormula.lean
+  - name: OddSingularVector.casB2
+    file: OddSingularVector/Defs/F4iiFormula.lean
+  - name: OddSingularVector.cvalB2
+    file: OddSingularVector/Defs/F4iiFormula.lean
+  - name: OddSingularVector.inUFii
+    file: OddSingularVector/Defs/F4iiFormula.lean
+  - name: OddSingularVector.WFii
+    file: OddSingularVector/Defs/F4iiFormula.lean
+  uses:
+  - def-f4-ii
+  summary: '\(\mathfrak{sl}(2)\) 的 Casimir 元 `casA1` 与特征值 `cvalA1`，\(\mathfrak{so}(5)\) 的 `casB2` 与 `cvalB2`，\(U(-\beta)\) 的描述 `inUFii`，向量 `WFii`。'
+  notes: |
+    可信文件由控制会话写定（2026-11-24），此后冻结；[陈述](#/item/f4ii-formula)已证并通过 comparator。
+
+- id: f4ii-formula
+  title: \(F(4)\) 第 (ii) 行：定义 8.6 的向量的权、零化、非零、张成
+  paper: 论文之外（本项目论文定义 8.6、定理 8.8、命题 8.10(b)）
+  group: exceptional
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.casA1_comm
+  - OddSingularVector.casA1_smul
+  - OddSingularVector.casB2_comm
+  - OddSingularVector.casB2_smul
+  - OddSingularVector.f4iiW_weight
+  - OddSingularVector.f4iiW_primitive
+  - OddSingularVector.f4iiW_ne_zero
+  - OddSingularVector.f4iiW_spans
+  lean:
+  - name: OddSingularVector.casA1_comm
+    file: Challenge/F4iiFormula.lean
+  - name: OddSingularVector.casA1_smul
+    file: Challenge/F4iiFormula.lean
+  - name: OddSingularVector.casB2_comm
+    file: Challenge/F4iiFormula.lean
+  - name: OddSingularVector.casB2_smul
+    file: Challenge/F4iiFormula.lean
+  - name: OddSingularVector.f4iiW_weight
+    file: Challenge/F4iiFormula.lean
+  - name: OddSingularVector.f4iiW_primitive
+    file: Challenge/F4iiFormula.lean
+  - name: OddSingularVector.f4iiW_ne_zero
+    file: Challenge/F4iiFormula.lean
+  - name: OddSingularVector.f4iiW_spans
+    file: Challenge/F4iiFormula.lean
+  uses:
+  - def-f4ii-formula
+  - f4-ii
+  summary: '两个 Casimir 元与各自的生成元交换、在原始向量上取所述特征值；\(W(\lambda)v_\lambda^+\) 有权 \(\lambda-\beta\)、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成。'
+  notes: |
+    已证并通过 comparator（`comparator/f4ii-formula.json`，8 个目标）。做法同 \(F(4)\) (i)：每个根 \(W(\lambda)v=c\,W_r\)，\(W_r\) 是 [第 (ii) 行](#/item/f4-ii) 已认证的向量，\(c=\pm1,\pm2\) 为常数（`OddSingularVector/F4ii/Form*`，生成器 `scripts/exceptional/gen_formula_f4ii.py`，子代理写成）。
 
 - id: plan-later
   title: Kac 模：Lemma 4、Theorem 5、Remark 7

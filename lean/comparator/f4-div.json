@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge.F4Div",
+    "solution_module": "Solution.F4Div",
+    "theorem_names": [
+        "OddSingularVector.f4W_div"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

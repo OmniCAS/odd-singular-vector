@@ -1,0 +1,21 @@
+{
+    "challenge_module": "Challenge.GlSecond",
+    "solution_module": "Solution.GlSecond",
+    "theorem_names": [
+        "OddSingularVector.hwv2_ne_zero",
+        "OddSingularVector.gl2_weight",
+        "OddSingularVector.gl2_singular",
+        "OddSingularVector.gl2_unique",
+        "OddSingularVector.gl2_hom",
+        "OddSingularVector.gl2_off",
+        "OddSingularVector.gl2_hom_off",
+        "OddSingularVector.gl2_atypical_iff",
+        "OddSingularVector.gl2_parity_swap"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

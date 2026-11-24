@@ -52,7 +52,11 @@ same seven statements (an isomorphism permuting the three copies of `sl(2)` carr
 7 statements), and Theorem 8.1 holds for `F(4)` with the Borel subalgebra of row (ii) of Table 3 (4
 statements). Corollary 3 (existence half), Example 10 (with the two misprinted monomials corrected) and,
 for `osp(2M|2N)` and `δ_s + ε_t`, the chain-sum vector divided by `2 l_t` as a polynomial family that never
-vanishes are proved (2 + 5 + 1 statements). The Kac modules are not written in Lean. See `STATUS.md`.
+vanishes are proved (2 + 5 + 1 statements). So are `gl(m|n)` with its second Borel subalgebra with one odd
+simple root (9 statements), `sl(m|n)` for `m ≠ n` by restriction from `gl(m|n)` (8 statements), the vector of
+Definition 8.6 for `F(4)` row (ii) (8 statements), and, for the three roots of `F(4)` (i) where that vector
+vanishes on a hyperplane, its quotient by the linear form as a polynomial family that never vanishes (1
+statement). The Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement
 

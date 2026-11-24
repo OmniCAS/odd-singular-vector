@@ -1,0 +1,20 @@
+{
+    "challenge_module": "Challenge.F4iiFormula",
+    "solution_module": "Solution.F4iiFormula",
+    "theorem_names": [
+        "OddSingularVector.casA1_comm",
+        "OddSingularVector.casA1_smul",
+        "OddSingularVector.casB2_comm",
+        "OddSingularVector.casB2_smul",
+        "OddSingularVector.f4iiW_weight",
+        "OddSingularVector.f4iiW_primitive",
+        "OddSingularVector.f4iiW_ne_zero",
+        "OddSingularVector.f4iiW_spans"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}
