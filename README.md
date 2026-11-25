@@ -47,7 +47,7 @@ Research line: LeanProver.
 npm ci
 npm run papers -- <放论文 PDF 的目录>   # 复制原文 PDF（见下）
 npm run dev                             # http://localhost:10367
-npm run check                           # 内容、英文版、导读、发布内容、禁用词检查，加测试
+npm run check                           # 内容、英文版、导读、发布内容检查，加测试
 npm run check:formalization             # 形式化清单、行号、概念与 Lean 的对应、计算清单，加测试
 npm run build                           # 先跑上面两项检查，再构建到 dist/
 npm run dev:plain / build:plain         # 不带“形式化”一栏
@@ -112,4 +112,3 @@ public/papers/        论文 PDF（不进 Git）
 lean/                 Lean 4 工程（形式化本身，见 lean/README.md）
 ```
 
-本仓库任何文件里都不能出现某个被禁用的英文单词（`node scripts/check-words.mjs` 检查，`npm run check` 包含它）。
