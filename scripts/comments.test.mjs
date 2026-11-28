@@ -49,9 +49,9 @@ test('manifest enumerates stable public threads deterministically without duplic
 });
 function fixture(loader) {
   const host={hidden:true,children:[],replaceChildren(x){this.children=x?[x]:[];}};
-  const shells=[];const mounted=[];
-  const render=createCommentController({host,config:{api:'https://comments.example.test',site:'research'},load:loader||(async()=>({mount:async x=>mounted.push(x)})),shell:(page,language,retry)=>{const s={element:{page},target:{page},failure:null,fail(e){s.failure=e;},retry};shells.push(s);return s;}});
-  return {host,shells,mounted,render};
+  const shells=[];const mounted=[];const localeChanges=[];
+  const render=createCommentController({host,config:{api:'https://comments.example.test',site:'research'},load:loader||(async()=>({mount:async x=>{mounted.push(x);return {setLocale:locale=>localeChanges.push(locale)};}})),shell:(page,language,retry)=>{const s={element:{page},target:{page},language,failure:null,setLocale(locale){s.language=locale;},fail(e){s.failure=e;},retry};shells.push(s);return s;}});
+  return {host,shells,mounted,localeChanges,render};
 }
 test('same thread survives query changes; a different route gets a distinct mount',async()=>{
   const f=fixture();await f.render('#/c/a?lang=zh','zh');await f.render('#/c/a?p=2','zh');assert.equal(f.mounted.length,1);await f.render('#/c/b','zh');assert.equal(f.mounted.length,2);assert.equal(f.mounted[1].page,'/c/b');
@@ -78,4 +78,44 @@ test('computation and errata routes do not fork on reading positions',()=>{
   assert.equal(commentPage('#/computations?at=small-case'),'/computations');
   assert.equal(commentPage('#/errata?lang=en'),'/errata');
   assert.equal(commentPage('#/sharp-guide'),null);
+});
+
+test('comments default to English and pass the active locale without changing API identity',async()=>{
+  const f=fixture();await f.render('#/');
+  assert.equal(f.mounted[0].locale,'en');
+  assert.equal(f.mounted[0].api,'https://comments.example.test');
+  assert.equal(f.mounted[0].site,'research');
+});
+test('language changes retain the same discussion target and draft without remounting',async()=>{
+  const f=fixture();await f.render('#/c/a','en');
+  const element=f.host.children[0],target=f.shells[0].target;
+  target.draft='An unfinished comment';
+  await f.render('#/c/a?lang=zh','zh');
+  assert.equal(f.mounted.length,1);assert.equal(f.shells.length,1);
+  assert.equal(f.host.children[0],element);assert.equal(f.shells[0].target,target);
+  assert.equal(target.draft,'An unfinished comment');assert.equal(f.shells[0].language,'zh');
+  assert.deepEqual(f.localeChanges,['en','zh']);
+});
+test('a language change during loading mounts once with the latest locale',async()=>{
+  let finish;const gate=new Promise(resolve=>{finish=resolve;});
+  const f=fixture(async()=>{await gate;return {mount:async options=>{f.mounted.push(options);return {setLocale:locale=>f.localeChanges.push(locale)};}};});
+  const first=f.render('#/c/a','en'),changed=f.render('#/c/a','zh');
+  finish();await Promise.all([first,changed]);
+  assert.equal(f.mounted.length,1);assert.equal(f.mounted[0].locale,'zh');
+  assert.equal(f.shells[0].language,'zh');assert.deepEqual(f.localeChanges,['zh']);
+});
+test('a language change while mounting is applied after the handle becomes ready',async()=>{
+  let start,finish;const started=new Promise(resolve=>{start=resolve;}),gate=new Promise(resolve=>{finish=resolve;});
+  const f=fixture(async()=>({mount:async options=>{f.mounted.push(options);start();await gate;return {setLocale:locale=>f.localeChanges.push(locale)};}}));
+  const first=f.render('#/c/a','en');await started;
+  const changed=f.render('#/c/a','zh');finish();await Promise.all([first,changed]);
+  assert.equal(f.mounted.length,1);assert.equal(f.mounted[0].locale,'en');
+  assert.equal(f.shells[0].language,'zh');assert.deepEqual(f.localeChanges,['zh']);
+});
+test('a failed mount retries in the most recently selected language',async()=>{
+  let calls=0;
+  const f=fixture(async()=>{if(++calls===1)throw Error('offline');return {mount:async options=>{f.mounted.push(options);}};});
+  await f.render('#/','en');await f.render('#/','zh');await f.shells[0].retry();
+  assert.equal(f.mounted.length,1);assert.equal(f.mounted[0].locale,'zh');
+  assert.equal(f.shells[1].language,'zh');
 });
