@@ -99,7 +99,7 @@ test("the three states: certified, stated only, and the rest", () => {
   const open = { ...byId.get("thm-1-unique"), status: "stated", certified: undefined };
   assert.equal(new Set([proved, open, definition, planned].map(statusLabel)).size, 4);
   assert.match(statusLabel(proved), /comparator/);
-  assert.match(statusLabel(open), /只有陈述/);
+  assert.equal(statusLabel(open), "Stated, not proved");
   assert.equal(statusClass(proved), "certified");
   assert.equal(statusClass(open), "stated");
   assert.equal(statusClass(definition), "definition");

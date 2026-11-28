@@ -1,9 +1,14 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>gl(m|n) 的奇奇异向量公式 · 概念、校对与形式化</title>
+    <title>Odd singular vector formula for gl(m|n) · concepts, proofreading and formalization</title>
+    <meta name="description" content="A bilingual reading site for the Liu–Luo–Wang odd singular vector formula for gl(m|n), with concepts, proofreading, computations and Lean formalization status." />
+    <link rel="canonical" href="https://odd-singular-vector.lookeng.cn/" />
+    <link rel="alternate" hreflang="en" href="https://odd-singular-vector.lookeng.cn/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://odd-singular-vector.lookeng.cn/?lang=zh" />
+    <link rel="alternate" hreflang="x-default" href="https://odd-singular-vector.lookeng.cn/" />
     <script>
       // Assets are relative and the /web router does not add the trailing slash itself.
       if (!location.pathname.endsWith("/") && !/\.[a-z0-9]+$/i.test(location.pathname)) {
@@ -25,19 +30,23 @@
           <circle class="brand-dot" cx="14" cy="21.5" r="1.9" />
         </svg>
         <span class="brand-text">
-          <strong>奇奇异向量公式</strong>
-          <small>gl(m|n) · 校对 · Lean 形式化</small>
+          <strong>Odd singular vectors</strong>
+          <small>gl(m|n) · proofreading · Lean</small>
         </span>
       </a>
-      <nav class="nav" id="tabs" aria-label="主导航"></nav>
+      <nav class="nav" id="tabs" aria-label="Main navigation"></nav>
       <div class="tools">
-        <input id="search" type="search" placeholder="搜索概念、条目、正文…" autocomplete="off" />
-        <button id="lang" class="icon-button lang-button" type="button" title="English" lang="en">EN</button>
-        <button id="comments-jump" class="icon-button" type="button" title="留言 / Comments" hidden>留言</button>
-        <button id="theme" class="icon-button" type="button" title="切换明暗主题">◐</button>
+        <input id="search" type="search" placeholder="Search concepts, items, text…" autocomplete="off" />
+        <button id="lang" class="icon-button lang-button" type="button" title="中文" lang="zh-CN">中</button>
+        <button id="comments-jump" class="icon-button" type="button" title="Comments" hidden>Comments</button>
+        <button id="theme" class="icon-button" type="button" title="Light / dark theme">◐</button>
       </div>
     </header>
     <main id="app" class="app"></main>
+    <footer class="site-project-links">
+      <a href="https://odd-singular-vector.lookeng.cn/">odd-singular-vector.lookeng.cn</a>
+      <a href="https://github.com/OmniCAS/odd-singular-vector">GitHub · OmniCAS/odd-singular-vector</a>
+    </footer>
     <aside id="site-comments" hidden aria-label="留言 / Comments"></aside>
     <script type="module" src="./src/main.js"></script>
   </body>
