@@ -1,4 +1,4 @@
-// Language of the site: "zh" (Chinese, the default and the language of the sources) or "en".
+// Language of the site: "en" (the default) or "zh" (Chinese, the language of the sources).
 //
 // Interface text is written in place as pairs, `tr("中文", "English")`. Content (concepts, guides,
 // formalization items) is Chinese in its sources; English versions live in content/en/ and are
@@ -17,7 +17,7 @@ function initialLang() {
     const saved = localStorage.getItem(KEY);
     if (LANGS.includes(saved)) return saved;
   } catch {}
-  return "zh";
+  return "en";
 }
 
 /** The current language (a live binding: modules that import it see changes). */
