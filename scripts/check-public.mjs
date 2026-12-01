@@ -24,8 +24,23 @@ function scan(directory) {
 }
 for (const folder of ['content', 'src', 'public', 'formalization']) if (fs.existsSync(path.join(root, folder))) scan(path.join(root, folder));
 
+const allPapers = yaml.load(fs.readFileSync(path.join(root, 'content/papers.yaml'), 'utf8')).papers;
+// The site's own PDFs (`own: true`, `source`: a path in this repository, copied at build time by
+// scripts/copy-book-papers.mjs) change with the site: no hash is pinned and no redistribution licence
+// is required, but the source must exist and the attribution, licence and url fields must be filled in.
+for (const paper of allPapers) {
+  if (!paper.own) {
+    if (paper.source) throw Error('content/papers.yaml: ' + paper.id + ': only own work (own: true) is copied from a source in this repository');
+    continue;
+  }
+  if (!paper.source || !paper.file) throw Error('content/papers.yaml: ' + paper.id + ' is own work and needs source (a path in this repository) and file');
+  if (!fs.existsSync(path.join(root, paper.source))) throw Error('content/papers.yaml: ' + paper.id + ': the source ' + paper.source + ' does not exist');
+  if (paper.sha256) throw Error('content/papers.yaml: ' + paper.id + ' is own work and changes with the site; it has no sha256');
+  for (const key of ['attribution', 'license', 'url']) if (!paper[key]) throw Error('content/papers.yaml: ' + paper.id + ' is own work and needs ' + key);
+}
+
 // A missing PDF only disables its reader; a PDF whose bytes differ from the record is an error.
-const papers = yaml.load(fs.readFileSync(path.join(root, 'content/papers.yaml'), 'utf8')).papers.filter(paper => paper.file && paper.sha256);
+const papers = allPapers.filter(paper => paper.file && paper.sha256);
 let absent = 0;
 for (const { file, sha256 } of papers) {
   const target = path.join(root, 'public/papers', file);

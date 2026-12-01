@@ -6,17 +6,22 @@ import englishPapersSource from "../content/en/papers.yaml?raw";
 import { byId } from "./data.js";
 import { tr } from "./i18n.js";
 
-// English publication notes (content/en/papers.yaml). `venueText` is the note in the current
+// English publication notes and authors (content/en/papers.yaml). `venueText` (`authorsText`) is the note (the authors) in the current
 // language: a getter, not enumerable, so that copies and JSON of a record do not depend on it.
 // (scripts/source-refs.test.mjs runs this file without its imports, hence the typeof.)
-const englishVenues = (typeof englishPapersSource === "string" ? yaml.load(englishPapersSource)?.venues : null) ?? {};
+const englishPapers = (typeof englishPapersSource === "string" ? yaml.load(englishPapersSource) : null) ?? {};
+const englishVenues = englishPapers.venues ?? {};
+const englishAuthors = englishPapers.authors ?? {};
 
-export const papers = yaml.load(papersSource).papers.map((paper) => Object.defineProperty({
+export const papers = yaml.load(papersSource).papers.map((paper) => Object.defineProperties({
   ...paper,
   cite: paper.cite ?? [],
   pages: paperIndex[paper.id]?.pages ?? null,
   labels: paperIndex[paper.id]?.labels ?? {},
-}, "venueText", { get: () => tr(paper.venue, englishVenues[paper.id] ?? paper.venue), enumerable: false }));
+}, {
+  venueText: { get: () => tr(paper.venue, englishVenues[paper.id] ?? paper.venue), enumerable: false },
+  authorsText: { get: () => tr(paper.authors, englishAuthors[paper.id] ?? paper.authors), enumerable: false },
+}));
 
 export const paperById = new Map(papers.map((paper) => [paper.id, paper]));
 

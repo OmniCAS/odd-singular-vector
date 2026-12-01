@@ -121,7 +121,8 @@ for (const p of papers) {
   if (p.file) {
     // The PDFs are stored in Git; a copy without one still builds, so a missing file only warns.
     if (!fs.existsSync(path.join(root, "public", "papers", p.file))) warn(`papers.yaml: ${p.id} file public/papers/${p.file} not present`);
-    if (!paperIndex[p.id]) warn(`papers.yaml: ${p.id} has no page index; run scripts/index_papers.py`);
+    // The site's own paper (own: true) changes with the site, so it has no page index.
+    if (!paperIndex[p.id] && !p.own) warn(`papers.yaml: ${p.id} has no page index; run scripts/index_papers.py`);
   }
 }
 

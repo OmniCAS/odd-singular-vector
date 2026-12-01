@@ -1,8 +1,12 @@
 # English versions of the publication notes in content/papers.yaml (field `venue`), for the
 # papers whose note is in Chinese. Missing ones fall back to the Chinese text.
 venues:
+  site-paper: "A PDF paper compiled from paper/main.tex in this repository; updated with the paper"
   llw-2019: "Bull. Inst. Math. Acad. Sinica (N.S.) 14 (2019), 389–402; the site's copy is arXiv:1903.04683v1 (the journal version was not available; the errata refer to the arXiv version)"
   musson-2017: "arXiv:1710.10528 (the paper's [Mu17])"
   cheng-wang-2017: "Transform. Groups; arXiv:1704.00846"
   sale-2017: "J. Algebra; arXiv:1710.09966"
   wang-2022: "Master's thesis, East China Normal University, 2022 (in Chinese; the title translates as “Singular vector formulas for ortho-symplectic Lie superalgebras”)"
+# English versions of the authors (field `authors`).
+authors:
+  site-paper: "The authors of this site (OmniCAS/odd-singular-vector)"

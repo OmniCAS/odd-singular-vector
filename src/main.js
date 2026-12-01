@@ -289,7 +289,8 @@ function sourceItems(concept) {
 }
 
 function paperCite(paper) {
-  return escapeHTML(paper.cite[0] ?? paper.id);
+  // The site's own paper has a Chinese and an English label (cite: [zh, en]).
+  return escapeHTML((paper.own ? tr(paper.cite[0], paper.cite[1] ?? paper.cite[0]) : paper.cite[0]) ?? paper.id);
 }
 
 /** A citation label ("附录 B", "式 (1.2)") in the current language. */
@@ -1285,17 +1286,22 @@ function computationsTable(highlight) {
     </section>`;
 }
 
+// The site's own paper (`own: true`): licence label and the name of its external link (the folder in the repository).
+const licenseLabel = (paper) => (paper.license === "all-rights-reserved" ? tr("保留所有权利", "All rights reserved") : paper.license ?? "");
+const externalLabel = (paper) => (paper.own ? tr("源文件", "Source") : paper.url.includes("arxiv.org") ? "arXiv" : "DOI");
+
 function viewPapers(params) {
   const catalog = papers;
-  const withFile = catalog.filter((paper) => paper.file);
+  const own = catalog.filter((paper) => paper.own);
+  const withFile = catalog.filter((paper) => paper.file && !paper.own);
   const withoutFile = catalog.filter((paper) => !paper.file);
   const row = (paper) => {
     const cited = citations.get(paper.id).length;
-    const external = paper.url ? `<a href="${escapeHTML(paper.url)}" target="_blank" rel="noopener">${paper.url.includes("arxiv.org") ? "arXiv" : "DOI"} ↗</a>` : "";
+    const external = paper.url ? `<a href="${escapeHTML(paper.url)}" target="_blank" rel="noopener">${externalLabel(paper)} ↗</a>` : "";
     return `
       <tr>
-        <td class="col-title"><a href="#/paper/${paper.id}">${paperCite(paper)}</a>${paper.role === "main" ? ` <span class="badge kind">${tr("主论文", "Main paper")}</span>` : ""}${formalizationPaper?.id === paper.id ? ` <a class="badge status status-p-certified" href="#/paper/${paper.id}?side=lean" title="${escapeHTML(tr("这篇论文的 Lean 形式化：阅读时在右栏逐条对照", "The Lean formalization of this paper, item by item beside the reader"))}">◆ Lean</a>` : ""}</td>
-        <td><div class="paper-title">${escapeHTML(paper.title)}</div><div class="card-en">${escapeHTML(paper.authors)} · ${escapeHTML(paper.venueText ?? paper.venue)}</div></td>
+        <td class="col-title"><a href="#/paper/${paper.id}">${paperCite(paper)}</a>${paper.role === "main" ? ` <span class="badge kind">${tr("主论文", "Main paper")}</span>` : ""}${paper.own ? ` <span class="badge kind">${escapeHTML(licenseLabel(paper))}</span>` : ""}${formalizationPaper?.id === paper.id ? ` <a class="badge status status-p-certified" href="#/paper/${paper.id}?side=lean" title="${escapeHTML(tr("这篇论文的 Lean 形式化：阅读时在右栏逐条对照", "The Lean formalization of this paper, item by item beside the reader"))}">◆ Lean</a>` : ""}</td>
+        <td><div class="paper-title">${escapeHTML(paper.title)}</div><div class="card-en">${escapeHTML(paper.authorsText)} · ${escapeHTML(paper.venueText ?? paper.venue)}</div></td>
         <td class="col-num">${paper.pages ? tr(`${paper.pages} 页`, `${paper.pages} pp.`) : "—"}</td>
         <td class="col-num">${cited ? `<a href="#/paper/${paper.id}">${tr(`${cited} 个概念`, `${cited} concepts`)}</a>` : "—"}</td>
         <td class="col-actions">${paper.file ? `<a href="#/paper/${paper.id}">${tr("阅读", "Read")}</a><a href="${paperFileUrl(paper)}" target="_blank" rel="noopener">${paperFormat(paper)}</a>` : ""}${external}</td>
@@ -1312,6 +1318,10 @@ function viewPapers(params) {
         <h1>${tr("文献", "Papers")}</h1>
         <p class="section-note">${tr("本站引用的论文与专著。", "The papers and books cited on this site. ")}${tr("有原文的可在页内阅读；已登记页码的出处可在概念旁打开原文对照。未登记位置的引用不会推测页码。", "Those with a file can be read on the site; a source with a recorded page can be opened next to the concept. Pages are not guessed for citations without a recorded location.")}</p>
       </div>
+      ${own.length ? `<section class="result-group">
+        <h2 class="group-title">${tr("本站的论文", "This site's paper")} <small>${own.length}</small></h2>
+        ${table(own)}
+      </section>` : ""}
       <section class="result-group">
         <h2 class="group-title">${tr("原文可读", "Readable on the site")} <small>${withFile.length}</small></h2>
         ${table(withFile)}
@@ -1331,14 +1341,15 @@ function viewPaper(id, params) {
   }
   const page = Number(params.get("p")) || null;
   const cited = citations.get(paper.id);
-  const external = paper.url ? `<a class="button-link" href="${escapeHTML(paper.url)}" target="_blank" rel="noopener">${paper.url.includes("arxiv.org") ? "arXiv" : "DOI"} ↗</a>` : "";
+  const external = paper.url ? `<a class="button-link" href="${escapeHTML(paper.url)}" target="_blank" rel="noopener">${externalLabel(paper)} ↗</a>` : "";
   const lean = formalizationReaderPanel(paper);
   const side = params.get("side") ?? (params.has("at") || params.has("sec") ? "lean" : null);
   const aside = `
     <aside class="reader-side" data-paper="${paper.id}">
       <div class="crumbs"><a href="#/papers">${tr("文献", "Papers")}</a> › ${paperCite(paper)}</div>
       <h1 class="reader-title">${escapeHTML(paper.title)}</h1>
-      <p class="muted-text">${escapeHTML(paper.authors)} · ${escapeHTML(paper.venueText ?? paper.venue)}</p>
+      <p class="muted-text">${escapeHTML(paper.authorsText)} · ${escapeHTML(paper.venueText ?? paper.venue)}</p>
+      ${paper.own ? `<p class="muted-text">${tr("许可：", "Licence: ")}${escapeHTML(licenseLabel(paper))}</p>` : ""}
       <div class="reader-actions">
         ${paper.file ? `<a class="button-link" data-pane-open href="${paperFileUrl(paper, page)}" target="_blank" rel="noopener">${tr(`新窗口打开 ${paperFormat(paper)}`, `Open ${paperFormat(paper)} in a new window`)}</a>` : ""}
         ${paper.file ? `<a class="button-link" href="${paperDownloadUrl(paper)}" download>${tr(`下载 ${paperFormat(paper)}`, `Download ${paperFormat(paper)}`)}</a>` : ""}

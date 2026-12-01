@@ -3,16 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0 --port 10367 --strictPort",
-    "dev:plain": "SITE_FORMALIZATION= vite --host 0.0.0.0 --port 10367 --strictPort",
+    "dev": "node scripts/copy-book-papers.mjs && vite --host 0.0.0.0 --port 10367 --strictPort",
+    "dev:plain": "node scripts/copy-book-papers.mjs && SITE_FORMALIZATION= vite --host 0.0.0.0 --port 10367 --strictPort",
     "check": "node scripts/check-content.mjs && node scripts/check_english.mjs && node scripts/check_overview.mjs && node scripts/check-public.mjs && node scripts/check-sage.mjs && node --test scripts/source-refs.test.mjs scripts/reading-format.test.mjs scripts/route.test.mjs scripts/sage.test.mjs scripts/comments.test.mjs scripts/i18n.test.mjs scripts/chatcomment-widget.test.mjs",
-    "build": "npm run check && npm run check:formalization && vite build",
-    "build:plain": "npm run check && SITE_FORMALIZATION= vite build",
+    "build": "node scripts/copy-book-papers.mjs && npm run check && npm run check:formalization && vite build",
+    "build:plain": "node scripts/copy-book-papers.mjs && npm run check && SITE_FORMALIZATION= vite build",
     "check:formalization": "node scripts/check_formalization.mjs && node --test scripts/formalization.test.mjs",
     "check:english": "node scripts/check_english.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 10367 --strictPort",
     "papers": "node scripts/sync-papers.mjs",
-    "sage": "node scripts/sync-sage.mjs"
+    "sage": "node scripts/sync-sage.mjs",
+    "papers:own": "node scripts/copy-book-papers.mjs"
   },
   "dependencies": {
     "cytoscape": "^3.30.0",
