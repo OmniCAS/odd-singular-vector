@@ -101,7 +101,7 @@ Frappat–Sciarrino–Sorba 核对过）。第 9 章“各型的现状：定理�
 `npm run papers -- <目录>` 从本地目录复制并核对；字节不符的 PDF 会让检查失败，缺少 PDF 只是一条警告，阅读器显示说明和 arXiv 链接。
 文献页第一组“本站的论文”（`own: true`，id `site-paper`）是 `paper/main.pdf`：`npm run build` 与 `npm run dev` 开头由
 `scripts/copy-book-papers.mjs` 复制为 `public/papers/site-paper.pdf`（同样不进 Git）。它随论文更新，不记哈希，
-`check-public` 只核对源文件存在、署名、许可（保留所有权利）与 url 齐全。
+`check-public` 只核对源文件存在、署名、许可（CC BY 4.0）、许可链接与 url 齐全。
 
 ### 目录
 
