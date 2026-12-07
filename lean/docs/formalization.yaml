@@ -43,7 +43,7 @@ groups:
   summary: '\(D(2,1;\alpha)\)（表 3 第一行的 Borel，单根 \(\epsilon_1-\epsilon_2-\epsilon_3,\ 2\epsilon_2,\ 2\epsilon_3\)）：定义 8.6 的向量的权是 \(\lambda-\beta\)、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成、\(\mathrm{Hom}=\mathbb C\)，超平面外为零，已证并通过 comparator。陈述对每个 \(\alpha\) 成立；\(\alpha\ne0,-1\) 时代数是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形（论文第 8 节只对 \(\alpha\ne0,-1\) 说话）。\(G(3)\)（表 3 第二行的 Borel，单根 \(\delta+\epsilon_3,\ \epsilon_1,\ \epsilon_2-\epsilon_1\)）：七个奇正根 \(\delta+\mu\)（含非迷向的 \(\delta\)），超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)，已证并通过 comparator。\(F(4)\)（表 3 第 (i) 行，即区分 Borel，单根 \(\tfrac12(\delta-\epsilon_1-\epsilon_2-\epsilon_3),\ \epsilon_1-\epsilon_2,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)）：八个奇正根 \(\tfrac12(\delta\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3)\)，超平面上奇异向量恰为一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)，已证并通过 comparator。\(D(2,1;\alpha)\) 的另两个只含一个奇单根的 Borel（\(\epsilon_2\) 或 \(\epsilon_3\) 在前）：同样的七条，已证并通过 comparator（经置换三份 \(\mathfrak{sl}(2)\) 并缩放生成元的同构化为第一行）。\(F(4)\) 表 3 第 (ii) 行的 Borel（单根 \(\tfrac12(\epsilon_1-\epsilon_2-\epsilon_3-\delta),\ \delta,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)）：八个奇正根上同样的四条，已证并通过 comparator。\(G(3)\) 与 \(F(4)\) (i) 的定义 8.6 的向量（移位 Casimir 元之积）：权、超平面上被 \(\mathfrak n^+\) 零化并张成、命题 8.10 (b)(c) 所说的零点，已证并通过 comparator。尚未写成 Lean：\(F(4)\) 第 (iii) 行的 Borel、第 (ii) 行的定义 8.6 的向量、\(F(4)\) (i) 三个根上零点处的导数、命题 8.10(a) 的链和形式。'
 - id: later
   title: 之后的内容
-  summary: Kac 模（Lemma 4、Theorem 5、Remark 7）。尚未写成 Lean。Corollary 3 的存在部分与 Example 10 已认证。
+  summary: Kac 模（Lemma 4、Theorem 5、Remark 7）没有写成 Lean；项目已于 2026-12-06 收束，不再计划。Corollary 3 的存在部分与 Example 10 已认证。
 items:
 - id: def-uea
   title: \(U(\mathfrak{gl}(m|n))\)：生成元与关系
@@ -2796,9 +2796,9 @@ items:
   group: later
   kind: theorem
   status: planned
-  summary: 尚未写成 Lean。
+  summary: 没有写成 Lean；项目已于 2026-12-06 收束，不再计划。
   notes: |
-    已经做了的是计算核对（不是证明）：Corollary 3 的“唯一”按字面不成立，应是模去左理想 \(U(\mathfrak b^-)(E_{\bar s,\bar s}+E_{t,t}+s-t)\) 唯一；§2.4 的 \(e_{\delta_i-\delta_j}\) 符号印错；Example 10 的两个单项式印错，改正后 15 个系数全对；Conjecture 8 对 \(\mathfrak{osp}(M|2n)\)（\(M|2n\) 从 \(2|2\) 到 \(8|2\)、\(6|4\)、\(4|6\)）的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元）。
+    已经做了的是计算核对（不是证明）：Corollary 3 的“唯一”按字面不成立，应是模去左理想 \(U(\mathfrak b^-)(E_{\bar s,\bar s}+E_{t,t}+s-t)\) 唯一；§2.4 的 \(e_{\delta_i-\delta_j}\) 符号印错；Example 10 的两个单项式印错，改正后 15 个系数全对；Conjecture 8 对 \(\mathfrak{osp}(M|2n)\)（标准 Borel）（\(M|2n\) 从 \(2|2\) 到 \(8|2\)、\(6|4\)、\(4|6\)）的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元）。
 paperSections:
 - id: s1
   title: §1 Introduction

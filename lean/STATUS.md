@@ -487,10 +487,24 @@ printed: `θ_β` is unique only modulo the elements of `U(𝔟⁻)_{-β}` that a
 `β`-atypical `λ`). Conjecture 8 for `D(2,1;α)`, `G(3)` and `F(4)` with all their Borel subalgebras with
 one odd simple root, except the third one of `F(4)`, is proved, above.
 
-Also not written in Lean: `F(4)` with its third Borel subalgebra with one odd simple root (row (iii) of
-Table 3; no proof on paper); Proposition 8.10(a) (the chain-sum form of the vector of Definition 8.6) for
-`G(3)` and `F(4)`; the list of the Borel subalgebras with exactly one odd simple root; Borel subalgebras with
-several odd simple roots (except `osp(2|2N)` with the `δ`'s first); `sl(n|n)` and `psl(n|n)`.
+Also not written in Lean (Section 9 of the paper of this repository, `paper/main.tex`, labels in brackets):
+
+* `F(4)` with its third Borel subalgebra with one odd simple root: for its six odd positive roots of degree one
+  there is a proof on paper (`cor:F4-third`); for the two of degree three, "not zero exactly on the hyperplane"
+  and dimension one at a generic point are proved on paper (`prop:odd-refl`), dimension one at every point is
+  only computed.
+* Proposition 8.10(a) (the chain-sum form of the vector of Definition 8.6) for `G(3)` and `F(4)`; the list of the
+  Borel subalgebras with exactly one odd simple root.
+* Borel subalgebras with several odd simple roots: every Borel subalgebra of `gl(m|n)` (`thm:gl-all`, proved on
+  paper; the explicit vectors have the shape of Musson's Šapovalov elements, arXiv:2203.02813, Theorem 3.7), every
+  Borel subalgebra of `sl(m|n)` for `m ≠ n`, the reduction to the support and the odd-reflection proposition
+  (`prop:odd-refl`). For `D(2,1;α)` with three odd simple roots only the lower bound `dim ≥ 2` is in Lean
+  (`d21-mixed`); "exactly 2" is proved on paper (`prop:failure`) and "exactly at `λ ∈ {0, β}`" is computed. The
+  failing cases for `osp` are only computed.
+* `sl(n|n)` and `psl(n|n)`: the statements graded by the root lattice are proved on paper; the statements by
+  weights are computed for `n = 2, 3` only.
+
+This work was closed on 2026-12-06; none of the items above is planned for formalization.
 
 ## Differences from the paper
 
