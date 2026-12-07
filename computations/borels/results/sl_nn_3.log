@@ -1,0 +1,21 @@
+beta = wt(E_0_3), k = 1: weight space of dimension 55; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_0_3), k = 2: weight space of dimension 15; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_0_4), k = 1: weight space of dimension 102; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_0_4), k = 2: weight space of dimension 30; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_0_5), k = 1: weight space of dimension 185; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_0_5), k = 2: weight space of dimension 56; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_1_3), k = 1: weight space of dimension 30; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_1_3), k = 2: weight space of dimension 8; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_1_4), k = 1: weight space of dimension 56; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_1_4), k = 2: weight space of dimension 16; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_1_5), k = 1: weight space of dimension 102; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_1_5), k = 2: weight space of dimension 30; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_2_3), k = 1: weight space of dimension 16; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_2_3), k = 2: weight space of dimension 4; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_2_4), k = 1: weight space of dimension 30; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_2_4), k = 2: weight space of dimension 8; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_2_5), k = 1: weight space of dimension 55; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_2_5), k = 2: weight space of dimension 15; after elimination 0 unknown(s) left, 0 equation(s)
+gl(3|3): Sing_{beta + k sigma}(lam) = 0 for every lam, every odd positive root beta and 1 <= k <= 2: True
+DONE
+EXIT=0

@@ -1,0 +1,9 @@
+N = 2: all 4 words of parities pass
+N = 3: all 8 words of parities pass
+N = 4: all 16 words of parities pass
+N = 5: all 32 words of parities pass
+N = 6: all 64 words of parities pass
+N = 7: all 128 words of parities pass
+words checked: 252
+ALL CHECKS PASSED
+EXIT=0

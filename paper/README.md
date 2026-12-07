@@ -4,11 +4,12 @@
 
 A self-contained paper for mathematicians (arXiv math.RT, cross-list cs.LO) about the odd singular
 vectors of Verma modules over basic Lie superalgebras whose Borel subalgebra has one odd simple root:
-`gl(m|n)`, `osp(ℓ|2n)` (the main new case, Sections 2–7), `D(2,1;α)`, `G(3)`, `F(4)` (Section 8),
-and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–9
+`gl(m|n)`, `osp(ℓ|2n)` (the main new case, Sections 2–7), `D(2,1;α)`, `G(3)`, `F(4)` (Section 8);
+what lies beyond (Section 9: every Borel subalgebra of `gl(m|n)`, odd reflections, a failure of the
+dichotomy for several odd simple roots); and the Lean formalization in [`../lean`](../lean). It is separate from the website. Sections 1–9
 are ordinary mathematics; everything about Lean is in Section 10 and Appendix A.
 
-Status: **draft.** `main.pdf` (47 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
+Status: **draft.** `main.pdf` (56 pages) is compiled from `main.tex` with Tectonic 0.17.0; the
 build has no overfull boxes, no undefined references and no BibTeX warnings. The author list,
 addresses and acknowledgements are left empty (see the comments in `main.tex`).
 
@@ -65,8 +66,23 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   in the paper and enumerated for small ranks; exceptional types by the enumeration of Section 8.1),
   plus `osp(2|2n)` with (I) (two odd simple roots). Corollary B: Conjecture 8 holds for the
   distinguished Borel subalgebra of every basic type except `psl(n|n)` (type A as `gl(m|n)` and,
-  Proposition 9.3, `sl(m|n)` with `m ≠ n`). The conjecture is **not** claimed in general (Question
-  9.5 states the general statement as open).
+  Proposition 9.3, `sl(m|n)` with `m ≠ n`). The conjecture is **not** claimed in general.
+- Section 9 (written while closing the project, 2026-12-06; proved here, not formalized, read once by a
+  separate model instance, not by a human): Theorem 9.6, the dichotomy for **every** Borel subalgebra of
+  `gl(m|n)` and every positive root, with the explicit vector `w_ij` (for the distinguished one this
+  is LLW's Theorem 1). The vectors are **not** new: Musson (arXiv:2203.02813) gives Šapovalov elements
+  of the same shape, Theorem 2.3 (`gl(N)`), 2.6 (distinguished), 3.7 (every Borel subalgebra with the
+  distinguished even part, odd roots positive for both); not compared term by term. What is added is
+  uniqueness for every `λ` and the vanishing off `H_β`;
+  Corollaries 9.8, 9.9 (`sl(m|n)`, `m ≠ n`, every Borel; roots with support of type A in any basic
+  type); Proposition 9.10 (`sl(n|n)`, `psl(n|n)`: the root-lattice-graded statement; the weight
+  statement reduces to `Sing_{β+kσ}(λ) = 0`, computed for `n = 2, 3`); Lemma 9.11, Proposition 9.12
+  (odd reflections: existence on all of `H_β` and generic uniqueness, e.g. every Borel subalgebra of
+  `osp`); Proposition 9.13, Corollary 9.14 (the third Borel subalgebra of `F(4)`: six of its eight odd
+  roots); Proposition 9.15 (**failure**: `D(2,1;α)` with three odd simple roots, `β` their sum,
+  `λ = 0`: `dim Sing_β(0) = 2`; read for an arbitrary Borel subalgebra, the conclusion of the
+  conjecture fails there, not "the conjecture is false"), with the computed `osp` failures of
+  Table 4 (34 of 443 pairs); Question 9.16. Programs and logs: `../computations/borels/`.
 - Status (Table 1, by type: dichotomy and explicit vector; Table 2, the finer `osp` statements):
   checked in Lean are the dichotomy for `gl(m|n)` with its distinguished Borel subalgebra (Theorem 1
   of Liu–Luo–Wang and, since `f111a25`, the half off the hyperplane, `gl-off-hyperplane`), for both
@@ -94,11 +110,12 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   simple roots, `sl(n|n)`, `psl(n|n)`. Proved in the paper only, the results being checked by other
   arguments: for `osp` the normalisation `[v : m₀] = 1` and the values `c₀ = ±1`; the general
   framework of Section 8 and Proposition 8.12; the derivative statements (from `f4-div` by the
-  Leibniz rule); Theorem A and Corollary B as such. Computed only: `F(4)`, third Borel subalgebra
-  (every `λ`, both implementations of Section 8.4; no proof, no formula). Not covered:
-  `sl(n|n)`, `psl(n|n)` (Remark 9.4: the supertrace lies in the root lattice), Borel subalgebras
-  with several odd simple roots other than `osp(2|2n)` with (I), the strange and Cartan types, Kac
-  modules. The statuses are kept in Table 1, Table 2, Section 10 and Appendix A only, so that later
+  Leibniz rule); Theorem A and Corollary B as such; everything in Section 9 beyond
+  Propositions 9.2, 9.3. Computed only: `F(4)`, third Borel subalgebra, two roots of degree 3 at the
+  non-generic points of `H_β`; `sl(n|n)`, `psl(n|n)` weight statement for `n = 2, 3`; the `osp`
+  failures of Table 4. Not covered: the weight statement for `sl(n|n)`, `n ≥ 4`; Borel subalgebras of
+  `G(3)`, `F(4)` with several odd simple roots beyond Proposition 9.12; the strange and Cartan types;
+  Kac modules. The statuses are kept in Table 1, Table 2, Section 10 and Appendix A only, so that later
   Lean results are local edits there.
 - Formal proofs that differ from the paper: for (I) the existence proof of the conjecture uses a
   limit argument, not the formula (for (II) it uses the formula); `D(2,1;α)`, `G(3)`, `F(4)` are
@@ -106,11 +123,12 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   argument of Section 8, and their certificate vectors are not compared with `W`; `gl(m|n)` off the
   hyperplane is a Casimir argument in `U(gl(m|n))` without the model. The `D(2,1;α)` statements are
   made for every `α` (for `α = 0, −1` the algebra is not simple). Literature: `D(2|1;ζ)` is
-  Cheng–Wang (as stated in LLW); for `G(3)`, Cheng–Wang (2018, §1.5) call the odd-reflection
+  Cheng–Wang (arXiv:1704.00846, read on ar5iv 2026-12-06: distinguished Borel subalgebra; Lemma 2.3
+  gives the singular vectors, Remark 2.1 states uniqueness without proof); for `G(3)`, Cheng–Wang (2018, §1.5) call the odd-reflection
   formulas unknown, and Sale constructs the singular vector for the non-isotropic root `δ` (and for
   `δ_s` of `osp(2m+1|2n)`), leaving the dimension of `Hom` open; for `F(4)` a brief arXiv search
   found nothing. No priority is claimed.
-- Section 9.3 recalls Kac's classification (`P(n)`, `Q(n)` and Cartan type are outside the
+- Section 9.8 recalls Kac's classification (`P(n)`, `Q(n)` and Cartan type are outside the
   conjecture). The classification facts were checked against Frappat–Sciarrino–Sorba
   (arXiv:hep-th/9607161, Sections 8–9, through a helper), not against Kac's paper or the Cheng–Wang
   book.

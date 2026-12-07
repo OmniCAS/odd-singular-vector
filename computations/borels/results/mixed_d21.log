@@ -1,0 +1,73 @@
+== D(2,1;2), three odd simple roots; simple roots: e1+e2-e3(odd), e1-e2+e3(odd), -e1+e2+e3(odd); rho = [0, 0, 0]
+  beta = e1+e2+e3: weight space 5, unknowns left f = 2, equations left 3 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l0 - l2
+        l1 - l2
+        at lam = ['0', '0', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = e1+e2-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(3*l0 - l1 + 2*l2))
+  beta = e1-e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(3*l0 + l1 - 2*l2))
+  beta = -e1+e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(3*l0 + l1 + 2*l2))
+   beta = e1+e2+e3: dim Sing at lam = 0: 2; at lam = beta: 2; at lam = (1,2,3)/7 (not on H_beta in general): 0
+== D(2,1;3), three odd simple roots; simple roots: e1+e2-e3(odd), e1-e2+e3(odd), -e1+e2+e3(odd); rho = [0, 0, 0]
+  beta = e1+e2+e3: weight space 5, unknowns left f = 2, equations left 3 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l0 - l2
+        l1 - l2
+        at lam = ['0', '0', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = e1+e2-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(4*l0 - l1 + 3*l2))
+  beta = e1-e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(4*l0 + l1 - 3*l2))
+  beta = -e1+e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(4*l0 + l1 + 3*l2))
+   beta = e1+e2+e3: dim Sing at lam = 0: 2; at lam = beta: 2; at lam = (1,2,3)/7 (not on H_beta in general): 0
+== D(2,1;1/2), three odd simple roots; simple roots: e1+e2-e3(odd), e1-e2+e3(odd), -e1+e2+e3(odd); rho = [0, 0, 0]
+  beta = e1+e2+e3: weight space 5, unknowns left f = 2, equations left 3 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l0 - l2
+        l1 - l2
+        at lam = ['0', '0', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = e1+e2-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -3*l0 + 2*l1 - l2)
+  beta = e1-e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -3*l0 - 2*l1 + l2)
+  beta = -e1+e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 3*l0 + 2*l1 + l2)
+   beta = e1+e2+e3: dim Sing at lam = 0: 2; at lam = beta: 2; at lam = (1,2,3)/7 (not on H_beta in general): 0
+== D(2,1;5/7), three odd simple roots; simple roots: e1+e2-e3(odd), e1-e2+e3(odd), -e1+e2+e3(odd); rho = [0, 0, 0]
+  beta = e1+e2+e3: weight space 5, unknowns left f = 2, equations left 3 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l0 - l2
+        l1 - l2
+        at lam = ['0', '0', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = e1+e2-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(12*l0 - 7*l1 + 5*l2)/7)
+  beta = e1-e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(12*l0 + 7*l1 - 5*l2)/7)
+  beta = -e1+e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(12*l0 + 7*l1 + 5*l2)/7)
+   beta = e1+e2+e3: dim Sing at lam = 0: 2; at lam = beta: 2; at lam = (1,2,3)/7 (not on H_beta in general): 0
+== D(2,1;1), three odd simple roots; simple roots: e1+e2-e3(odd), e1-e2+e3(odd), -e1+e2+e3(odd); rho = [0, 0, 0]
+  beta = e1+e2+e3: weight space 5, unknowns left f = 2, equations left 3 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l0 - l2
+        l1 - l2
+        at lam = ['0', '0', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = e1+e2-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(2*l0 - l1 + l2))
+  beta = e1-e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(2*l0 + l1 - l2))
+  beta = -e1+e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(2*l0 + l1 + l2))
+   beta = e1+e2+e3: dim Sing at lam = 0: 2; at lam = beta: 2; at lam = (1,2,3)/7 (not on H_beta in general): 0
+== D(2,1;-3/2), three odd simple roots; simple roots: e1+e2-e3(odd), e1-e2+e3(odd), -e1+e2+e3(odd); rho = [0, 0, 0]
+  beta = e1+e2+e3: weight space 5, unknowns left f = 2, equations left 3 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l0 - l2
+        l1 - l2
+        at lam = ['0', '0', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = e1+e2-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = l0 + 2*l1 + 3*l2)
+  beta = e1-e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = l0 - 2*l1 - 3*l2)
+  beta = -e1+e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -l0 + 2*l1 - 3*l2)
+   beta = e1+e2+e3: dim Sing at lam = 0: 2; at lam = beta: 2; at lam = (1,2,3)/7 (not on H_beta in general): 0
+== D(2,1;-4), three odd simple roots; simple roots: e1+e2-e3(odd), e1-e2+e3(odd), -e1+e2+e3(odd); rho = [0, 0, 0]
+  beta = e1+e2+e3: weight space 5, unknowns left f = 2, equations left 3 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l0 - l2
+        l1 - l2
+        at lam = ['0', '0', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = e1+e2-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(3*l0 + l1 + 4*l2))
+  beta = e1-e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(3*l0 - l1 - 4*l2))
+  beta = -e1+e2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(3*l0 - l1 + 4*l2))
+   beta = e1+e2+e3: dim Sing at lam = 0: 2; at lam = beta: 2; at lam = (1,2,3)/7 (not on H_beta in general): 0
+D(2,1;alpha) summary: {'FAILS': 7, 'HOLDS': 21}
+DONE
+EXIT=0

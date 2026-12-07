@@ -1,0 +1,230 @@
+== osp(6|4), letters ddeee; simple roots: e1-e2, e2+e3, e2-e3, d1-e1(odd), d2-d1; 1 odd simple root(s)
+  beta = d1+e1: weight space 15, unknowns left f = 1, equations left 5 -> HOLDS for every lam (L = 2*(l1 - l2 - 4))
+  beta = d2+e1: weight space 30, unknowns left f = 1, equations left 15 -> HOLDS for every lam (L = 2*(l0 - l2 - 3))
+  beta = d1+e2: weight space 8, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l1 - l3 - 3))
+  beta = d2+e2: weight space 16, unknowns left f = 1, equations left 8 -> HOLDS for every lam (L = 2*(l0 - l3 - 2))
+  beta = d1+e3: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l1 - l4 - 2))
+  beta = d2+e3: weight space 8, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l0 - l4 - 1))
+  beta = d1-e1: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 + l2))
+  beta = d2-e1: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l2 + 1))
+  beta = d1-e2: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 + l3 - 1))
+  beta = d2-e2: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 + l3))
+  beta = d1-e3: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l1 + l4 - 2))
+  beta = d2-e3: weight space 8, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l0 + l4 - 1))
+== osp(6|4), letters dedee; simple roots: -d1+e1(odd), e2+e3, e2-e3, d2-e1(odd), d1-e2(odd); 3 odd simple root(s)
+  beta = d1+e1: weight space 15, unknowns left f = 2, equations left 5 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 + 1)
+        l4*(l3 + 1)
+        l1 - l2 - 2
+        at lam = ['2/5', '1', '-1', '-1', '6/13']: L = 0, dim Sing = 2 (over Q)
+  beta = d2+e1: weight space 50, unknowns left f = 3, equations left 17 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2**2*(l2 + 1)**2
+        l2*l4*(l2 + 1)*(l3 + 1)
+        l4**2*(l3 + 1)**2
+        l2*(l2 + 1)*(l0 - l2 - 2)
+        l2*(l1 - 1)*(l2 + 1)
+        l4*(l3 + 1)*(l0 - l2 - 2)
+        l4*(l1 - 1)*(l3 + 1)
+        (l0 - l2 - 2)**2
+        (l1 - 1)*(l0 - l2 - 2)
+        (l1 - 1)**2
+        at lam = ['1', '1', '-1', '-1', '6/13']: L = 0, dim Sing = 3 (over Q)
+  beta = -d1+e1: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l2))
+  beta = d1+e2: weight space 4, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l3 - 2))
+  beta = d2+e2: weight space 16, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 - l3 - 2))
+  beta = d1+e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l4 - 1))
+  beta = d2+e3: weight space 8, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 - l4 - 1))
+  beta = d2-e1: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l2))
+  beta = d1-e2: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 + l3))
+  beta = d2-e2: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 + l3))
+  beta = d1-e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 + l4 - 1))
+  beta = d2-e3: weight space 8, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 + l4 - 1))
+== osp(6|4), letters deede; simple roots: e1-e2, -d1+e2(odd), d1+e3(odd), d2-e1(odd), d1-e3(odd); 4 odd simple root(s)
+  beta = d1+e1: weight space 10, unknowns left f = 2, equations left 6 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 + 1)
+        l1 - l2 - 1
+        l4
+        at lam = ['2/5', '0', '-1', '5/11', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = d2+e1: weight space 56, unknowns left f = 4, equations left 38 -> too many minors: UNDECIDED
+  beta = -d1+e1: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l2 + 1))
+  beta = d1+e2: weight space 5, unknowns left f = 2, equations left 3 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l3*(l3 - 1)
+        l1 - l3
+        l4
+        at lam = ['2/5', '0', '4/9', '0', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = d2+e2: weight space 30, unknowns left f = 4, equations left 21 -> too many minors: UNDECIDED
+  beta = -d1+e2: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l3))
+  beta = d1+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l4))
+  beta = d2+e3: weight space 8, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l0 - l4 - 1))
+  beta = d2-e1: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l2))
+  beta = d2-e2: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l3 - 1))
+  beta = d1-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 + l4))
+  beta = d2-e3: weight space 8, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l0 + l4 - 1))
+== osp(6|4), letters deeed; simple roots: e1-e2, e2-e3, -d1+e3(odd), d2-e1(odd), 2d1; 2 odd simple root(s)
+  beta = d1+e1: weight space 8, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l1 - l2))
+  beta = d2+e1: weight space 70, unknowns left f = 1, equations left 38 -> HOLDS for every lam (L = 2*(l0 - l2 - 2))
+  beta = -d1+e1: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = -2*(l1 + l2 + 2))
+  beta = d1+e2: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l1 - l3 + 1))
+  beta = d2+e2: weight space 38, unknowns left f = 1, equations left 8 -> HOLDS for every lam (L = 2*(l0 - l3 - 1))
+  beta = -d1+e2: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l3 + 1))
+  beta = d1+e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l4 + 2))
+  beta = d2+e3: weight space 20, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l0 - l4))
+  beta = -d1+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l4))
+  beta = d2-e1: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l2))
+  beta = d2-e2: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l3 - 1))
+  beta = d2-e3: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 + l4 - 2))
+== osp(6|4), letters eddee; simple roots: -d2+e1(odd), e2+e3, e2-e3, d1-e2(odd), d2-d1; 2 odd simple root(s)
+  beta = d1+e1: weight space 30, unknowns left f = 2, equations left 7 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l4*(l3 + 1)
+        l1 - l2 - 1
+        at lam = ['2/5', '1', '0', '-1', '6/13']: L = 0, dim Sing = 2 (over Q)
+  beta = d2+e1: weight space 55, unknowns left f = 2, equations left 19 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l4*(l3 + 1)
+        l0 - l2
+        at lam = ['0', '3/7', '0', '-1', '6/13']: L = 0, dim Sing = 2 (over Q)
+  beta = -d1+e1: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l2 - 1))
+  beta = -d2+e1: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l0 + l2))
+  beta = d1+e2: weight space 4, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l3 - 2))
+  beta = d2+e2: weight space 8, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l0 - l3 - 1))
+  beta = d1+e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l4 - 1))
+  beta = d2+e3: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 - l4))
+  beta = d1-e2: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 + l3))
+  beta = d2-e2: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l3 + 1))
+  beta = d1-e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 + l4 - 1))
+  beta = d2-e3: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 + l4))
+== osp(6|4), letters edede; simple roots: -d2+e1(odd), -d1+e2(odd), d1+e3(odd), d2-e2(odd), d1-e3(odd); 5 odd simple root(s)
+  beta = d1+e1: weight space 20, unknowns left f = 2, equations left 10 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l1 - l2
+        l4
+        at lam = ['2/5', '0', '0', '5/11', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = d2+e1: weight space 55, unknowns left f = 5, equations left 37 -> too many minors: UNDECIDED
+  beta = -d1+e1: weight space 4, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l2))
+  beta = -d2+e1: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l0 + l2))
+  beta = d1+e2: weight space 5, unknowns left f = 2, equations left 3 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l3*(l3 - 1)
+        l1 - l3
+        l4
+        at lam = ['2/5', '0', '4/9', '0', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = d2+e2: weight space 15, unknowns left f = 3, equations left 8 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l3**2*(l3 - 1)**2
+        l3*(l0 - l3)*(l3 - 1)
+        l1*l3*(l3 - 1)
+        l3*l4*(l3 - 1)
+        (l0 - l3)**2
+        l1*(l0 - l3)
+        l1**2
+        l4*(l0 - l3)
+        l1*l4
+        l4**2
+        at lam = ['0', '0', '4/9', '0', '0']: L = 0, dim Sing = 3 (over Q)
+  beta = -d1+e2: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l3))
+  beta = d1+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l4))
+  beta = d2+e3: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 - l4))
+  beta = d2-e2: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l3))
+  beta = d1-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 + l4))
+  beta = d2-e3: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 + l4))
+== osp(6|4), letters edeed; simple roots: -d2+e1(odd), e2-e3, -d1+e3(odd), d2-e2(odd), 2d1; 3 odd simple root(s)
+  beta = d1+e1: weight space 16, unknowns left f = 1, equations left 8 -> HOLDS for every lam (L = 2*(l1 - l2 + 1))
+  beta = d2+e1: weight space 65, unknowns left f = 2, equations left 24 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l3*(l4 - 1)
+        l0 - l2
+        at lam = ['0', '3/7', '0', '0', '6/13']: L = 0, dim Sing = 2 (over Q)
+  beta = -d1+e1: weight space 8, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = -2*(l1 + l2 + 1))
+  beta = -d2+e1: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l0 + l2))
+  beta = d1+e2: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l1 - l3 + 1))
+  beta = d2+e2: weight space 19, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l0 - l3))
+  beta = -d1+e2: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l3 + 1))
+  beta = d1+e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l4 + 2))
+  beta = d2+e3: weight space 10, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 - l4 + 1))
+  beta = -d1+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l4))
+  beta = d2-e2: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l3))
+  beta = d2-e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l4 - 1))
+== osp(6|4), letters eedde; simple roots: e1-e2, -d2+e2(odd), d1+e3(odd), d1-e3(odd), d2-d1; 3 odd simple root(s)
+  beta = d1+e1: weight space 20, unknowns left f = 2, equations left 8 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l1 - l2
+        l4
+        at lam = ['2/5', '0', '0', '5/11', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = d2+e1: weight space 36, unknowns left f = 2, equations left 16 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l0 - l2 + 1
+        l4
+        at lam = ['-1', '3/7', '0', '5/11', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = -d1+e1: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = -2*(l1 + l2))
+  beta = -d2+e1: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l0 + l2 + 1))
+  beta = d1+e2: weight space 10, unknowns left f = 2, equations left 4 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        (l3 - 2)*(l3 - 1)
+        l1 - l3 + 1
+        l4
+        at lam = ['2/5', '0', '4/9', '1', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = d2+e2: weight space 18, unknowns left f = 2, equations left 8 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        (l3 - 2)*(l3 - 1)
+        l0 - l3 + 2
+        l4
+        at lam = ['-1', '3/7', '4/9', '1', '0']: L = 0, dim Sing = 2 (over Q)
+  beta = -d1+e2: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l3 - 1))
+  beta = -d2+e2: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l0 + l3))
+  beta = d1+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l4))
+  beta = d2+e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 - l4 + 1))
+  beta = d1-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 + l4))
+  beta = d2-e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l4 + 1))
+== osp(6|4), letters eeded; simple roots: e1-e2, -d2+e2(odd), -d1+e3(odd), d2-e3(odd), 2d1; 3 odd simple root(s)
+  beta = d1+e1: weight space 16, unknowns left f = 1, equations left 8 -> HOLDS for every lam (L = 2*(l1 - l2 + 1))
+  beta = d2+e1: weight space 40, unknowns left f = 2, equations left 16 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        l2*(l2 - 1)
+        l0 - l2 + 1
+        l4 - 1
+        at lam = ['-1', '3/7', '0', '5/11', '1']: L = 0, dim Sing = 2 (over Q)
+  beta = -d1+e1: weight space 8, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = -2*(l1 + l2 + 1))
+  beta = -d2+e1: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l0 + l2 + 1))
+  beta = d1+e2: weight space 8, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l1 - l3 + 2))
+  beta = d2+e2: weight space 20, unknowns left f = 2, equations left 8 -> the (f-1)-minors have common zeros: FAILS (dim >= 2 there). Groebner basis:
+        (l3 - 2)*(l3 - 1)
+        l0 - l3 + 2
+        l4 - 1
+        at lam = ['-1', '3/7', '4/9', '1', '1']: L = 0, dim Sing = 2 (over Q)
+  beta = -d1+e2: weight space 4, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l3))
+  beta = -d2+e2: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l0 + l3))
+  beta = d1+e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l4 + 2))
+  beta = d2+e3: weight space 5, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 - l4 + 2))
+  beta = -d1+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l4))
+  beta = d2-e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l0 + l4))
+== osp(6|4), letters eeedd; simple roots: e1-e2, e2-e3, -d2+e3(odd), 2d1, d2-d1; 1 odd simple root(s)
+  beta = d1+e1: weight space 16, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l1 - l2 + 1))
+  beta = d2+e1: weight space 28, unknowns left f = 1, equations left 8 -> HOLDS for every lam (L = 2*(l0 - l2 + 2))
+  beta = -d1+e1: weight space 8, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = -2*(l1 + l2 + 1))
+  beta = -d2+e1: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = -2*(l0 + l2 + 2))
+  beta = d1+e2: weight space 8, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l1 - l3 + 2))
+  beta = d2+e2: weight space 14, unknowns left f = 1, equations left 4 -> HOLDS for every lam (L = 2*(l0 - l3 + 3))
+  beta = -d1+e2: weight space 4, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = -2*(l1 + l3))
+  beta = -d2+e2: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l0 + l3 + 1))
+  beta = d1+e3: weight space 4, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = 2*(l1 - l4 + 3))
+  beta = d2+e3: weight space 7, unknowns left f = 1, equations left 2 -> HOLDS for every lam (L = 2*(l0 - l4 + 4))
+  beta = -d1+e3: weight space 2, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l1 + l4 - 1))
+  beta = -d2+e3: weight space 1, unknowns left f = 1, equations left 1 -> HOLDS for every lam (L = -2*(l0 + l4))
+osp summary: {'HOLDS': 101, 'FAILS': 16, 'UNDECIDED': 3}
+   not HOLDS: ('osp(6|4), letters dedee', 'd1+e1', 'FAILS')
+   not HOLDS: ('osp(6|4), letters dedee', 'd2+e1', 'FAILS')
+   not HOLDS: ('osp(6|4), letters deede', 'd1+e1', 'FAILS')
+   not HOLDS: ('osp(6|4), letters deede', 'd2+e1', 'UNDECIDED')
+   not HOLDS: ('osp(6|4), letters deede', 'd1+e2', 'FAILS')
+   not HOLDS: ('osp(6|4), letters deede', 'd2+e2', 'UNDECIDED')
+   not HOLDS: ('osp(6|4), letters eddee', 'd1+e1', 'FAILS')
+   not HOLDS: ('osp(6|4), letters eddee', 'd2+e1', 'FAILS')
+   not HOLDS: ('osp(6|4), letters edede', 'd1+e1', 'FAILS')
+   not HOLDS: ('osp(6|4), letters edede', 'd2+e1', 'UNDECIDED')
+   not HOLDS: ('osp(6|4), letters edede', 'd1+e2', 'FAILS')
+   not HOLDS: ('osp(6|4), letters edede', 'd2+e2', 'FAILS')
+   not HOLDS: ('osp(6|4), letters edeed', 'd2+e1', 'FAILS')
+   not HOLDS: ('osp(6|4), letters eedde', 'd1+e1', 'FAILS')
+   not HOLDS: ('osp(6|4), letters eedde', 'd2+e1', 'FAILS')
+   not HOLDS: ('osp(6|4), letters eedde', 'd1+e2', 'FAILS')
+   not HOLDS: ('osp(6|4), letters eedde', 'd2+e2', 'FAILS')
+   not HOLDS: ('osp(6|4), letters eeded', 'd2+e1', 'FAILS')
+   not HOLDS: ('osp(6|4), letters eeded', 'd2+e2', 'FAILS')
+DONE
+EXIT=0

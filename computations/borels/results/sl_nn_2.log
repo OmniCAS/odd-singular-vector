@@ -1,0 +1,7 @@
+beta = wt(E_0_2), k = 1: weight space of dimension 2; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_0_3), k = 1: weight space of dimension 4; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_1_2), k = 1: weight space of dimension 1; after elimination 0 unknown(s) left, 0 equation(s)
+beta = wt(E_1_3), k = 1: weight space of dimension 2; after elimination 0 unknown(s) left, 0 equation(s)
+gl(2|2): Sing_{beta + k sigma}(lam) = 0 for every lam, every odd positive root beta and 1 <= k <= 1: True
+DONE
+EXIT=0
