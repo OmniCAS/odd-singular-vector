@@ -4949,7 +4949,8 @@
       "notes": "定义与陈述经 Fable 会话逐行审过（2026-11-19），此后冻结（`Defs/D21.lean` sha256 `11acd1cb…`，`Challenge/D21.lean` `fbecce0c…`）；[陈述](#/item/d21)已证并通过 comparator。不用 `Defs/` 的其他文件。\n\n**\\(\\alpha\\)。** 括号表对每个 \\(\\alpha\\) 都满足超雅可比恒等式（Lean 里已证，`adD_bracket`）；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时 \\(c_0\\) 或 \\(c_2\\) 为零，代数不单、不变型退化，是附带情形。\n\n**记号。** `Fin 3` 的 \\(i=0,1,2\\) 对应 \\(\\epsilon_1,\\epsilon_2,\\epsilon_3\\)；\\(E_i,F_i,H_i\\) 是第 \\(i\\) 个 \\(\\mathfrak{sl}(2)\\)，\\(\\epsilon_{j+1}(H_i)=\\delta_{ij}\\)；\\(V_s=v_{s_0}\\otimes v_{s_1}\\otimes v_{s_2}\\)（`true` 是 \\(v_+\\)），权 \\(\\sum_i\\pm\\epsilon_{i+1}\\)。\\(\\lambda\\) 是函数 \\(i\\mapsto\\lambda(H_i)\\)。正生成元：\\(E_0,E_1,E_2\\)（\\(2\\epsilon_1\\) 在次数 2）与 \\(s_0=\\) `true` 的 \\(V_s\\)（\\(\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3\\)）。\n\n**\\(\\rho\\) 与超平面。** \\(\\rho=-\\epsilon_1+\\epsilon_2+\\epsilon_3\\)；\\((\\epsilon_{i+1},\\epsilon_{i+1})\\propto c_i\\)，\\((\\beta,\\beta)=0\\)，\\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 即 \\(\\sum_ic_i(\\lambda(H_i)+\\rho(H_i))\\beta(H_i)=0\\)。\n\n**定义 8.6。** \\(\\mathcal W(\\lambda)=(\\Omega_1-c(\\lambda_2+1))^{[s_1]}(\\Omega_2-c(\\lambda_3+1))^{[s_2]}f_\\beta v_\\lambda\\)，\\(\\Omega_i=E_iF_i+F_iE_i+\\tfrac12H_i^2\\)，\\(c(m)=m(m+2)/2\\)；与论文的 \\(W(\\lambda)\\) 差一个非零常数（\\(\\alpha\\ne0\\)）。\n\n**核对（算出来的，不是证明）。** 项目目录的脚本 `scripts/exceptional/d21_defs_check.py` 把定义逐字转写成 Python：超雅可比恒等式是 \\(\\alpha\\) 的多项式恒等式（sympy），常数自由时奇奇奇的雅可比恒等式恰为 \\(c_0+c_1+c_2=0\\)；不变型是一维、非退化，\\((\\epsilon_1,\\epsilon_1):(\\epsilon_2,\\epsilon_2):(\\epsilon_3,\\epsilon_3)=-(1+\\alpha):1:\\alpha\\)；根、正根、单根、\\(\\rho\\) 与超平面的一次式；与独立构造 `exc_algebras.D21`（矩映射与解出的常数）在对角换基下括号一致，奇奇括号差常数 \\(-1/8\\)（即那边的常数是这里的 \\(-1/8\\) 倍，同一个 \\(\\alpha\\)）；七个 \\(\\alpha\\)、四个奇正根、8540 对 \\((\\beta,\\lambda)\\)（含 \\(\\alpha=0,-1\\)）上，陈述与解线性方程组的结果一致。\n",
       "usedBy": [
         "d21",
-        "def-d21-borel"
+        "def-d21-borel",
+        "def-d21-mixed"
       ]
     },
     {
@@ -5183,7 +5184,9 @@
       ],
       "summary": "\\(D(2,1;\\alpha)\\)（对每个 \\(\\alpha\\in\\mathbb C\\) 陈述；\\(\\alpha\\ne0,-1\\) 时就是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 是附带情形）、表 3 第一行的 Borel、\\(\\beta=\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3\\)：定义 8.6 的向量 \\(W(\\lambda)v_\\lambda^+\\) 的权是 \\(\\lambda-\\beta\\)、处处非零；超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上被 \\(\\mathfrak n^+\\) 零化并张成，\\(\\mathrm{Hom}_{\\mathfrak g}(M(\\lambda-\\beta),M(\\lambda))=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
       "notes": "已证并通过 comparator（`comparator/d21.json`，7 个目标）。内部定理对任意特征零的域、任意 \\(\\alpha\\) 成立。证明在 `OddSingularVector/D21/`（18 个文件、约 4100 行），不用抽象框架，也不用 Casimir 论证（\\(\\alpha=0,-1\\) 时不变型退化）。\n\n**权与零化（`WD_weight`、`WD_primitive`）。** 在包络代数里直接算：\\(W(\\lambda)v\\) 展开成至多四个向量 \\(F_1^aF_2^bV(t)v\\)（`W_tt` 等）；\\(E_0,E_1,E_2\\) 对每个 \\(\\lambda\\) 零化它（`E_WD`：\\(E_i\\) 与另一个因子交换，\\(E_i\\) 作用在自己的因子上得零）；奇单根向量 \\(e_*=V(+,-,-)\\) 把它送到 \\(-2^k\\)·（`AtypicalD` 的左边）·\\(F_1^{[s_1]}F_2^{[s_2]}v\\)（`estar_W_tt` 等，用到 \\(c_0+c_1+c_2=0\\)）；其余奇正根向量是 \\([E_i,\\cdot]\\) 的像。\n\n**张成（`mem_SpanW`、`mem_span_uD`）。** \\(M(\\lambda)\\) 由降生成元的字作用在 \\(v\\) 上张成；按同时广义本征空间的独立性投影到权 \\(\\lambda-\\beta\\)（`mem_span_weight`）；\\(\\epsilon_1\\)-次数为 \\(-1\\) 的字恰有一个奇字母、没有 \\(F_0\\)（`word_deg`），整理成 \\(F_1^aF_2^bV(t)v\\)，再按权只剩展开里的那几个向量（`weight_space_tt` 等）。\n\n**模型（`fockModelD`）。** 伴随表示把 \\(D(2,1;\\alpha)\\) 放进 \\(\\mathfrak{gl}(9|8)\\)（基按高度排序，Borel 上三角），把 `Model/` 的 Fock 模型限制过来；关系就是超雅可比恒等式 `adD_bracket`：结构常数是 \\(\\alpha\\) 的一次式、整系数，每个雅可比分量是 \\(\\alpha\\) 的至多二次的整系数多项式，由内核 `decide` 逐对核对（153 个定理，`D21/JacobiA`–`F`，由项目脚本 `scripts/exceptional/gen_d21_jacobi.py` 生成）。降生成元的算子与 \\(\\lambda\\) 无关（`repD_low_indep`）。\n\n**独立与唯一（`WD_ne_zero_of`、`inv_unique_of`、`off_of`）。** \\(M(\\lambda)\\) 里的关系 \\(u\\,v_\\lambda=0\\)（\\(u\\) 是降单项式的组合）在模型里对每个 \\(\\lambda'\\) 都成立（`rel_model`、`low_transfer`）；对适当的 \\(\\lambda'\\) 用升算子作用得到线性无关（`indep_pair1` 等）。由此 \\(W(\\lambda)v\\ne0\\)；被 \\(E_1,E_2\\) 零化的权 \\(\\lambda-\\beta\\) 向量对每个 \\(\\lambda\\) 都是 \\(W(\\lambda)v\\) 的倍数（论文定理 8.9(b) 的 \\(\\mathrm{Inv}_\\beta\\)）；超平面外再用 \\(e_*\\) 得零。\n",
-      "usedBy": []
+      "usedBy": [
+        "d21-mixed"
+      ]
     },
     {
       "id": "def-g3",
@@ -6628,6 +6631,177 @@
       ],
       "summary": "\\(D(2,1;\\alpha)\\) 的三个只含一个奇单根的 Borel（\\(k\\in\\{0,1,2\\}\\)，\\(\\epsilon_{k+1}\\) 在前）、四个奇正根：定义 8.6 的向量 \\(W(\\lambda)v_\\lambda^+\\) 有权 \\(\\lambda-\\beta\\)、处处非零；超平面上被 \\(\\mathfrak n^+\\) 零化并张成，\\(\\mathrm{Hom}=\\mathbb C\\)；超平面外奇异向量为零、\\(\\mathrm{Hom}=0\\)。",
       "notes": "已证并通过 comparator（`comparator/d21-borel.json`，7 个目标）。陈述带 \\(\\alpha\\ne0,-1\\)（论文的范围），证明没有用到这两个假设：内部定理（`d21k_*_all`）对任意 \\(\\alpha\\) 与任意特征零的域成立。证明在 `OddSingularVector/D21/Borel*.lean`（4 个文件，约 960 行）：置换三份 \\(\\mathfrak{sl}(2)\\)、把 \\(k\\) 送到 \\(0\\) 并缩放生成元（\\(E_i\\mapsto a_iE_{\\sigma i}\\)、\\(F_i\\mapsto a_i^{-1}F_{\\sigma i}\\)、\\(V_s\\mapsto(\\prod_{s_i}a_i)V_{s\\circ\\sigma^{-1}}\\)）的代数同构 \\(U(D(2,1;\\alpha))\\cong U(D(2,1;\\alpha'))\\)，条件是 \\(c_i=(\\prod_ja_j)\\,c'_{\\sigma i}\\)：\\(k=2\\) 取 \\(\\sigma=(0\\,2)\\)、\\(\\alpha'=-1-\\alpha\\)；\\(k=1\\) 取 \\(\\sigma=(0\\,1)\\)、\\(\\prod a=-(1+\\alpha)\\)、\\(\\alpha'=-\\alpha/(1+\\alpha)\\)，\\(\\alpha=-1\\) 时取三轮换、\\(\\alpha'=0\\)。它把 Borel \\(k\\) 的 Verma 模、本原向量、权、超平面与 \\(W\\) 送到 Borel \\(0\\) 的（`vermaMapDk`、`phiDk_WDk`），于是已认证的 `d21_*` 搬过来；权的陈述直接证明（`WDk_weight`），Hom 的两条用 `VermaDk` 版的泛性质。由子代理写成。\n",
+      "usedBy": [
+        "d21-mixed"
+      ]
+    },
+    {
+      "id": "def-d21-mixed",
+      "title": "\\(D(2,1;\\alpha)\\) 三个奇单根的 Borel 的可信定义",
+      "paper": "论文之外（本项目论文第 9 节的问题）",
+      "group": "exceptional",
+      "kind": "definition",
+      "status": "proved",
+      "lean": [
+        {
+          "name": "OddSingularVector.IsPosDm",
+          "file": "OddSingularVector/Defs/D21Mixed.lean",
+          "line": 29,
+          "keyword": "def",
+          "doc": "The positive generators of the Borel subalgebra with three odd simple roots: `E 0`, `E 1`, `E 2` and\nthe `V s` in which at least two of `s 0`, `s 1`, `s 2` are `true`.",
+          "code": "def IsPosDm : GenD → Prop\n  | .E _ => True\n  | .F _ => False\n  | .H _ => False\n  | .V s => (s 0 = true ∧ s 1 = true) ∨ (s 0 = true ∧ s 2 = true) ∨ (s 1 = true ∧ s 2 = true)"
+        },
+        {
+          "name": "OddSingularVector.vermaIdealDm",
+          "file": "OddSingularVector/Defs/D21Mixed.lean",
+          "line": 37,
+          "keyword": "def",
+          "doc": "The left ideal generated by the positive generators of this Borel subalgebra and by the\n`H i - λ(H i)`.",
+          "code": "def vermaIdealDm (α : K) (lam : Fin 3 → K) : Submodule (UD α) (UD α)"
+        },
+        {
+          "name": "OddSingularVector.VermaDm",
+          "file": "OddSingularVector/Defs/D21Mixed.lean",
+          "line": 43,
+          "keyword": "abbrev",
+          "doc": "The Verma module `M(λ)` of `D(2,1;α)` for the Borel subalgebra with three odd simple roots.",
+          "code": "abbrev VermaDm (α : K) (lam : Fin 3 → K) : Type u"
+        },
+        {
+          "name": "OddSingularVector.hwvDm",
+          "file": "OddSingularVector/Defs/D21Mixed.lean",
+          "line": 46,
+          "keyword": "def",
+          "doc": "The highest weight vector of `M(λ)` for this Borel subalgebra.",
+          "code": "def hwvDm (α : K) (lam : Fin 3 → K) : VermaDm α lam"
+        },
+        {
+          "name": "OddSingularVector.IsPrimitiveDm",
+          "file": "OddSingularVector/Defs/D21Mixed.lean",
+          "line": 51,
+          "keyword": "def",
+          "doc": "`v` is annihilated by the nilradical of this Borel subalgebra.",
+          "code": "def IsPrimitiveDm (v : V) : Prop"
+        },
+        {
+          "name": "OddSingularVector.AtypicalDm",
+          "file": "OddSingularVector/Defs/D21Mixed.lean",
+          "line": 61,
+          "keyword": "def",
+          "doc": "`2 (λ + ρ, β) = (β, β)` for the Borel subalgebra with three odd simple roots (`ρ = 0`) and the odd\nroot `β` of `V s`: `∑_i c_i λ(H i) β(H i) = 0`.",
+          "code": "def AtypicalDm (α : K) (lam : Fin 3 → K) (s : Fin 3 → Bool) : Prop"
+        }
+      ],
+      "uses": [
+        "def-d21"
+      ],
+      "summary": "正根向量是 \\(E_i\\) 与 \\(s\\) 至少有两个分量为 true 的 \\(V_s\\)（三个奇单根），Verma 模、原始向量、超平面。",
+      "notes": "可信文件由控制会话写定（2026-12-06），此后冻结；[陈述](#/item/d21-mixed)已证并通过 comparator。\n",
+      "usedBy": [
+        "d21-mixed"
+      ]
+    },
+    {
+      "id": "d21-mixed",
+      "title": "反例：\\(D(2,1;\\alpha)\\) 三个奇单根的 Borel，\\(\\beta=\\epsilon_1+\\epsilon_2+\\epsilon_3\\)、\\(\\lambda=0\\) 时奇异向量是平面",
+      "paper": "论文之外（回答本项目论文第 9 节的问题：否定）",
+      "group": "exceptional",
+      "kind": "theorem",
+      "status": "proved",
+      "certified": [
+        "OddSingularVector.d21m_atypical_zero",
+        "OddSingularVector.d21m_two_singular",
+        "OddSingularVector.d21m_two_hom"
+      ],
+      "lean": [
+        {
+          "name": "OddSingularVector.d21m_atypical_zero",
+          "file": "Challenge/D21Mixed.lean",
+          "line": 20,
+          "keyword": "theorem",
+          "doc": "`λ = 0` lies on the hyperplane of `β = ε_1+ε_2+ε_3`.",
+          "code": "theorem d21m_atypical_zero (α : ℂ) : AtypicalDm α (fun _ => (0 : ℂ)) (fun _ => true)"
+        },
+        {
+          "name": "OddSingularVector.d21m_two_singular",
+          "file": "Challenge/D21Mixed.lean",
+          "line": 24,
+          "keyword": "theorem",
+          "doc": "**Two linearly independent singular vectors of weight `-β` in `M(0)`.**",
+          "code": "theorem d21m_two_singular (α : ℂ) (hα0 : α ≠ 0) (hα1 : α ≠ -1) :\n    ∃ w₁ w₂ : VermaDm α (fun _ => (0 : ℂ)),\n      IsPrimitiveDm α w₁ ∧ IsPrimitiveDm α w₂ ∧\n      HasWeightD α (shiftD (fun _ => (0 : ℂ)) (fun _ => true)) w₁ ∧\n      HasWeightD α (shiftD (fun _ => (0 : ℂ)) (fun _ => true)) w₂ ∧\n      ∀ a b : ℂ, algebraMap ℂ (UD α) a • w₁ + algebraMap ℂ (UD α) b • w₂ = 0 → a = 0 ∧ b = 0"
+        },
+        {
+          "name": "OddSingularVector.d21m_two_hom",
+          "file": "Challenge/D21Mixed.lean",
+          "line": 33,
+          "keyword": "theorem",
+          "doc": "**Two linearly independent homomorphisms `M(-β) → M(0)`.**",
+          "code": "theorem d21m_two_hom (α : ℂ) (hα0 : α ≠ 0) (hα1 : α ≠ -1) :\n    ∃ f g : VermaDm α (shiftD (fun _ => (0 : ℂ)) (fun _ => true)) →ₗ[UD α] VermaDm α (fun _ => (0 : ℂ)),\n      ∀ a b : ℂ, (∀ x, algebraMap ℂ (UD α) a • f x + algebraMap ℂ (UD α) b • g x = 0) → a = 0 ∧ b = 0"
+        },
+        {
+          "name": "OddSingularVector.primDm_of_simple",
+          "file": "OddSingularVector/D21Mixed/Calc.lean",
+          "line": 332,
+          "keyword": "theorem",
+          "doc": "A vector annihilated by the three simple root vectors is annihilated by `n⁺`.",
+          "code": "theorem primDm_of_simple [CharZero K] (h0 : cD K α 0 ≠ 0) (h1 : cD K α 1 ≠ 0) (h2 : cD K α 2 ≠ 0) {X : M}\n    (hA : genD α (.V ![false, true, true]) • X = 0) (hB : genD α (.V ![true, false, true]) • X = 0) (hC : genD α (.V ![true, true, false]) • X = 0) : IsPrimitiveDm α X"
+        },
+        {
+          "name": "OddSingularVector.uA_eA_Dm",
+          "file": "OddSingularVector/D21Mixed/Calc.lean",
+          "line": 415,
+          "keyword": "theorem",
+          "doc": "`u_A e_A w = 0`.",
+          "code": "theorem uA_eA_Dm (hwt : HasWeightD α ![1, -1, -1] w) : uA_Dm α • genD α (.V ![false, true, true]) • w = 0"
+        },
+        {
+          "name": "OddSingularVector.uC_eA_Dm",
+          "file": "OddSingularVector/D21Mixed/Calc.lean",
+          "line": 421,
+          "keyword": "theorem",
+          "doc": "`u_C e_A w = 2 c_1 c_2 ℓ w`.",
+          "code": "theorem uC_eA_Dm (hwt : HasWeightD α ![1, -1, -1] w) :\n    uC_Dm α • genD α (.V ![false, true, true]) • w = (2 * cD K α 1 * cD K α 2) • lowDm α • w"
+        },
+        {
+          "name": "OddSingularVector.thetaDm",
+          "file": "OddSingularVector/D21Mixed/Main.lean",
+          "line": 131,
+          "keyword": "def",
+          "doc": "`θ : M(0) → F_μ`, `v ↦ e_A f₀`.",
+          "code": "noncomputable def thetaDm :\n    VermaDm α (fun _ => (0 : K)) →ₗ[UD α] ModF (fockModelD α) (![1, -1, -1] : Fin 3 → K)"
+        },
+        {
+          "name": "OddSingularVector.thetaDm_wC_ne_zero",
+          "file": "OddSingularVector/D21Mixed/Main.lean",
+          "line": 173,
+          "keyword": "theorem",
+          "doc": "",
+          "code": "theorem thetaDm_wC_ne_zero (hα0 : α ≠ 0) (hα1 : α ≠ -1) :\n    thetaDm α (uC_Dm α • hwvDm α (fun _ => (0 : K))) ≠ 0"
+        },
+        {
+          "name": "OddSingularVector.phi_uA_Dm",
+          "file": "OddSingularVector/D21Mixed/Main.lean",
+          "line": 244,
+          "keyword": "theorem",
+          "doc": "`φ(u_A) = -u_C` for `α' = -(1+α)`.",
+          "code": "theorem phi_uA_Dm : phiDk (isoDataDk_two α) (uA_Dm α) = -uC_Dm (-(1 + α))"
+        },
+        {
+          "name": "OddSingularVector.vermaDmLift",
+          "file": "OddSingularVector/D21Mixed/Main.lean",
+          "line": 53,
+          "keyword": "def",
+          "doc": "The homomorphism from `VermaDm α μ` determined by a vector of weight `μ` annihilated by `n⁺`.",
+          "code": "noncomputable def vermaDmLift {W : Type v} [AddCommGroup W] [Module (UD α) W]\n    (mu : Fin 3 → K) (y : W) (hy : IsPrimitiveDm α y) (hw : HasWeightD α mu y) :\n    VermaDm α mu →ₗ[UD α] W"
+        }
+      ],
+      "uses": [
+        "def-d21-mixed",
+        "d21",
+        "d21-borel"
+      ],
+      "summary": "\\(\\alpha\\ne0,-1\\)：\\(\\lambda=0\\) 在超平面上；\\(M(0)\\) 里权 \\(-\\beta\\) 的奇异向量有两个线性无关的（构成平面而不是直线），\\(\\mathrm{Hom}(M(-\\beta),M(0))\\) 至少二维。所以“恰有一个奇单根”这个条件不能去掉。",
+      "notes": "已证并通过 comparator（`comparator/d21-mixed.json`，3 个目标）。两个向量 \\(w_A=(c_2f_Bf_C-c_1f_Cf_B)f_Av\\)、\\(w_C=(c_1f_Af_B-c_0f_Bf_A)f_Cv\\) 被三个单根向量零化，由此被 \\(\\mathfrak n^+\\) 零化；线性无关用奇反射：\\(\\theta:v\\mapsto e_Af_0\\) 送进已有的 Fock 模型，\\(\\theta(w_A)=0\\)、\\(\\theta(w_C)\\ne0\\)；\\(w_A\\ne0\\) 由交换两份 \\(\\mathfrak{sl}(2)\\) 的同构化为 \\(w_C\\ne0\\)（`OddSingularVector/D21Mixed/`，子代理写成，在服务器 bleu 上构建）。\n",
       "usedBy": []
     },
     {
@@ -7271,9 +7445,9 @@
     }
   ],
   "source": {
-    "commit": "c4fe29869d71e968658cdec218c26294db1cb7a0",
+    "commit": "b4665cfad28754bdc5d7cb01308a7122a93a9223",
     "date": "2026-12-06",
-    "certifiedTargets": 149,
+    "certifiedTargets": 152,
     "leanLines": 105318
   }
 }
