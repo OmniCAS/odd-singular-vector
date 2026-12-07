@@ -36,7 +36,7 @@ Research line: LeanProver.
 
 - 概念、导读、勘误与计算整理自 LeanProver 对这篇论文的研究：通读与梳理、逐条校对、小情形的精确计算、
   \(\mathfrak{osp}\) 型的实验。标为“算出来的”的结论是 LeanProver 的计算，不是文献结论，也不是 Lean 证明。
-- 计算脚本除 `lean/scripts/check_statements.py`（及其引擎 `lean/scripts/superpbw.py`）外都在 LeanProver 的研究目录里，不在本仓库。
+- 计算脚本在本仓库里的有三处：`lean/scripts/check_statements.py`（及其引擎 `lean/scripts/superpbw.py`）、`computations/exceptional/`（例外型，论文第 8 节）与 `computations/borels/`（各个 Borel 子代数，论文第 9 节），后两处各带一份说明与运行结果。其余的脚本在 LeanProver 的研究目录里，不在本仓库。
 - `lean/` 由形式化会话维护；网站不改其中的文件。
 
 ### 运行
@@ -61,7 +61,7 @@ npm run dev:plain / build:plain         # 不带“形式化”一栏
 |---|---|---|
 | 总览 | `#/` | 定理、三种状态的计数、阅读入口、模块脉络与各层概念 |
 | 正文 | `#/book`、`#/book/<章>`，以及书里的概念页与导读 | 全书：四部分十章、两个附录，左栏目录、中间正文、右栏提纲与 Lean 状态；导言、各章首页、上一节 / 下一节。目录在 `content/book.yaml`，见下 |
-| 计算 | `#/computations`、`#/experiments`、`#/exp/<id>`、`#/cases`、`#/case/<id>` | 计算核对（也是正文第 10 章，`?at=<id>` 定位一项）、SageMath 实验、28 个案例 |
+| 计算 | `#/computations`、`#/experiments`、`#/exp/<id>`、`#/cases`、`#/case/<id>` | 计算核对（也是正文第 12 章，`?at=<id>` 定位一项）、SageMath 实验、28 个案例 |
 | 概念 | `#/list`、`#/results`、`#/graph`、`#/c/<id>` | 概念检索、按状态分组的结论总表、依赖图、概念页 |
 | 形式化 | `#/lean/...` | 三种状态、Theorem 1 的各部分、论文覆盖、条目依赖图、全部条目、Lean 源码 |
 | 文献 | `#/papers`、`#/paper/<id>` | 文献表；原文阅读器，右栏“Lean 形式化”页签逐条对照（`?side=lean`） |
@@ -113,5 +113,7 @@ formalization/        “形式化”一栏的页面、样式与数据模型
 scripts/              检查与测试
 public/papers/        论文 PDF（不进 Git）
 lean/                 Lean 4 工程（形式化本身，见 lean/README.md）
+paper/                论文（main.tex、main.pdf）
+computations/         论文第 8、9 节的计算脚本与结果（算出来的，不是证明）
 ```
 
