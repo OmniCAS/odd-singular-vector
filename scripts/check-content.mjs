@@ -129,7 +129,7 @@ for (const p of papers) {
 // The book (content/book.yaml, src/book.js): every concept is a section exactly once, every guide
 // opens at most one chapter, titles and the short introductions of chapters exist in both languages
 // and their formulas render, and the introduction page exists in both languages.
-const GUIDES = new Set(["paper-guide", "lean-reading", "errata", "computations", "classification", "thesis-game"]);
+const GUIDES = new Set(["paper-guide", "lean-reading", "errata", "computations", "classification", "borels", "thesis-game"]);
 const book = yaml.load(fs.readFileSync(path.join(contentDir, "book.yaml"), "utf8"));
 const bookChapters = [...(book.parts ?? []).flatMap((part) => {
   if (!part.title?.zh || !part.title?.en) err(`book.yaml: part ${part.id} needs a title in both languages`);
@@ -204,7 +204,7 @@ for (const file of ["book/intro.md", "en/book/intro.md"]) {
           if (!STATES.has(chip.state)) err(`${at}: unknown state ${chip.state}`);
           bilingual(`${at} text`, chip.text, { optional: chip.state !== "literature" });
           const id = /^#\/c\/([a-z0-9-]+)$/.exec(chip.href ?? "")?.[1];
-          if (chip.href && !id && !/^#\/(lean|computations|book\/[a-z0-9-]+)$/.test(chip.href)) err(`${at}: unexpected link ${chip.href}`);
+          if (chip.href && !id && !/^#\/(lean|computations|borels|book\/[a-z0-9-]+)$/.test(chip.href)) err(`${at}: unexpected link ${chip.href}`);
           if (id && !byId.has(id)) err(`${at}: ${id} is not a concept`);
           if (chip.state === "certified") {
             certifiedChips += 1;

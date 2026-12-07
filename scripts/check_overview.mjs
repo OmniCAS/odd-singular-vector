@@ -19,7 +19,7 @@ const byId = new Map(registry.concepts.map((c) => [c.id, c]));
 const computations = new Set((yaml.load(fs.readFileSync(path.join(siteDir, "content", "computations.yaml"), "utf8")).computations ?? []).map(entry => entry.id));
 const experimentIds = new Set(JSON.parse(fs.readFileSync(path.join(siteDir, "content", "sage", "experiments", "index.json"), "utf8")).map(entry => entry.id));
 const caseIds = new Set(JSON.parse(fs.readFileSync(path.join(siteDir, "content", "sage", "cases", "index.json"), "utf8")).map(entry => entry.id));
-const ROUTES = ["c", "book", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "classification", "thesis-game", "worked", "experiments", "exp", "cases", "case", "list", "results", "graph"];
+const ROUTES = ["c", "book", "lean", "paper", "papers", "paper-guide", "lean-reading", "errata", "computations", "classification", "borels", "thesis-game", "worked", "experiments", "exp", "cases", "case", "list", "results", "graph"];
 
 // Required H2 headings (a heading counts when it contains the text), Chinese and English.
 const PAGES = {
@@ -46,6 +46,10 @@ const PAGES = {
   "classification.md": {
     zh: ["问题", "定理", "猜想", "四种状态", "逐格的现状", "怎么读这张表", "出处"],
     en: ["The question", "Theorem", "Conjecture", "The four states", "Cell by cell", "How to read the table", "Sources"],
+  },
+  "borels.md": {
+    zh: ["设定", "定理", "例子", "证明的思路", "支撑", "奇反射", "不成立", "osp 的计算", "F(4)", "sl(n|n)", "覆盖表", "现在的问题", "出处"],
+    en: ["The setting", "The theorem", "An example", "How the proof goes", "support", "odd reflections", "fails", "osp", "F(4)", "sl(n|n)", "coverage table", "The question now", "Sources"],
   },
   "thesis-game.md": {
     zh: ["问题与设定", "发卡图", "划分图与 PBW 基", "挖洞方程", "游戏", "为什么总能赢", "与本站结果的关系", "计算核对", "没有形式化的", "出处"],

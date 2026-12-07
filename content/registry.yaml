@@ -276,7 +276,7 @@ concepts:
     layer: L5
     kind: conjecture
     status: conjecture
-    summary: "对 basic 李超代数与 isotropic 奇正根 β，(λ+ρ,β) = 0 时 Hom(M(λ−β), M(λ)) = ℂ。Hom 非零由 Musson 的 Šapovalov 元给出；唯一性在 gl(m|n)、osp 的 δ−ε、D(2|1;ζ) 已知。osp(M|2N)（标准 Borel）的 δ+ε 由本仓库的 Lean 证明并经 comparator 认证，奇异向量的显式公式（链和公式）也已认证；例外型 D(2,1;α)、G(3)、F(4)（标准 Borel）也在 Lean 里证明并认证，所以标准 Borel 下猜想对每个 basic 型都已认证；其余的 Borel（例如有几个奇单根的）未解决（检索不完全）。"
+    summary: "对 basic 李超代数与 isotropic 奇正根 β，(λ+ρ,β) = 0 时 Hom(M(λ−β), M(λ)) = ℂ。Hom 非零由 Musson 的 Šapovalov 元给出；唯一性在 gl(m|n)、osp 的 δ−ε、D(2|1;ζ) 已知。osp(M|2N)（标准 Borel）的 δ+ε 由本仓库的 Lean 证明并经 comparator 认证，奇异向量的显式公式（链和公式）也已认证；例外型 D(2,1;α)、G(3)、F(4)（标准 Borel）也在 Lean 里证明并认证，所以标准 Borel 下猜想对每个 basic 型都已认证；对 gl(m|n) 的每个 Borel 也成立（纸面证明）；按任意 Borel 来读，结论在 D(2,1;α) 单根全是奇根的那个 Borel 上不成立（纸面证明），在 osp 的一些有几个奇单根的 Borel 上也不成立（计算）（检索不完全）。"
     deps: [theorem-1, proposition-9, osp, superalgebra-classification]
     sources: ["LLW 2019 Conjecture 8", "Musson 2017", "Musson 2013", "Cheng–Wang 2017"]
 

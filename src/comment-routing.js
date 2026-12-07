@@ -1,5 +1,5 @@
 // Stable thread identifiers; view filters and reading positions are not new discussions.
-const sections = new Set(['paper-guide','lean-reading','errata','computations','classification','thesis-game','worked','results','list','graph','papers','experiments','cases','book']);
+const sections = new Set(['paper-guide','lean-reading','errata','computations','classification','borels','thesis-game','worked','results','list','graph','papers','experiments','cases','book']);
 export function commentPage(hash = '') {
   const raw=hash.replace(/^#/, '') || '/';
   const path=raw.split('?')[0];

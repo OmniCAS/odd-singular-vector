@@ -47,20 +47,31 @@ status:
           - { state: certified, text: { zh: '同一个公式 (7)', en: 'the same formula (7)' }, lean: [sl] }
         zeros:
           - { state: certified, text: { zh: '超平面上不为零', en: 'not zero on the hyperplane' }, lean: [sl] }
-      - borel: { zh: '\(\mathfrak{sl}(m|n)\)，\(m\ne n\)：另一个 Borel', en: '\(\mathfrak{sl}(m|n)\), \(m\ne n\): the other Borel' }
+      - borel: { zh: '\(\mathfrak{gl}(m|n)\)：其余每个 Borel（任意奇偶排法，有几个奇单根）', en: '\(\mathfrak{gl}(m|n)\): every other Borel (any order of the parities, several odd simple roots)' }
+        roots: { zh: '全部（偶的与奇的）', en: 'all (even and odd)' }
+        dim:
+          - { state: paper, text: { zh: '每个正根，每个 \(\lambda\)', en: 'every positive root, every \(\lambda\)' }, href: '#/borels' }
+          - { state: computed, text: { zh: '\(N\le7\) 的全部奇偶序列', en: 'all words of parities with \(N\le7\)' } }
+        formula:
+          - { state: paper, text: { zh: '对链求和的 \(w_{ij}\)，带符号 \(\sigma_r\)', en: 'the sum over chains \(w_{ij}\), with the signs \(\sigma_r\)' }, href: '#/borels' }
+        zeros:
+          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' }, href: '#/borels' }
+      - borel: { zh: '\(\mathfrak{sl}(m|n)\)，\(m\ne n\)：其余每个 Borel', en: '\(\mathfrak{sl}(m|n)\), \(m\ne n\): every other Borel' }
         roots: { zh: '全部', en: all }
         dim:
-          - { state: paper, text: { zh: '由 \(\mathfrak{gl}(m|n)\) 的第二个 Borel 限制：\(I\) 是中心，根格在 \(\mathfrak h_{\mathfrak{sl}}\) 上的限制是单射', en: 'by restriction from the second Borel of \(\mathfrak{gl}(m|n)\): \(I\) is central and the root lattice restricts injectively to \(\mathfrak h_{\mathfrak{sl}}\)' } }
+          - { state: paper, text: { zh: '由 \(\mathfrak{gl}(m|n)\) 限制：\(I\) 是中心，根格在 \(\mathfrak h_{\mathfrak{sl}}\) 上的限制是单射', en: 'by restriction from \(\mathfrak{gl}(m|n)\): \(I\) is central and the root lattice restricts injectively to \(\mathfrak h_{\mathfrak{sl}}\)' }, href: '#/borels' }
         formula:
-          - { state: paper, text: { zh: '同一个向量', en: 'the same vector' } }
+          - { state: paper, text: { zh: '同一个向量 \(w_{ij}\)', en: 'the same vector \(w_{ij}\)' } }
         zeros:
-          - { state: paper, text: { zh: '同上', en: 'as above' } }
-      - borel: { zh: '—', en: '—' }
+          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
+      - borel: { zh: '每个 Borel', en: 'every Borel' }
         roots: { zh: '\(\mathfrak{sl}(n|n)\)、\(\mathfrak{psl}(n|n)\)', en: '\(\mathfrak{sl}(n|n)\), \(\mathfrak{psl}(n|n)\)' }
         dim:
-          - { state: none, text: { zh: '没有覆盖：超迹泛函 \(\sum_s\delta_s-\sum_t\epsilon_t\) 是正根之和，又在 \(\mathfrak h_{\mathfrak{sl}}\) 上为零，\(\mathfrak{gl}\) 的不同权不能区分，权空间变大，问题要重新提', en: 'not covered: the supertrace functional \(\sum_s\delta_s-\sum_t\epsilon_t\) is a sum of positive roots and vanishes on \(\mathfrak h_{\mathfrak{sl}}\), so distinct \(\mathfrak{gl}\)-weights cannot be told apart, the weight spaces grow, and the question has to be posed again' } }
+          - { state: paper, text: { zh: '按 \(\mathfrak{gl}(n|n)\) 的根格分次：二分成立', en: 'graded by the root lattice of \(\mathfrak{gl}(n|n)\): the dichotomy holds' }, href: '#/borels' }
+          - { state: computed, text: { zh: '按权：\(n=2,3\) 的标准 Borel 成立', en: 'for weights: holds for \(n=2,3\) and the distinguished Borel' } }
+          - { state: none, text: { zh: '按权，一般的 \(n\)：没有解决（归到 \(V_{\beta+k\tau}(\lambda)=0\)，\(k\ne0\)）', en: 'for weights, general \(n\): open (reduced to \(V_{\beta+k\tau}(\lambda)=0\), \(k\ne0\))' } }
         formula:
-          - { state: none }
+          - { state: paper, text: { zh: '按根格分次：同一个 \(w_{ij}\)', en: 'graded by the root lattice: the same \(w_{ij}\)' } }
         zeros:
           - { state: none }
 
@@ -98,7 +109,9 @@ status:
       - borel: { zh: 'ε 在前（两个奇单根）', en: 'ε first (two odd simple roots)' }
         roots: { zh: 全部, en: all }
         dim:
-          - { state: none }
+          - { state: paper, text: { zh: '支撑是 A 型的根：二分成立', en: 'roots with support of type A: the dichotomy holds' }, href: '#/borels' }
+          - { state: paper, text: { zh: '其余的奇根：不为零当且仅当在超平面上（每个 \(\lambda\)），一般的 \(\lambda\) 上恰好一维（奇反射）', en: 'the other odd roots: non-zero exactly on the hyperplane (every \(\lambda\)), exactly a line for generic \(\lambda\) (odd reflections)' }, href: '#/borels' }
+          - { state: computed, text: { zh: '每个 \(\lambda\) 上的一维：见下面“其余的 Borel”一组', en: 'a line at every \(\lambda\): see the group “The other Borels” below' } }
         formula:
           - { state: none }
         zeros:
@@ -186,6 +199,16 @@ status:
         zeros:
           - { state: certified, text: { zh: '处处不为零', en: 'nowhere zero' }, lean: [d21-borel] }
           - { state: computed }
+      - borel: { zh: '第四个 Borel（三个奇单根 \(-\epsilon_1+\epsilon_2+\epsilon_3\)、\(\epsilon_1-\epsilon_2+\epsilon_3\)、\(\epsilon_1+\epsilon_2-\epsilon_3\)）', en: 'the fourth Borel (three odd simple roots \(-\epsilon_1+\epsilon_2+\epsilon_3\), \(\epsilon_1-\epsilon_2+\epsilon_3\), \(\epsilon_1+\epsilon_2-\epsilon_3\))' }
+        roots: { zh: '三个奇单根与 \(\beta=\epsilon_1+\epsilon_2+\epsilon_3\)', en: 'the three odd simple roots and \(\beta=\epsilon_1+\epsilon_2+\epsilon_3\)' }
+        dim:
+          - { state: paper, text: { zh: '三个奇单根：二分成立', en: 'the three odd simple roots: the dichotomy holds' }, href: '#/borels' }
+          - { state: paper, text: { zh: '\(\beta\)：不为零当且仅当在超平面上，一般的 \(\lambda\) 上一维；**在 \(\lambda=0\) 处二维，二分不成立**', en: '\(\beta\): non-zero exactly on the hyperplane, a line for generic \(\lambda\); **two-dimensional at \(\lambda=0\), the dichotomy fails**' }, href: '#/borels' }
+          - { state: computed, text: { zh: '\(\beta\)：恰在 \(\lambda\in\{0,\beta\}\) 处二维（7 个 \(\alpha\) 值）', en: '\(\beta\): two-dimensional exactly at \(\lambda\in\{0,\beta\}\) (7 values of \(\alpha\))' } }
+        formula:
+          - { state: paper, text: { zh: '单根：\(f_\alpha v\)', en: 'simple roots: \(f_\alpha v\)' } }
+        zeros:
+          - { state: none }
 
   - id: type-g3
     title: { zh: '\(G(3)\)', en: '\(G(3)\)' }
@@ -232,19 +255,39 @@ status:
       - borel: { zh: '第三个只有一个奇单根的 Borel（\(\mathfrak{sl}(2)\oplus\mathfrak{sl}(3)\)，分次深度 4）', en: 'the third Borel with one odd simple root (\(\mathfrak{sl}(2)\oplus\mathfrak{sl}(3)\), grading of depth 4)' }
         roots: { zh: '8 个', en: '8' }
         dim:
-          - { state: computed, text: { zh: '八个根全部，对每个 \(\lambda\)：超平面上一维、之外为零（\(\lambda\) 取符号参数；\(\mathfrak g_3\) 里的两个根用子式与 Gröbner 基）；另逐个算过 2923 个 (根, 权)；没有证明，证明的方法不适用', en: 'all eight roots, for every \(\lambda\): a line on the hyperplane, zero off it (\(\lambda\) symbolic; for the two roots in \(\mathfrak g_3\), minors and Gröbner bases); also 2923 pairs (root, weight) one by one; no proof, the method of proof does not apply' } }
+          - { state: paper, text: { zh: '六个次数为 1 的根：对每个 \(\lambda\) 二分成立', en: 'the six roots of degree 1: the dichotomy holds for every \(\lambda\)' }, href: '#/borels' }
+          - { state: paper, text: { zh: '两个次数为 3 的根：不为零当且仅当在超平面上（每个 \(\lambda\)），一般的 \(\lambda\) 上一维（奇反射）', en: 'the two roots of degree 3: non-zero exactly on the hyperplane (every \(\lambda\)), a line for generic \(\lambda\) (odd reflections)' }, href: '#/borels' }
+          - { state: computed, text: { zh: '两个次数为 3 的根：超平面上每一点都是一维（子式与 Gröbner 基）；八个根另有符号计算与 2923 个 (根, 权)', en: 'the two roots of degree 3: a line at every point of the hyperplane (minors and Gröbner bases); all eight roots also computed symbolically and at 2923 pairs (root, weight)' } }
         formula:
           - { state: none }
         zeros:
           - { state: none }
 
   - id: other-borels
-    title: { zh: '其余的 Borel（有几个奇单根），各型', en: 'The other Borels (several odd simple roots), every type' }
+    title: { zh: '其余的 Borel（有几个奇单根）：\(\mathfrak{osp}\) 与 \(G(3)\)、\(F(4)\)', en: 'The other Borels (several odd simple roots): \(\mathfrak{osp}\), \(G(3)\), \(F(4)\)' }
     rows:
-      - borel: { zh: '多个奇单根', en: 'several odd simple roots' }
-        roots: { zh: '上面 C 型“δ 在前”一行除外', en: 'except the row “δ first” of type C above' }
+      - borel: { zh: '\(\mathfrak{osp}\)，其余每个 Borel', en: '\(\mathfrak{osp}\), every other Borel' }
+        roots: { zh: '支撑是 A 型的根 \(z-z''\)', en: 'roots \(z-z''\) with support of type A' }
         dim:
+          - { state: paper, text: { zh: '二分成立', en: 'the dichotomy holds' }, href: '#/borels' }
+        formula:
+          - { state: paper, text: { zh: '对链求和的 \(w_{ij}\)', en: 'the sum over chains \(w_{ij}\)' } }
+        zeros:
+          - { state: paper, text: { zh: '处处不为零', en: 'nowhere zero' } }
+      - borel: { zh: '\(\mathfrak{osp}\)，其余每个 Borel', en: '\(\mathfrak{osp}\), every other Borel' }
+        roots: { zh: '其余的奇根（\(\delta_s+\epsilon_t\)、\(\delta_s\) 等）', en: 'the other odd roots (\(\delta_s+\epsilon_t\), \(\delta_s\), …)' }
+        dim:
+          - { state: paper, text: { zh: '不为零当且仅当在超平面上（每个 \(\lambda\)），一般的 \(\lambda\) 上恰好一维', en: 'non-zero exactly on the hyperplane (every \(\lambda\)), exactly a line for generic \(\lambda\)' }, href: '#/borels' }
+          - { state: computed, text: { zh: '443 对 (Borel, 根)：405 对每个 \(\lambda\) 成立，**34 对不成立**（都是 \(\delta_s+\epsilon_t\)），4 对没有算完', en: '443 pairs (Borel, root): 405 hold for every \(\lambda\), **34 fail** (all \(\delta_s+\epsilon_t\)), 4 undecided' } }
+        formula:
           - { state: none }
+        zeros:
+          - { state: none }
+      - borel: { zh: '\(G(3)\)、\(F(4)\)，其余每个 Borel', en: '\(G(3)\), \(F(4)\), every other Borel' }
+        roots: { zh: 全部, en: all }
+        dim:
+          - { state: paper, text: { zh: '超平面之外为零；奇反射适用的根：在超平面上不为零；支撑是 A 型的根：二分成立', en: 'zero off the hyperplane; roots where odd reflections apply: non-zero on the hyperplane; roots with support of type A: the dichotomy holds' }, href: '#/borels' }
+          - { state: none, text: { zh: '其余：恰好一维没有解决', en: 'otherwise: exactly a line is open' } }
         formula:
           - { state: none }
         zeros:

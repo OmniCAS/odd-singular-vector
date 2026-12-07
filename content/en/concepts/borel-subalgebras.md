@@ -30,18 +30,20 @@ The Borel subalgebras used in this book (for the notation of \(\mathfrak{osp}\) 
 | --- | --- | --- | --- |
 | \(\mathfrak{gl}(m|n)\) | distinguished | 1 (\(\delta_1-\epsilon_1\)) | Theorem 1 of the paper, Lean |
 | \(\mathfrak{gl}(m|n)\) | the \(\delta\) and \(\epsilon\) blocks exchanged | 1 | reduced to the distinguished one by the isomorphism exchanging the parities, Lean |
+| \(\mathfrak{gl}(m|n)\) | any other order of the parities | several | the dichotomy and an explicit vector, proved on paper ([Chapter 10](#/borels)) |
 | \(\mathfrak{osp}(2m+1|2n)\) | \(\delta\) first (distinguished) | 1 (isotropic for \(m\ge1\); for \(m=0\) the non-isotropic \(\delta_1\)) | Proposition 9, Conjecture 8, Lean |
-| \(\mathfrak{osp}(2m+1|2n)\), \(m\ge1\) | \(\epsilon\) first | 2 (one isotropic, one not) | no result |
+| \(\mathfrak{osp}(2m+1|2n)\), \(m\ge1\) | \(\epsilon\) first | 2 (one isotropic, one not) | the dichotomy for roots with support of type A; for the other roots, non-zero on the hyperplane and a line for generic \(\lambda\) (proved on paper, [Chapter 10](#/borels)) |
 | \(\mathfrak{osp}(2m|2n)\), \(m\ge2\) | \(\delta\) first (distinguished) | 1 | Proposition 9, Conjecture 8, Lean |
 | \(\mathfrak{osp}(2m|2n)\), \(m\ge2\) | \(\epsilon\) first | 1 | \(\mathrm{Hom}=\mathbb C\) and the chain-sum formula, Lean |
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\epsilon\) first (distinguished) | 1 | \(\mathrm{Hom}=\mathbb C\) and the chain-sum formula, Lean |
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\delta\) first | 2 (\(\delta_1\pm\epsilon_1\)) | Lean |
 | \(D(2,1;\alpha)\) | distinguished | 1 | \(\mathrm{Hom}=\mathbb C\) and an explicit formula, Lean |
 | \(D(2,1;\alpha)\) | the other two with one odd simple root | 1 | \(\mathrm{Hom}=\mathbb C\) and an explicit formula, Lean |
+| \(D(2,1;\alpha)\) | the fourth | 3 | where the dichotomy fails: two-dimensional at \(\lambda=0\) (proved on paper, [Chapter 10](#/borels)) |
 | \(G(3)\) | distinguished | 1 | \(\mathrm{Hom}=\mathbb C\) and the explicit formula, Lean |
 | \(F(4)\) | distinguished | 1 | \(\mathrm{Hom}=\mathbb C\) and the explicit formula, Lean (for three roots, where it vanishes, \(W\) divided by a linear form spans, Lean; that this is a multiple of the derivative: on paper) |
 | \(F(4)\) | the second with one odd simple root, (ii) | 1 | \(\mathrm{Hom}=\mathbb C\) and the explicit formula, Lean |
-| \(F(4)\) | the third with one odd simple root, (iii), grading of depth 4 | 1 | computed only |
+| \(F(4)\) | the third with one odd simple root, (iii), grading of depth 4 | 1 | six roots proved on paper, two computed ([Chapter 10](#/borels)) |
 
 For \(\mathfrak{osp}\), “\(\delta\) first” means that the basis of the vector representation is ordered with the \(\delta\) block first and the \(\epsilon\) block after it, so that the positive root vectors are upper triangular; “\(\epsilon\) first” is the other way round. For the roots of \(\mathfrak{gl}(m|n)\) see [[roots-rho]].
 
