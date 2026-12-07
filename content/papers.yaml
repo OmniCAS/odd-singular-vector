@@ -75,6 +75,15 @@ papers:
     url: "https://arxiv.org/abs/1311.0570"
     file: null
 
+  - id: musson-2022
+    cite: ["Musson 2022"]
+    authors: "Ian M. Musson"
+    title: "Explicit expressions for Šapovalov elements in type A"
+    venue: "arXiv:2203.02813"
+    year: 2022
+    url: "https://arxiv.org/abs/2203.02813"
+    file: null
+
   - id: musson-2026
     cite: ["Musson 2026"]
     authors: "Ian M. Musson"

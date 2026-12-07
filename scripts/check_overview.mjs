@@ -81,6 +81,8 @@ const LLW_SECTIONS = new Set(["1", "2", "2.1", "2.2", "2.3", "2.4"]);
 const EXTERNAL = {
   "Serganova 1996": ["theorem 5.5", "lemma 5.4"],
   "Musson 2017": ["theorem 9.1", "theorem 9.2"],
+  // Explicit Šapovalov elements in type A (arXiv:2203.02813): arbitrary Borel (3.7), gl(m) (2.3), distinguished (2.6).
+  "Musson 2022": ["theorem 3.7", "theorem 2.3", "theorem 2.6"],
   "Cheng–Wang 2017": ["lemma 2.3"],
 };
 const KIND_RE = /\b(Theorems?|Lemmas?|Propositions?|Corollar(?:y|ies)|Remarks?|Examples?|Definitions?|Conjectures?)\s+(\d+(?:\.\d+)*(?:\s*[–、,]\s*\d+(?:\.\d+)*)*)/g;

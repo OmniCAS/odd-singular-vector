@@ -38,9 +38,9 @@ w_{ij}(\lambda)=\sum_{j=i_0>i_1>\dots>i_s=i}\Big(\prod_{i<r<j,\ r\notin\{i_1,\do
 
 所以对 \(\mathfrak{gl}(m|n)\) 的每个 Borel 子代数与每个奇正根，二分成立，并且超平面上的奇异向量由显式的 \(w_{ij}(\lambda)\) 张成。
 
-**状态**：纸面证明。另外算过（不是证明）：\(N\le7\) 时首尾奇偶不同的全部 57 个奇偶序列，\(\lambda\) 取符号参数，用常数主元消元只剩一个未知数，余下的方程是常数乘 \(L\)；\(N\le7\) 的全部 252 个奇偶序列，公式给出的 \(w\) 满足 \(e_aw=0\)（\(a\le N-2\)）与 (b)，作为 \(\lambda\) 的多项式恒等。标准 Borel 与两块对调的 Borel 已在 Lean 里认证（[\(\mathfrak{gl}(m|n)\) 的第二个 Borel](#/lean/item/gl-second)）。
+**状态**：纸面证明。另外算过（不是证明）：\(N\le7\) 时首尾奇偶不同的全部 63 个奇偶序列，\(\lambda\) 取符号参数，用常数主元消元只剩一个未知数，余下的方程是常数乘 \(L\)；\(N\le7\) 的全部 252 个奇偶序列，公式给出的 \(w\) 满足 \(e_aw=0\)（\(a\le N-2\)）与 (b)，作为 \(\lambda\) 的多项式恒等。标准 Borel 与两块对调的 Borel 已在 Lean 里认证（[\(\mathfrak{gl}(m|n)\) 的第二个 Borel](#/lean/item/gl-second)）。
 
-对标准 Borel 与奇的 \(\beta\)，(c) 在超平面上就是 [[theorem-1]]（那里的向量 \(S_{-\beta}v_\lambda^+\) 因而是 \(w_{ij}(\lambda)\) 的倍数，两个公式没有逐项比较），超平面之外是上一章的认证结果。对偶的 \(\beta\) 与 \(\mathfrak{gl}(N)\)，\(w_{ij}\) 就是经典的降算子公式：\((\lambda+\rho,\beta^\vee)=1\) 时权 \(s_\beta\cdot\lambda\) 的奇异向量。这里多出来的是：带上符号 \(\sigma_r\)，同一个公式对**每一种**奇偶排法都成立，而且唯一性不需要对 \(\lambda\) 加条件。在有限的检索范围内没有找到这个说法，不声称优先权。
+对标准 Borel 与奇的 \(\beta\)，(c) 在超平面上就是 [[theorem-1]]（那里的向量 \(S_{-\beta}v_\lambda^+\) 因而是 \(w_{ij}(\lambda)\) 的倍数，两个公式没有逐项比较），超平面之外是上一章的认证结果。对偶的 \(\beta\) 与 \(\mathfrak{gl}(N)\)，\(w_{ij}\) 就是经典的降算子公式：\((\lambda+\rho,\beta^\vee)=1\) 时权 \(s_\beta\cdot\lambda\) 的奇异向量。对 \(\mathfrak{gl}(m|n)\) 的任意 Borel（每一种奇偶排法）与对它和标准 Borel 都为正的奇根，这样的显式表达式是已知的：对降链求和、系数是一次因子之积的 Šapovalov 元，见“出处”。那里没有维数与唯一性的结论，也没有“超平面之外为零”。这里补上的是：对每个 \(\lambda\)，(a) 那条直线与 (b) 的递推，以及由此得到的二分，即超平面上每一点恰好一维、超平面之外为零。\(w_{ij}\) 与已有的表达式同形，两者没有逐项比较；在超平面上，两者由 (c) 成比例。
 
 ## 一个例子：gl(2|2)
 
@@ -142,7 +142,7 @@ w_3=(c_2f_1f_2-c_1f_2f_1)f_3v,
 
 - **按根格分次的陈述**（纸面证明）. \(M(\lambda)\) 限制到 \(\mathfrak{sl}(n|n)\) 就是它的 Verma 模 \(M'(\lambda')\)。按 \(\mathfrak{gl}(n|n)\) 的根格给 \(M'(\lambda')\) 分次，二分对每个 Borel 成立：次数 \(-\beta\) 的奇异向量在 \((\lambda'+\rho,\beta)=(\beta,\beta)/2\) 时构成一条直线，否则为零。\(\mathfrak{psl}(n|n)\)（在单位阵上为零的权）也一样。
 - **按权的陈述**（归约是纸面证明）. \(M'(\lambda')\) 里权为 \((\lambda-\beta)|_{\mathfrak h'}\) 的部分是 \(\bigoplus_kM(\lambda)_{\lambda-\beta-k\tau}\)，所以按权的二分成立，当且仅当对所有 \(k\ne0\) 与所有 \(\lambda\)，\(V_{\beta+k\tau}(\lambda)=0\)。标准 Borel 下只有 \(0\le k\le n-1\)。
-- **算出来的**：\(\mathfrak{gl}(2|2)\)、\(\mathfrak{gl}(3|3)\) 的标准 Borel，每个奇正根 \(\beta\) 与 \(1\le k\le n-1\)，权空间 \(\lambda-\beta-k\tau\)（维数到 55）上的方程对每个 \(\lambda\) 只有零解。所以 \(\mathfrak{sl}(2|2)\)、\(\mathfrak{sl}(3|3)\)、\(\mathfrak{psl}(2|2)\)、\(\mathfrak{psl}(3|3)\) 的标准 Borel 下按权的二分成立。一般的 \(n\) 还没有解决。Casimir 元本身排除不了这些权：它给出的条件是 \((\lambda+\rho,\beta)+k\lambda(I)=0\)。
+- **算出来的**：\(\mathfrak{gl}(2|2)\)、\(\mathfrak{gl}(3|3)\) 的标准 Borel，每个奇正根 \(\beta\) 与 \(1\le k\le n-1\)，权空间 \(\lambda-\beta-k\tau\)（维数到 185）上的方程对每个 \(\lambda\) 只有零解。所以 \(\mathfrak{sl}(2|2)\)、\(\mathfrak{sl}(3|3)\)、\(\mathfrak{psl}(2|2)\)、\(\mathfrak{psl}(3|3)\) 的标准 Borel 下按权的二分成立。一般的 \(n\) 还没有解决。Casimir 元本身排除不了这些权：它给出的条件是 \((\lambda+\rho,\beta)+k\lambda(I)=0\)。
 - \(\mathfrak{sl}(1|1)\) 按权的陈述平凡地不成立：\(\beta=\tau\) 限制到 \(\mathfrak h'\) 上是零。
 
 ## 最终的覆盖表
@@ -179,6 +179,7 @@ w_3=(c_2f_1f_2-c_1f_2f_1)f_3v,
 ## 出处
 
 - LLW 2019：Theorem 1、Conjecture 8、Corollary 3。
+- 任意 Borel 下 \(\mathfrak{gl}(m|n)\) 的 Šapovalov 元的显式表达式：Musson 2022 的 Theorem 3.7（arXiv:2203.02813）；\(\mathfrak{gl}(m)\) 的偶根与标准 Borel 的同形表达式：Musson 2022 的 Theorem 2.3、2.6。那里没有维数、唯一性与超平面之外为零的结论。
 - 每个 Borel 的单根都满足 \((\rho,\alpha)=(\alpha,\alpha)/2\)：Cheng–Wang 的书（Prop. 1.33）；Musson 的书（Cor. 8.5.4）。
 - \(D(2|1;\zeta)\) 的标准 Borel：Cheng–Wang 2017 的 Lemma 2.3 给出四个奇正根的奇异向量，唯一性在其后的注记里叙述，没有给证明（据 arXiv HTML 版本阅读）；与上面的反例不矛盾，那里是另一个 Borel。
 - 本章的证明：本仓库论文的第 9 节（LeanProver 的证明稿，没有经人审查）；计算的脚本与记录在项目目录（不在本站上）。
