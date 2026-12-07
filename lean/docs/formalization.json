@@ -33,7 +33,7 @@
     {
       "id": "exceptional",
       "title": "本项目论文第 8 节：例外型",
-      "summary": "\\(D(2,1;\\alpha)\\)（表 3 第一行的 Borel，单根 \\(\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3\\)）：定义 8.6 的向量的权是 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零，已证并通过 comparator。陈述对每个 \\(\\alpha\\) 成立；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时代数不单，是附带情形（论文第 8 节只对 \\(\\alpha\\ne0,-1\\) 说话）。\\(G(3)\\)（表 3 第二行的 Borel，单根 \\(\\delta+\\epsilon_3,\\ \\epsilon_1,\\ \\epsilon_2-\\epsilon_1\\)）：七个奇正根 \\(\\delta+\\mu\\)（含非迷向的 \\(\\delta\\)），超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零、\\(\\mathrm{Hom}=0\\)，已证并通过 comparator。\\(F(4)\\)（表 3 第 (i) 行，即区分 Borel，单根 \\(\\tfrac12(\\delta-\\epsilon_1-\\epsilon_2-\\epsilon_3),\\ \\epsilon_1-\\epsilon_2,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3\\)）：八个奇正根 \\(\\tfrac12(\\delta\\pm\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3)\\)，超平面上奇异向量恰为一维、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零、\\(\\mathrm{Hom}=0\\)，已证并通过 comparator。\\(D(2,1;\\alpha)\\) 的另两个只含一个奇单根的 Borel（\\(\\epsilon_2\\) 或 \\(\\epsilon_3\\) 在前）：同样的七条，已证并通过 comparator（经置换三份 \\(\\mathfrak{sl}(2)\\) 并缩放生成元的同构化为第一行）。\\(F(4)\\) 表 3 第 (ii) 行的 Borel（单根 \\(\\tfrac12(\\epsilon_1-\\epsilon_2-\\epsilon_3-\\delta),\\ \\delta,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3\\)）：八个奇正根上同样的四条，已证并通过 comparator。\\(G(3)\\) 与 \\(F(4)\\) (i) 的定义 8.6 的向量（移位 Casimir 元之积）：权、超平面上被 \\(\\mathfrak n^+\\) 零化并张成、命题 8.10 (b)(c) 所说的零点，已证并通过 comparator。尚未写成 Lean：\\(F(4)\\) 第 (iii) 行的 Borel、第 (ii) 行的定义 8.6 的向量、\\(F(4)\\) (i) 三个根上零点处的导数、命题 8.10(a) 的链和形式。"
+      "summary": "\\(D(2,1;\\alpha)\\)（表 3 第一行的 Borel，单根 \\(\\epsilon_1-\\epsilon_2-\\epsilon_3,\\ 2\\epsilon_2,\\ 2\\epsilon_3\\)）：定义 8.6 的向量的权是 \\(\\lambda-\\beta\\)、处处非零，超平面上被 \\(\\mathfrak n^+\\) 零化并张成、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零，已证并通过 comparator。陈述对每个 \\(\\alpha\\) 成立；\\(\\alpha\\ne0,-1\\) 时代数是 \\(D(2,1;\\alpha)\\)，\\(\\alpha=0,-1\\) 时代数不单，是附带情形（论文第 8 节只对 \\(\\alpha\\ne0,-1\\) 说话）。\\(G(3)\\)（表 3 第二行的 Borel，单根 \\(\\delta+\\epsilon_3,\\ \\epsilon_1,\\ \\epsilon_2-\\epsilon_1\\)）：七个奇正根 \\(\\delta+\\mu\\)（含非迷向的 \\(\\delta\\)），超平面 \\(2(\\lambda+\\rho,\\beta)=(\\beta,\\beta)\\) 上权 \\(\\lambda-\\beta\\) 的奇异向量恰为一维、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零、\\(\\mathrm{Hom}=0\\)，已证并通过 comparator。\\(F(4)\\)（表 3 第 (i) 行，即区分 Borel，单根 \\(\\tfrac12(\\delta-\\epsilon_1-\\epsilon_2-\\epsilon_3),\\ \\epsilon_1-\\epsilon_2,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3\\)）：八个奇正根 \\(\\tfrac12(\\delta\\pm\\epsilon_1\\pm\\epsilon_2\\pm\\epsilon_3)\\)，超平面上奇异向量恰为一维、\\(\\mathrm{Hom}=\\mathbb C\\)，超平面外为零、\\(\\mathrm{Hom}=0\\)，已证并通过 comparator。\\(D(2,1;\\alpha)\\) 的另两个只含一个奇单根的 Borel（\\(\\epsilon_2\\) 或 \\(\\epsilon_3\\) 在前）：同样的七条，已证并通过 comparator（经置换三份 \\(\\mathfrak{sl}(2)\\) 并缩放生成元的同构化为第一行）。\\(F(4)\\) 表 3 第 (ii) 行的 Borel（单根 \\(\\tfrac12(\\epsilon_1-\\epsilon_2-\\epsilon_3-\\delta),\\ \\delta,\\ \\epsilon_2-\\epsilon_3,\\ \\epsilon_3\\)）：八个奇正根上同样的四条，已证并通过 comparator。\\(G(3)\\) 与 \\(F(4)\\) (i) 的定义 8.6 的向量（移位 Casimir 元之积）：权、超平面上被 \\(\\mathfrak n^+\\) 零化并张成、命题 8.10 (b)(c) 所说的零点，已证并通过 comparator。\\(F(4)\\) 第 (ii) 行的定义 8.6 的向量（权、处处非零、超平面上被 \\(\\mathfrak n^+\\) 零化并张成），以及 \\(F(4)\\) (i) 三个根上 \\(W=(\\lambda+\\rho_{\\mathfrak{so}(7)},\\bar\\beta)\\cdot v(\\lambda)\\)、\\(v\\) 处处非零且在超平面上被 \\(\\mathfrak n^+\\) 零化，已证并通过 comparator。\\(D(2,1;\\alpha)\\) 三个奇单根的 Borel：\\(\\beta=\\epsilon_1+\\epsilon_2+\\epsilon_3\\)、\\(\\lambda=0\\) 处奇异向量至少二维（二分在那里不成立），已证并通过 comparator；恰好二维只有纸面证明。没有写成 Lean（项目已于 2026-12-06 收束，不再计划）：\\(F(4)\\) 第 (iii) 行的 Borel、命题 8.10(a) 的链和形式。"
     },
     {
       "id": "later",
@@ -6703,7 +6703,7 @@
     },
     {
       "id": "d21-mixed",
-      "title": "反例：\\(D(2,1;\\alpha)\\) 三个奇单根的 Borel，\\(\\beta=\\epsilon_1+\\epsilon_2+\\epsilon_3\\)、\\(\\lambda=0\\) 时奇异向量是平面",
+      "title": "反例：\\(D(2,1;\\alpha)\\) 三个奇单根的 Borel，\\(\\beta=\\epsilon_1+\\epsilon_2+\\epsilon_3\\)、\\(\\lambda=0\\) 时奇异向量至少二维",
       "paper": "论文之外（回答本项目论文第 9 节的问题：否定）",
       "group": "exceptional",
       "kind": "theorem",
@@ -6800,7 +6800,7 @@
         "d21",
         "d21-borel"
       ],
-      "summary": "\\(\\alpha\\ne0,-1\\)：\\(\\lambda=0\\) 在超平面上；\\(M(0)\\) 里权 \\(-\\beta\\) 的奇异向量有两个线性无关的（构成平面而不是直线），\\(\\mathrm{Hom}(M(-\\beta),M(0))\\) 至少二维。所以“恰有一个奇单根”这个条件不能去掉。",
+      "summary": "\\(\\alpha\\ne0,-1\\)：\\(\\lambda=0\\) 在超平面上；\\(M(0)\\) 里权 \\(-\\beta\\) 的奇异向量有两个线性无关的（至少二维，不是一条直线），\\(\\mathrm{Hom}(M(-\\beta),M(0))\\) 至少二维。所以“恰有一个奇单根”这个条件不能去掉。恰好二维只有纸面证明（本项目论文第 9 节），没有写成 Lean。",
       "notes": "已证并通过 comparator（`comparator/d21-mixed.json`，3 个目标）。两个向量 \\(w_A=(c_2f_Bf_C-c_1f_Cf_B)f_Av\\)、\\(w_C=(c_1f_Af_B-c_0f_Bf_A)f_Cv\\) 被三个单根向量零化，由此被 \\(\\mathfrak n^+\\) 零化；线性无关用奇反射：\\(\\theta:v\\mapsto e_Af_0\\) 送进已有的 Fock 模型，\\(\\theta(w_A)=0\\)、\\(\\theta(w_C)\\ne0\\)；\\(w_A\\ne0\\) 由交换两份 \\(\\mathfrak{sl}(2)\\) 的同构化为 \\(w_C\\ne0\\)（`OddSingularVector/D21Mixed/`，子代理写成，在服务器 bleu 上构建）。\n",
       "usedBy": []
     },
@@ -7445,7 +7445,7 @@
     }
   ],
   "source": {
-    "commit": "9e18ec32fd6b8aba8b46f765a378362653999ea2",
+    "commit": "6d839ec0fa29da9317daae9a23c77ef01342663f",
     "date": "2026-12-06",
     "certifiedTargets": 152,
     "leanLines": 105318
