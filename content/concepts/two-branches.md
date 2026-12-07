@@ -27,7 +27,7 @@ Z^+=\{(\Lambda,\alpha_1)=(\Lambda,\alpha_2)=(\Lambda,\beta)=0\},\qquad Z^-=\{(\k
 
 上，权 \(\lambda-\beta\) 的奇异向量至少二维。
 
-**引理 5（相邻的两个 Borel）.** 设 \(\eta,\alpha'\) 是 \(\mathfrak b\) 的迷向奇单根，\((\eta,\alpha')\ne0\)；\(\alpha\) 是迷向奇正根，\((\alpha,\alpha')\ne0\)，并且 \(\alpha+\eta\)、\(\alpha-\alpha'\)、\(\alpha+\alpha'+\eta\) 都不是根。则 \(U(\mathfrak n^-)f_\alpha f_\eta\cap U(\mathfrak n^-)f_{\alpha'}=0\)。所以，若 \((\Lambda,\eta)\ne0\)，\(\alpha\) 是 \(r_\eta(\mathfrak b)\) 的单根，\((\Lambda,\alpha)=(\Lambda,\alpha')=0\)，那么 \(r_\eta(\mathfrak b)\) 的一条支路与 \(\mathfrak b\) 的一条支路线性无关。
+**引理 5（相邻的两个 Borel）.** 设 \(\eta,\alpha'\) 是 \(\mathfrak b\) 的迷向奇单根，\((\eta,\alpha')\ne0\)；\(\alpha\) 是迷向奇正根，\((\alpha,\alpha')\ne0\)，并且 \(\alpha+\eta\)、\(\alpha-\alpha'\)、\(\alpha+\alpha'+\eta\) 都不是根。则 \(U(\mathfrak n^-)f_\alpha f_\eta\cap U(\mathfrak n^-)f_{\alpha'}=0\)。这只是一个代数引理：若 \((\Lambda,\eta)\ne0\)，\(\alpha\) 是 \(r_\eta(\mathfrak b)\) 的单根，\(r_\eta(\mathfrak b)\) 的那条支路是 \(U(\mathfrak n^-_{r_\eta(\mathfrak b)})f_\alpha f_\eta v\)，比 \(U(\mathfrak n^-)f_\alpha f_\eta v\) 大，所以由引理 5 推不出它与 \(\mathfrak b\) 的支路线性无关；下面例子里的线性无关是算出来的。
 
 状态：引理 1–5、命题 3、推论 4 都是**纸面证明**（没有经人审查，没有写成 Lean）。推论 4 在 \(D(2,1;\alpha)\) 里给出的那两个点上的二维已在 Lean 里认证（那里的 Lean 证明走的是直接解方程，不是这个推论）。
 
