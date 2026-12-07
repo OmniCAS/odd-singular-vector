@@ -56,7 +56,9 @@ vanishes are proved (2 + 5 + 1 statements). So are `gl(m|n)` with its second Bor
 simple root (9 statements), `sl(m|n)` for `m ≠ n` by restriction from `gl(m|n)` (8 statements), the vector of
 Definition 8.6 for `F(4)` row (ii) (8 statements), and, for the three roots of `F(4)` (i) where that vector
 vanishes on a hyperplane, its quotient by the linear form as a polynomial family that never vanishes (1
-statement). The Kac modules are not written in Lean. See `STATUS.md`.
+statement). `sl(m|n)` with its second Borel subalgebra (7 statements) and, for `m ≠ n`, the identification
+of `Usl` with the enveloping algebra of `sl(m|n)` (2 statements) are proved as well. The Kac modules are not
+written in Lean. See `STATUS.md`.
 
 ## Main statement
 

@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge.SlEnv",
+    "solution_module": "Solution.SlEnv",
+    "theorem_names": [
+        "OddSingularVector.slMat_bracket_mem",
+        "OddSingularVector.usl_env_iso"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

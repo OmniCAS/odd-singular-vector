@@ -1,0 +1,19 @@
+{
+    "challenge_module": "Challenge.SlSecond",
+    "solution_module": "Solution.SlSecond",
+    "theorem_names": [
+        "OddSingularVector.S2_mem_Usl",
+        "OddSingularVector.sl2_restriction",
+        "OddSingularVector.hwvSl2_ne_zero",
+        "OddSingularVector.sl2_singular",
+        "OddSingularVector.sl2_hom",
+        "OddSingularVector.sl2_off",
+        "OddSingularVector.sl2_hom_off"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

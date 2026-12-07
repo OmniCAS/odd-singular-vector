@@ -634,7 +634,7 @@ items:
   - def-verma
   summary: '`Usl` 是 \(U(\mathfrak{gl}(m|n))\) 中由 \(E_{i,j}\)（\(i\ne j\)）生成的子代数；Cartan 元 \(h_{ij}=E_{ii}-(\pm1)E_{jj}\)；Verma 模、原始向量、权。'
   notes: |
-    可信文件由控制会话写定（2026-11-24），此后冻结；[陈述](#/item/sl)已证并通过 comparator。`Usl` 与 \(U(\mathfrak{sl}(m|n))\) 的等同（\(m\ne n\) 时 \(U(\mathfrak{gl})=U(\mathfrak{sl})\otimes K[I]\)）没有形式化。
+    可信文件由控制会话写定（2026-11-24），此后冻结；[陈述](#/item/sl)已证并通过 comparator。`Usl` 就是 \(U(\mathfrak{sl}(m|n))\)，见[另一条](#/item/sl-env)（已认证）。
 
 - id: sl
   title: \(\mathfrak{sl}(m|n)\)（\(m\ne n\)）：Verma 模的限制同构、奇异向量、唯一、Hom
@@ -683,7 +683,128 @@ items:
   - thm-1-off
   summary: '\(\mathfrak{gl}\) 的 Verma 模限制到 `Usl` 就是 \(\mathfrak{sl}\) 的 Verma 模（`sl_restriction`）；\(S_{-\beta}\in\) `Usl`；超平面上奇异向量一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)。'
   notes: |
-    已证并通过 comparator（`comparator/sl.json`，8 个目标）。不用 PBW：把 \(I=\sum E_{kk}\) 换成标量的收缩 \(r:U\to\) `Usl` 给出限制同构，再由 Theorem 1 得到其余（`OddSingularVector/Sl/`，子代理写成）。`Solution/Sl.lean` 在 `sl_restriction` 前加了 `attribute [-instance] DFinsupp.instEquivLikeLinearEquiv in`：Mathlib 的一个重复实例会让该陈述与 Challenge 的逐项不同；去掉后陈述逐字相同，comparator 照常严格比对。`Usl` 与 \(U(\mathfrak{sl}(m|n))\) 的等同没有形式化。
+    已证并通过 comparator（`comparator/sl.json`，8 个目标）。不用 PBW：把 \(I=\sum E_{kk}\) 换成标量的收缩 \(r:U\to\) `Usl` 给出限制同构，再由 Theorem 1 得到其余（`OddSingularVector/Sl/`，子代理写成）。`Solution/Sl.lean` 在 `sl_restriction` 前加了 `attribute [-instance] DFinsupp.instEquivLikeLinearEquiv in`：Mathlib 的一个重复实例会让该陈述与 Challenge 的逐项不同；去掉后陈述逐字相同，comparator 照常严格比对。`Usl` 就是 \(U(\mathfrak{sl}(m|n))\)，见[另一条](#/item/sl-env)（已认证）。
+
+- id: def-sl-second
+  title: \(\mathfrak{sl}(m|n)\) 第二个 Borel（奇位置在前）的可信定义
+  paper: 论文之外（本项目论文命题 9.3）
+  group: main
+  kind: definition
+  status: proved
+  lean:
+  - name: OddSingularVector.vermaIdealSl2
+    file: OddSingularVector/Defs/SLSecond.lean
+  - name: OddSingularVector.VermaSl2
+    file: OddSingularVector/Defs/SLSecond.lean
+  - name: OddSingularVector.hwvSl2
+    file: OddSingularVector/Defs/SLSecond.lean
+  - name: OddSingularVector.IsPrimitiveSl2
+    file: OddSingularVector/Defs/SLSecond.lean
+  uses:
+  - def-sl
+  - def-gl-second
+  summary: '`Usl` 中按 `place2` 的序取正根向量的 Verma 模、原始向量。'
+  notes: |
+    可信文件由控制会话写定（2026-12-06），此后冻结；[陈述](#/item/sl-second)已证并通过 comparator。
+
+- id: sl-second
+  title: \(\mathfrak{sl}(m|n)\) 的第二个 Borel：限制同构、奇异向量、唯一、Hom
+  paper: 论文之外（本项目论文命题 9.3）
+  group: main
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.S2_mem_Usl
+  - OddSingularVector.sl2_restriction
+  - OddSingularVector.hwvSl2_ne_zero
+  - OddSingularVector.sl2_singular
+  - OddSingularVector.sl2_hom
+  - OddSingularVector.sl2_off
+  - OddSingularVector.sl2_hom_off
+  lean:
+  - name: OddSingularVector.S2_mem_Usl
+    file: Challenge/SlSecond.lean
+  - name: OddSingularVector.sl2_restriction
+    file: Challenge/SlSecond.lean
+  - name: OddSingularVector.hwvSl2_ne_zero
+    file: Challenge/SlSecond.lean
+  - name: OddSingularVector.sl2_singular
+    file: Challenge/SlSecond.lean
+  - name: OddSingularVector.sl2_hom
+    file: Challenge/SlSecond.lean
+  - name: OddSingularVector.sl2_off
+    file: Challenge/SlSecond.lean
+  - name: OddSingularVector.sl2_hom_off
+    file: Challenge/SlSecond.lean
+  - name: OddSingularVector.vermaEquivSl2
+    file: OddSingularVector/Sl2/Verma.lean
+  - name: OddSingularVector.S2_mem_UslAux_Sl2
+    file: OddSingularVector/Sl2/Verma.lean
+  uses:
+  - def-sl-second
+  - sl
+  - gl-second
+  summary: '\(m\ne n\)，奇位置在前的 Borel：\(\mathfrak{gl}\) 的 Verma 模限制到 `Usl` 是 \(\mathfrak{sl}\) 的 Verma 模；\(S_2\in\) `Usl`；超平面上奇异向量一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零。'
+  notes: |
+    已证并通过 comparator（`comparator/sl-second.json`，7 个目标）。照 [sl](#/item/sl) 的收缩（与 Borel 无关）与 [gl 的第二个 Borel](#/item/gl-second) 得到（`OddSingularVector/Sl2/`，子代理写成，在服务器 bleu 上构建）。
+
+- id: def-sl-env
+  title: \(\mathfrak{sl}(m|n)\) 的包络代数的可信定义
+  paper: 论文之外（本项目论文命题 9.3）
+  group: main
+  kind: definition
+  status: proved
+  lean:
+  - name: OddSingularVector.supertrace
+    file: OddSingularVector/Defs/SLEnv.lean
+  - name: OddSingularVector.slMat
+    file: OddSingularVector/Defs/SLEnv.lean
+  - name: OddSingularVector.IsHomog
+    file: OddSingularVector/Defs/SLEnv.lean
+  - name: OddSingularVector.sgnPar
+    file: OddSingularVector/Defs/SLEnv.lean
+  - name: OddSingularVector.RelSl
+    file: OddSingularVector/Defs/SLEnv.lean
+  - name: OddSingularVector.UslEnv
+    file: OddSingularVector/Defs/SLEnv.lean
+  - name: OddSingularVector.matU
+    file: OddSingularVector/Defs/SLEnv.lean
+  uses:
+  - def-sl
+  summary: '超迹为零的矩阵 `slMat`，张量代数模去齐次元的超括号关系得到 `UslEnv`（即 \(U(\mathfrak{sl}(m|n))\)），`matU` 把矩阵送到 \(\sum A_{ij}E_{ij}\)。'
+  notes: |
+    可信文件由控制会话写定（2026-12-06），此后冻结；[陈述](#/item/sl-env)已证并通过 comparator。
+
+- id: sl-env
+  title: \(m\ne n\) 时 `Usl` 就是 \(U(\mathfrak{sl}(m|n))\)
+  paper: 论文之外（本项目论文命题 9.3）
+  group: main
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.slMat_bracket_mem
+  - OddSingularVector.usl_env_iso
+  lean:
+  - name: OddSingularVector.slMat_bracket_mem
+    file: Challenge/SlEnv.lean
+  - name: OddSingularVector.usl_env_iso
+    file: Challenge/SlEnv.lean
+  - name: OddSingularVector.matU_bracket_SlEnv
+    file: OddSingularVector/SlEnv/Basic.lean
+  - name: OddSingularVector.phiSlEnv
+    file: OddSingularVector/SlEnv/Basic.lean
+  - name: OddSingularVector.psiSlEnv
+    file: OddSingularVector/SlEnv/Iso.lean
+  - name: OddSingularVector.psi_phi_SlEnv
+    file: OddSingularVector/SlEnv/Iso.lean
+  - name: OddSingularVector.range_phi_SlEnv
+    file: OddSingularVector/SlEnv/Iso.lean
+  uses:
+  - def-sl-env
+  - sl
+  summary: '齐次矩阵的超括号超迹为零；\(m\ne n\) 时有代数同构 \(U(\mathfrak{sl}(m|n))\cong\) `Usl`，在生成元上是 \(x\mapsto\sum x_{ij}E_{ij}\)。'
+  notes: |
+    已证并通过 comparator（`comparator/sl-env.json`，2 个目标）。不用 PBW：\(\varphi:U(\mathfrak{sl})\to U(\mathfrak{gl})\)，\(\psi:U(\mathfrak{gl})\to U(\mathfrak{sl})\) 把 \(E_{ij}\) 送到 \(\pi(e_{ij})=e_{ij}-\tfrac{\mathrm{str}\,e_{ij}}{m-n}\)，\(\psi\circ\varphi=\mathrm{id}\)，\(\varphi\) 的像是 `Usl`（`OddSingularVector/SlEnv/`，子代理写成）。
 
 - id: def-osp
   title: \(U(\mathfrak{osp}(2M|2N))\)、\(U(\mathfrak{osp}(2M+1|2N))\) 与 Verma 模

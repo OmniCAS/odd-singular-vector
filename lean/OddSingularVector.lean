@@ -79,3 +79,5 @@ import OddSingularVector.GlSecond.Main
 import OddSingularVector.Sl.Main
 import OddSingularVector.F4ii.FormMain
 import OddSingularVector.F4.DivMain
+import OddSingularVector.Sl2.Main
+import OddSingularVector.SlEnv.Iso
