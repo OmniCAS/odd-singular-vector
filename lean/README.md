@@ -59,7 +59,10 @@ vanishes on a hyperplane, its quotient by the linear form as a polynomial family
 statement). `sl(m|n)` with its second Borel subalgebra (7 statements) and, for `m ≠ n`, the identification
 of `Usl` with the enveloping algebra of `sl(m|n)` (2 statements) are proved as well. A certified counterexample: for `D(2,1;α)` with the Borel subalgebra with
 three odd simple roots, `β = ε_1 + ε_2 + ε_3`, `λ = 0`, the singular vectors of weight `-β` form a plane (3
-statements). The Kac modules are not written in Lean. See `STATUS.md`.
+statements); for that Borel subalgebra and that root the complete answer is proved for every `λ` (7 statements):
+no singular vector of weight `λ - β` and `Hom = 0` off the hyperplane, a line and `Hom = ℂ` on it for `λ ≠ 0, β`,
+a plane and `dim Hom = 2` for `λ = 0` and `λ = β`. In all, 159 statements in 36 comparator configurations. The
+Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement
 

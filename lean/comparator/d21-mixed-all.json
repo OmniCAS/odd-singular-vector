@@ -1,0 +1,19 @@
+{
+    "challenge_module": "Challenge.D21MixedAll",
+    "solution_module": "Solution.D21MixedAll",
+    "theorem_names": [
+        "OddSingularVector.d21m_atypical_beta",
+        "OddSingularVector.d21m_off",
+        "OddSingularVector.d21m_hom_off",
+        "OddSingularVector.d21m_line",
+        "OddSingularVector.d21m_hom_line",
+        "OddSingularVector.d21m_plane",
+        "OddSingularVector.d21m_hom_plane"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

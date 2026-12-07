@@ -1,11 +1,11 @@
 # Status
 
-Updated 2026-12-06.
+Updated 2026-12-07.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the thirty-five configurations
-(152 targets): Theorem 1 of the paper (6 statements) and, for `gl(m|n)`, the half off the
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the thirty-six configurations
+(159 targets): Theorem 1 of the paper (6 statements) and, for `gl(m|n)`, the half off the
 hyperplane (2 statements: no singular vector of weight `λ - β` and `Hom = 0` when `λ` is not
 `β`-atypical), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
@@ -54,9 +54,13 @@ vanishes, of weight `λ - β`, annihilated by `n⁺` on the whole hyperplane (1 
 with its second Borel subalgebra (7 statements); and, for `m ≠ n`, that the subalgebra `Usl` is the
 enveloping algebra of `sl(m|n)` (2 statements, without PBW); and a certified counterexample: for `D(2,1;α)`
 with its Borel subalgebra with three odd simple roots, `β = ε_1 + ε_2 + ε_3` and `λ = 0`, the singular vectors
-of weight `-β` form a plane, not a line (3 statements), so the condition "one odd simple root" cannot be dropped. (The configuration `d21-mixed` was checked on the server bleu on
+of weight `-β` form a plane, not a line (3 statements), so the condition "one odd simple root" cannot be dropped;
+and, for that Borel subalgebra and that root, the complete answer for every `λ` (7 statements): no singular
+vector of weight `λ - β` and `Hom = 0` off the hyperplane, a line and `Hom = ℂ` on it for `λ ≠ 0, β`, a plane and
+`dim Hom = 2` for `λ = 0` and `λ = β`. (The configuration `d21-mixed` was checked on the server bleu on
 the same source tree on which the other 34 had just passed run-all; only the root import, the run-all list and
-the documentation changed in between.)
+the documentation changed in between. On 2026-12-07 `d21-mixed-all` and `d21-mixed` were checked on bleu after a
+full build of the package; the change of that day only adds files, one root import, the run-all entry and documentation.)
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -114,6 +118,7 @@ the documentation changed in between.)
 | `S2_mem_Usl`, `sl2_restriction`, `hwvSl2_ne_zero`, `sl2_singular`, `sl2_hom`, `sl2_off`, `sl2_hom_off` | `Challenge/SlSecond.lean` | `sl(m|n)`, `m ≠ n`, the second Borel subalgebra: the same eight results as for the first, by the same contraction and the certified second Borel of `gl(m|n)` |
 | `slMat_bracket_mem`, `usl_env_iso` | `Challenge/SlEnv.lean` | the supertrace of a super bracket is zero; for `m ≠ n`, `U(sl(m|n)) ≅ Usl` (generators `x ↦ ∑ x_{ij} E_{i,j}`) |
 | `d21m_atypical_zero`, `d21m_two_singular`, `d21m_two_hom` | `Challenge/D21Mixed.lean` | counterexample: `D(2,1;α)`, `α ≠ 0, -1`, Borel subalgebra with three odd simple roots, `β = ε_1 + ε_2 + ε_3`, `λ = 0` on the hyperplane; two linearly independent singular vectors of weight `-β`, so `Hom(M(-β), M(0))` has dimension at least 2 |
+| `d21m_atypical_beta`, `d21m_off`, `d21m_hom_off`, `d21m_line`, `d21m_hom_line`, `d21m_plane`, `d21m_hom_plane` | `Challenge/D21MixedAll.lean` | the same Borel subalgebra and root, every `λ`: `λ = β` is on the hyperplane; off it no non-zero vector of weight `λ - β` annihilated by `n⁺` and `Hom = 0`; on it, for `λ ≠ 0, β`, a line and `Hom = ℂ`; for `λ = 0` and `λ = β` a plane and `dim Hom = 2` (`prop:failure`) |
 | `f4W_div` | `Challenge/F4Div.lean` | `F(4)` (i), the three roots of Proposition 8.10(c): `W = (λ + ρ_{so(7)}, β̄) · v(λ)`, `v(λ)` a polynomial family in `U(n⁻)`, never zero, of weight `λ - β`, annihilated by `n⁺` on the hyperplane |
 | `f4ii_singular`, `f4ii_hom`, `f4ii_off`, `f4ii_hom_off` | `Challenge/F4ii.lean` | the same four for `F(4)` with the Borel subalgebra of row (ii) of Table 3 and `β = ½(ε_1 ± ε_2 ± ε_3 ± δ)` |
 | `casG2_comm`, `casG2_smul` | `Challenge/G3Formula.lean` | the Casimir element `casG2` of `G_2` (for the trace form of `ℂ⁷`, written out in the basis) commutes with `G_2` and acts by `cvalG μ` on a vector of weight `μ` annihilated by the positive root vectors of `G_2` |
@@ -156,6 +161,15 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
   `(c_1 f_A f_B - c_0 f_B f_A) f_C v` are killed by the three simple root vectors, hence by `n⁺`. They are
   linearly independent: the odd reflection `θ : v ↦ e_A f_0` into the existing Fock model of `D/` kills the
   first and not the second, and the first is not zero by the isomorphism that swaps two copies of `sl(2)`.
+  The complete answer for every `λ` (`Reflect`, `Span`, `Eqns`, `Pair`, `Plane`, `Beta`, `All`): if
+  `h_k(λ) ≠ 0` and `h_k(λ - β) ≠ 0` for one simple root `k`, the odd reflection at `k` reduces to the Borel
+  subalgebra in which `β` is simple (`D21/BorelMain.lean`). Otherwise `h_k(λ) ∈ {0, -2 c_k}` for every `k`;
+  every vector of weight `λ - β` is `∑_j x_j P_j v` over the six products `P_j = f_a f_b f_c`, and `e_A, e_B, e_C`
+  give six linear equations on `x` (the coefficients of `f_i f_j v` and `f_j f_i v`, which are linearly
+  independent for every `λ`, `Pair`). Off the hyperplane `x` is then a multiple of the one relation among the
+  `P_j v`, so the vector is `0`; on the hyperplane `λ = 0` or `λ = β`, and the solutions are spanned by two
+  vectors, independent by the odd reflection at `e_A` into the Fock model (`Main`, `Beta`).
+  Homomorphisms are determined by the image of the highest weight vector.
 
 * `OddSingularVector/GlSecond/`: the second Borel subalgebra of `gl(m|n)`. `Iso`: the algebra isomorphism
   `U(gl(m|n)) ≅ U(gl(n|m))`, `E_{i,j} ↦ E_{σi,σj}`, `σ = finAddFlip` (the sign of the relations is invariant);
@@ -498,9 +512,8 @@ Also not written in Lean (Section 9 of the paper of this repository, `paper/main
 * Borel subalgebras with several odd simple roots: every Borel subalgebra of `gl(m|n)` (`thm:gl-all`, proved on
   paper; the explicit vectors have the shape of Musson's Šapovalov elements, arXiv:2203.02813, Theorem 3.7), every
   Borel subalgebra of `sl(m|n)` for `m ≠ n`, the reduction to the support and the odd-reflection proposition
-  (`prop:odd-refl`). For `D(2,1;α)` with three odd simple roots only the lower bound `dim ≥ 2` is in Lean
-  (`d21-mixed`); "exactly 2" is proved on paper (`prop:failure`) and "exactly at `λ ∈ {0, β}`" is computed. The
-  failing cases for `osp` are only computed.
+  (`prop:odd-refl`). For `D(2,1;α)` with three odd simple roots and `β = ε_1 + ε_2 + ε_3` the complete answer is in Lean
+  (`d21-mixed-all`: dimension exactly 2 exactly at `λ ∈ {0, β}`, 1 elsewhere on the hyperplane, 0 off it). The failing cases for `osp` are only computed.
 * `sl(n|n)` and `psl(n|n)`: the statements graded by the root lattice are proved on paper; the statements by
   weights are computed for `n = 2, 3` only.
 
