@@ -1,11 +1,11 @@
 # Status
 
-Updated 2026-11-23.
+Updated 2026-12-06.
 
 ## Proved and checked by comparator
 
-`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the thirty-four configurations
-(149 targets): Theorem 1 of the paper (6 statements) and, for `gl(m|n)`, the half off the
+`scripts/comparator/run-all.sh` prints `Your solution is okay!` for the thirty-five configurations
+(152 targets): Theorem 1 of the paper (6 statements) and, for `gl(m|n)`, the half off the
 hyperplane (2 statements: no singular vector of weight `λ - β` and `Hom = 0` when `λ` is not
 `β`-atypical), Example 2 (3 statements), Proposition 9
 (6 statements), Conjecture 8 for `osp` and `β = δ_s + ε_t` (5 statements: the conjecture
@@ -52,7 +52,11 @@ hyperplane, never zero, spans); and, for the three roots of `F(4)` (i) where tha
 hyperplane, `W(λ) v_λ⁺ = (λ + ρ_{so(7)}, β̄) · v(λ)` with `v(λ)` a polynomial family in `U(n⁻)` that never
 vanishes, of weight `λ - β`, annihilated by `n⁺` on the whole hyperplane (1 statement); `sl(m|n)`, `m ≠ n`,
 with its second Borel subalgebra (7 statements); and, for `m ≠ n`, that the subalgebra `Usl` is the
-enveloping algebra of `sl(m|n)` (2 statements, without PBW).
+enveloping algebra of `sl(m|n)` (2 statements, without PBW); and a certified counterexample: for `D(2,1;α)`
+with its Borel subalgebra with three odd simple roots, `β = ε_1 + ε_2 + ε_3` and `λ = 0`, the singular vectors
+of weight `-β` form a plane, not a line (3 statements), so the condition "one odd simple root" cannot be dropped. (The configuration `d21-mixed` was checked on the server bleu on
+the same source tree on which the other 34 had just passed run-all; only the root import, the run-all list and
+the documentation changed in between.)
 
 | Statement | File | Paper |
 | --- | --- | --- |
@@ -109,6 +113,7 @@ enveloping algebra of `sl(m|n)` (2 statements, without PBW).
 | `casA1_comm`, `casA1_smul`, `casB2_comm`, `casB2_smul`, `f4iiW_weight`, `f4iiW_primitive`, `f4iiW_ne_zero`, `f4iiW_spans` | `Challenge/F4iiFormula.lean` | Definition 8.6 for `F(4)` row (ii): the Casimir elements of `sl(2)`, `so(5)`; the vector has weight `λ - β`, is annihilated by `n⁺` on the hyperplane, never vanishes, spans |
 | `S2_mem_Usl`, `sl2_restriction`, `hwvSl2_ne_zero`, `sl2_singular`, `sl2_hom`, `sl2_off`, `sl2_hom_off` | `Challenge/SlSecond.lean` | `sl(m|n)`, `m ≠ n`, the second Borel subalgebra: the same eight results as for the first, by the same contraction and the certified second Borel of `gl(m|n)` |
 | `slMat_bracket_mem`, `usl_env_iso` | `Challenge/SlEnv.lean` | the supertrace of a super bracket is zero; for `m ≠ n`, `U(sl(m|n)) ≅ Usl` (generators `x ↦ ∑ x_{ij} E_{i,j}`) |
+| `d21m_atypical_zero`, `d21m_two_singular`, `d21m_two_hom` | `Challenge/D21Mixed.lean` | counterexample: `D(2,1;α)`, `α ≠ 0, -1`, Borel subalgebra with three odd simple roots, `β = ε_1 + ε_2 + ε_3`, `λ = 0` on the hyperplane; two linearly independent singular vectors of weight `-β`, so `Hom(M(-β), M(0))` has dimension at least 2 |
 | `f4W_div` | `Challenge/F4Div.lean` | `F(4)` (i), the three roots of Proposition 8.10(c): `W = (λ + ρ_{so(7)}, β̄) · v(λ)`, `v(λ)` a polynomial family in `U(n⁻)`, never zero, of weight `λ - β`, annihilated by `n⁺` on the hyperplane |
 | `f4ii_singular`, `f4ii_hom`, `f4ii_off`, `f4ii_hom_off` | `Challenge/F4ii.lean` | the same four for `F(4)` with the Borel subalgebra of row (ii) of Table 3 and `β = ½(ε_1 ± ε_2 ± ε_3 ± δ)` |
 | `casG2_comm`, `casG2_smul` | `Challenge/G3Formula.lean` | the Casimir element `casG2` of `G_2` (for the trace form of `ℂ⁷`, written out in the basis) commutes with `G_2` and acts by `cvalG μ` on a vector of weight `μ` annihilated by the positive root vectors of `G_2` |
@@ -146,6 +151,11 @@ hyperplane (`*_off`) and of the Borel subalgebra (II) (`eps_*`), which need char
 * `OddSingularVector/Model/Unique.lean`: uniqueness. In the model a chain is a monomial in the
   creation operators and the annihilation operators read off coefficients; a combination of chains
   annihilated by the `E_{a,a+1}` is determined by the coefficient of its longest chain.
+
+* `OddSingularVector/D21Mixed/`: the counterexample. The two vectors `(c_2 f_B f_C - c_1 f_C f_B) f_A v` and
+  `(c_1 f_A f_B - c_0 f_B f_A) f_C v` are killed by the three simple root vectors, hence by `n⁺`. They are
+  linearly independent: the odd reflection `θ : v ↦ e_A f_0` into the existing Fock model of `D/` kills the
+  first and not the second, and the first is not zero by the isomorphism that swaps two copies of `sl(2)`.
 
 * `OddSingularVector/GlSecond/`: the second Borel subalgebra of `gl(m|n)`. `Iso`: the algebra isomorphism
   `U(gl(m|n)) ≅ U(gl(n|m))`, `E_{i,j} ↦ E_{σi,σj}`, `σ = finAddFlip` (the sign of the relations is invariant);

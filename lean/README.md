@@ -57,8 +57,9 @@ simple root (9 statements), `sl(m|n)` for `m ≠ n` by restriction from `gl(m|n)
 Definition 8.6 for `F(4)` row (ii) (8 statements), and, for the three roots of `F(4)` (i) where that vector
 vanishes on a hyperplane, its quotient by the linear form as a polynomial family that never vanishes (1
 statement). `sl(m|n)` with its second Borel subalgebra (7 statements) and, for `m ≠ n`, the identification
-of `Usl` with the enveloping algebra of `sl(m|n)` (2 statements) are proved as well. The Kac modules are not
-written in Lean. See `STATUS.md`.
+of `Usl` with the enveloping algebra of `sl(m|n)` (2 statements) are proved as well. A certified counterexample: for `D(2,1;α)` with the Borel subalgebra with
+three odd simple roots, `β = ε_1 + ε_2 + ε_3`, `λ = 0`, the singular vectors of weight `-β` form a plane (3
+statements). The Kac modules are not written in Lean. See `STATUS.md`.
 
 ## Main statement
 

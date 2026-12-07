@@ -1,0 +1,15 @@
+{
+    "challenge_module": "Challenge.D21Mixed",
+    "solution_module": "Solution.D21Mixed",
+    "theorem_names": [
+        "OddSingularVector.d21m_atypical_zero",
+        "OddSingularVector.d21m_two_singular",
+        "OddSingularVector.d21m_two_hom"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": false
+}

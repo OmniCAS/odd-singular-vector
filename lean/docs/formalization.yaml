@@ -2574,6 +2574,70 @@ items:
   notes: |
     已证并通过 comparator（`comparator/d21-borel.json`，7 个目标）。陈述带 \(\alpha\ne0,-1\)（论文的范围），证明没有用到这两个假设：内部定理（`d21k_*_all`）对任意 \(\alpha\) 与任意特征零的域成立。证明在 `OddSingularVector/D21/Borel*.lean`（4 个文件，约 960 行）：置换三份 \(\mathfrak{sl}(2)\)、把 \(k\) 送到 \(0\) 并缩放生成元（\(E_i\mapsto a_iE_{\sigma i}\)、\(F_i\mapsto a_i^{-1}F_{\sigma i}\)、\(V_s\mapsto(\prod_{s_i}a_i)V_{s\circ\sigma^{-1}}\)）的代数同构 \(U(D(2,1;\alpha))\cong U(D(2,1;\alpha'))\)，条件是 \(c_i=(\prod_ja_j)\,c'_{\sigma i}\)：\(k=2\) 取 \(\sigma=(0\,2)\)、\(\alpha'=-1-\alpha\)；\(k=1\) 取 \(\sigma=(0\,1)\)、\(\prod a=-(1+\alpha)\)、\(\alpha'=-\alpha/(1+\alpha)\)，\(\alpha=-1\) 时取三轮换、\(\alpha'=0\)。它把 Borel \(k\) 的 Verma 模、本原向量、权、超平面与 \(W\) 送到 Borel \(0\) 的（`vermaMapDk`、`phiDk_WDk`），于是已认证的 `d21_*` 搬过来；权的陈述直接证明（`WDk_weight`），Hom 的两条用 `VermaDk` 版的泛性质。由子代理写成。
 
+- id: def-d21-mixed
+  title: \(D(2,1;\alpha)\) 三个奇单根的 Borel 的可信定义
+  paper: 论文之外（本项目论文第 9 节的问题）
+  group: exceptional
+  kind: definition
+  status: proved
+  lean:
+  - name: OddSingularVector.IsPosDm
+    file: OddSingularVector/Defs/D21Mixed.lean
+  - name: OddSingularVector.vermaIdealDm
+    file: OddSingularVector/Defs/D21Mixed.lean
+  - name: OddSingularVector.VermaDm
+    file: OddSingularVector/Defs/D21Mixed.lean
+  - name: OddSingularVector.hwvDm
+    file: OddSingularVector/Defs/D21Mixed.lean
+  - name: OddSingularVector.IsPrimitiveDm
+    file: OddSingularVector/Defs/D21Mixed.lean
+  - name: OddSingularVector.AtypicalDm
+    file: OddSingularVector/Defs/D21Mixed.lean
+  uses:
+  - def-d21
+  summary: '正根向量是 \(E_i\) 与 \(s\) 至少有两个分量为 true 的 \(V_s\)（三个奇单根），Verma 模、原始向量、超平面。'
+  notes: |
+    可信文件由控制会话写定（2026-12-06），此后冻结；[陈述](#/item/d21-mixed)已证并通过 comparator。
+
+- id: d21-mixed
+  title: 反例：\(D(2,1;\alpha)\) 三个奇单根的 Borel，\(\beta=\epsilon_1+\epsilon_2+\epsilon_3\)、\(\lambda=0\) 时奇异向量是平面
+  paper: 论文之外（回答本项目论文第 9 节的问题：否定）
+  group: exceptional
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.d21m_atypical_zero
+  - OddSingularVector.d21m_two_singular
+  - OddSingularVector.d21m_two_hom
+  lean:
+  - name: OddSingularVector.d21m_atypical_zero
+    file: Challenge/D21Mixed.lean
+  - name: OddSingularVector.d21m_two_singular
+    file: Challenge/D21Mixed.lean
+  - name: OddSingularVector.d21m_two_hom
+    file: Challenge/D21Mixed.lean
+  - name: OddSingularVector.primDm_of_simple
+    file: OddSingularVector/D21Mixed/Calc.lean
+  - name: OddSingularVector.uA_eA_Dm
+    file: OddSingularVector/D21Mixed/Calc.lean
+  - name: OddSingularVector.uC_eA_Dm
+    file: OddSingularVector/D21Mixed/Calc.lean
+  - name: OddSingularVector.thetaDm
+    file: OddSingularVector/D21Mixed/Main.lean
+  - name: OddSingularVector.thetaDm_wC_ne_zero
+    file: OddSingularVector/D21Mixed/Main.lean
+  - name: OddSingularVector.phi_uA_Dm
+    file: OddSingularVector/D21Mixed/Main.lean
+  - name: OddSingularVector.vermaDmLift
+    file: OddSingularVector/D21Mixed/Main.lean
+  uses:
+  - def-d21-mixed
+  - d21
+  - d21-borel
+  summary: '\(\alpha\ne0,-1\)：\(\lambda=0\) 在超平面上；\(M(0)\) 里权 \(-\beta\) 的奇异向量有两个线性无关的（构成平面而不是直线），\(\mathrm{Hom}(M(-\beta),M(0))\) 至少二维。所以“恰有一个奇单根”这个条件不能去掉。'
+  notes: |
+    已证并通过 comparator（`comparator/d21-mixed.json`，3 个目标）。两个向量 \(w_A=(c_2f_Bf_C-c_1f_Cf_B)f_Av\)、\(w_C=(c_1f_Af_B-c_0f_Bf_A)f_Cv\) 被三个单根向量零化，由此被 \(\mathfrak n^+\) 零化；线性无关用奇反射：\(\theta:v\mapsto e_Af_0\) 送进已有的 Fock 模型，\(\theta(w_A)=0\)、\(\theta(w_C)\ne0\)；\(w_A\ne0\) 由交换两份 \(\mathfrak{sl}(2)\) 的同构化为 \(w_C\ne0\)（`OddSingularVector/D21Mixed/`，子代理写成，在服务器 bleu 上构建）。
+
 - id: def-f4-ii
   title: \(F(4)\) 表 3 第 (ii) 行的 Borel 的可信定义
   paper: 论文之外（本项目论文第 8 节，表 3 第 (ii) 行）
