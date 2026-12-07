@@ -1,6 +1,6 @@
 上一章的定理只管“恰有一个奇单根、分次深度不超过 2”的 Borel。这一章讲其余的 Borel：\(\mathfrak{gl}(m|n)\) 的**每个** Borel 子代数都有同样的二分，并且有一个显式的奇异向量；这个结果可以归到其他型里支撑是 A 型的根上；奇反射能把一部分结论传给别的 Borel；但对有几个奇单根的 Borel，二分一般**不成立**，最小的例子在 \(D(2,1;\alpha)\) 里。最后是 \(F(4)\) 的第三个 Borel 与 \(\mathfrak{sl}(n|n)\)、\(\mathfrak{psl}(n|n)\)，以及最终的覆盖表。
 
-这一章的结论都是**纸面证明**（LeanProver 的证明稿，经另一个模型实例审稿，没有经过人审查，没有形式化）或**算出来的**（精确计算，只对算过的情形成立），每一条都标明。只有 \(\mathfrak{gl}(m|n)\) 的两个 Borel（标准的与两块对调的）已在 Lean 里认证（[上一章](#/classification)）。记号与问题同上一章：\(V_\beta(\lambda)\) 是 \(M(\lambda)\) 里权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量，超平面 \(H_\beta=\{\lambda:2(\lambda+\rho,\beta)=(\beta,\beta)\}\)，“二分成立”指对每个 \(\lambda\)：\(\lambda\notin H_\beta\) 时 \(V_\beta(\lambda)=0\)，\(\lambda\in H_\beta\) 时 \(\dim V_\beta(\lambda)=1\)。超平面之外为零的那一半对每个 basic 型、每个 Borel、每个正根都成立（Casimir 元的论证，与分次无关）。
+这一章的结论大多是**纸面证明**（LeanProver 的证明稿，经另一个模型实例审稿，没有经过人审查，没有形式化）或**算出来的**（精确计算，只对算过的情形成立），每一条都标明。已在 Lean 里认证的是：\(\mathfrak{gl}(m|n)\) 与 \(\mathfrak{sl}(m|n)\)（\(m\ne n\)）各自的两个 Borel（标准的与两块对调的，[上一章](#/classification)），以及下面反例的下界：\(D(2,1;\alpha)\) 单根全是奇根的那个 Borel 上，\(\lambda=0\) 处奇异向量至少二维（[登记表](#/lean/item/d21-mixed)）。记号与问题同上一章：\(V_\beta(\lambda)\) 是 \(M(\lambda)\) 里权为 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量，超平面 \(H_\beta=\{\lambda:2(\lambda+\rho,\beta)=(\beta,\beta)\}\)，“二分成立”指对每个 \(\lambda\)：\(\lambda\notin H_\beta\) 时 \(V_\beta(\lambda)=0\)，\(\lambda\in H_\beta\) 时 \(\dim V_\beta(\lambda)=1\)。超平面之外为零的那一半对每个 basic 型、每个 Borel、每个正根都成立（Casimir 元的论证，与分次无关）。
 
 ## 设定：gl(m|n) 的任意 Borel
 
@@ -64,11 +64,11 @@ w=\big(E_{43}E_{32}E_{21}+(\lambda_1-\lambda_3-1)E_{42}E_{21}-(\lambda_1+\lambda
 
 **归到支撑上**（纸面证明）。正根 \(\beta=\sum n_\alpha\alpha\) 的支撑 \(S\) 是 \(n_\alpha\ne0\) 的单根。由 \(\mathfrak h\) 与 \(S\) 张成的根空间组成的子代数 \(\mathfrak l_S\)，以 \(S\) 为单根，有自己的 Borel 与 Verma 模 \(M_{\mathfrak l}(\lambda)\)。权 \(\lambda-\beta\) 的向量都落在 \(M_{\mathfrak l}(\lambda)\) 里，它被 \(\mathfrak n^+\) 零化当且仅当被 \(\mathfrak l_S\) 的正部分零化，两边的超平面也相同（每个 Borel 的每个单根 \(\alpha\) 都满足 \((\rho,\alpha)=(\alpha,\alpha)/2\)，这是一个标准事实）。所以 \(V_\beta(\lambda)\) 只依赖于支撑。
 
-**支撑是 A 型的根**（纸面证明）。若 \(S\) 里的根恰好是 \(\pm(\alpha_a+\dots+\alpha_c)\) 这种形状（\(S\) 适当排序后），则 \([\mathfrak l_S,\mathfrak l_S]\cong\mathfrak{sl}(p|q)\)，问题归到上面的定理，二分成立。由此：
+**支撑是 A 型的根**（纸面证明）。若 \(S\) 里的根恰好是 \(\pm(\alpha_a+\dots+\alpha_c)\) 这种形状（\(S\) 适当排序后），则 \([\mathfrak l_S,\mathfrak l_S]\cong\mathfrak{sl}(p|q)\)，问题归到上面的定理，二分成立。这一步要求 \(\mathfrak g\) 的根空间都是一维的，所以不包括 \(\mathfrak{psl}(2|2)\)。由此：
 
-- \(\mathfrak{sl}(m|n)\)，\(m\ne n\)：**每个** Borel 子代数都有二分，用同样的向量；
+- \(\mathfrak{sl}(m|n)\)，\(m\ne n\)：**每个** Borel 子代数都有二分，用同样的向量（标准的与两块对调的两个已在 Lean 里认证，[登记表](#/lean/item/sl-second)）；
 - \(\mathfrak{osp}(\ell|2n)\) 由一组字母的排法 \(z_1>\dots>z_k\) 给出的 Borel：每个正根 \(z_a-z_c\)，以及 \(\ell\) 为偶、\(z_k\) 是 \(\epsilon\) 时的 \(z_a+z_k\)；
-- \(D(2,1;\alpha)\)、\(G(3)\)、\(F(4)\)：每个奇单根，以及支撑是这种链的根。
+- \(D(2,1;\alpha)\)、\(F(4)\) 的每个奇单根，\(G(3)\) 的每个迷向奇单根，以及支撑是这种链的根。\(G(3)\) 有的 Borel 带非迷向的奇单根 \(\delta\)，这时 \(2\delta\) 是根，支撑不是 A 型。
 
 ## 奇反射：能传过去什么
 
@@ -85,7 +85,7 @@ w=\big(E_{43}E_{32}E_{21}+(\lambda_1-\lambda_3-1)E_{42}E_{21}-(\lambda_1+\lambda
 
 ## 二分不成立的例子：D(2,1;α)
 
-**命题**（纸面证明；另有两套程序的计算核对）. 设 \(\mathfrak g=D(2,1;\alpha)\)，\(\alpha\ne0,-1\)，\(\mathfrak b\) 是单根
+**命题**（至少二维：**认证**；恰好二维：纸面证明；另有两套程序的计算核对）. 设 \(\mathfrak g=D(2,1;\alpha)\)，\(\alpha\ne0,-1\)，\(\mathfrak b\) 是单根
 
 \[
 \alpha_1=-\varepsilon_1+\varepsilon_2+\varepsilon_3,\quad \alpha_2=\varepsilon_1-\varepsilon_2+\varepsilon_3,\quad \alpha_3=\varepsilon_1+\varepsilon_2-\varepsilon_3
@@ -101,6 +101,8 @@ w_3=(c_2f_1f_2-c_1f_2f_1)f_3v,
 
 \(w_1\)、\(w_2\) 由轮换得到。\(e_3\) 与 \(f_1,f_2\) 反交换，\(e_3f_3v=0\)，所以 \(e_3w_3=0\)；用 \(c_1+c_2+c_3=0\) 直接算出 \(e_1w_3=0\)、\(e_2w_3=0\)。于是 \(w_1,w_2,w_3\in V_\beta(0)\)。在 PBW 基里，\(w_1\) 在 \(g_1f_1v\)（\(g_1=[f_2,f_3]\)）上的系数是 \(-c_2\ne0\)，而 \(w_3\) 在那里的系数是零，所以 \(w_1,w_3\) 线性无关。另一方面，\(e_1,e_2,e_3\) 的方程在六个乘积 \(f_{\pi(1)}f_{\pi(2)}f_{\pi(3)}v\) 上的秩是 3，六个乘积之间有一个线性关系，所以维数恰好是 \(6-3-1=2\)。
 
+**Lean 里认证的**（[登记表](#/lean/item/d21-mixed)）：对 \(\alpha\ne0,-1\)，\(\lambda=0\) 在超平面上；\(M(0)\) 里有两个线性无关的权为 \(-\beta\) 的奇异向量；有两个线性无关的同态 \(M(-\beta)\to M(0)\)。所以“至少二维”已认证；“恰好二维”是上面的纸面证明，“只在 \(\lambda\in\{0,\beta\}\) 处多于一维”是下面的计算。Lean 证明里线性无关用奇反射：把 \(M(0)\) 映到已有的 Fock 模型里，一个向量的像为零，另一个不为零。
+
 **原因.** \(\lambda=0\) 时每个 \(f_iv\) 都是奇异向量，而 \(M(-\alpha_i)\) 里有对应偶根 \(\alpha_j+\alpha_k\) 的奇异向量；这给出三个同态 \(M(-\beta)\to M(0)\)，它们之间只有一个线性关系。在 A 型里，这种排布中三个奇单根有两个互相正交，对应的 \(f\) 反交换，这几个合成重合（上面的定理）；这里三个单根两两不正交。
 
 **算出来的**（精确运算，\(\lambda\) 取符号参数）：\(D(2,1;\alpha)\) 取 \(\alpha=2,3,\tfrac12,\tfrac57,1,-\tfrac32,-4\)，括号照 Lean 的可信定义转写；对 \(\beta=\varepsilon_1+\varepsilon_2+\varepsilon_3\)，\(\dim V_\beta(\lambda)\ge2\) 的 \(\lambda\) 恰好是两个点 \(\lambda=0\) 与 \(\lambda=\beta\)，在那里维数是 2；三个奇单根各自的二分成立。
@@ -115,7 +117,7 @@ w_3=(c_2f_1f_2-c_1f_2f_1)f_3v,
 - 34 对：不成立，都是 \(\beta=\delta_s+\epsilon_t\)；不成立的点是 \(H_\beta\) 里余维至少 2 的真闭子集，与上一节的命题一致；
 - 4 对：没有算完（Gröbner 那一步的子式太多），都是 \(\mathfrak{osp}(6|4)\) 或 \(\mathfrak{osp}(3|6)\) 的 \(\delta_s+\epsilon_t\)。
 
-\(\mathfrak{osp}(2|2n)\)（\(n\le4\)）与 \(\mathfrak{osp}(2m+1|2)\)（\(m\le3\)）里没有不成立的。最小的不成立的情形（字母从大到小排）：
+\(\mathfrak{osp}(2|2n)\)（\(n=2,3,4\)）与 \(\mathfrak{osp}(2m+1|2)\)（\(m\le3\)）里没有不成立的。最小的不成立的情形（字母从大到小排）：
 
 | 代数 | 字母 | 奇单根个数 | \(\beta\) | \(\dim\ge2\) 的 \(\lambda\) |
 | --- | --- | --- | --- | --- |
@@ -153,7 +155,7 @@ w_3=(c_2f_1f_2-c_1f_2f_1)f_3v,
 | --- | --- | --- | --- |
 | \(\mathfrak{gl}(m|n)\)，标准与两块对调的 Borel | 认证 | 认证 | 认证 |
 | \(\mathfrak{gl}(m|n)\)，其余每个 Borel | 纸面 | 纸面 | 纸面（\(w_{ij}\)） |
-| \(\mathfrak{sl}(m|n)\)，\(m\ne n\)，标准 Borel | 认证 | 认证 | 认证 |
+| \(\mathfrak{sl}(m|n)\)，\(m\ne n\)，标准与两块对调的 Borel | 认证 | 认证 | 认证 |
 | \(\mathfrak{sl}(m|n)\)，\(m\ne n\)，其余每个 Borel | 纸面 | 纸面 | 纸面 |
 | \(\mathfrak{sl}(n|n)\)、\(\mathfrak{psl}(n|n)\)，按根格分次 | 纸面 | 纸面 | 纸面 |
 | \(\mathfrak{sl}(n|n)\)、\(\mathfrak{psl}(n|n)\)，按权，\(n=2,3\)，标准 Borel | 计算 | 计算 | — |
@@ -162,17 +164,17 @@ w_3=(c_2f_1f_2-c_1f_2f_1)f_3v,
 | \(\mathfrak{osp}\)，其余的 Borel，其余的奇根 | 纸面 | 一般的 \(\lambda\)：纸面；每个 \(\lambda\)：**一般不成立**（443 对算过的中 34 对不成立，都是 \(\delta_s+\epsilon_t\)），其余算过的成立 | — |
 | \(D(2,1;\alpha)\)，只有一个奇单根的三个 Borel | 认证 | 认证 | 认证 |
 | \(D(2,1;\alpha)\)，第四个 Borel，三个奇单根 | 纸面 | 纸面 | 纸面（\(f_\alpha v\)） |
-| \(D(2,1;\alpha)\)，第四个 Borel，\(\beta=\varepsilon_1+\varepsilon_2+\varepsilon_3\) | 纸面 | **不成立**：\(\lambda=0\) 处二维（纸面）；恰在 \(\lambda\in\{0,\beta\}\)（计算） | — |
+| \(D(2,1;\alpha)\)，第四个 Borel，\(\beta=\varepsilon_1+\varepsilon_2+\varepsilon_3\) | 纸面 | **不成立**：\(\lambda=0\) 处至少二维（认证）；恰好二维（纸面）；恰在 \(\lambda\in\{0,\beta\}\)（计算） | — |
 | \(G(3)\) 的标准 Borel；\(F(4)\) 的 (i)、(ii) | 认证 | 认证 | 认证 |
 | \(F(4)\) 第三个 Borel，六个次数为 1 的根 | 纸面 | 纸面 | — |
 | \(F(4)\) 第三个 Borel，两个次数为 3 的根 | 纸面 | 计算（一般的 \(\lambda\)：纸面） | — |
 | \(G(3)\)、\(F(4)\) 其余的 Borel | 超平面之外为零；奇反射适用处存在 | 没有解决（支撑是 A 型的根除外） | — |
 
-没有处理的仍是：Kac 模；LLW 的 Corollary 3 的唯一性（照原文不成立，见[勘误](#/errata)）；strange 型与 Cartan 型。
+没有处理的仍是：Kac 模；LLW 的 Corollary 3 的唯一性（照原文不成立，见[勘误](#/errata)）；strange 型与 Cartan 型。这项工作于 2026-12-06 收束，这些不再推进。
 
 ## 现在的问题
 
-上一章的猜想（每个 basic 型、每个 Borel、每个奇正根，二分成立）现在有了答案：对 \(\mathfrak{gl}(m|n)\)、\(\mathfrak{sl}(m|n)\)（\(m\ne n\)）的每个 Borel 成立；对支撑是 A 型的根成立；奇反射能传过去的地方，“不为零当且仅当在超平面上”对每个 \(\lambda\) 成立，“恰好一维”对一般的 \(\lambda\) 成立；而对有几个奇单根的 Borel，“恰好一维”一般不成立（\(D(2,1;\alpha)\)，纸面证明；\(\mathfrak{osp}\)，算出来的）。
+上一章的猜想（每个 basic 型、每个 Borel、每个奇正根，二分成立）现在有了答案：对 \(\mathfrak{gl}(m|n)\)、\(\mathfrak{sl}(m|n)\)（\(m\ne n\)）的每个 Borel 成立；对支撑是 A 型的根成立；奇反射能传过去的地方，“不为零当且仅当在超平面上”对每个 \(\lambda\) 成立，“恰好一维”对一般的 \(\lambda\) 成立；而对有几个奇单根的 Borel，“恰好一维”一般不成立（\(D(2,1;\alpha)\)：至少二维已认证，恰好二维是纸面证明；\(\mathfrak{osp}\)：算出来的）。
 
 剩下的问题是：对 A 型之外、有几个奇单根的 Borel，描述 \(H_\beta\) 里 \(\dim V_\beta(\lambda)\ge2\) 的那些 \(\lambda\)。在算过的例子里，这正是几个单根向量 \(f_\alpha v_\lambda\)（或由它们造出的向量）同时成为奇异向量的地方。其次：\(G(3)\)、\(F(4)\) 其余的 Borel；\(\mathfrak{sl}(n|n)\) 按权的陈述对一般的 \(n\)；以及纸面证明经人审查。
 

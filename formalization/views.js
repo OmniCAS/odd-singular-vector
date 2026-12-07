@@ -53,7 +53,7 @@ const sourceLoaders = {
 const sourceLoader = file => sourceLoaders[`../lean/${file}`];
 
 // One colour per group of the registry: the trusted definitions, the first half of Theorem 1,
-// the model, uniqueness and Hom, the osp group, and what is not yet written in Lean.
+// the model, uniqueness and Hom, the osp group, and what is not written in Lean.
 const GROUP_COLORS = {
   statement: "#6366f1",
   singular: "#2563eb",
@@ -193,8 +193,8 @@ const ROUTE = () => [
     ] },
     { id: "thm-1-unique", text: tr("Theorem 1 唯一性的论证（见上）：只用到一个 \\(U(\\mathfrak{gl})\\)-模和一个到模型的同态，原样适用。", "The uniqueness argument of Theorem 1 (above): it only uses a \\(U(\\mathfrak{gl})\\)-module with a homomorphism to the model, so it applies unchanged.") },
   ] },
-  { id: "conj-8-plus", text: tr("Conjecture 8（\\(\\mathfrak{osp}\\)，\\(\\beta=\\delta_s+\\epsilon_t\\)）：Hom 一维。同态存在由 Musson 的 Šapovalov 元给出；一维是猜想，小秩情形只有计算证据。", "Conjecture 8 (\\(\\mathfrak{osp}\\), \\(\\beta=\\delta_s+\\epsilon_t\\)): Hom is one-dimensional. A homomorphism exists by Musson's Šapovalov elements; one-dimensionality is conjectural, with computational evidence in small rank only.") },
-  { id: "plan-later", text: tr("Corollary 3、Kac 模（Theorem 5）、Example 10：尚未写成 Lean，现有的只是计算核对。", "Corollary 3, Kac modules (Theorem 5), Example 10: not yet written in Lean; what exists is computation only.") },
+  { id: "conj-8-plus", text: tr("Conjecture 8（\\(\\mathfrak{osp}\\)，\\(\\beta=\\delta_s+\\epsilon_t\\)）：Hom 一维。同态存在由 Musson 的 Šapovalov 元给出；一维（唯一性）已在 Lean 里证明并认证。", "Conjecture 8 (\\(\\mathfrak{osp}\\), \\(\\beta=\\delta_s+\\epsilon_t\\)): Hom is one-dimensional. A homomorphism exists by Musson's Šapovalov elements; one-dimensionality (uniqueness) is proved in Lean and certified.") },
+  { id: "plan-later", text: tr("Kac 模（Lemma 4、Theorem 5、Remark 7）与 Corollary 3 的“唯一”：没有写成 Lean，现有的只是计算核对；项目已于 2026-12-06 收束，不再计划。Corollary 3 的存在部分与 Example 10 已认证。", "Kac modules (Lemma 4, Theorem 5, Remark 7) and the “unique” of Corollary 3: not written in Lean; what exists is computation only. The project closed on 2026-12-06, and these are no longer planned. The existence half of Corollary 3 and Example 10 are certified.") },
 ];
 
 function routeTree(nodes) {
@@ -308,7 +308,7 @@ function viewHome() {
       </table>
 
       <h2 class="section-title">${tr("comparator 认证的命题", "Statements certified by comparator")} <a class="how-to-read" href="#/lean-reading">${tr("怎么读？", "How to read this")}</a></h2>
-      <p class="muted-text">${tr("这些命题写在 Challenge 文件里，由 comparator 检查：Solution 中的陈述与之相同，只用标准公理，并在 Lean 内核中重放通过。", "These statements are written in the Challenge files and checked by comparator: the statements in Solution are the same, only the standard axioms are used, and the proofs replay in the Lean kernel.")}</p>
+      <p class="muted-text">${tr("这些命题写在 Challenge 文件里，由 comparator 检查：Solution 中的陈述与之相同，只用标准公理，并在 Lean 内核中重放通过。最后一轮检查（2026-12-06，在构建服务器上）：除 d21-mixed 外的 34 个配置（149 条）在提交 c4fe298 的源码上一次全部重跑通过；d21-mixed（3 条）随后在同一棵源码树上单独通过（提交 b4665cf）；35 个配置没有在一次运行里一起重跑。", "These statements are written in the Challenge files and checked by comparator: the statements in Solution are the same, only the standard axioms are used, and the proofs replay in the Lean kernel. The last round of checks (2026-12-06, on a build server): the 34 configurations other than d21-mixed (149 statements) were run again together on the sources of commit c4fe298, and all passed; d21-mixed (3 statements) then passed on its own, on the same source tree (commit b4665cf); the 35 configurations have not been run together in one run.")}</p>
       <table class="f-table">
         <thead><tr><th>${tr("命题", "Statement")}</th><th>${tr("目标名", "Target")}</th><th>${tr("配置", "Configuration")}</th></tr></thead>
         <tbody>${targets.map(({ item, entry }) => `<tr>

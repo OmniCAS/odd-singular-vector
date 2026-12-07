@@ -18,7 +18,7 @@ Equivalently: the vectors in \(M(\lambda)\) of weight \(\lambda-\beta\) that are
 
 For semisimple Lie algebras, \(\dim\mathrm{Hom}(M(\mu),M(\lambda))\le1\) holds for all \(\mu,\lambda\) (Dixmier's book 7.6.6), and the proof uses that \(U(\mathfrak n^-)\) has no zero divisors. In the super case \(U(\mathfrak n^-)\) has zero divisors (for example \(E_{1\bar1}^2=0\)), so this proof does not carry over, and Conjecture 8 is not a direct consequence of the classical result.
 
-With the standard Borel subalgebra, Conjecture 8 is proved in Lean for every basic type, but this is not all of the paper's Conjecture 8: the paper does not restrict the Borel subalgebra. It also holds for every Borel subalgebra of \(\mathfrak{gl}(m|n)\) (proved on paper); read for an arbitrary Borel subalgebra, its conclusion fails for the Borel subalgebra of \(D(2,1;\alpha)\) whose simple roots are all odd (proved on paper), and for some Borel subalgebras of \(\mathfrak{osp}\) with several odd simple roots (computed); see [Chapter 10](#/borels).
+With the standard Borel subalgebra, Conjecture 8 is proved in Lean for every basic type, but this is not all of the paper's Conjecture 8: the paper does not restrict the Borel subalgebra. It also holds for every Borel subalgebra of \(\mathfrak{gl}(m|n)\) (proved on paper); read for an arbitrary Borel subalgebra, its conclusion fails for the Borel subalgebra of \(D(2,1;\alpha)\) whose simple roots are all odd (there the singular vectors have dimension at least two, certified in Lean, [registry](#/lean/item/d21-mixed); exactly two is proved on paper), and for some Borel subalgebras of \(\mathfrak{osp}\) with several odd simple roots (computed); see [Chapter 10](#/borels).
 
 ## Computational evidence
 

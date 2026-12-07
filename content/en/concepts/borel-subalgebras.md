@@ -39,7 +39,7 @@ The Borel subalgebras used in this book (for the notation of \(\mathfrak{osp}\) 
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\delta\) first | 2 (\(\delta_1\pm\epsilon_1\)) | Lean |
 | \(D(2,1;\alpha)\) | distinguished | 1 | \(\mathrm{Hom}=\mathbb C\) and an explicit formula, Lean |
 | \(D(2,1;\alpha)\) | the other two with one odd simple root | 1 | \(\mathrm{Hom}=\mathbb C\) and an explicit formula, Lean |
-| \(D(2,1;\alpha)\) | the fourth | 3 | where the dichotomy fails: two-dimensional at \(\lambda=0\) (proved on paper, [Chapter 10](#/borels)) |
+| \(D(2,1;\alpha)\) | the fourth | 3 | where the dichotomy fails: dimension at least two at \(\lambda=0\), Lean; exactly two, proved on paper ([Chapter 10](#/borels)) |
 | \(G(3)\) | distinguished | 1 | \(\mathrm{Hom}=\mathbb C\) and the explicit formula, Lean |
 | \(F(4)\) | distinguished | 1 | \(\mathrm{Hom}=\mathbb C\) and the explicit formula, Lean (for three roots, where it vanishes, \(W\) divided by a linear form spans, Lean; that this is a multiple of the derivative: on paper) |
 | \(F(4)\) | the second with one odd simple root, (ii) | 1 | \(\mathrm{Hom}=\mathbb C\) and the explicit formula, Lean |

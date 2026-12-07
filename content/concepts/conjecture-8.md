@@ -18,7 +18,7 @@
 
 半单李代数的情形，\(\dim\mathrm{Hom}(M(\mu),M(\lambda))\le1\) 对所有 \(\mu,\lambda\) 成立（Dixmier 的书 7.6.6），证明用到 \(U(\mathfrak n^-)\) 没有零因子。超的情形 \(U(\mathfrak n^-)\) 有零因子（例如 \(E_{1\bar1}^2=0\)），这个证明不能照搬，所以 Conjecture 8 不是经典结果的直接推论。
 
-在标准 Borel 下，Conjecture 8 对每个 basic 型都在 Lean 里证明了，但这不是论文 Conjecture 8 的全部：论文没有限定 Borel。对 \(\mathfrak{gl}(m|n)\) 的每个 Borel，它也成立（纸面证明）；按任意 Borel 来读，它的结论在 \(D(2,1;\alpha)\) 单根全是奇根的那个 Borel 上不成立（纸面证明），在 \(\mathfrak{osp}\) 的一些有几个奇单根的 Borel 上也不成立（算出来的），见[第 10 章](#/borels)。
+在标准 Borel 下，Conjecture 8 对每个 basic 型都在 Lean 里证明了，但这不是论文 Conjecture 8 的全部：论文没有限定 Borel。对 \(\mathfrak{gl}(m|n)\) 的每个 Borel，它也成立（纸面证明）；按任意 Borel 来读，它的结论在 \(D(2,1;\alpha)\) 单根全是奇根的那个 Borel 上不成立（那里奇异向量至少二维，已在 Lean 里认证，[登记表](#/lean/item/d21-mixed)；恰好二维是纸面证明），在 \(\mathfrak{osp}\) 的一些有几个奇单根的 Borel 上也不成立（算出来的），见[第 10 章](#/borels)。
 
 ## 计算的证据
 

@@ -1,6 +1,6 @@
 The theorem of the previous chapter covers the Borel subalgebras with exactly one odd simple root and a grading of depth at most 2. This chapter is about the others: **every** Borel subalgebra of \(\mathfrak{gl}(m|n)\) has the same dichotomy, with an explicit singular vector; the result carries over to the roots of other types whose support is of type A; odd reflections pass part of the conclusion to other Borel subalgebras; but for Borel subalgebras with several odd simple roots the dichotomy **fails** in general, the smallest example being in \(D(2,1;\alpha)\). At the end: the third Borel subalgebra of \(F(4)\), \(\mathfrak{sl}(n|n)\) and \(\mathfrak{psl}(n|n)\), and the final coverage table.
 
-Every result of this chapter is either **proved on paper** (a proof draft by LeanProver, refereed by another model instance, not checked by a human, not formalized) or **computed** (exact computation, valid for the cases computed only), and each is marked. Only the two Borel subalgebras of \(\mathfrak{gl}(m|n)\) of the previous chapter (the distinguished one and the one with the blocks exchanged) are certified in Lean ([the previous chapter](#/classification)). Notation and question as in the previous chapter: \(V_\beta(\lambda)\) is the space of vectors of \(M(\lambda)\) of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\), the hyperplane is \(H_\beta=\{\lambda:2(\lambda+\rho,\beta)=(\beta,\beta)\}\), and “the dichotomy holds” means that for every \(\lambda\): \(V_\beta(\lambda)=0\) if \(\lambda\notin H_\beta\), and \(\dim V_\beta(\lambda)=1\) if \(\lambda\in H_\beta\). The half off the hyperplane holds for every basic type, every Borel subalgebra and every positive root (the Casimir argument, which does not use a grading).
+Most results of this chapter are either **proved on paper** (a proof draft by LeanProver, refereed by another model instance, not checked by a human, not formalized) or **computed** (exact computation, valid for the cases computed only), and each is marked. Certified in Lean are: the two Borel subalgebras of \(\mathfrak{gl}(m|n)\) and the two of \(\mathfrak{sl}(m|n)\), \(m\ne n\) (the distinguished one and the one with the blocks exchanged, [the previous chapter](#/classification)); and the lower bound in the counterexample below: for the Borel subalgebra of \(D(2,1;\alpha)\) whose simple roots are all odd, the singular vectors at \(\lambda=0\) have dimension at least two ([registry](#/lean/item/d21-mixed)). Notation and question as in the previous chapter: \(V_\beta(\lambda)\) is the space of vectors of \(M(\lambda)\) of weight \(\lambda-\beta\) annihilated by \(\mathfrak n^+\), the hyperplane is \(H_\beta=\{\lambda:2(\lambda+\rho,\beta)=(\beta,\beta)\}\), and “the dichotomy holds” means that for every \(\lambda\): \(V_\beta(\lambda)=0\) if \(\lambda\notin H_\beta\), and \(\dim V_\beta(\lambda)=1\) if \(\lambda\in H_\beta\). The half off the hyperplane holds for every basic type, every Borel subalgebra and every positive root (the Casimir argument, which does not use a grading).
 
 ## The setting: any Borel subalgebra of gl(m|n)
 
@@ -64,11 +64,11 @@ The full proof is in the paper of this repository (see “Sources”); here is i
 
 **Reduction to the support** (proved on paper). The support \(S\) of a positive root \(\beta=\sum n_\alpha\alpha\) is the set of simple roots with \(n_\alpha\ne0\). The subalgebra \(\mathfrak l_S\) spanned by \(\mathfrak h\) and the root spaces of the roots in \(\mathbb ZS\) has the simple roots \(S\), its own Borel subalgebra and Verma module \(M_{\mathfrak l}(\lambda)\). Every vector of weight \(\lambda-\beta\) lies in \(M_{\mathfrak l}(\lambda)\); it is annihilated by \(\mathfrak n^+\) if and only if it is annihilated by the positive part of \(\mathfrak l_S\); and the two hyperplanes coincide (every simple root \(\alpha\) of every Borel subalgebra satisfies \((\rho,\alpha)=(\alpha,\alpha)/2\), a standard fact). So \(V_\beta(\lambda)\) depends only on the support.
 
-**Roots with support of type A** (proved on paper). If the roots in \(\mathbb ZS\) are exactly the \(\pm(\alpha_a+\dots+\alpha_c)\) for \(S\) suitably ordered, then \([\mathfrak l_S,\mathfrak l_S]\cong\mathfrak{sl}(p|q)\), the question reduces to the theorem above, and the dichotomy holds. Hence:
+**Roots with support of type A** (proved on paper). If the roots in \(\mathbb ZS\) are exactly the \(\pm(\alpha_a+\dots+\alpha_c)\) for \(S\) suitably ordered, then \([\mathfrak l_S,\mathfrak l_S]\cong\mathfrak{sl}(p|q)\), the question reduces to the theorem above, and the dichotomy holds. This step needs the root spaces of \(\mathfrak g\) to be one-dimensional, so \(\mathfrak{psl}(2|2)\) is not included. Hence:
 
-- \(\mathfrak{sl}(m|n)\), \(m\ne n\): the dichotomy holds for **every** Borel subalgebra, with the same vectors;
+- \(\mathfrak{sl}(m|n)\), \(m\ne n\): the dichotomy holds for **every** Borel subalgebra, with the same vectors (the distinguished one and the one with the blocks exchanged are certified in Lean, [registry](#/lean/item/sl-second));
 - \(\mathfrak{osp}(\ell|2n)\) with the Borel subalgebra given by an order \(z_1>\dots>z_k\) of the letters: every positive root \(z_a-z_c\), and \(z_a+z_k\) when \(\ell\) is even and \(z_k\) is an \(\epsilon\);
-- \(D(2,1;\alpha)\), \(G(3)\), \(F(4)\): every odd simple root, and every root whose support is a chain of this kind.
+- every odd simple root of \(D(2,1;\alpha)\) and \(F(4)\), every isotropic odd simple root of \(G(3)\), and every root whose support is a chain of this kind. Some Borel subalgebras of \(G(3)\) have the non-isotropic odd simple root \(\delta\); then \(2\delta\) is a root, and the support is not of type A.
 
 ## What odd reflections carry over
 
@@ -85,7 +85,7 @@ So the first statement (every \(\lambda\)) and the second (generic \(\lambda\)) 
 
 ## Where the dichotomy fails: D(2,1;α)
 
-**Proposition** (proved on paper; also computed with two programs). Let \(\mathfrak g=D(2,1;\alpha)\), \(\alpha\ne0,-1\), let \(\mathfrak b\) be the Borel subalgebra whose simple roots
+**Proposition** (dimension at least two: **certified**; exactly two: proved on paper; also computed with two programs). Let \(\mathfrak g=D(2,1;\alpha)\), \(\alpha\ne0,-1\), let \(\mathfrak b\) be the Borel subalgebra whose simple roots
 
 \[
 \alpha_1=-\varepsilon_1+\varepsilon_2+\varepsilon_3,\quad \alpha_2=\varepsilon_1-\varepsilon_2+\varepsilon_3,\quad \alpha_3=\varepsilon_1+\varepsilon_2-\varepsilon_3
@@ -101,6 +101,8 @@ w_3=(c_2f_1f_2-c_1f_2f_1)f_3v,
 
 and \(w_1\), \(w_2\) by cyclic permutation. \(e_3\) anticommutes with \(f_1,f_2\) and \(e_3f_3v=0\), so \(e_3w_3=0\); a direct computation with \(c_1+c_2+c_3=0\) gives \(e_1w_3=0\) and \(e_2w_3=0\). So \(w_1,w_2,w_3\in V_\beta(0)\). In the PBW basis, \(w_1\) has the coefficient \(-c_2\ne0\) at \(g_1f_1v\) (\(g_1=[f_2,f_3]\)) while \(w_3\) has none there, so \(w_1\) and \(w_3\) are linearly independent. On the other hand, the equations of \(e_1,e_2,e_3\) on the six products \(f_{\pi(1)}f_{\pi(2)}f_{\pi(3)}v\) have rank 3 and the six products satisfy one linear relation, so the dimension is exactly \(6-3-1=2\).
 
+**Certified in Lean** ([registry](#/lean/item/d21-mixed)): for \(\alpha\ne0,-1\), \(\lambda=0\) lies on the hyperplane; \(M(0)\) has two linearly independent singular vectors of weight \(-\beta\); and there are two linearly independent homomorphisms \(M(-\beta)\to M(0)\). So “at least two” is certified; “exactly two” is the proof on paper above, and “more than a line only at \(\lambda\in\{0,\beta\}\)” is the computation below. In the Lean proof, linear independence uses an odd reflection: a map into the existing Fock model sends one of the two vectors to zero and the other to a non-zero vector.
+
 **Why.** At \(\lambda=0\) each \(f_iv\) is a singular vector, and \(M(-\alpha_i)\) has a singular vector for the even root \(\alpha_j+\alpha_k\); this gives three homomorphisms \(M(-\beta)\to M(0)\) with only one linear relation between them. In type A, two of the three odd simple roots of such a configuration are orthogonal, the corresponding \(f\)'s anticommute and the compositions coincide (the theorem above); here the three simple roots are pairwise non-orthogonal.
 
 **Computed** (exact, \(\lambda\) symbolic): \(D(2,1;\alpha)\) for \(\alpha=2,3,\tfrac12,\tfrac57,1,-\tfrac32,-4\), with the brackets transcribed from the trusted Lean definitions: for \(\beta=\varepsilon_1+\varepsilon_2+\varepsilon_3\), the set of \(\lambda\) with \(\dim V_\beta(\lambda)\ge2\) is exactly the two points \(\lambda=0\) and \(\lambda=\beta\), where the dimension is 2; the three odd simple roots each satisfy the dichotomy.
@@ -115,7 +117,7 @@ Everything in this section is **computed** (exact, \(\lambda\) symbolic, elimina
 - 34 pairs: it fails, all with \(\beta=\delta_s+\epsilon_t\); the failure set is a proper closed subset of \(H_\beta\) of codimension at least 2 in \(H_\beta\), in agreement with the proposition of the previous section;
 - 4 pairs: undecided (too many minors for the Gröbner step), all roots \(\delta_s+\epsilon_t\) of \(\mathfrak{osp}(6|4)\) or \(\mathfrak{osp}(3|6)\).
 
-There is no failure in \(\mathfrak{osp}(2|2n)\) (\(n\le4\)) or in \(\mathfrak{osp}(2m+1|2)\) (\(m\le3\)). The smallest failing cases (letters in decreasing order):
+There is no failure in \(\mathfrak{osp}(2|2n)\) (\(n=2,3,4\)) or in \(\mathfrak{osp}(2m+1|2)\) (\(m\le3\)). The smallest failing cases (letters in decreasing order):
 
 | Algebra | Letters | Odd simple roots | \(\beta\) | \(\lambda\) with \(\dim\ge2\) |
 | --- | --- | --- | --- | --- |
@@ -153,7 +155,7 @@ Let \(n\ge2\), \(\mathfrak g=\mathfrak{gl}(n|n)\) with any Borel subalgebra, \(\
 | --- | --- | --- | --- |
 | \(\mathfrak{gl}(m|n)\), the distinguished Borel and the one with the blocks exchanged | certified | certified | certified |
 | \(\mathfrak{gl}(m|n)\), every other Borel subalgebra | on paper | on paper | on paper (\(w_{ij}\)) |
-| \(\mathfrak{sl}(m|n)\), \(m\ne n\), distinguished | certified | certified | certified |
+| \(\mathfrak{sl}(m|n)\), \(m\ne n\), the distinguished Borel and the one with the blocks exchanged | certified | certified | certified |
 | \(\mathfrak{sl}(m|n)\), \(m\ne n\), every other Borel subalgebra | on paper | on paper | on paper |
 | \(\mathfrak{sl}(n|n)\), \(\mathfrak{psl}(n|n)\), graded by the root lattice | on paper | on paper | on paper |
 | \(\mathfrak{sl}(n|n)\), \(\mathfrak{psl}(n|n)\), weights, \(n=2,3\), distinguished | computed | computed | — |
@@ -162,17 +164,17 @@ Let \(n\ge2\), \(\mathfrak g=\mathfrak{gl}(n|n)\) with any Borel subalgebra, \(\
 | \(\mathfrak{osp}\), other Borel subalgebras, other odd roots | on paper | generic \(\lambda\): on paper; every \(\lambda\): **fails in general** (34 of 443 computed pairs fail, all \(\delta_s+\epsilon_t\)), holds in the other computed pairs | — |
 | \(D(2,1;\alpha)\), the three Borel subalgebras with one odd simple root | certified | certified | certified |
 | \(D(2,1;\alpha)\), fourth Borel subalgebra, the three odd simple roots | on paper | on paper | on paper (\(f_\alpha v\)) |
-| \(D(2,1;\alpha)\), fourth Borel subalgebra, \(\beta=\varepsilon_1+\varepsilon_2+\varepsilon_3\) | on paper | **fails**: dimension 2 at \(\lambda=0\) (on paper); exactly at \(\lambda\in\{0,\beta\}\) (computed) | — |
+| \(D(2,1;\alpha)\), fourth Borel subalgebra, \(\beta=\varepsilon_1+\varepsilon_2+\varepsilon_3\) | on paper | **fails**: dimension at least 2 at \(\lambda=0\) (certified); exactly 2 (on paper); exactly at \(\lambda\in\{0,\beta\}\) (computed) | — |
 | \(G(3)\), distinguished; \(F(4)\), (i) and (ii) | certified | certified | certified |
 | \(F(4)\), third Borel subalgebra, the six roots of degree 1 | on paper | on paper | — |
 | \(F(4)\), third Borel subalgebra, the two roots of degree 3 | on paper | computed (generic \(\lambda\): on paper) | — |
 | \(G(3)\), \(F(4)\), other Borel subalgebras | zero off the hyperplane; existence where odd reflections apply | open (except roots with support of type A) | — |
 
-Still not treated: Kac modules; the uniqueness in LLW's Corollary 3 (false as printed, see [the errata](#/errata)); the strange and Cartan types.
+Still not treated: Kac modules; the uniqueness in LLW's Corollary 3 (false as printed, see [the errata](#/errata)); the strange and Cartan types. This work closed on 2026-12-06, and these are not pursued further.
 
 ## The question now
 
-The conjecture of the previous chapter (the dichotomy for every basic type, every Borel subalgebra and every odd positive root) now has an answer: it holds for every Borel subalgebra of \(\mathfrak{gl}(m|n)\) and of \(\mathfrak{sl}(m|n)\), \(m\ne n\); it holds for roots with support of type A; where odd reflections apply, “non-zero exactly on the hyperplane” holds for every \(\lambda\) and “exactly a line” for generic \(\lambda\); and for Borel subalgebras with several odd simple roots, “exactly a line” fails in general (\(D(2,1;\alpha)\), proved on paper; \(\mathfrak{osp}\), computed).
+The conjecture of the previous chapter (the dichotomy for every basic type, every Borel subalgebra and every odd positive root) now has an answer: it holds for every Borel subalgebra of \(\mathfrak{gl}(m|n)\) and of \(\mathfrak{sl}(m|n)\), \(m\ne n\); it holds for roots with support of type A; where odd reflections apply, “non-zero exactly on the hyperplane” holds for every \(\lambda\) and “exactly a line” for generic \(\lambda\); and for Borel subalgebras with several odd simple roots, “exactly a line” fails in general (\(D(2,1;\alpha)\): dimension at least two certified, exactly two proved on paper; \(\mathfrak{osp}\): computed).
 
 What remains is this: for a Borel subalgebra with several odd simple roots outside type A, describe the set of \(\lambda\in H_\beta\) with \(\dim V_\beta(\lambda)\ge2\). In the computed examples it is where several simple root vectors \(f_\alpha v_\lambda\), or vectors built from them, are singular at the same time. Further: the other Borel subalgebras of \(G(3)\) and \(F(4)\); the statement for weights of \(\mathfrak{sl}(n|n)\) for general \(n\); and a human check of the proofs on paper.
 

@@ -64,7 +64,7 @@ concepts:
       `cCoeff lam p q r` 是 \(c_r\)：位置 \(r<m\) 时 \(\lambda_p-\lambda_r+(r-p-1)\)，即 (3)；\(r\ge m\) 时 \(\lambda_q-\lambda_r-(q-r)\)，即 (4)。`chainProd K [i₀, i₁, …, i_k]` 是 \(E_{i_0i_1}E_{i_1i_2}\cdots E_{i_{k-1}i_k}\)；`EJ K p q J` 取降序表 `q :: (J 的降序排列 ++ [p])`，就是 \(E_J\)。`dJ` 是 `Finset.Ioo p q \ J` 上 \(c_r\) 的积，`S` 是对 `(Finset.Ioo p q).powerset` 的和，即 (6)(7)。
 
   theorem-1:
-    items: [thm-1-primitive, thm-1-singular, thm-1-unique, thm-1-hom, thm-1-off, gl-second, sl]
+    items: [thm-1-primitive, thm-1-singular, thm-1-unique, thm-1-hom, thm-1-off, gl-second, sl, sl-second, sl-env]
     decls: [primitive_S_smul_hwv, hasWeight_S_smul_hwv, theorem_1_singular, theorem_1_unique, theorem_1_hom, theorem_1_off, theorem_1_hom_off]
     note: |-
       每条声明旁边标出它现在的状态：已证并认证的是 comparator 的目标，只有陈述的还没有证明。另一条相关的陈述 `hwv_ne_zero`（\(v_\lambda^+\ne0\)）在 [[verma-module]] 一页。逐项读法见[怎么读 Lean 陈述](#/lean-reading)。
@@ -95,7 +95,7 @@ concepts:
   theorem-5:
     items: [plan-later]
   borel-subalgebras:
-    items: [def-osp, def-osp-eps, eps-borel, def-gl-second, gl-second, d21-borel, f4-ii]
+    items: [def-osp, def-osp-eps, eps-borel, def-gl-second, gl-second, def-sl-second, sl-second, d21-borel, f4-ii, def-d21-mixed, d21-mixed]
   osp:
     items: [def-osp]
     decls: [Gen, UO, IsPos, SO, AtypicalPlus]
@@ -106,7 +106,7 @@ concepts:
   example-10:
     items: [def-ex-10, ex-10, conj-8-plus, chain-formula, chain-zero]
   conjecture-8:
-    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d, chain-formula, chain-zero, chain-deriv, off-hyperplane, eps-borel]
+    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d, chain-formula, chain-zero, chain-deriv, off-hyperplane, eps-borel, d21-mixed]
   chain-formula:
     items: [def-osp-chain, chain-formula, chain-zero, chain-unique, chain-deriv, chain-div, def-osp-eps, eps-borel]
     decls: [posO, FO, ellO, rowsO, colsO, chainO]

@@ -77,6 +77,6 @@ Lean 用位置 \(0,1,\dots,m+n-1\) 代替论文的指标集 \(I=\{\bar m<\dots<\
 
 ## 需要人来读和信任的部分
 
-陈述文件（`lean/Challenge/`）里证明的位置写的是 `sorry`，即“此处不给证明”；证明在 `lean/Solution/` 里同名的文件中。comparator 核对三件事：两边的陈述完全相同；证明通过 Lean 内核的检查；只用到三条标准公理（`propext`、`Quot.sound`、`Classical.choice`，即通常的经典数学）。一个 Challenge 文件有了同名的 Solution 文件，comparator 才能检查它；每条陈述现在的状态见上面的标记，或[形式化总览](#/lean)里的“三种状态”。
+陈述文件（`lean/Challenge/`）里证明的位置写的是 `sorry`，即“此处不给证明”；证明在 `lean/Solution/` 里同名的文件中。comparator 核对三件事：两边的陈述完全相同；证明通过 Lean 内核的检查；只用到三条标准公理（`propext`、`Quot.sound`、`Classical.choice`，即通常的经典数学）。最后一轮检查（2026-12-06，在构建服务器上）：除 `d21-mixed` 外的 34 个配置（149 条）在提交 `c4fe298` 的源码上一次全部重跑通过；`d21-mixed`（3 条）随后在同一棵源码树上单独通过（提交 `b4665cf`）；35 个配置没有在一次运行里一起重跑。一个 Challenge 文件有了同名的 Solution 文件，comparator 才能检查它；每条陈述现在的状态见上面的标记，或[形式化总览](#/lean)里的“三种状态”。
 
 所以要人来读的只有两样：`lean/Challenge/` 里的陈述，以及它们用到的定义 `lean/OddSingularVector/Defs/` 里的文件：\(\mathfrak{gl}(m|n)\) 的 `GL.lean`，以及 \(\mathfrak{osp}\) 的 `OSP.lean`（Proposition 9 与 Conjecture 8 的陈述用它）。`OSP.lean` 不手写结构常数：生成元就是论文 §2.4 的根向量矩阵，关系是“超交换子等于矩阵的超括号”，所以读者只需核对那些矩阵；文件头有与论文记号的对照（Lean 的 \(N,M\) 是论文的 \(n,m\)）。这两处不引用本仓库的其他文件（除了 `Defs/` 本身），清单的导出脚本会检查这一点。证明本身不需要人来读。单个概念在 Lean 里怎样定义，见概念页末尾的“Lean 里怎么表达”一节，例如[超泛包络代数](#/c/enveloping-algebra)与 [Verma 模](#/c/verma-module)；全部陈述按状态列在[形式化总览](#/lean)。

@@ -68,7 +68,7 @@ export const PAPER_STATUS = Object.fromEntries(Object.entries({
   },
   "not-formalized": {
     label: ["未形式化", "Not formalized"],
-    hint: ["还没有写成 Lean；已有的只是计算核对", "Not yet written in Lean; what exists is computation only"],
+    hint: ["没有写成 Lean；已有的只是计算核对", "Not written in Lean; what exists is computation only"],
   },
   informal: {
     label: ["说明文字", "Explanatory text"],
