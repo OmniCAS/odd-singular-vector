@@ -107,7 +107,7 @@ or, without `latexmk`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflate
   `v` a polynomial family in `U(n⁻)`, nowhere zero, singular on the whole hyperplane (`f4-div`).
   Since `c4fe298` also: `sl(m|n)`, `m ≠ n`, second Borel subalgebra (`sl-second`), and `Usl` is
   `U(sl(m|n))`, defined as the tensor algebra of the matrices of supertrace zero modulo the
-  super-commutator relations (`sl-env`: `usl_env_iso`, without PBW). In the commit that adds `d21-mixed` also: for
+  super-commutator relations (`sl-env`: `usl_env_iso`, without PBW). Since `b4665cf` also: for
   `D(2,1;α)` with three odd simple roots, `β = ε_1+ε_2+ε_3`, `λ = 0`, two linearly independent singular
   vectors and homomorphisms (`d21-mixed`: the lower bound of Proposition 9.15). In all 152
   statements, 35 comparator configurations. Not written in Lean (as `lean/STATUS.md`): Kac modules,
@@ -232,7 +232,7 @@ Formalization:
    `sl-second`, `sl-env`, `d21-mixed` and a full run of the other thirty-four on `c4fe298` on the
    Linux build server, where `landrun` is not installed), thirteen on
    the sources of `445ee55`, `osp-conjecture` on `9b42926`, `osp-off-hyperplane` on `446aa5c`,
-   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`, `g3` on `8920e9d`, `f4` on `410a390`, `gl-off-hyperplane` on `f111a25`, `g3-formula` and `f4-formula` on `d06ab31`, `d21-borel` and `f4ii` on `902c883`, `glshapovalov`, `osp-example10` and `osp-chain-div` on `3b08d30`, `gl-second`, `sl`, `f4ii-formula` and `f4-div` on `5fd302f`, `sl-second` and `sl-env` on `c4fe298`, `d21-mixed` on the commit that adds it.
+   `osp-chain-unique-all` on `23904b5`, `osp-eps` on `3d2f69f`, `d21` on `ecefb02`, `g3` on `8920e9d`, `f4` on `410a390`, `gl-off-hyperplane` on `f111a25`, `g3-formula` and `f4-formula` on `d06ab31`, `d21-borel` and `f4ii` on `902c883`, `glshapovalov`, `osp-example10` and `osp-chain-div` on `3b08d30`, `gl-second`, `sl`, `f4ii-formula` and `f4-div` on `5fd302f`, `sl-second` and `sl-env` on `c4fe298`, `d21-mixed` on `b4665cf` (alone, on the source tree of the 34-pair run with its files added; the thirty-five have not been run together).
 13. Make the Lean development public, with an archived snapshot; Section 10 gives the repository URL
    (currently private) and should also give the commit. Freeze the line counts of Section 10.5.
 
