@@ -95,7 +95,7 @@ concepts:
   theorem-5:
     items: [plan-later]
   borel-subalgebras:
-    items: [def-osp, def-osp-eps, eps-borel, def-gl-second, gl-second, def-sl-second, sl-second, d21-borel, f4-ii, def-d21-mixed, d21-mixed]
+    items: [def-osp, def-osp-eps, eps-borel, def-gl-second, gl-second, def-sl-second, sl-second, d21-borel, f4-ii, def-d21-mixed, d21-mixed, d21-mixed-all]
   osp:
     items: [def-osp]
     decls: [Gen, UO, IsPos, SO, AtypicalPlus]
@@ -106,7 +106,7 @@ concepts:
   example-10:
     items: [def-ex-10, ex-10, conj-8-plus, chain-formula, chain-zero]
   conjecture-8:
-    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d, chain-formula, chain-zero, chain-deriv, off-hyperplane, eps-borel, d21-mixed]
+    items: [prop-9-unique, conj-8-plus, conj-8-plus-b, conj-8-plus-exists, conj-8-plus-unique-b, conj-8-plus-unique-d, chain-formula, chain-zero, chain-deriv, off-hyperplane, eps-borel, d21-mixed, d21-mixed-all]
   chain-formula:
     items: [def-osp-chain, chain-formula, chain-zero, chain-unique, chain-deriv, chain-div, def-osp-eps, eps-borel]
     decls: [posO, FO, ellO, rowsO, colsO, chainO]
@@ -118,3 +118,5 @@ concepts:
     items: [prop-9-unique, conj-8-plus]
   symbol-criterion:
     items: [conj-8-plus-unique-b, conj-8-plus-unique-d]
+  failure-set:
+    items: [d21-mixed, d21-mixed-all]

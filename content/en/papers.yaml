@@ -6,6 +6,7 @@ venues:
   musson-2017: "arXiv:1710.10528 (the paper's [Mu17])"
   cheng-wang-2017: "Transform. Groups; arXiv:1704.00846"
   sale-2017: "J. Algebra; arXiv:1710.09966"
+  hirota-2025: "arXiv:2502.14274 (the site read v6)"
   wang-2022: "Master's thesis, East China Normal University, 2022 (in Chinese; the title translates as “Singular vector formulas for ortho-symplectic Lie superalgebras”)"
 # English versions of the authors (field `authors`).
 authors:

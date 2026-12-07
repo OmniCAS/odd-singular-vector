@@ -36,7 +36,7 @@ Research line: LeanProver.
 
 - 概念、导读、勘误与计算整理自 LeanProver 对这篇论文的研究：通读与梳理、逐条校对、小情形的精确计算、
   \(\mathfrak{osp}\) 型的实验。标为“算出来的”的结论是 LeanProver 的计算，不是文献结论，也不是 Lean 证明。
-- 计算脚本在本仓库里的有三处：`lean/scripts/check_statements.py`（及其引擎 `lean/scripts/superpbw.py`）、`computations/exceptional/`（例外型，论文第 8 节）与 `computations/borels/`（各个 Borel 子代数，论文第 9 节），后两处各带一份说明与运行结果。其余的脚本在 LeanProver 的研究目录里，不在本仓库。
+- 计算脚本在本仓库里的有四处：`lean/scripts/check_statements.py`（及其引擎 `lean/scripts/superpbw.py`）、`computations/exceptional/`（例外型，论文第 8 节）、`computations/borels/`（各个 Borel 子代数，论文第 9 节，带运行结果）与 `computations/open/`（2026-12-07 重开时的计算：失败集合、两条支路、\(G(3)\)、\(F(4)\) 的全部 Borel、\(\mathfrak{gl}(4|4)\)、Kac 模），各带一份说明。其余的脚本在 LeanProver 的研究目录里，不在本仓库。
 - `lean/` 由形式化会话维护；网站不改其中的文件。
 
 ### 运行
@@ -114,6 +114,6 @@ scripts/              检查与测试
 public/papers/        论文 PDF（不进 Git）
 lean/                 Lean 4 工程（形式化本身，见 lean/README.md）
 paper/                论文（main.tex、main.pdf）
-computations/         论文第 8、9 节的计算脚本与结果（算出来的，不是证明）
+computations/         论文第 8、9 节与 2026-12-07 重开时的计算脚本（算出来的，不是证明）
 ```
 

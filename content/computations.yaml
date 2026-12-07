@@ -181,3 +181,70 @@ computations:
     location: research
     concepts: [borel-subalgebras, chain-formula, symbol-criterion]
     items: [def-osp-eps, eps-borel]
+
+  - id: open-failure-sets
+    title: "\\(\\mathfrak{osp}\\) 的全部 Borel：失败集合"
+    claim: "按任意 Borel 读 [[conjecture-8|Conjecture 8]]：对 \\(\\mathfrak{osp}(M|2n)\\) 偶部分取定时的每个 Borel 与每个奇正根 \\(\\beta\\)，在整个超平面 \\(H_\\beta\\) 上，权 \\(\\lambda-\\beta\\) 的奇异向量是否恰好一维；不是时，求出[[failure-set|失败集合]]、它上面的维数和支路。"
+    scale: "13 个代数：\\(\\mathfrak{osp}(3|2)\\) 到 \\(\\mathfrak{osp}(7|2)\\)，\\(\\mathfrak{osp}(2|4)\\) 到 \\(\\mathfrak{osp}(6|4)\\)，\\(\\mathfrak{osp}(2|6)\\)、\\(\\mathfrak{osp}(3|6)\\)、\\(\\mathfrak{osp}(2|8)\\)；583 对 (Borel, 奇正根)（含 D 型的符号变体）。\\(\\lambda\\) 取符号，在 \\(H_\\beta\\) 上分层消元（主元只用不会为零的元素，必要时按一次因子分情形）；失败集合的每个分量上另取 3 个随机有理点看支路。另：\\(D(2,1;\\alpha)\\) 的 9 个 \\(\\alpha\\) 值的全部 Borel。"
+    result: "542 对成立，41 对不成立，没有未判定的。不成立的都是 \\(\\beta=\\delta_s+\\epsilon_t\\)，都在有不止一个奇单根的 Borel 上；2026-12-06 已知的 34 个失败集合（Gröbner 基）逐个一致。失败集合共 116 个分量（\\(\\{\\dim\\ge2\\}\\) 的 100 个，\\(\\{\\dim\\ge3\\}\\) 的 16 个），全是仿射子空间 \\(\\{\\Lambda\\perp x_1,\\dots,x_r\\}\\) 或 \\(\\{\\kappa\\perp x_1,\\dots,x_r\\}\\)（\\(\\Lambda=\\lambda+\\rho\\)，\\(\\kappa=\\Lambda-\\beta\\)，\\(x_j\\) 是 3 个或 4 个字母）；一般点上的维数：86 个分量是 2，14 个是 3，另有两个点是 5。100 个分量里 82 个由同一个 Borel 里的两条（或三条）支路解释，18 个不能；把奇反射能到的 Borel 一起算（猜想 Q′），全部都能解释。\\(D(2,1;\\alpha)\\)：只有单根全是奇根的 Borel、\\(\\beta=\\alpha_1+\\alpha_2+\\alpha_3\\) 不成立，失败集合是 \\(\\{0,\\beta\\}\\)。"
+    note: "对算过的代数，结论对每个 \\(\\lambda\\) 成立（\\(\\lambda\\) 是符号），但这是计算，不是证明。其中 \\(D(2,1;\\alpha)\\) 的结论已在 Lean 里认证（每个 \\(\\alpha\\ne0,-1\\)），\\(\\mathfrak{osp}(2m|2n)\\) 的一族失败有纸面证明（见[[two-branches|两条支路]]）；形状、维数与猜想 Q′ 只有计算。2026-12-07 在构建服务器上运行，\\(\\mathfrak{osp}(6|4)\\) 要几个小时。"
+    script: "python3 computations/open/strat_all.py osp M n --json OUT；taskA.py OUT M n；compare_AB.py OUT；compare_1206.py OUT computations/borels/results；strat_all.py D21 α"
+    location: repo
+    concepts: [failure-set, two-branches, conjecture-8, osp, borel-subalgebras]
+    items: [d21-mixed, d21-mixed-all]
+    paper: ["Conjecture 8"]
+
+  - id: open-two-branches
+    title: "\\(\\mathfrak{osp}\\) 的全部两支路构型"
+    claim: "[[two-branches|两条支路]]：同一个 Borel 里两个不正交的迷向奇单根 \\(\\alpha,\\alpha'\\) 与第三个奇正根 \\(\\beta\\) 给出集合 \\(Z^+\\)、\\(Z^-\\)；在这些集合上奇异向量的维数，以及纸面判据的假设（系数为 1，\\(\\beta-\\alpha\\) 是支撑为 A 型的正根）在哪些构型上成立。"
+    scale: "与上一条相同的 13 个 \\(\\mathfrak{osp}\\) 代数，280 个构型 \\((\\tilde{\\mathfrak b};\\alpha,\\alpha';\\beta)\\)，560 个集合；每个集合上取随机有理点，精确计算"
+    result: "35 个构型在 \\(Z^+\\) 与 \\(Z^-\\) 上都是二维（70 个集合），每条支路一维；其余 245 个构型在集合的一般点上是一维（两条支路给出同一个向量）。纸面判据的假设恰好在 22 个集合上成立，就是 \\(\\mathfrak{osp}(4|2)\\)、\\(\\mathfrak{osp}(4|4)\\)、\\(\\mathfrak{osp}(6|2)\\)、\\(\\mathfrak{osp}(6|4)\\) 里 \\(\\mathfrak{osp}(2m|2n)\\) 那一族的实例，都是二维；另外 48 个二维的集合在判据之外。每个二维的两支路集合都是它所在类里每个 Borel 的失败集合的一个分量。"
+    note: "计算，不是证明。判据之外那 48 个集合上支路向量的存在没有纸面证明。"
+    script: "python3 computations/open/taskB.py OUT M n；n4_check.py OUT；compare_AB.py OUT"
+    location: repo
+    concepts: [two-branches, failure-set, osp]
+    items: [d21-mixed, d21-mixed-all]
+    paper: ["Conjecture 8"]
+
+  - id: open-exceptional
+    title: "\\(G(3)\\)、\\(F(4)\\) 的全部 Borel"
+    claim: "按任意 Borel 读那个二分：\\(G(3)\\)、\\(F(4)\\) 偶部分取定时的每个 Borel 与每个奇正根 \\(\\beta\\)，在整个超平面 \\(H_\\beta\\) 上，权 \\(\\lambda-\\beta\\) 的奇异向量是否恰好一维。"
+    scale: "\\(G(3)\\)：4 个 Borel（1 个有一个奇单根，3 个有两个），28 对；\\(F(4)\\)：6 个 Borel（3 个有一个奇单根，2 个有两个，1 个有三个），48 对。\\(\\lambda\\) 取符号，在 \\(H_\\beta\\) 上分层，每对不到 1 秒"
+    result: "对每个 \\(\\lambda\\) 都已判定，没有未判定的。\\(G(3)\\)：27 对成立，1 对不成立（\\(\\beta=-\\epsilon_3+\\delta\\)，两个孤立的权，二维；那里的支路来自非迷向的奇单根 \\(\\delta\\)）；非迷向的 \\(\\beta=\\delta\\) 在四个 Borel 上都成立。\\(F(4)\\)：42 对成立，6 对不成立，失败集合共 20 条直线，上面二维，都是 \\(\\Lambda\\) 型或 \\(\\kappa\\) 型。不成立的都在有不止一个奇单根的 Borel 上。"
+    note: "只有计算，没有证明。只有一个奇单根的 Borel 上，结论与已有的结果一致：已认证的部分，以及 \\(F(4)\\) 第三个 Borel 的两个次数为 3 的根（那两个仍只有计算）。"
+    script: "python3 computations/open/taskC.py G3 --json OUT；taskC.py F4 --json OUT（--list 列出 Borel）"
+    location: repo
+    concepts: [borel-subalgebras, failure-set, superalgebra-classification]
+    items: [g3, f4, f4-ii]
+
+  - id: open-sl-nn
+    title: "\\(\\mathfrak{gl}(4|4)\\)：差一个超迹的权"
+    claim: "\\(\\mathfrak{sl}(n|n)\\)、\\(\\mathfrak{psl}(n|n)\\) 按权的二分（[每个 Borel 子代数](#/borels)一章）：标准 Borel 下，权空间 \\(\\lambda-\\beta-k\\tau\\)（\\(\\tau\\) 是超迹，\\(k\\ne0\\)）里没有奇异向量。"
+    scale: "\\(\\mathfrak{gl}(4|4)\\) 的标准 Borel，16 个奇正根，\\(k=1,2,3\\)（\\(k\\ge4\\) 不可能），48 个方程组；\\(\\lambda\\) 是 8 个未定元；未知数 50 到 48964 个，方程最多 335404 个"
+    result: "每个方程组只用非零常数作主元就消完了：对每个 \\(\\lambda\\)、每个奇正根、\\(k=1,2,3\\)，这个权空间里没有奇异向量。所以 \\(n=4\\) 的纸面命题里那三类例外的集合不需要另算。"
+    note: "计算，不是证明；\\(n=2,3\\) 是 2026-12-06 的计算（`sl_nn_locus.py`，研究目录）。PBW 基用 \\(\\mathfrak{gl}\\) 专用的枚举，在 \\(\\mathfrak{gl}(2|2)\\)、\\(\\mathfrak{gl}(3|3)\\) 与 \\(\\mathfrak{gl}(4|4)\\) 的几个权上与通用枚举对过。最长的一组要 4573 秒。"
+    script: "python3 computations/open/taskD.py count 4；taskD.py sym 4 --only p:q:k --budget 20000"
+    location: repo
+    concepts: [gl-mn, borel-subalgebras]
+
+  - id: open-kac
+    title: "Kac 模：维数命题，\\(\\mathfrak{gl}(m|n)\\) 与 \\(\\mathfrak{osp}(2|2n)\\)"
+    claim: "[[kac-dominance|Kac 模的维数命题]]：\\(K(\\lambda)\\) 里权 \\(\\lambda-\\beta\\) 的奇异向量，在 \\((\\lambda+\\rho,\\beta)=0\\) 且 \\(\\lambda-\\beta\\in P^+\\) 时一维，否则为零。\\(K(\\lambda)\\) 取成 \\(M(\\lambda)/I_\\lambda\\)。"
+    scale: "\\(\\mathfrak{osp}(2|2)\\)、\\(\\mathfrak{osp}(2|4)\\)、\\(\\mathfrak{osp}(2|6)\\) 与 \\(\\mathfrak{gl}(1|1)\\)、\\(\\mathfrak{gl}(2|1)\\)、\\(\\mathfrak{gl}(1|2)\\)、\\(\\mathfrak{gl}(2|2)\\)、\\(\\mathfrak{gl}(3|1)\\) 的全部奇正根；\\(\\mathfrak g_0\\) 半单部分的支配整权取遍一个盒子，中心坐标取在 \\(\\beta\\) 的超平面上、别的奇正根的超平面上和几个一般的点上；共 4917 个 \\((\\beta,\\lambda)\\)"
+    result: "每一个都与命题一致，没有不符。"
+    note: "命题现在有纸面证明（经典论证，见概念页）；这里是核对，不是证明。"
+    script: "python3 computations/open/taskE.py osp N BOX；taskE.py gl M N BOX"
+    location: repo
+    concepts: [kac-dominance, theorem-5, kac-module]
+    items: [plan-later]
+    paper: ["Theorem 5", "Remark 7"]
+
+  - id: open-even-roots
+    title: "题外：偶根的超平面"
+    claim: "论文的主题之外：对偶正根 \\(\\gamma\\)，在超平面 \\(2(\\Lambda,\\gamma)=(\\gamma,\\gamma)\\) 上，权 \\(\\lambda-\\gamma\\) 的奇异向量是否恰好一维。"
+    scale: "\\(G(3)\\) 的 4 个 Borel，28 对 (Borel, 偶正根)；\\(D(2,1;\\alpha)\\)（\\(\\alpha=2,\\tfrac57\\)）的全部 Borel，24 对；\\(F(4)\\) 有三个奇单根的 Borel，10 个偶正根。\\(\\lambda\\) 取符号，分层"
+    result: "\\(G(3)\\)：17 对成立，7 对在孤立的点上二维（只在两个 Borel 上），\\(\\gamma=2\\delta\\) 的 4 对在整个超平面上为零；\\(D(2,1;\\alpha)\\)：24 对全部成立；\\(F(4)\\)：7 个成立，3 个不成立。"
+    note: "只记录，没有研究；这个项目只管奇根。"
+    script: "python3 computations/open/taskF.py strat G3；taskF.py strat D21 2；taskF.py strat F4 --borels 3"
+    location: repo
+    concepts: [borel-subalgebras]

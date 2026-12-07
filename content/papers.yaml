@@ -93,6 +93,15 @@ papers:
     url: "https://arxiv.org/abs/2607.29155"
     file: null
 
+  - id: hirota-2025
+    cite: ["Hirota 2025"]
+    authors: "Shunsuke Hirota"
+    title: "Odd Verma's Theorem"
+    venue: "arXiv:2502.14274（本站读的是 v6）"
+    year: 2025
+    url: "https://arxiv.org/abs/2502.14274"
+    file: null
+
   - id: serganova-1996
     cite: ["Serganova 1996"]
     authors: "Vera Serganova"

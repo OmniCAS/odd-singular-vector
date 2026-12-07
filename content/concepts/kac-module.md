@@ -31,9 +31,11 @@ K(\lambda)=M(\lambda)/I_\lambda,\tag{10}
 
 Theorem 5 在 \(K(\lambda)\) 里找奇异向量：先证 \(S_{-\beta}v\notin J_\lambda\supseteq I_\lambda\)，所以它在商里不为零。(11) 的向量是奇异向量，在 72 个情形上经计算核对（[计算](#/computations?at=kac-modules)）。
 
+\(K(\lambda)\) 里权 \(\lambda-\beta\) 的奇异向量的维数（\((\lambda+\rho,\beta)=0\) 且 \(\lambda-\beta\in P^+\) 时为 1，否则为 0）有一个用 (9) 的短证明，对 \(\mathfrak{osp}(2|2n)\) 同样成立（[[kac-dominance]]，纸面证明，经典论证）；它不给出 \(S_{-\beta}v\) 在 \(K(\lambda)\) 里不为零。
+
 ## Lean 里的状态
 
-没有写成 Lean。计划先把 (10) 当作定义；(10) 与 (9) 一致，依赖有限维 \(\mathfrak{gl}\)-模的经典理论。
+没有写成 Lean，也不计划：(10) 与 (9) 一致、上面的维数命题，都依赖 \(\mathfrak g_0\) 的有限维表示论，形式化里没有。
 
 ## 出处
 

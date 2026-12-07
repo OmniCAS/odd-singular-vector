@@ -27,7 +27,7 @@ layers:
     summary: "osp(M|2n) 的根与生成元、Proposition 9、Example 10、Conjecture 8，以及论文之外的链和公式。"
   - id: L6
     title: "LeanProver：计算与新路线"
-    summary: "公式的计算核对、Kac 模的支配条件、osp 小秩情形的精确消元、唯一性的符号判据。都是算出来的，不是证明。"
+    summary: "公式的计算核对、Kac 模里奇异向量的维数（现在有纸面证明）、osp 小秩情形的精确消元、唯一性的符号判据、有几个奇单根的 Borel 上的失败集合。除标明的纸面证明外，都是算出来的，不是证明。"
 
 kinds:
   background: 基础知识
@@ -290,6 +290,16 @@ concepts:
     deps: [osp, singular-vector, atypical]
     sources: ["LeanProver 形式化：Defs/OSPChain.lean", "LLW 2019 §2.4", "Molev, arXiv:math/0211289, (2.16)–(2.17), (3.8)", "Su–Zhang, arXiv:0911.0735", "Sale 2017"]
 
+  - id: two-branches
+    title: "两条支路：二分为什么会不成立"
+    en: "Two branches: why the dichotomy can fail"
+    layer: L5
+    kind: theorem
+    status: paper
+    summary: "两个互不正交的迷向奇单根 α、α′：U(n⁻)f_α 与 U(n⁻)f_α′ 的交为零，所以从 f_α v 与 f_α′ v 出发的两条“支路”给出线性无关的奇异向量。β−α 的支撑是 A 型时由此得到 dim Hom ≥ 2 的判据，给出 D(2,1;α) 的两个点与 osp(2m|2n) 的一族无穷多的失败。纸面证明；交为零的引理是 Hirota 2025 的。"
+    deps: [singular-vector, verma-module, borel-subalgebras, conjecture-8]
+    sources: ["Hirota 2025 Lemma 5.14", "Hirota 2025 Proposition 3.24", "LeanProver：本仓库的论文"]
+
   # ---------------------------------------------------------------- L6
   - id: formula-checks
     title: "公式的计算核对与“猜”法"
@@ -302,14 +312,14 @@ concepts:
     sources: ["LeanProver 计算：check_gl.py、guess_gl.py"]
 
   - id: kac-dominance
-    title: "λ−β ∈ P⁺ 在算过的情形里是充要的"
-    en: "λ−β ∈ P⁺ is necessary and sufficient in the computed cases"
+    title: "Kac 模里的奇异向量：λ−β ∈ P⁺ 是充要的"
+    en: "Singular vectors in Kac modules: λ−β ∈ P⁺ is necessary and sufficient"
     layer: L6
-    kind: result
-    status: computed
-    summary: "在算过的支配整 atypical 权上：λ−β 支配时 K(λ) 里权 λ−β 的奇异向量恰一维；λ−β 不支配时 S₋β v ∈ I_λ，并且没有这个权的奇异向量。比 Remark 7 的一个例子强，但只是计算。"
+    kind: theorem
+    status: paper
+    summary: "gl(m|n) 与 osp(2|2n) 的标准 Borel，λ ∈ P⁺：K(λ) 里权 λ−β 的奇异向量在 (λ+ρ,β) = 0 且 λ−β ∈ P⁺ 时恰好一维，否则为零。纸面证明（经典论证，用 g₀ 的 Casimir 元与 g₋₁ 是 minuscule），不是新结果；4917 个情形的计算核对。原来只是算出来的观察。"
     deps: [theorem-5, kac-module]
-    sources: ["LeanProver 计算：check_paper_details.py"]
+    sources: ["Serganova 1996", "LeanProver：本仓库的论文", "LeanProver 计算：computations/open/taskE.py", "LeanProver 计算：check_paper_details.py"]
 
   - id: osp-elimination
     title: "osp 小秩情形：每个权恰有一维"
@@ -330,3 +340,13 @@ concepts:
     summary: "奇异向量的最高次部分被与 λ 无关的导子 D_e 零化；若它们在权 −β 上的公共核只有单根向量的单项式，则对任意 λ 至多一维。在 99 个 (代数, 根) 上成立，只用偶单根也够；一般情形归结为待证的“命题 U”。osp 的 δ+ε 的唯一性后来按这个思路在 Lean 里证明了。"
     deps: [super-pbw, singular-vector, conjecture-8]
     sources: ["LeanProver 计算：explore_symbol.py"]
+
+  - id: failure-set
+    title: "失败集合：有几个奇单根的 Borel 上二分在哪里不成立"
+    en: "Failure sets: where the dichotomy fails for Borel subalgebras with several odd simple roots"
+    layer: L6
+    kind: result
+    status: computed
+    summary: "F(b, β) = 超平面上奇异向量至少二维的权。osp 到 osp(6|4) 的 583 对 (Borel, 根) 里 41 对非空，116 个分量都是仿射子空间 {Λ ⊥ 3 或 4 个字母} 或对 κ 同样，成对出现，维数 2、3，两个点上为 5；G(3) 28 对里 1 对、F(4) 48 对里 6 对非空。按类的两支路猜想 Q′ 在全部数据上成立。精确计算，不是证明。"
+    deps: [two-branches, conjecture-8, osp]
+    sources: ["LeanProver 计算：computations/open/strat_all.py", "LeanProver 计算：computations/open/taskA.py"]

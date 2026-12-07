@@ -76,8 +76,10 @@ status:
         roots: { zh: '\(\mathfrak{sl}(n|n)\)、\(\mathfrak{psl}(n|n)\)', en: '\(\mathfrak{sl}(n|n)\), \(\mathfrak{psl}(n|n)\)' }
         dim:
           - { state: paper, text: { zh: '按 \(\mathfrak{gl}(n|n)\) 的根格分次：二分成立', en: 'graded by the root lattice of \(\mathfrak{gl}(n|n)\): the dichotomy holds' }, href: '#/borels' }
-          - { state: computed, text: { zh: '按权：\(n=2,3\) 的标准 Borel 成立', en: 'for weights: holds for \(n=2,3\) and the distinguished Borel' } }
-          - { state: none, text: { zh: '按权，一般的 \(n\)：没有解决（归到 \(V_{\beta+k\tau}(\lambda)=0\)，\(k\ne0\)）', en: 'for weights, general \(n\): open (reduced to \(V_{\beta+k\tau}(\lambda)=0\), \(k\ne0\))' } }
+          - { state: paper, text: { zh: '按权，标准 Borel：例外只可能出现在三类显式的仿射子空间上（余维至少 \(n-1\)，\(\lambda+\rho\) 在那里 atypical）', en: 'for weights, distinguished Borel: exceptions can only occur on three explicit kinds of affine subspaces (codimension at least \(n-1\), \(\lambda+\rho\) atypical there)' }, href: '#/borels' }
+          - { state: computed, text: { zh: '按权，标准 Borel：\(n=2,3,4\) 成立（每个 \(\lambda\)）', en: 'for weights, distinguished Borel: holds for \(n=2,3,4\) (every \(\lambda\))' } }
+          - { state: paper, text: { zh: '按权，\(n=2\) 的另外四个 Borel（既非标准也非反标准）：**不成立**（平凡：两个奇单根相差 \(\tau\)，限制到 \(\mathfrak h''\) 上同权）', en: 'for weights, the four other Borels of \(n=2\) (neither distinguished nor anti-distinguished): **fails** (trivially: two odd simple roots differ by \(\tau\) and have the same weight on \(\mathfrak h''\))' }, href: '#/borels' }
+          - { state: none, text: { zh: '按权，标准 Borel，\(n\ge5\)：在那三类子空间上没有解决；\(n\ge3\) 的其他 Borel：没有解决', en: 'for weights, distinguished Borel, \(n\ge5\): open on these three kinds of subspaces; other Borels for \(n\ge3\): open' } }
         formula:
           - { state: paper, text: { zh: '按根格分次：同一个 \(w_{ij}\)', en: 'graded by the root lattice: the same \(w_{ij}\)' } }
         zeros:
@@ -211,9 +213,8 @@ status:
         roots: { zh: '三个奇单根与 \(\beta=\epsilon_1+\epsilon_2+\epsilon_3\)', en: 'the three odd simple roots and \(\beta=\epsilon_1+\epsilon_2+\epsilon_3\)' }
         dim:
           - { state: paper, text: { zh: '三个奇单根：二分成立', en: 'the three odd simple roots: the dichotomy holds' }, href: '#/borels' }
-          - { state: certified, text: { zh: '\(\beta\)：**二分不成立**，\(\lambda=0\) 在超平面上，那里奇异向量至少二维（两个线性无关的同态 \(M(-\beta)\to M(0)\)）', en: '\(\beta\): **the dichotomy fails**: \(\lambda=0\) is on the hyperplane, and there the singular vectors have dimension at least two (two linearly independent homomorphisms \(M(-\beta)\to M(0)\))' }, lean: [d21-mixed] }
-          - { state: paper, text: { zh: '\(\beta\)：不为零当且仅当在超平面上，一般的 \(\lambda\) 上一维；\(\lambda=0\) 处恰好二维', en: '\(\beta\): non-zero exactly on the hyperplane, a line for generic \(\lambda\); exactly two-dimensional at \(\lambda=0\)' }, href: '#/borels' }
-          - { state: computed, text: { zh: '\(\beta\)：恰在 \(\lambda\in\{0,\beta\}\) 处二维（7 个 \(\alpha\) 值）', en: '\(\beta\): two-dimensional exactly at \(\lambda\in\{0,\beta\}\) (7 values of \(\alpha\))' } }
+          - { state: certified, text: { zh: '\(\beta\)：**二分不成立**；对每个 \(\lambda\) 的完整答案：超平面之外为零，超平面上 \(\lambda\ne0,\beta\) 时一维，\(\lambda=0\) 与 \(\lambda=\beta\) 时恰好二维（\(\mathrm{Hom}\) 同样）', en: '\(\beta\): **the dichotomy fails**; the complete answer for every \(\lambda\): zero off the hyperplane, a line on it for \(\lambda\ne0,\beta\), exactly two-dimensional at \(\lambda=0\) and \(\lambda=\beta\) (the same for \(\mathrm{Hom}\))' }, href: '#/borels', lean: [d21-mixed, d21-mixed-all] }
+          - { state: computed, text: { zh: '\(\beta\)：恰在 \(\lambda\in\{0,\beta\}\) 处二维（9 个 \(\alpha\) 值）', en: '\(\beta\): two-dimensional exactly at \(\lambda\in\{0,\beta\}\) (9 values of \(\alpha\))' } }
         formula:
           - { state: paper, text: { zh: '单根：\(f_\alpha v\)', en: 'simple roots: \(f_\alpha v\)' } }
         zeros:
@@ -287,7 +288,8 @@ status:
         roots: { zh: '其余的奇根（\(\delta_s+\epsilon_t\)、\(\delta_s\) 等）', en: 'the other odd roots (\(\delta_s+\epsilon_t\), \(\delta_s\), …)' }
         dim:
           - { state: paper, text: { zh: '不为零当且仅当在超平面上（每个 \(\lambda\)），一般的 \(\lambda\) 上恰好一维', en: 'non-zero exactly on the hyperplane (every \(\lambda\)), exactly a line for generic \(\lambda\)' }, href: '#/borels' }
-          - { state: computed, text: { zh: '443 对 (Borel, 根)：405 对每个 \(\lambda\) 成立，**34 对不成立**（都是 \(\delta_s+\epsilon_t\)），4 对没有算完', en: '443 pairs (Borel, root): 405 hold for every \(\lambda\), **34 fail** (all \(\delta_s+\epsilon_t\)), 4 undecided' } }
+          - { state: paper, text: { zh: '\(\mathfrak{osp}(2m|2n)\)，字母以 \(\delta\,\epsilon\) 结尾的 Borel，\(\beta=\epsilon_i+\delta\)：**不成立**，在超平面里两个余维 2 的仿射子空间上至少二维（两条支路）', en: '\(\mathfrak{osp}(2m|2n)\), Borels whose letters end with \(\delta\,\epsilon\), \(\beta=\epsilon_i+\delta\): **fails**, dimension at least two on two affine subspaces of codimension 2 in the hyperplane (two branches)' }, href: '#/borels' }
+          - { state: computed, text: { zh: '13 个代数（到 \(\mathfrak{osp}(6|4)\)）的 583 对 (Borel, 根)：542 对每个 \(\lambda\) 成立，**41 对不成立**（都是 \(\delta_s+\epsilon_t\)），没有未判定的；失败集合都是仿射子空间，维数 2、3，两个点上为 5', en: '583 pairs (Borel, root) of 13 algebras (up to \(\mathfrak{osp}(6|4)\)): 542 hold for every \(\lambda\), **41 fail** (all \(\delta_s+\epsilon_t\)), none undecided; the failure sets are affine subspaces, with dimension 2 or 3 on them, and 5 at two points' } }
         formula:
           - { state: none }
         zeros:
@@ -296,7 +298,8 @@ status:
         roots: { zh: 全部, en: all }
         dim:
           - { state: paper, text: { zh: '超平面之外为零；奇反射适用的根：在超平面上不为零；支撑是 A 型的根：二分成立', en: 'zero off the hyperplane; roots where odd reflections apply: non-zero on the hyperplane; roots with support of type A: the dichotomy holds' }, href: '#/borels' }
-          - { state: none, text: { zh: '其余：恰好一维没有解决', en: 'otherwise: exactly a line is open' } }
+          - { state: computed, text: { zh: '对每个 \(\lambda\) 都已判定：\(G(3)\) 的 4 个 Borel 共 28 对 (Borel, 根)，1 对不成立；\(F(4)\) 的 6 个 Borel 共 48 对，6 对不成立；不成立的都在有多个奇单根的 Borel 上', en: 'decided for every \(\lambda\): the 4 Borels of \(G(3)\), 28 pairs (Borel, root), 1 fails; the 6 Borels of \(F(4)\), 48 pairs, 6 fail; all failures are in Borels with more than one odd simple root' }, href: '#/borels' }
+          - { state: none, text: { zh: '这些结论的证明：没有（只有计算）', en: 'proofs of these results: none (computed only)' } }
         formula:
           - { state: none }
         zeros:

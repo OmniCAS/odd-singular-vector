@@ -87,6 +87,7 @@ parts:
       - id: borels
         title: { zh: 每个 Borel 子代数：gl(m|n) 的定理与二分不成立的例子, en: "Every Borel subalgebra: the theorem for gl(m|n), and where the dichotomy fails" }
         guide: borels
+        sections: [two-branches, failure-set]
       - id: thesis-game
         title: { zh: 唯一性的一个组合证明：发卡图上的切割游戏, en: "A combinatorial proof of uniqueness: a cutting game on a hairpin" }
         guide: thesis-game

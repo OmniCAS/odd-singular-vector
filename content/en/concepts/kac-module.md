@@ -31,9 +31,11 @@ Dividing by \(I_\lambda\) removes the part in the even directions that is "beyon
 
 Theorem 5 looks for singular vectors in \(K(\lambda)\): first prove \(S_{-\beta}v\notin J_\lambda\supseteq I_\lambda\), so it is non-zero in the quotient. That the vectors in (11) are singular vectors has been checked by computation in 72 cases ([computation](#/computations?at=kac-modules)).
 
+The dimension of the singular vectors of weight \(\lambda-\beta\) in \(K(\lambda)\) (1 if \((\lambda+\rho,\beta)=0\) and \(\lambda-\beta\in P^+\), 0 otherwise) has a short proof from (9), which holds for \(\mathfrak{osp}(2|2n)\) as well ([[kac-dominance]], proved on paper, a classical argument); it does not show that \(S_{-\beta}v\) is non-zero in \(K(\lambda)\).
+
 ## State in Lean
 
-Not written in Lean. The plan is to take (10) as the definition first. That (10) agrees with (9) depends on the classical theory of finite-dimensional \(\mathfrak{gl}\)-modules.
+Not written in Lean, and not planned: that (10) agrees with (9), and the dimension statement above, both depend on the finite-dimensional representation theory of \(\mathfrak g_0\), which the formalization does not have.
 
 ## Sources
 

@@ -24,7 +24,7 @@ layers:
     summary: "Roots and generators of osp(M|2n), Proposition 9, Example 10, Conjecture 8, and the chain-sum formula, which is not in the paper."
   L6:
     title: "LeanProver: computations and new routes"
-    summary: "Computed checks of the formula, the dominance condition for Kac modules, exact elimination for osp in small rank, the symbol criterion for uniqueness. All computed, none proved."
+    summary: "Computed checks of the formula, the dimension of singular vectors in Kac modules (now proved on paper), exact elimination for osp in small rank, the symbol criterion for uniqueness, the failure sets for Borel subalgebras with several odd simple roots. Computed, not proved, except where a proof on paper is marked."
 
 kinds:
   background: Background
@@ -63,6 +63,10 @@ sources:
   "LLW 2019 式 (8)": "LLW 2019 Eq. (8)"
   "LLW 2019 式 (9)–(12)": "LLW 2019 Eq. (9)–(12)"
   "LLW 2019 式 (13)–(15)": "LLW 2019 Eq. (13)–(15)"
+  "LeanProver：本仓库的论文": "LeanProver: the paper of this repository"
+  "LeanProver 计算：computations/open/taskE.py": "LeanProver computation: computations/open/taskE.py"
+  "LeanProver 计算：computations/open/strat_all.py": "LeanProver computation: computations/open/strat_all.py"
+  "LeanProver 计算：computations/open/taskA.py": "LeanProver computation: computations/open/taskA.py"
 
 concepts:
   lie-superalgebra:
@@ -109,11 +113,15 @@ concepts:
     summary: "For a basic Lie superalgebra and an isotropic odd positive root β, Hom(M(λ−β), M(λ)) = ℂ when (λ+ρ,β) = 0. That Hom is non-zero follows from Musson's Šapovalov elements; uniqueness is known for gl(m|n), δ−ε in osp, and D(2|1;ζ). For δ+ε in osp(M|2N) (standard Borel) it is proved in Lean in this repository and certified by comparator and so is an explicit formula for the singular vector (the chain-sum formula); the exceptional types D(2,1;α), G(3), F(4) (standard Borel) are proved in Lean and certified as well, so with the standard Borel the conjecture is certified for every basic type; it also holds for every Borel subalgebra of gl(m|n) (proved on paper); read for an arbitrary Borel subalgebra, its conclusion fails for the Borel subalgebra of D(2,1;α) whose simple roots are all odd (dimension at least two certified, exactly two proved on paper) and for some Borel subalgebras of osp with several odd simple roots (computed) (the literature search was not exhaustive)."
   chain-formula:
     summary: "For the three kinds of odd positive roots δ_s+ε_t, δ_s−ε_t, δ_s of osp(2m+1|2n) and osp(2m|2n), one chain sum W gives the singular vector: each term is a product of root vectors along two chains, with a product of linear forms as coefficient. Proved in Lean and certified by comparator: weight λ−β, annihilated by n⁺ on the hyperplane and spanning all singular vectors there (for δ_s, m ≥ 1); it vanishes only for δ_s+ε_t in osp(2m|2n), at l_t = 0, where its derivative along β gives the singular vector. The g₀ part is the classical lowering-operator formula."
+  two-branches:
+    summary: "Two non-orthogonal isotropic odd simple roots α, α′: U(n⁻)f_α and U(n⁻)f_α′ meet in zero, so the two “branches” starting at f_α v and f_α′ v give linearly independent singular vectors. When β−α has support of type A this gives a criterion for dim Hom ≥ 2, which yields the two points of D(2,1;α) and an infinite family of failures in osp(2m|2n). Proved on paper; the intersection lemma is due to Hirota 2025."
   formula-checks:
     summary: "Formula (7) was checked in all 126 tuples (m,n,s,t) with m+n ≤ 7. Solving the equations directly without the paper's formula, the normalized coefficients are all products of linear factors, multiplicative over the missing positions, and the coefficient with one missing position is c_k."
   kac-dominance:
-    summary: "In the dominant integral atypical weights computed: when λ−β is dominant, the singular vectors of weight λ−β in K(λ) form a space of dimension exactly one; when λ−β is not dominant, S₋β v ∈ I_λ and there is no singular vector of this weight. Stronger than the single example of Remark 7, but only computed."
+    summary: "gl(m|n) and osp(2|2n) with the distinguished Borel subalgebra, λ ∈ P⁺: the singular vectors of weight λ−β in K(λ) form a line if (λ+ρ,β) = 0 and λ−β ∈ P⁺, and are zero otherwise. Proved on paper (a classical argument with the Casimir element of g₀ and the minuscule module g₋₁), not a new result; checked by computation in 4917 cases. It used to be only a computed observation."
   osp-elimination:
     summary: "For all 80 pairs (algebra, isotropic odd positive root) in 13 algebras osp(M|2n), including 40 of type δ+ε, exact elimination over the coordinate ring of the atypical hyperplane shows that the singular vectors at every weight on the hyperplane form a space of dimension exactly one. Exact computation, not a Lean proof."
   symbol-criterion:
     summary: "The top-degree part of a singular vector is annihilated by derivations D_e independent of λ; if their common kernel on weight −β is only the monomial of simple root vectors, then for every λ the dimension is at most one. It holds in 99 pairs (algebra, root), and even simple roots alone suffice; the general case reduces to the open Proposition U. Uniqueness for δ+ε in osp was later proved in Lean along these lines."
+  failure-set:
+    summary: "F(b, β) = the weights on the hyperplane where the singular vectors have dimension at least two. Of the 583 pairs (Borel subalgebra, root) of osp up to osp(6|4), 41 are non-empty; the 116 components are all affine subspaces {Λ ⊥ 3 or 4 letters} or the same for κ, in pairs, with dimension 2 or 3, and 5 at two points; 1 of the 28 pairs of G(3) and 6 of the 48 of F(4) are non-empty. The class-wide two-branch Conjecture Q′ holds on all the data. Exact computation, not a proof."

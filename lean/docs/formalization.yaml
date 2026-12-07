@@ -40,10 +40,10 @@ groups:
   summary: \(U(\mathfrak{osp})\) 的可信定义（由论文的根向量矩阵给出）。Proposition 9 全部（是奇异向量、唯一、Hom 一维）已证并通过 comparator。\(\beta=\delta_s+\epsilon_t\) 的 Conjecture 8：对 \(\mathfrak{osp}(2M+1|2N)\) 与 \(\mathfrak{osp}(2M|2N)\) 都已证并通过 comparator（存在性、对任意权的唯一性、合起来的 Hom 一维）。奇异向量的公式（论文里没有的“链和公式”，三类根 \(\delta_s\pm\epsilon_t\)、\(\delta_s\) 统一）：它被 \(\mathfrak n^+\) 零化、权为 \(\lambda-\beta\)，已证并通过 comparator；它恰好在哪里为零也已证并认证：\(\mathfrak{osp}(2M+1|2N)\) 处处非零，\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\) 恰在 \(l_t=0\) 上为零；非零处它张成全部奇异向量；在 \(l_t=0\) 上，链和沿 \(\beta\) 的导数是奇异向量并且张成，也已证并认证。超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 之外，三类根都没有奇异向量、Hom 为零，也已证并认证。另一个 Borel（\(\epsilon\) 在前，\(C\) 型的标准 Borel）的 \(\epsilon_p\pm\delta_q\)：链和公式、张成、\(\mathrm{Hom}=\mathbb C\)、超平面外为零，也已证并认证。\(\mathfrak{osp}(2M|2N)\) 的 \(\delta_s+\epsilon_t\)：链和向量除以 \(2l_t\) 是处处非零的多项式族，\(l_t=0\) 处等于导数的一半，已证并认证。Example 10（\(\mathfrak{osp}(6|2)\)，两个印错的单项式改正后）：权、处处非零、超平面上是奇异向量并张成，链和向量是它的 \(-2(b_1+2)\) 倍，已证并认证。
 - id: exceptional
   title: 本项目论文第 8 节：例外型
-  summary: '\(D(2,1;\alpha)\)（表 3 第一行的 Borel，单根 \(\epsilon_1-\epsilon_2-\epsilon_3,\ 2\epsilon_2,\ 2\epsilon_3\)）：定义 8.6 的向量的权是 \(\lambda-\beta\)、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成、\(\mathrm{Hom}=\mathbb C\)，超平面外为零，已证并通过 comparator。陈述对每个 \(\alpha\) 成立；\(\alpha\ne0,-1\) 时代数是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形（论文第 8 节只对 \(\alpha\ne0,-1\) 说话）。\(G(3)\)（表 3 第二行的 Borel，单根 \(\delta+\epsilon_3,\ \epsilon_1,\ \epsilon_2-\epsilon_1\)）：七个奇正根 \(\delta+\mu\)（含非迷向的 \(\delta\)），超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)，已证并通过 comparator。\(F(4)\)（表 3 第 (i) 行，即区分 Borel，单根 \(\tfrac12(\delta-\epsilon_1-\epsilon_2-\epsilon_3),\ \epsilon_1-\epsilon_2,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)）：八个奇正根 \(\tfrac12(\delta\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3)\)，超平面上奇异向量恰为一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)，已证并通过 comparator。\(D(2,1;\alpha)\) 的另两个只含一个奇单根的 Borel（\(\epsilon_2\) 或 \(\epsilon_3\) 在前）：同样的七条，已证并通过 comparator（经置换三份 \(\mathfrak{sl}(2)\) 并缩放生成元的同构化为第一行）。\(F(4)\) 表 3 第 (ii) 行的 Borel（单根 \(\tfrac12(\epsilon_1-\epsilon_2-\epsilon_3-\delta),\ \delta,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)）：八个奇正根上同样的四条，已证并通过 comparator。\(G(3)\) 与 \(F(4)\) (i) 的定义 8.6 的向量（移位 Casimir 元之积）：权、超平面上被 \(\mathfrak n^+\) 零化并张成、命题 8.10 (b)(c) 所说的零点，已证并通过 comparator。\(F(4)\) 第 (ii) 行的定义 8.6 的向量（权、处处非零、超平面上被 \(\mathfrak n^+\) 零化并张成），以及 \(F(4)\) (i) 三个根上 \(W=(\lambda+\rho_{\mathfrak{so}(7)},\bar\beta)\cdot v(\lambda)\)、\(v\) 处处非零且在超平面上被 \(\mathfrak n^+\) 零化，已证并通过 comparator。\(D(2,1;\alpha)\) 三个奇单根的 Borel：\(\beta=\epsilon_1+\epsilon_2+\epsilon_3\)、\(\lambda=0\) 处奇异向量至少二维（二分在那里不成立），已证并通过 comparator；恰好二维只有纸面证明。没有写成 Lean（项目已于 2026-12-06 收束，不再计划）：\(F(4)\) 第 (iii) 行的 Borel、命题 8.10(a) 的链和形式。'
+  summary: '\(D(2,1;\alpha)\)（表 3 第一行的 Borel，单根 \(\epsilon_1-\epsilon_2-\epsilon_3,\ 2\epsilon_2,\ 2\epsilon_3\)）：定义 8.6 的向量的权是 \(\lambda-\beta\)、处处非零，超平面上被 \(\mathfrak n^+\) 零化并张成、\(\mathrm{Hom}=\mathbb C\)，超平面外为零，已证并通过 comparator。陈述对每个 \(\alpha\) 成立；\(\alpha\ne0,-1\) 时代数是 \(D(2,1;\alpha)\)，\(\alpha=0,-1\) 时代数不单，是附带情形（论文第 8 节只对 \(\alpha\ne0,-1\) 说话）。\(G(3)\)（表 3 第二行的 Borel，单根 \(\delta+\epsilon_3,\ \epsilon_1,\ \epsilon_2-\epsilon_1\)）：七个奇正根 \(\delta+\mu\)（含非迷向的 \(\delta\)），超平面 \(2(\lambda+\rho,\beta)=(\beta,\beta)\) 上权 \(\lambda-\beta\) 的奇异向量恰为一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)，已证并通过 comparator。\(F(4)\)（表 3 第 (i) 行，即区分 Borel，单根 \(\tfrac12(\delta-\epsilon_1-\epsilon_2-\epsilon_3),\ \epsilon_1-\epsilon_2,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)）：八个奇正根 \(\tfrac12(\delta\pm\epsilon_1\pm\epsilon_2\pm\epsilon_3)\)，超平面上奇异向量恰为一维、\(\mathrm{Hom}=\mathbb C\)，超平面外为零、\(\mathrm{Hom}=0\)，已证并通过 comparator。\(D(2,1;\alpha)\) 的另两个只含一个奇单根的 Borel（\(\epsilon_2\) 或 \(\epsilon_3\) 在前）：同样的七条，已证并通过 comparator（经置换三份 \(\mathfrak{sl}(2)\) 并缩放生成元的同构化为第一行）。\(F(4)\) 表 3 第 (ii) 行的 Borel（单根 \(\tfrac12(\epsilon_1-\epsilon_2-\epsilon_3-\delta),\ \delta,\ \epsilon_2-\epsilon_3,\ \epsilon_3\)）：八个奇正根上同样的四条，已证并通过 comparator。\(G(3)\) 与 \(F(4)\) (i) 的定义 8.6 的向量（移位 Casimir 元之积）：权、超平面上被 \(\mathfrak n^+\) 零化并张成、命题 8.10 (b)(c) 所说的零点，已证并通过 comparator。\(F(4)\) 第 (ii) 行的定义 8.6 的向量（权、处处非零、超平面上被 \(\mathfrak n^+\) 零化并张成），以及 \(F(4)\) (i) 三个根上 \(W=(\lambda+\rho_{\mathfrak{so}(7)},\bar\beta)\cdot v(\lambda)\)、\(v\) 处处非零且在超平面上被 \(\mathfrak n^+\) 零化，已证并通过 comparator。\(D(2,1;\alpha)\) 三个奇单根的 Borel、\(\beta=\epsilon_1+\epsilon_2+\epsilon_3\)：\(\lambda=0\) 处奇异向量至少二维（二分在那里不成立），已证并通过 comparator；对每个 \(\lambda\) 的完整答案（超平面外为零、\(\mathrm{Hom}=0\)；超平面上 \(\lambda\ne0,\beta\) 时一维、\(\mathrm{Hom}=\mathbb C\)；\(\lambda=0\) 与 \(\lambda=\beta\) 时恰好二维、\(\dim\mathrm{Hom}=2\)）也已证并通过 comparator（2026-12-07，[条目](#/item/d21-mixed-all)）。至此 \(D(2,1;\alpha)\) 的四个 Borel、全部奇正根、全部权都有认证的答案。没有写成 Lean（项目于 2026-12-06 收束，2026-12-07 为几个开放问题重开，之后再次收束）：\(F(4)\) 第 (iii) 行的 Borel、命题 8.10(a) 的链和形式。'
 - id: later
   title: 之后的内容
-  summary: Kac 模（Lemma 4、Theorem 5、Remark 7）没有写成 Lean；项目已于 2026-12-06 收束，不再计划。Corollary 3 的存在部分与 Example 10 已认证。
+  summary: Kac 模（Lemma 4、Theorem 5、Remark 7）没有写成 Lean，也不计划：维数命题现在有纸面证明（经典论证，见[条目](#/item/plan-later)），它要用到 \(\mathfrak g_0\) 的有限维表示论，形式化里没有。Corollary 3 的存在部分与 Example 10 已认证。
 items:
 - id: def-uea
   title: \(U(\mathfrak{gl}(m|n))\)：生成元与关系
@@ -2634,9 +2634,58 @@ items:
   - def-d21-mixed
   - d21
   - d21-borel
-  summary: '\(\alpha\ne0,-1\)：\(\lambda=0\) 在超平面上；\(M(0)\) 里权 \(-\beta\) 的奇异向量有两个线性无关的（至少二维，不是一条直线），\(\mathrm{Hom}(M(-\beta),M(0))\) 至少二维。所以“恰有一个奇单根”这个条件不能去掉。恰好二维只有纸面证明（本项目论文第 9 节），没有写成 Lean。'
+  summary: '\(\alpha\ne0,-1\)：\(\lambda=0\) 在超平面上；\(M(0)\) 里权 \(-\beta\) 的奇异向量有两个线性无关的（至少二维，不是一条直线），\(\mathrm{Hom}(M(-\beta),M(0))\) 至少二维。所以“恰有一个奇单根”这个条件不能去掉。“恰好二维”现在也已认证，在 \(\lambda=0\) 与 \(\lambda=\beta\) 两处，连同对每个 \(\lambda\) 的完整答案：见[下一条](#/item/d21-mixed-all)。'
   notes: |
     已证并通过 comparator（`comparator/d21-mixed.json`，3 个目标）。两个向量 \(w_A=(c_2f_Bf_C-c_1f_Cf_B)f_Av\)、\(w_C=(c_1f_Af_B-c_0f_Bf_A)f_Cv\) 被三个单根向量零化，由此被 \(\mathfrak n^+\) 零化；线性无关用奇反射：\(\theta:v\mapsto e_Af_0\) 送进已有的 Fock 模型，\(\theta(w_A)=0\)、\(\theta(w_C)\ne0\)；\(w_A\ne0\) 由交换两份 \(\mathfrak{sl}(2)\) 的同构化为 \(w_C\ne0\)（`OddSingularVector/D21Mixed/`，子代理写成，在服务器 bleu 上构建）。
+
+- id: d21-mixed-all
+  title: \(D(2,1;\alpha)\) 三个奇单根的 Borel，\(\beta=\epsilon_1+\epsilon_2+\epsilon_3\)：对每个 \(\lambda\) 的完整答案
+  paper: 论文之外（本项目论文第 9 节的问题）
+  group: exceptional
+  kind: theorem
+  status: proved
+  certified:
+  - OddSingularVector.d21m_atypical_beta
+  - OddSingularVector.d21m_off
+  - OddSingularVector.d21m_hom_off
+  - OddSingularVector.d21m_line
+  - OddSingularVector.d21m_hom_line
+  - OddSingularVector.d21m_plane
+  - OddSingularVector.d21m_hom_plane
+  lean:
+  - name: OddSingularVector.d21m_plane
+    file: Challenge/D21MixedAll.lean
+  - name: OddSingularVector.d21m_line
+    file: Challenge/D21MixedAll.lean
+  - name: OddSingularVector.d21m_off
+    file: Challenge/D21MixedAll.lean
+  - name: OddSingularVector.d21m_hom_plane
+    file: Challenge/D21MixedAll.lean
+  - name: OddSingularVector.d21m_hom_line
+    file: Challenge/D21MixedAll.lean
+  - name: OddSingularVector.d21m_hom_off
+    file: Challenge/D21MixedAll.lean
+  - name: OddSingularVector.d21m_atypical_beta
+    file: Challenge/D21MixedAll.lean
+  - name: OddSingularVector.good_or_Dm
+    file: OddSingularVector/D21Mixed/All.lean
+  - name: OddSingularVector.off_refl_Dm
+    file: OddSingularVector/D21Mixed/Reflect.lean
+  - name: OddSingularVector.line_refl_Dm
+    file: OddSingularVector/D21Mixed/Reflect.lean
+  - name: OddSingularVector.eqs_Dm
+    file: OddSingularVector/D21Mixed/Plane.lean
+  - name: OddSingularVector.plane_all_Dm
+    file: OddSingularVector/D21Mixed/All.lean
+  uses:
+  - def-d21-mixed
+  - d21-mixed
+  - d21-borel
+  summary: '\(\alpha\ne0,-1\)，\(\rho=0\)，超平面是 \((\lambda,\beta)=0\)。\(M(\lambda)\) 里权 \(\lambda-\beta\)、被 \(\mathfrak n^+\) 零化的向量：\(\lambda\) 不在超平面上时为零，\(\mathrm{Hom}_{\mathfrak g}(M(\lambda-\beta),M(\lambda))=0\)；在超平面上、\(\lambda\ne0,\beta\) 时是一条直线，\(\mathrm{Hom}=\mathbb C\)；\(\lambda=0\) 与 \(\lambda=\beta\)（两者都在超平面上）时恰好二维，\(\dim\mathrm{Hom}=2\)。'
+  notes: |
+    已证并通过 comparator（`comparator/d21-mixed-all.json`，7 个目标；2026-12-07 在服务器 bleu 上、提交 `a19dc71` 的源码树整包构建之后单独运行，`d21-mixed` 也单独重跑通过）。
+
+    **证明的路线**（照本项目论文的证明）。某个单根 \(k\) 满足 \(h_k(\lambda)\ne0\) 且 \(h_k(\lambda-\beta)\ne0\) 时，在 \(k\) 处作奇反射，化为 \(\beta\) 是单根的那个只有一个奇单根的 Borel（[已认证](#/item/d21-borel)），得到超平面外为零、超平面上一条直线（`Reflect`）。否则对每个 \(k\) 都有 \(h_k(\lambda)\in\{0,-2c_k\}\)（`good_or_Dm`）；权 \(\lambda-\beta\) 的向量都是六个乘积 \(f_af_bf_cv\) 的组合（`Span`），三个单根向量给出六个线性方程（`Eqns`、`Pair`、`Plane`）：超平面外解只有那一个线性关系，向量为零；超平面上只剩 \(\lambda=0\)、\(\lambda=\beta\)，解空间二维，两个向量的线性无关用奇反射送进 Fock 模型（`Main`、`Beta`）。同态由最高权向量的像决定（`All`）。证明在 `OddSingularVector/D21Mixed/`。
 
 - id: def-f4-ii
   title: \(F(4)\) 表 3 第 (ii) 行的 Borel 的可信定义
@@ -2796,9 +2845,11 @@ items:
   group: later
   kind: theorem
   status: planned
-  summary: 没有写成 Lean；项目已于 2026-12-06 收束，不再计划。
+  summary: 没有写成 Lean，也不计划。维数命题现在有纸面证明：\(\lambda\in P^+\) 时 \(K(\lambda)\) 里权 \(\lambda-\beta\) 的奇异向量，在 \((\lambda+\rho,\beta)=0\) 且 \(\lambda-\beta\in P^+\) 时恰好一维，否则为零（对 \(\mathfrak{gl}(m|n)\) 与 \(\mathfrak{osp}(2|2n)\)，经典论证，不是新结果）。
   notes: |
-    已经做了的是计算核对（不是证明）：Corollary 3 的“唯一”按字面不成立，应是模去左理想 \(U(\mathfrak b^-)(E_{\bar s,\bar s}+E_{t,t}+s-t)\) 唯一；§2.4 的 \(e_{\delta_i-\delta_j}\) 符号印错；Example 10 的两个单项式印错，改正后 15 个系数全对；Conjecture 8 对 \(\mathfrak{osp}(M|2n)\)（标准 Borel）（\(M|2n\) 从 \(2|2\) 到 \(8|2\)、\(6|4\)、\(4|6\)）的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元）。
+    **纸面证明（2026-12-07）。** \(K(\lambda)=\Lambda(\mathfrak g_{-1})\otimes L^0(\lambda)\)，权 \(\lambda-\beta\) 的向量落在 \(\mathfrak g_{-1}\otimes L^0(\lambda)\) 里；它被 \(\mathfrak g_1\) 零化，当且仅当 \(\mathfrak g_0\) 的 Casimir 元给出的标量 \(-(\lambda+\rho,\beta)\) 为零；\(\mathfrak g_{-1}\) 是 minuscule 的 \(\mathfrak g_0\)-模，所以 \(\mathfrak g_{-1}\otimes L^0(\lambda)\) 里最高权 \(\lambda-\beta\) 的部分在 \(\lambda-\beta\in P^+\) 时恰好出现一次，否则不出现。\((\lambda+\rho,\beta)=0\)、\(\lambda-\beta\in P^+\) 时这就是 Theorem 5 的 (13)。它不给出 Theorem 5 的另一半（\(S_{-\beta}v_\lambda\) 在 \(K(\lambda)\) 里不为零），那一半仍是“论文 + 计算”。写成 Lean 要用 \(\mathfrak g_0\) 的有限维表示论（Casimir 的本征值、与 minuscule 模的张量积），形式化里没有，所以不做。计算核对：\(\mathfrak{osp}(2|2)\)、\(\mathfrak{osp}(2|4)\)、\(\mathfrak{osp}(2|6)\) 与 \(\mathfrak{gl}(1|1)\)、\(\mathfrak{gl}(2|1)\)、\(\mathfrak{gl}(1|2)\)、\(\mathfrak{gl}(2|2)\)、\(\mathfrak{gl}(3|1)\)，4917 对 \((\beta,\lambda)\)，超平面上与超平面外，全部与命题一致。
+
+    此前做的计算核对（不是证明）：Corollary 3 的“唯一”按字面不成立，应是模去左理想 \(U(\mathfrak b^-)(E_{\bar s,\bar s}+E_{t,t}+s-t)\) 唯一；§2.4 的 \(e_{\delta_i-\delta_j}\) 符号印错；Example 10 的两个单项式印错，改正后 15 个系数全对；Conjecture 8 对 \(\mathfrak{osp}(M|2n)\)（标准 Borel）（\(M|2n\) 从 \(2|2\) 到 \(8|2\)、\(6|4\)、\(4|6\)）的全部 isotropic 奇正根，在 atypical 超平面的每个权上奇异向量恰好一维（精确的符号消元）。
 paperSections:
 - id: s1
   title: §1 Introduction

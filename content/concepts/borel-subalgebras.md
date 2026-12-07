@@ -39,7 +39,7 @@ Verma 模 \(M(\lambda)\)、奇异向量、“奇正根”、超平面 \(2(\lambd
 | \(\mathfrak{osp}(2|2n)=C(n+1)\) | \(\delta\) 在前 | 2（\(\delta_1\pm\epsilon_1\)） | Lean |
 | \(D(2,1;\alpha)\) | 标准 | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean |
 | \(D(2,1;\alpha)\) | 另两个只有一个奇单根的 | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean |
-| \(D(2,1;\alpha)\) | 第四个 | 3 | 二分不成立的例子：\(\lambda=0\) 处至少二维，Lean；恰好二维，纸面证明（[第 10 章](#/borels)） |
+| \(D(2,1;\alpha)\) | 第四个 | 3 | 二分不成立的例子；对每个 \(\lambda\) 的完整答案已在 Lean 里认证：超平面上 \(\lambda=0\)、\(\lambda=\beta\) 处恰好二维，其余处一维（[第 10 章](#/borels)） |
 | \(G(3)\) | 标准 | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean |
 | \(F(4)\) | 标准 | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean（三个根上为零处由 \(W\) 除以线性型张成，Lean；它是导数的倍数，纸面） |
 | \(F(4)\) | 第二个只有一个奇单根的 (ii) | 1 | \(\mathrm{Hom}=\mathbb C\) 与显式公式，Lean |

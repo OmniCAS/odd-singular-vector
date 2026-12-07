@@ -43,7 +43,9 @@ modules of a Lie superalgebra given by structure constants).
 | `results/mixed_osp_2_4.log` | `mixed_borels_check.py osp 2 4` | `osp(2|8)`: 40 hold |
 
 In all, 443 pairs `(b, β)` for `osp`: 405 hold, 34 fail, 4 undecided; every failing root is of the form
-`δ_s + ε_t`.
+`δ_s + ε_t`. (These are the runs of 2026-12-06. On 2026-12-07 the computation was redone on the hyperplane
+`H_β` for every Borel subalgebra, sign variants included: 583 pairs, 41 fail, none undecided; the four
+undecided pairs above are decided there (one holds, three fail). See `computations/open/`.)
 
 ## How it was run
 
